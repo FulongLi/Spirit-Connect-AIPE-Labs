@@ -1,6 +1,6 @@
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 <figure class="db-figure">
-  <span class="db-figure-title">{% if zh %}收录的磁件形态{% else %}Part shapes covered{% endif %}</span>
+  <span class="db-figure-title">{% if zh %}收录的磁芯形状（示意）{% else %}Core shape families (illustrative){% endif %}</span>
   <svg viewBox="0 0 880 300" role="img" aria-label="{% if zh %}带气隙的 E 型磁芯、环形磁芯与平面磁芯加 PCB 绕组的示意图{% else %}Gapped E-core with bobbin windings, wound toroid, and planar core with a PCB winding stack{% endif %}">
 
     <!-- ── E / ER / PQ core ── -->
@@ -21,7 +21,7 @@
       <g class="fig-guide"><line x1="165" y1="147" x2="165" y2="205"/></g>
       <text class="fig-note" x="165" y="216" text-anchor="middle">{% if zh %}中柱气隙 ℓ{% else %}centre-leg gap ℓ{% endif %}<tspan dy="3" font-size="8">g</tspan></text>
       <text class="fig-series" x="165" y="250" text-anchor="middle" fill="var(--fig-ink)">{% if zh %}E / ER / PQ / RM 磁芯{% else %}E / ER / PQ / RM core{% endif %}</text>
-      <text class="fig-note" x="165" y="270" text-anchor="middle">{% if zh %}骨架绕组 · A{% else %}bobbin winding · A{% endif %}<tspan dy="3" font-size="8">e</tspan><tspan dy="-3">, ℓ</tspan><tspan dy="3" font-size="8">e</tspan><tspan dy="-3">, A</tspan><tspan dy="3" font-size="8">w</tspan></text>
+      <text class="fig-note" x="165" y="270" text-anchor="middle">{% if zh %}外形尺寸 · 气隙按厂商公布值{% else %}outline dimensions · gaps as published{% endif %}</text>
     </g>
 
     <!-- ── toroid ── -->
@@ -47,7 +47,7 @@
         <line x1="476.8" y1="179.7" x2="489.4" y2="224.2"/>
       </g>
       <text class="fig-series" x="450" y="250" text-anchor="middle" fill="var(--fig-ink)">{% if zh %}环形 / 分布气隙磁芯{% else %}Toroid / distributed gap{% endif %}</text>
-      <text class="fig-note" x="450" y="270" text-anchor="middle">{% if zh %}铁硅铝、高磁通、MPP、纳米晶{% else %}sendust, high-flux, MPP, nanocrystalline{% endif %}</text>
+      <text class="fig-note" x="450" y="270" text-anchor="middle">{% if zh %}外径、内径、高度{% else %}outer and inner diameter, height{% endif %}</text>
     </g>
 
     <!-- ── planar core + PCB winding ── -->
@@ -65,14 +65,14 @@
         </g>
       </g>
       <text class="fig-series" x="730" y="250" text-anchor="middle" fill="var(--fig-ink)">{% if zh %}平面 / ELP 磁芯{% else %}Planar / ELP core{% endif %}</text>
-      <text class="fig-note" x="730" y="270" text-anchor="middle">{% if zh %}PCB 绕组叠层 · 交错结构{% else %}PCB winding stack · interleaved{% endif %}</text>
+      <text class="fig-note" x="730" y="270" text-anchor="middle">{% if zh %}外形尺寸 · 不含绕组数据{% else %}outline dimensions · no winding data{% endif %}</text>
     </g>
   </svg>
   <figcaption>
     {% if zh %}
-      <b>每条记录 = 几何 + 材料 + 绕组。</b>磁芯给出 A<sub>e</sub>、ℓ<sub>e</sub>、V<sub>e</sub>、绕组窗口面积与平均匝长；材料给出 B–H 环、饱和磁密与温度相关损耗；绕组给出导体类型、匝数、层数与交错方式。三者齐备，自动化磁件设计才能闭环。
+      <b>磁芯记录只有尺寸。</b>数据库收录磁芯形状和厂商料号的外形尺寸（许多形状只有公差范围）、所用材料与气隙；图中的绕组仅为示意，库中没有绕组数据，也不提供 A<sub>e</sub>、ℓ<sub>e</sub>、V<sub>e</sub>。
     {% else %}
-      <b>One record = geometry + material + winding.</b> The core contributes A<sub>e</sub>, ℓ<sub>e</sub>, V<sub>e</sub>, window area and mean turn length; the material contributes B–H loops, saturation flux density and temperature-dependent loss; the winding contributes conductor type, turns, layers and interleaving. Automated magnetics sizing closes only when all three are present.
+      <b>A core record is dimensions only.</b> The database stores the outline dimensions of core shapes and manufacturer parts (many shapes as tolerance ranges), with their material and gapping. The windings are drawn for orientation: no winding data and no A<sub>e</sub>, ℓ<sub>e</sub>, V<sub>e</sub> are stored.
     {% endif %}
   </figcaption>
 </figure>

@@ -74,7 +74,9 @@
         </div>
       </div>
       <a class="nav-direct" href="{{ lp | append: '/plugin/' | relative_url }}">{{ t.nav_plugin }}</a>
+      {%- if site.data.support.visible %}
       <a class="nav-direct" href="{{ lp | append: '/support/' | relative_url }}">{{ t.nav_support }}</a>
+      {%- endif %}
       <a class="nav-partner-mobile" href="{{ lp | append: '/contact/' | relative_url }}">{{ t.nav_contact }}</a>
     </nav>
     <div class="nav-right">

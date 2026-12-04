@@ -1,4 +1,4 @@
-"""Static checks for the site's information architecture: Academia | Industry | Plugin | Support AIPE.
+"""Static checks for the site's information architecture: Academia | Industry | Plugin (| Support AIPE, hidden for now).
 
 Academia gathers Research (AIPE Frontiers, /frontiers/) and Education (AIPE Academy, /academy/).
 Industry is the public name of the Hub; its /hub/ URLs, categories and Registry data are unchanged.
@@ -43,6 +43,10 @@ class MainNavigation(unittest.TestCase):
     def test_top_level_order(self):
         labels = re.findall(r'class="(?:drop-label|nav-direct)" href="[^"]*">\{\{ t\.(\w+) \}\}', self.menu)
         self.assertEqual(labels, ["nav_academia", "nav_hub", "nav_plugin", "nav_support"])
+        # Support AIPE keeps its place but renders only while _data/support.yml says `visible: true`.
+        before, after = self.menu.split('<a class="nav-direct" href="{{ lp | append: \'/support/\'', 1)
+        self.assertTrue(before.rstrip().endswith("{%- if site.data.support.visible %}"))
+        self.assertTrue(after.split("</a>", 1)[1].lstrip().startswith("{%- endif %}"))
 
     def test_academia_dropdown_leads_to_research_and_education(self):
         academia = self.menu.split("t.nav_academia", 1)[1].split('<div class="dropdown">', 1)[0]

@@ -165,17 +165,17 @@ artifacts:
         localised: true
         label: {en: "Transistor data overview", zh: "晶体管数据概览"}
   - registry: aipe.magnetics-database
-    zh_summary: "以证据为先的磁性元件数据记录框架，涵盖材料、几何结构、绕组、元件、损耗模型与测量记录，并明确使用 SI 单位。"
+    zh_summary: "标准化、可溯源的磁性数据：材料属性、磁芯形状与料号，以及实测磁芯损耗、复磁导率、介电常数和 B-H 数据表，统一使用 SI 单位，附来源与许可证，提供查询 API、命令行和只读 MCP 服务。"
     category: data
     domains: [magnetics]
     featured: 2
     card:
-      # v0.2 on GitHub; every result reports "L0 unverified" until verification
-      # evidence is recorded.
+      # v0.4.0 on GitHub (2026-12-01), prototype. Values are as published by their
+      # sources and are not verified by AIPE.
       status: in-development
       summary:
-        en: "Magnetic materials, core data, loss models and magnetics design resources."
-        zh: "磁性材料、磁芯数据、损耗模型与磁性元件设计资源。"
+        en: "v0.4.0: 1,164 materials, 21,237 core shapes and parts, and 1,764 measurement tables, each value with its source and licence. Data only; values are not verified by AIPE."
+        zh: "v0.4.0：1,164 种材料、21,237 个磁芯形状与料号、1,764 张测量数据表，每个数值都带来源与许可证。只提供数据，数值未经 AIPE 验证。"
     links:
       - url: /database/magnetics/
         localised: true
