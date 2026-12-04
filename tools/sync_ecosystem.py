@@ -280,7 +280,7 @@ def make_plan(registry, academy, site=ROOT):
         academy_lock["references_sha256"] = digest(references_bytes)
     academy_lock["files"] = dict(sorted(source_hashes.items()))
     lock = {"schema_version":"0.1.0", "sources":{
-        "registry":{"repository":"FulongLi/AIPE-Registry", **provenance(registry), "aipe_json_sha256":digest(index_bytes)},
+        "registry":{"repository":"AIPE-Labs/AIPE-Registry", **provenance(registry), "aipe_json_sha256":digest(index_bytes)},
         "academy":academy_lock},
         "artifacts":{path:digest(content) for path,content in sorted(plan.items())}}
     plan[LOCK] = encode_json(lock)

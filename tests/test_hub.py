@@ -137,7 +137,7 @@ class HubDataTests(unittest.TestCase):
 
     def test_agent_prompt_reads_its_own_repository(self):
         self.edit_yaml("_data/agents.yml", lambda d: d[1]["prompt"].update(en="Design my board."))
-        self.assertIn("agent pcb-agent: en prompt must point the coding agent to https://github.com/FulongLi/AIPE-PCB-Agent", self.errors())
+        self.assertIn("agent pcb-agent: en prompt must point the coding agent to https://github.com/AIPE-Labs/AIPE-PCB-Agent", self.errors())
 
     def test_native_plugin_prompt_names_the_product(self):
         def change(data):
@@ -188,7 +188,7 @@ class HubDataTests(unittest.TestCase):
     def test_excluded_projects_stay_placed_without_cards(self):
         hub = yaml.safe_load((ROOT/"_data/hub.yml").read_text(encoding="utf-8"))
         placed = {a.get("registry"): a for a in hub["artifacts"] if a.get("registry")}
-        for capability in ("aipe.simulation-skills", "aipe.design-agent", "aipe.open-source-catalogue"):
+        for capability in ("aipe.simulation-skills", "aipe.magnetics-design", "aipe.open-source-catalogue"):
             self.assertIn(capability, placed)
             self.assertNotIn("card", placed[capability])
 

@@ -27,7 +27,7 @@ description: 由 AIPE-Workflows 执行的 10 kW 双有源桥仿真驱动工程�
 
 <section class="section"><div class="container">
   <h2>安装与运行</h2>
-  <p>Windows 或 Linux 工作站，Python 3.10+，并在同级目录检出 <a href="https://github.com/FulongLi/AIPE-Core">AIPE-Core</a>、<a href="https://github.com/FulongLi/AIPE-Registry">AIPE-Registry</a>、<a href="https://github.com/FulongLi/AIPE-Design-Agent">AIPE-Design-Agent</a>、<a href="https://github.com/FulongLi/AIPE-Simulation-Skills">AIPE-Simulation-Skills</a>、<a href="https://github.com/FulongLi/AIPE-Semiconductor-Database">AIPE-Semiconductor-Database</a>、<a href="https://github.com/FulongLi/AIPE-Magnetics-Database">AIPE-Magnetics-Database</a>、<a href="https://github.com/FulongLi/AIPE-Field-Simulation">AIPE-Field-Simulation</a>、<a href="https://github.com/FulongLi/AIPE-CAD-Agent">AIPE-CAD-Agent</a> 与 <a href="https://github.com/FulongLi/AIPE-Workflows">AIPE-Workflows</a>；ngspice、Gmsh、Elmer 与 FreeCAD 请从官方发布渠道获取（doctor 会报告缺失工具的官方下载渠道与许可，不会自动安装；缺少工具的阶段会被报告为阻塞，绝不伪造结果）。</p>
+  <p>Windows 或 Linux 工作站，Python 3.10+，并在同级目录检出 <a href="https://github.com/AIPE-Labs/AIPE-Core">AIPE-Core</a>、<a href="https://github.com/AIPE-Labs/AIPE-Registry">AIPE-Registry</a>、<a href="https://github.com/AIPE-Labs/AIPE-Electrical-Design">AIPE-Electrical-Design</a>、<a href="https://github.com/AIPE-Labs/AIPE-Simulation-Skills">AIPE-Simulation-Skills</a>、<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database">AIPE-Semiconductor-Database</a>、<a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database">AIPE-Magnetics-Database</a>、<a href="https://github.com/AIPE-Labs/AIPE-Field-Simulation">AIPE-Field-Simulation</a>、<a href="https://github.com/AIPE-Labs/AIPE-CAD-Agent">AIPE-CAD-Agent</a> 与 <a href="https://github.com/AIPE-Labs/AIPE-Workflows">AIPE-Workflows</a>；ngspice、Gmsh、Elmer 与 FreeCAD 请从官方发布渠道获取（doctor 会报告缺失工具的官方下载渠道与许可，不会自动安装；缺少工具的阶段会被报告为阻塞，绝不伪造结果）。</p>
 <pre><code>python -m pip install -e ../AIPE-Simulation-Skills -e ../AIPE-Design-Agent -e ../AIPE-Semiconductor-Database
 python -m pip install -e ../AIPE-Magnetics-Database[hdf5] -e ../AIPE-Field-Simulation -e ../AIPE-CAD-Agent -e ../AIPE-Workflows
 aipe-workflows doctor --qualify
@@ -40,7 +40,7 @@ aipe-workflows report &lt;run-id&gt;</code></pre>
 
 <section class="section"><div class="container">
   <h2>示例结果</h2>
-  <p>2026 年 10 月 21 日的参考运行（ngspice 47、Gmsh 4.15.2、Elmer 9.0、FreeCAD 1.1.4，Windows 11）；完整的信封、网表、摘要、有限元工况文件、CAD 元数据与图表见 <a href="https://github.com/FulongLi/AIPE-Workflows/tree/feat/dab-10kw-workflow/examples/dab-10kw/results">examples/dab-10kw/results</a>。</p>
+  <p>2026 年 10 月 21 日的参考运行（ngspice 47、Gmsh 4.15.2、Elmer 9.0、FreeCAD 1.1.4，Windows 11）；完整的信封、网表、摘要、有限元工况文件、CAD 元数据与图表见 <a href="https://github.com/AIPE-Labs/AIPE-Workflows/tree/main/examples/dab-10kw/results">examples/dab-10kw/results</a>。</p>
   <table>
     <thead><tr><th>阶段</th><th>执行结果</th><th>交叉校核</th></tr></thead>
     <tbody>
@@ -58,5 +58,5 @@ aipe-workflows report &lt;run-id&gt;</code></pre>
 
 <section class="section"><div class="container">
   <h2>尚未执行的阶段</h2>
-  <p>由 <a href="https://github.com/FulongLi/AIPE-PCB-Agent">AIPE-PCB-Agent</a> 生成的三块 KiCad 电路板（原边功率、副边功率、控制）通过了 ERC，但布线尚未完成：工作流的 ERC/DRC 任务报告 82 / 81 / 499 个未连接项与 22 / 2 / 0 个 DRC 错误，因此本次运行的 <code>cad_pcb</code> 关卡为<strong>未通过</strong>（FreeCAD 检查已通过）。CFD、厂商 SPICE 模型（三级）、实验室测量与硬件验证是软件永不自行声明的独立状态。早期的解析教学系列仍可阅读：<a href="{{ '/zh/resources/blog/' | relative_url }}">教程列表 →</a></p>
+  <p>由 <a href="https://github.com/AIPE-Labs/AIPE-PCB-Agent">AIPE-PCB-Agent</a> 生成的三块 KiCad 电路板（原边功率、副边功率、控制）通过了 ERC，但布线尚未完成：工作流的 ERC/DRC 任务报告 82 / 81 / 499 个未连接项与 22 / 2 / 0 个 DRC 错误，因此本次运行的 <code>cad_pcb</code> 关卡为<strong>未通过</strong>（FreeCAD 检查已通过）。CFD、厂商 SPICE 模型（三级）、实验室测量与硬件验证是软件永不自行声明的独立状态。早期的解析教学系列仍可阅读：<a href="{{ '/zh/resources/blog/' | relative_url }}">教程列表 →</a></p>
 </div></section>
