@@ -4,6 +4,12 @@
 # the Support Development card then says "Coming soon" and shows no payment button. When set it must
 # be an https://buymeacoffee.com/… or https://www.buymeacoffee.com/… URL (tests/test_support.py).
 # The site never processes payments itself.
+#
+# visible: Support AIPE is hidden for now. While `visible` is false the header and footer links are
+# not rendered, and support.md and zh/support.md carry `published: false`, so /support/ and
+# /zh/support/ are not built and stay out of the sitemap. To bring the page back, set `visible: true`
+# here and `published: true` in both pages (tests/test_support.py checks that the three agree).
+visible: false
 buy_me_a_coffee_url: ""
 
 title: {en: Support AIPE, zh: 支持 AIPE}

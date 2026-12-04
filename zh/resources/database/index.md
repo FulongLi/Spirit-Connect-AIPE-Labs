@@ -47,16 +47,16 @@ description: 面向电力电子分析、元件选型、建模与设计自动化�
         <div class="database-collection-copy">
           <div class="database-collection-meta"><span>数据库 02</span><span>磁性元件</span></div>
           <h2>磁性元件<br>数据库</h2>
-          <p>用于变压器和电感设计的磁芯材料、损耗参数、绕组信息与热数据。</p>
+          <p>材料属性、磁芯尺寸，以及实测的损耗、磁导率和 B-H 数据表，每个数值都带来源与许可证。</p>
           <ul class="database-chip-list" aria-label="磁性元件数据库覆盖内容">
-            <li>磁芯几何</li><li>损耗曲面</li><li>µ 随直流偏磁</li><li>绕组导体</li>
+            <li>1,164 种材料</li><li>21,237 个磁芯</li><li>实测损耗表</li><li>来源与许可证</li>
           </ul>
           <strong>浏览磁性元件数据 →</strong>
         </div>
         <div class="database-collection-visual">
           <span class="database-visual-label">几何 · 材料 · 激励</span>
           {% include fig-db-card-magnetics.html lang=page.lang %}
-          <div class="database-visual-axis"><span>磁芯</span><span>绕组</span><span>损耗</span></div>
+          <div class="database-visual-axis"><span>材料</span><span>磁芯</span><span>损耗</span></div>
         </div>
       </a>
     </div>

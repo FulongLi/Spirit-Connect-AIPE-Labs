@@ -4,7 +4,7 @@
 
 en:
   # nav
-  # Main navigation: Academia (Research = Frontiers, Education = Academy) | Industry (the Hub) | Plugin | Support AIPE (/support/).
+  # Main navigation: Academia (Research = Frontiers, Education = Academy) | Industry (the Hub) | Plugin | Support AIPE (/support/; hidden while `visible` is false in _data/support.yml).
   # nav_hub labels the Hub section, published under the Industry name; its /hub/ URLs are unchanged.
   nav_hub: "Industry"
   nav_academia: "Academia"

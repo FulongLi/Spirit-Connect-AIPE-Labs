@@ -1,6 +1,6 @@
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 <figure class="db-figure">
-  <span class="db-figure-title">{% if zh %}磁芯损耗密度{% else %}Core loss density{% endif %}</span>
+  <span class="db-figure-title">{% if zh %}磁芯损耗密度（示意）{% else %}Core loss density (illustrative){% endif %}</span>
   <svg viewBox="0 0 440 268" role="img" aria-label="{% if zh %}三个开关频率下损耗密度随峰值磁密的双对数曲线{% else %}Log-log loss density versus peak flux density at three switching frequencies{% endif %}">
     <g class="fig-grid">
       <line x1="229" y1="26" x2="229" y2="228"/>
@@ -38,9 +38,9 @@
   </svg>
   <figcaption>
     {% if zh %}
-      <b>不是只存三个 Steinmetz 系数。</b>库中保存实测损耗面（频率 × 磁密 × 温度），并附 iGSE / 改进 Steinmetz 拟合及其有效区间——非正弦波形与直流偏磁下，单组 k/α/β 会给出误导性结果。
+      <b>实测表与拟合参数分开存放。</b>损耗表按频率、峰值磁密、温度、波形和直流偏置逐行记录；数据来源公布的 Steinmetz 等拟合参数是另一类记录，AIPE 不重新拟合，也不做插值或外推。
     {% else %}
-      <b>Not just three Steinmetz coefficients.</b> The measured loss surface (frequency × flux density × temperature) is stored alongside iGSE / improved-Steinmetz fits <em>and their valid range</em> — under non-sinusoidal excitation and DC bias, one set of k/α/β is quietly misleading.
+      <b>Measured tables and fitted parameters stay apart.</b> A loss table has one row per frequency, peak flux density, temperature, waveform and DC bias. Steinmetz and other fitted parameters published by a source are separate records; AIPE does not re-fit, interpolate or extrapolate.
     {% endif %}
   </figcaption>
 </figure>

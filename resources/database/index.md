@@ -46,16 +46,16 @@ description: Power semiconductor and magnetics databases for power electronics a
         <div class="database-collection-copy">
           <div class="database-collection-meta"><span>Library 02</span><span>Magnetic components</span></div>
           <h2>Magnetics<br>Database</h2>
-          <p>Core materials, loss parameters, winding information and thermal data for transformer and inductor design.</p>
+          <p>Material properties, core dimensions and measured loss, permeability and B-H tables, each value with its source and licence.</p>
           <ul class="database-chip-list" aria-label="Magnetics database coverage">
-            <li>Core geometries</li><li>Loss surfaces</li><li>µ vs DC bias</li><li>Winding conductors</li>
+            <li>1,164 materials</li><li>21,237 cores</li><li>Measured loss tables</li><li>Source and licence</li>
           </ul>
           <strong>Browse magnetics data →</strong>
         </div>
         <div class="database-collection-visual">
           <span class="database-visual-label">Geometry · material · excitation</span>
           {% include fig-db-card-magnetics.html lang=page.lang %}
-          <div class="database-visual-axis"><span>Core</span><span>Winding</span><span>Loss</span></div>
+          <div class="database-visual-axis"><span>Material</span><span>Core</span><span>Loss</span></div>
         </div>
       </a>
     </div>

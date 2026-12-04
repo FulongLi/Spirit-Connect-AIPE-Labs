@@ -1,5 +1,6 @@
 ---
 layout: support
+published: false
 title: 支持 AIPE
 lang: zh
 permalink: /zh/support/

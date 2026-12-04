@@ -1,6 +1,6 @@
 """Verify that Jekyll publishes raw Registry endpoints, every stable lesson URL, every Frontiers topic,
 the four Academy subject pages, the Academy legacy redirects, the lesson-page academic references,
-the Academia landing pages and main menu, the About partner logos, the Support AIPE pages and the newsletter subscription pages."""
+the Academia landing pages and main menu, the About partner logos, the Support AIPE pages (or their absence while hidden) and the newsletter subscription pages."""
 import hashlib
 import json
 from pathlib import Path
@@ -89,9 +89,18 @@ for prefix in ("", "/zh"):
     for partner in partners:
         if f'/images/general/{partner["image"]}"' not in about:
             raise SystemExit(f"About page lacks the {partner['alt_en']} logo: {prefix}/company/about/")
-# Support AIPE renders in both languages with its three areas; no payment link until one is configured.
+# Support AIPE is hidden while _data/support.yml says `visible: false`: the pages are not built, nothing links
+# them and the sitemap omits them. When visible, it renders in both languages with its three areas; no payment
+# link until one is configured.
 support = yaml.safe_load((root/"_data/support.yml").read_text(encoding="utf-8"))
 for prefix in ("", "/zh"):
+    if not support["visible"]:
+        if (site/(prefix + "/support/").strip("/")/"index.html").exists():
+            raise SystemExit(f"Support page is published although it is hidden: {prefix}/support/")
+        for page in site.rglob("*"):
+            if page.suffix in {".html", ".xml", ".json", ".txt"} and f'{prefix}/support/' in page.read_text(encoding="utf-8", errors="ignore"):
+                raise SystemExit(f"{page.relative_to(site)} still refers to the hidden {prefix}/support/")
+        continue
     rendered = (site/(prefix + "/support/").strip("/")/"index.html").read_text(encoding="utf-8")
     if "<h1>" not in rendered or "{%" in rendered:
         raise SystemExit(f"Unrendered Support page: {prefix}/support/")

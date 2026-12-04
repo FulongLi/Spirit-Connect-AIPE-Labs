@@ -1,5 +1,9 @@
 """Static checks for Support AIPE (/support/, /zh/support/).
 
+The page is hidden for now: `visible: false` in _data/support.yml removes the header and footer links and
+`published: false` in support.md and zh/support.md keeps the two pages out of the build and the sitemap.
+The layout, copy and translations stay in the repository so the page can return with three one-line changes.
+
 Financial support stays a placeholder until an official Buy Me a Coffee URL is configured, the site
 never processes payments, the Shop is only announced, and AIPE is never presented as a charity.
 """
@@ -94,11 +98,36 @@ class Shop(unittest.TestCase):
 
 
 class Discoverability(unittest.TestCase):
-    def test_nav_and_footer_link_support(self):
+    PAGES = ("support.md", "zh/support.md")
+
+    def test_page_is_hidden_for_now(self):
+        self.assertIs(DATA["visible"], False)
+        for path in self.PAGES:
+            self.assertIs(front_matter(ROOT / path)["published"], False, path)
+
+    def test_pages_and_links_follow_the_same_switch(self):
+        for path in self.PAGES:
+            self.assertIs(front_matter(ROOT / path).get("published", True), DATA["visible"], path)
+
+    def test_nav_and_footer_links_render_only_when_visible(self):
+        link = re.compile(r"\{%- if site\.data\.support\.visible %\}(?:<br>)?\s*<a [^>]*append: '/support/' \| relative_url \}\}\">"
+                          r"\{\{ t\.nav_support \}\}</a>\s*\{%- endif %\}")
         navbar = (ROOT / "_includes/navbar.html").read_text(encoding="utf-8")
-        self.assertIn("append: '/support/' | relative_url }}\">{{ t.nav_support }}", navbar)
         footer = (ROOT / "_includes/footer.html").read_text(encoding="utf-8")
-        self.assertIn("'/support/'", footer.split("t.footer_company", 1)[1].split("</div>", 1)[0])
+        company = footer.split("t.footer_company", 1)[1].split("</div>", 1)[0]
+        for name, source in (("navbar", navbar), ("footer", company)):
+            self.assertEqual(len(link.findall(source)), 1, name)
+        self.assertEqual((navbar + footer).count("'/support/'"), 2)
+
+    def test_no_other_page_links_support(self):
+        for path in ROOT.rglob("*"):
+            relative = path.relative_to(ROOT).as_posix()
+            if (path.suffix not in {".md", ".html", ".yml", ".json", ".txt", ".xml"} or not path.is_file()
+                    or relative.startswith(("_site/", ".jekyll-cache/", "node_modules/", "vendor/", "docs/", "tests/", ".git/"))
+                    or relative in {"_includes/navbar.html", "_includes/footer.html", "_layouts/support.html",
+                                    "_data/support.yml", "_data/i18n.yml", "support.md", "zh/support.md"}):
+                continue
+            self.assertIsNone(re.search(r"""["'(/]support/["')]""", path.read_text(encoding="utf-8")), relative)
 
 
 if __name__ == "__main__":

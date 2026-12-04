@@ -3,35 +3,42 @@ layout: default
 title: 磁性元件数据库
 lang: zh
 permalink: /zh/database/magnetics/
-description: 磁性元件数据库 —— 磁芯几何、铁氧体与粉芯材料、实测损耗曲面、直流偏磁下的磁导率，以及绕组导体数据，服务于变压器与电感设计自动化。
+description: AIPE 磁性元件数据库 v0.4.0 —— 开放、可溯源的软磁材料属性、磁芯尺寸，以及实测磁芯损耗、磁导率与 B-H 数据表，统一采用 SI 单位；提供在线数据浏览器、Hugging Face 数据集和只读 MCP 服务。
 ---
 
 <header class="hero">
   <div class="container">
     {% include hub-breadcrumb.html category='data' %}
     <h1>磁性元件数据库</h1>
-    <p class="lead">磁芯材料、Steinmetz 参数、绕组窗口与热数据 —— 用于自动化磁性元件设计。</p>
+    <p class="lead">面向电力电子的开放软磁数据：材料属性、磁芯尺寸，以及实测的损耗、磁导率和 B-H 数据表。每个数值都带有来源、许可证和数据类别，统一使用 SI 单位。</p>
+    <div class="hero-actions section-actions">
+      <a class="btn btn-primary" href="https://aipe-labs.github.io/AIPE-Magnetics-Database/" rel="noopener">打开数据浏览器 ↗</a>
+      <a class="btn btn-ghost" href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">Hugging Face 数据集 ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database" rel="noopener">GitHub ↗</a>
+    </div>
+    <p class="small db-figure-note">AIPE Magnetics Database v0.4.0，2026 年 12 月 1 日发布，目前为原型阶段。本页数字均取自该版本。</p>
   </div>
 </header>
 
 <section class="section">
   <div class="container">
-    <h2>磁性元件库</h2>
-    <p class="lead">
-      获取关于磁芯材料、绕组配置与热特性的全面数据，实现变压器与电感的自动化设计。
+    <h2>这一版有什么</h2>
+    <p class="lead section-lead-spaced">
+      数据来自 11 个开放数据源（共调研了 39 个），包括 Princeton MagNet、Paderborn LEA、OpenMagnetics MAS 和 HEFMAG，
+      统一换算为 SI 单位，并在不同来源之间去重。
     </p>
     <div class="grid">
       <div class="card">
-        <h3>磁芯材料</h3>
-        <p>铁氧体、粉芯与纳米晶材料，附 B-H 曲线、Steinmetz 参数与频率相关损耗模型。</p>
+        <h3>1,164 种材料</h3>
+        <p>铁氧体、粉芯、非晶与纳米晶牌号，同一材料在不同来源中的记录已合并。</p>
       </div>
       <div class="card">
-        <h3>绕组优化</h3>
-        <p>绕组窗口分析、铜损计算与热降额，实现最优的功率密度与效率。</p>
+        <h3>21,237 个磁芯</h3>
+        <p>2,294 种磁芯形状和 18,943 个厂商料号，包含尺寸、材料与气隙。</p>
       </div>
       <div class="card">
-        <h3>热数据</h3>
-        <p>热阻模型与安全工作区限值，在任务需求下实现可靠的磁性元件设计。</p>
+        <h3>1,764 张测量数据表</h3>
+        <p>可取回的数据共 867,331 行，涵盖磁芯损耗、复磁导率、介电常数和 B-H 数据，其中 621,066 行是独立的实验测量。</p>
       </div>
     </div>
   </div>
@@ -39,98 +46,136 @@ description: 磁性元件数据库 —— 磁芯几何、铁氧体与粉芯材�
 
 <section class="section section-alt">
   <div class="container">
-    <h2>库中包含什么</h2>
+    <h2>怎么用</h2>
+    <div class="grid grid-two">
+      <div class="card">
+        <h3>在浏览器里看</h3>
+        <p>搜索材料，绘制损耗、磁导率和 B-H 曲线，浏览磁芯形状与料号，并查看每个数值的来源。</p>
+        <p class="small"><a href="https://aipe-labs.github.io/AIPE-Magnetics-Database/" rel="noopener">数据浏览器 ↗</a></p>
+      </div>
+      <div class="card">
+        <h3>作为数据集加载</h3>
+        <p>原始文件、规范化记录和 Parquet 表发布在 Hugging Face（2026 年 11 月 27 日版本），可用 <code>datasets</code> 库直接加载。</p>
+        <p class="small"><a href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">AIPE-Labs/AIPE-Magnetics-Dataset ↗</a></p>
+      </div>
+      <div class="card">
+        <h3>用 Python 或命令行查询</h3>
+        <p>提供只读的 Python API 和命令行工具。安装包自带已提交的数据，安装后可离线查询。</p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database#python--cli-quick-start" rel="noopener">GitHub 上的快速上手 ↗</a></p>
+      </div>
+      <div class="card">
+        <h3>交给 AI 智能体</h3>
+        <p>本地运行的只读 MCP 服务，并提供 Claude Code 与 Codex 插件。工具返回带单位和来源的记录，不会写入任何文件。</p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database#use-with-ai-agents" rel="noopener">GitHub 上的智能体配置说明 ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>一条记录里有什么</h2>
     <p class="lead section-lead-spaced">
-      一个磁性元件同时是三样东西 —— 一个形状、一种材料、一组绕组。三者一并存储，
-      因为其中任何一项发生变化，损耗、温升与窗口内的可容纳性都会随之改变。
+      记录分为三类，彼此分开：材料、磁芯和测量数据表。实验测量、厂商数据手册曲线和拟合参数从不混在一起。
     </p>
+    <div class="grid">
+      <div class="card">
+        <h3>材料</h3>
+        <ul class="db-spec-list">
+          <li><b>饱和磁密</b> <span>1,130 种材料</span></li>
+          <li><b>初始磁导率</b> <span>789 种材料</span></li>
+          <li><b>来源公布的损耗参数</b> <span>596 种材料，其中 258 种注明频率范围</span></li>
+          <li><b>实测磁芯损耗表</b> <span>159 种材料</span></li>
+          <li><b>其他（来源有则收录）</b> <span>密度、居里温度、电阻率</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>磁芯</h3>
+        <ul class="db-spec-list">
+          <li><b>形状系列与规格</b> <span>E、ETD、PQ、RM、环形等</span></li>
+          <li><b>尺寸</b> <span>标称值或公差范围</span></li>
+          <li><b>标称尺寸齐全</b> <span>2,294 种形状中的 1,904 种；18,943 个料号中的 13,753 个</span></li>
+          <li><b>材料与气隙</b> <span>厂商料号，按公布值收录</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>每个数值</h3>
+        <ul class="db-spec-list">
+          <li><b>来源</b> <span>网址、提交号或 DOI、文件内位置</span></li>
+          <li><b>许可证</b> <span>沿用数据源的许可证，不重新授权</span></li>
+          <li><b>数据类别</b> <span>实测、数据手册、派生或拟合</span></li>
+          <li><b>SI 单位</b> <span>同时保留原始单位</span></li>
+          <li><b>测试条件</b> <span>频率、磁密、温度、波形、直流偏置</span></li>
+        </ul>
+      </div>
+    </div>
 
     <div class="db-figure-wide">
       {% include fig-magnetics-cores.html lang=page.lang %}
     </div>
 
-    <div class="db-figure-wide">
-      {% include fig-magnetics-windings.html lang=page.lang %}
-    </div>
-
     <div class="db-figure-grid">
       {% include fig-magnetics-coreloss.html lang=page.lang %}
-      {% include fig-magnetics-permeability.html lang=page.lang %}
+      <div class="card">
+        <h3>设计视图</h3>
+        <p>对每种材料和每个磁芯，API、命令行和 MCP 服务都会说明：磁性元件设计所需的各项数据是齐全、部分具备还是缺失，以及原因。设计工具可以据此按“有哪些数据”来挑选材料和磁芯。这里不做任何计算、拟合或插值。</p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/design-view.md" rel="noopener">设计视图文档（英文）↗</a></p>
+      </div>
     </div>
+  </div>
+</section>
 
+<section class="section section-alt">
+  <div class="container">
+    <h2>数据库里没有什么</h2>
+    <p class="lead section-lead-spaced">
+      数据库只提供数据，而且数据并不完整。用于设计之前，请先了解以下几点。
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>未经 AIPE 验证</h3>
+        <p>数值按数据源公布的内容收录。记录通过格式校验，不代表经过实验确认；所有第三方记录均标记为“未审核”。</p>
+      </div>
+      <div class="card">
+        <h3>没有磁芯有效参数</h3>
+        <p>磁芯只有尺寸，没有 A<sub>e</sub>、ℓ<sub>e</sub>、V<sub>e</sub>、绕组窗口和质量；许多形状只给出公差范围，没有标称值。只有 5 个人工整理的 TDK 磁芯带有数据手册中的有效参数。</p>
+      </div>
+      <div class="card">
+        <h3>没有绕组和热数据</h3>
+        <p>不含漆包线、利兹线、铜箔或绝缘材料的记录，也没有热阻或散热数据。</p>
+      </div>
+      <div class="card">
+        <h3>只有部分材料有损耗数据</h3>
+        <p>约一半的材料有来源公布的损耗参数，159 种有实测损耗表，其余材料两者都没有。</p>
+      </div>
+      <div class="card">
+        <h3>81 张 B-H 表缺少数据行</h3>
+        <p>81 条由数据手册数字化得到的 B-H 回线只有描述信息，其数据行已无法从上游来源取回。</p>
+      </div>
+      <div class="card">
+        <h3>不做设计和损耗预测</h3>
+        <p>损耗模型、拟合和元件选型由 <a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Design" rel="noopener">AIPE-Magnetics-Design ↗</a> 负责，它读取本数据库的数据。</p>
+      </div>
+    </div>
     <p class="small db-figure-note">
-      图示用于说明数据的存储形式。延伸阅读（英文）：
-      <a href="{{ '/resources/blog/' | relative_url }}">技术博客</a>。
+      详见<a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/provenance-and-limitations.md" rel="noopener">数据来源与局限说明（英文）↗</a>。
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <h2>参数覆盖范围</h2>
-    <p class="lead section-lead-spaced">
-      按磁芯、按材料、按导体记录的字段 —— 足以完成变压器或电感的尺寸设计、预测损耗分布，
-      并在绕制之前确认其确实装得下。
-    </p>
-    <div class="grid">
-      <div class="card">
-        <h3>磁芯几何</h3>
-        <ul class="db-spec-list">
-          <li><b>形状与规格代号</b> <span>E、ER、ETD、PQ、RM、ELP、环形</span></li>
-          <li><b>A<sub>e</sub>、ℓ<sub>e</sub>、V<sub>e</sub></b> <span>有效磁参数</span></li>
-          <li><b>窗口 A<sub>w</sub>、平均匝长</b> <span>绕组面积与 MLT</span></li>
-          <li><b>A<sub>L</sub> 与气隙</b> <span>按气隙长度，含边缘效应</span></li>
-          <li><b>质量与表面积</b> <span>用于损耗密度与散热</span></li>
-          <li><b>热阻 / 自然对流</b> <span>K/W 随风速变化</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>磁芯材料</h3>
-        <ul class="db-spec-list">
-          <li><b>铁氧体</b> <span>MnZn 功率牌号、NiZn</span></li>
-          <li><b>粉芯</b> <span>铁硅铝、高磁通、MPP、铁粉芯</span></li>
-          <li><b>纳米晶与非晶</b> <span>卷绕带材磁芯</span></li>
-          <li><b>B–H 环、B<sub>sat</sub>(T)</b> <span>实测，按温度分辨</span></li>
-          <li><b>损耗曲面 P<sub>v</sub>(f, B̂, T)</b> <span>附 Steinmetz / iGSE 拟合</span></li>
-          <li><b>µ<sub>i</sub>、µ(H<sub>dc</sub>)、居里点</b> <span>偏磁衰减与温度极限</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>绕组材料</h3>
-        <ul class="db-spec-list">
-          <li><b>实心圆线</b> <span>AWG / 公制、漆包等级、外径</span></li>
-          <li><b>利兹线</b> <span>股数 × 股径、编织结构</span></li>
-          <li><b>铜箔 / 铜带</b> <span>厚度 × 高度、边缘处理</span></li>
-          <li><b>PCB 平面绕组</b> <span>铜厚、层叠、过孔阵列</span></li>
-          <li><b>ρ(T)、趋肤深度 δ(f)</b> <span>交流电阻比 F<sub>R</sub></span></li>
-          <li><b>绝缘与爬电</b> <span>三层绝缘线、挡墙胶带、绝缘等级</span></li>
-        </ul>
-      </div>
-    </div>
-    <ul class="db-tags">
-      <li>带气隙电感</li>
-      <li>PFC 升压电感</li>
-      <li>LLC 谐振腔</li>
-      <li>集成 L<sub>r</sub> / L<sub>m</sub></li>
-      <li>DAB / SST 变压器</li>
-      <li>平面变压器</li>
-      <li>共模电感</li>
-      <li>电流互感器</li>
-      <li>反激耦合电感</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container">
-    <h2>磁性元件测量</h2>
+    <h2>贡献实测数据</h2>
     <p class="lead">
-      精确的电流检测支撑磁性元件验证、损耗提取与闭环测试。我们的 PCB 罗氏线圈设计参考介绍了一款用于变换器与电感表征工作流的精密传感器。
+      高校、厂商和实验室都可以提供材料、磁芯和绕制元件的测量数据。不需要使用 git：先把原始文件存入能分配 DOI 的平台，说明授予的许可证（CC BY 4.0 或 CC0），再填写 issue 表单即可。每份数据都由人工审核，不会自动导入。
     </p>
     <div class="hero-actions section-actions">
-      <a class="btn btn-primary" href="{{ '/zh/resources/prototypes/rogowski-coil/' | relative_url }}">罗氏线圈设计参考</a>
-      <a class="btn btn-ghost" href="{{ '/zh/database/transistors/' | relative_url }}">晶体管数据库</a>
+      <a class="btn btn-primary" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/issues/new?template=contribute-data.yml" rel="noopener">贡献数据 ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/contributing-data.md" rel="noopener">贡献流程说明（英文）↗</a>
       <a class="btn btn-ghost" href="{{ '/zh/contact/' | relative_url }}">联系我们</a>
     </div>
+    <p class="small db-figure-note">
+      相关内容：用于电流测量的<a href="{{ '/zh/resources/prototypes/rogowski-coil/' | relative_url }}">罗氏线圈设计参考</a>。
+    </p>
   </div>
 </section>
