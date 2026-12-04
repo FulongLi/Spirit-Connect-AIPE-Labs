@@ -181,6 +181,18 @@ index of its own language.
 
 ## Delivery boundary
 
+**Update, 2026-12-04.** The Registry snapshot is now the published release
+`v0.2.1` of [AIPE-Labs/AIPE-Registry](https://github.com/AIPE-Labs/AIPE-Registry)
+(commit `86c19ba`), recorded in `_data/ecosystem-lock.json`. The release tag was
+used rather than `main`, because builds follow reviewed, immutable revisions;
+changes listed as unreleased in the Registry changelog (AIPE-Doc at its AIPE-Labs
+address, newer pins) arrive with the next Registry release. Most capability
+repositories now live under the `AIPE-Labs` organisation; the historical id
+`aipe.design-agent` is gone (it is `aipe.electrical-design`) and
+`aipe.magnetics-design` is new. The Academy stays at its pinned revision. The
+paragraph below describes the state at the first integration and is kept for
+the record.
+
 This change does not deploy or merge the site. Core and Registry initialization
 are implemented locally but their upstream repositories were empty and GitHub
 refused forks. Until a maintainer supplies an initial baseline, Registry snapshots

@@ -148,7 +148,8 @@ status_labels:
 # Placement of every artifact. `featured` orders the homepage feed.
 # `pending_repository: true` marks Registry entries whose canonical GitHub
 # repository is still empty; remove the flag once the repository is published.
-# Card statuses were checked against each repository on 2026-10-19.
+# Card statuses were checked against each repository on 2026-10-19; Registry
+# data refreshed from AIPE-Registry v0.2.1 on 2026-12-04.
 artifacts:
   # ── Data & Models ──
   - registry: aipe.semiconductor-database
@@ -268,8 +269,8 @@ artifacts:
         en: "AI-assisted power-electronics PCB engineering with reproducible KiCad automation: requirement-driven schematics, footprint libraries, placement, grid routing, native ERC/DRC and hashed manufacturing exports. The three 10 kW DAB boards (primary power, secondary power, control) are generated with ERC clean; power-board routing is unfinished (about 80 open connections each) and the control board is placed only. Nothing has been fabricated or energised."
         zh: "AI 辅助的电力电子 PCB 工程，基于可复现的 KiCad 自动化：需求驱动的原理图、封装库、布局、网格布线、原生 ERC/DRC 与带哈希的制造输出。10 kW DAB 三块板（原边功率、副边功率、控制）已生成且 ERC 零告警；功率板布线尚未完成（各约 80 个未连接项），控制板仅完成布局。未制板、未通电。"
     links:
-      - url: https://github.com/FulongLi/AIPE-PCB-Agent/tree/feat/dab-10kw-workflow/examples/dab-10kw
-        label: {en: "DAB boards (branch)", zh: "DAB 电路板（分支）"}
+      - url: https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/main/examples/dab-10kw
+        label: {en: "DAB boards", zh: "DAB 电路板"}
   - registry: aipe.ieee-paper-agent
     zh_summary: "关联证据的科研规划，以及面向特定 IEEE 期刊与会议的论文撰写。"
     category: tools
@@ -285,24 +286,26 @@ artifacts:
   # Placed but not shown as Hub cards for now (still in the Registry, the
   # homepage feed, Engineering and search).
   - registry: aipe.simulation-skills
-    zh_summary: "面向工程用途的仿真、控制、CAD、PCB 与场分析技能，默认使用开源工具，并保留可选的商业软件工作流。"
+    zh_summary: "面向电力电子的仿真工具使用技能：电路仿真、控制分析、数字控制调试、CAD 封装、PCB 评审与场分析建模的操作流程，默认使用开源工具，并保留可选的商业软件方案；原有的可执行仿真包已在 v0.3.0 移至 AIPE-Electrical-Design。"
     category: tools
     domains: [converters, control, magnetics]
     featured: 4
   - registry: aipe.electrical-design
-    zh_summary: "电气设计解析库 aipe_electrical（原 AIPE Design Agent）：带显式 SI 单位与符号约定的无损单移相双有源桥模型、CCM DC-DC 参数整定与一阶 Buck 损耗；供 AIPE-Workflows 的解析设计阶段调用。"
+    zh_summary: "功率变换器的电路级设计库 aipe_electrical（原 AIPE Design Agent）：单移相双有源桥的无损解析模型、实际执行的 ngspice 开关仿真、数字控制基线，以及解析结果与仿真结果的交叉校核；另有 CCM DC-DC 参数整定与一阶 Buck 损耗。"
     category: tools
     domains: [converters]
     featured: 5
     card:
       status: prototype
       summary:
-        en: "Analytical electrical design library (aipe_electrical, formerly the AIPE Design Agent): lossless single-phase-shift dual-active-bridge model with explicit SI units and sign conventions, CCM DC-DC sizing and first-order buck losses; the analytical design stage of AIPE-Workflows."
-        zh: "电气设计解析库 aipe_electrical（原 AIPE Design Agent）：带显式 SI 单位与符号约定的无损单移相双有源桥模型、CCM DC-DC 参数整定与一阶 Buck 损耗；AIPE-Workflows 的解析设计阶段。"
-  - registry: aipe.design-agent
-    zh_summary: "历史能力标识：AIPE Design Agent 已更名为 AIPE-Electrical-Design 并重构为 aipe_electrical；此条目作为迁移别名保留至消费者完成迁移，不单独展示卡片。"
+        en: "Circuit-level converter design library (aipe_electrical, formerly the AIPE Design Agent): for the single-phase-shift dual active bridge, the lossless analytical model, the executed ngspice switching simulation, a digital control baseline and a cross-check of analysis against simulation; also CCM DC-DC sizing and first-order buck losses."
+        zh: "功率变换器的电路级设计库 aipe_electrical（原 AIPE Design Agent）：单移相双有源桥的无损解析模型、实际执行的 ngspice 开关仿真、数字控制基线，以及解析与仿真结果的交叉校核；另有 CCM DC-DC 参数整定与一阶 Buck 损耗。"
+  # Placed without a card: the Magnetics Design workflow card under Workflows
+  # presents this project.
+  - registry: aipe.magnetics-design
+    zh_summary: "以证据为先的磁性元件设计：读取 AIPE-Magnetics-Database（数据标准 v0.2）的数据，提供带逐项验证证据的损耗与磁滞模型、电感与变压器设计计算、本地 MCP 服务，以及独立的 Codex / Claude Code 插件。"
     category: tools
-    domains: [converters]
+    domains: [magnetics]
   - registry: aipe.thermal-design
     zh_summary: "热设计解析库 aipe_thermal（原 HeatSinkOptimisation）：板翅散热器关联模型（自然/强迫对流、压降与风扇工作点、扩散热阻、Pareto 优化）、共用散热器热网络与 Foster/Cauer 瞬态阻抗、电热迭代、自然/风冷/液冷方案比较与 Stage A 散热器筛选；无 CFD、FEM 或测量值。"
     category: tools
@@ -359,7 +362,7 @@ artifacts:
     type: workflow
     status: prototype
     domains: [converters]
-    url: https://github.com/FulongLi/AIPE-PCB-Agent/tree/main/examples/sic-buck-400v-200v-5kw-v3
+    url: https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/main/examples/sic-buck-400v-200v-5kw
     title: {en: "PCB Design", zh: "PCB 设计"}
     description:
       en: "Schematic sheets, routed KiCad boards, native ERC/DRC checks and a recorded design review, built with AIPE PCB Agent and shown on a 5 kW SiC buck. Hardware qualification and human review remain open."
@@ -374,16 +377,16 @@ artifacts:
     type: workflow
     status: in-development
     domains: [magnetics]
-    url: https://github.com/FulongLi/AIPE-Magnetics-Database
+    url: https://github.com/AIPE-Labs/AIPE-Magnetics-Design
     title: {en: "Magnetics Design", zh: "磁性元件设计"}
     description:
-      en: "Material comparison, core-loss estimation and inductor and transformer sizing with AIPE Magnetics. Results state their model validity and are not yet verified against measurements."
-      zh: "使用 AIPE Magnetics 进行材料比较、磁芯损耗估算以及电感与变压器选型。结果注明模型适用范围，尚未经过测量验证。"
+      en: "Material comparison, core-loss estimation and inductor and transformer sizing with AIPE Magnetics Design. Results state their model validity and are not yet verified against measurements."
+      zh: "使用 AIPE Magnetics Design 进行材料比较、磁芯损耗估算以及电感与变压器选型。结果注明模型适用范围，尚未经过测量验证。"
     card:
       status: in-development
       summary:
-        en: "Material comparison, core-loss estimation and inductor and transformer sizing with AIPE Magnetics. Results are not yet verified against measurements."
-        zh: "使用 AIPE Magnetics 进行材料比较、磁芯损耗估算以及电感与变压器选型。结果尚未经过测量验证。"
+        en: "Material comparison, core-loss estimation and inductor and transformer sizing with AIPE Magnetics Design. Results are not yet verified against measurements."
+        zh: "使用 AIPE Magnetics Design 进行材料比较、磁芯损耗估算以及电感与变压器选型。结果尚未经过测量验证。"
 
   # ── Reference designs ── (pages published by this website; kept at their
   # URLs and linked from Workflows, but not shown as workflow cards)
@@ -438,15 +441,13 @@ artifacts:
 
   # ── Platform layer ── (infrastructure that the artifacts above build on)
   - registry: aipe.core
-    zh_summary: "带版本的 SI 单位工程状态模式、证据约定与语义互操作约定。"
+    zh_summary: "带版本的 SI 单位工程状态与元件应力模式、证据约定、校验包与语义互操作约定。"
     category: platform
     domains: []
-    pending_repository: true
   - registry: aipe.registry
     zh_summary: "发现并校验规范的 AIPE 能力，发布可复现的机器可读索引与 Markdown 索引。"
     category: platform
     domains: []
-    pending_repository: true
     links:
       - url: /aipe.md
         label: {en: "aipe.md", zh: "aipe.md"}

@@ -35,7 +35,7 @@ sections:
 
 主要示例是一台 400 V 转 200 V、5 kW 的 SiC 同步 Buck 变换器，包括功率板与控制板，
 两块板都已完成布线且原生 ERC/DRC 结果为零，并附有列出发布阻碍项的设计评审。
-详见 [V3 示例资料包](https://github.com/FulongLi/AIPE-PCB-Agent/blob/main/examples/sic-buck-400v-200v-5kw-v3/README.md)（英文）。
+详见 [V3 示例资料包](https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/main/examples/sic-buck-400v-200v-5kw)（英文）。
 
 ## 开始使用
 {: #quick-start }
@@ -51,8 +51,8 @@ sections:
 
 {% include agent-prompt.html agent='pcb-agent' lang='zh' %}
 
-[仓库 README](https://github.com/FulongLi/AIPE-PCB-Agent) 及其
-[工作流程与验收关口](https://github.com/FulongLi/AIPE-PCB-Agent/blob/main/docs/agent-workflow.md)（英文）
+[仓库 README](https://github.com/AIPE-Labs/AIPE-PCB-Agent) 及其
+[工作流程与验收关口](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/main/docs/agent-workflow.md)（英文）
 说明了完整流程以及每个示例的复现方法。
 
 ## 重要限制

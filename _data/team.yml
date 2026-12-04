@@ -45,7 +45,7 @@ digital:
         en: "KiCad-based engineering prototypes under human review; no board has been fabricated or validated."
         zh: "基于 KiCad 的工程原型，正在人工评审；尚无电路板经过制造或验证。"
       status: in-development
-      repository: https://github.com/FulongLi/AIPE-PCB-Agent
+      repository: https://github.com/AIPE-Labs/AIPE-PCB-Agent
     - key: schematic
       icon: schematic
       name: {en: "Schematic Design Agent", zh: "原理图设计智能体"}
