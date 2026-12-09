@@ -1,0 +1,76 @@
+{%- comment -%}
+  "Find a tool by task" (/start/, /zh/start/). Every row, command and status mark comes from
+  _data/registry_start.json, which tools/sync_ecosystem.py derives from the pinned Registry's llms.txt.
+  Nothing is added here: a capability without a declared start is shown as the Registry shows it.
+  Task wording is the Registry's (English) in both languages. Params: lang.
+{%- endcomment -%}
+{%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- assign idx = site.data.registry_start -%}
+{%- assign pin = site.data.registry_pin.registry -%}
+<header class="hero">
+  <div class="container">
+    <h1>{% if zh %}按任务找工具{% else %}Find a tool by task{% endif %}</h1>
+    <p class="lead">{% if zh %}先找到您要做的事，再看用哪个 AIPE 工具、怎么安装、第一条命令是什么，以及下一步通常用什么。{% else %}Find what you want to do, then see which AIPE tool does it, how to install it, the first command to run and what usually comes next.{% endif %}</p>
+    <p class="small db-figure-note">
+      {% if zh %}本页由 <a href="https://github.com/{{ pin.repository }}/tree/{{ pin.tag }}" rel="noopener">AIPE-Registry {{ pin.tag }}</a>（提交 <code>{{ pin.commit | slice: 0, 7 }}</code>）生成。“verified”标记的日期为 {{ idx.verified_dates | join: '、' }}；这些标记由 Registry 每周重新检查，本页只在网站下次同步时更新。
+      {% else %}Built from <a href="https://github.com/{{ pin.repository }}/tree/{{ pin.tag }}" rel="noopener">AIPE-Registry {{ pin.tag }}</a> (commit <code>{{ pin.commit | slice: 0, 7 }}</code>). The “verified” marks are dated {{ idx.verified_dates | join: ', ' }}; the Registry re-checks them weekly, and this page changes only when the site is next synchronised.{% endif %}
+    </p>
+    <p class="small db-figure-note registry-agent-line">{% if zh %}AI 智能体请直接读取{% else %}AI agents: read{% endif %} <a href="{{ '/llms.txt' | relative_url }}"><code>/llms.txt</code></a>{% if zh %}，内容与本页相同，为纯文本。{% else %}, the same index as plain text.{% endif %}</p>
+  </div>
+</header>
+
+<section class="section" id="tasks">
+  <div class="container">
+    <h2>{% if zh %}按任务查找{% else %}Find by task{% endif %}</h2>
+    {% if zh %}<p class="lead section-lead-spaced">任务描述取自 Registry，为英文原文。</p>{% endif %}
+    <div class="data-table-wrap">
+      <table class="data-table registry-task-table">
+        <thead><tr><th>{% if zh %}任务{% else %}Task{% endif %}</th><th>{% if zh %}工具{% else %}Capability{% endif %}</th><th>{% if zh %}下一步通常用{% else %}Usual next step{% endif %}</th></tr></thead>
+        <tbody>
+        {%- for row in idx.tasks %}
+          <tr>
+            <td>{% unless row.declared %}<em>{% if zh %}尚未声明任务。{% else %}No task declared.{% endif %}</em> {% endunless %}{{ row.task | escape }}</td>
+            <td><a href="#{{ row.capability | slugify }}">{{ row.name | escape }}</a></td>
+            <td>{% for step in row.next %}<a href="#{{ step.id | slugify }}">{{ step.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+          </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="start">
+  <div class="container">
+    <h2>{% if zh %}怎么开始{% else %}How to start{% endif %}</h2>
+    <p class="lead section-lead-spaced">
+      {% if zh %}“verified”加日期：该版本的安装和自检命令在全新环境中运行通过，不代表工程结果正确。“missing”：该工具尚未声明对应命令。
+      {% else %}{{ idx.legend | escape }}{% endif %}
+    </p>
+    <div class="grid grid-two registry-start-grid">
+    {%- for row in idx.start %}
+      <article class="card registry-start-card" id="{{ row.capability | slugify }}">
+        <h3>{{ row.name | escape }}{% if row.release %} <code>{{ row.release | escape }}</code>{% endif %}</h3>
+        <p class="registry-start-status{% if row.verified %} is-verified{% endif %}">{{ row.status | escape }}</p>
+        {%- if row.install != '' %}
+        <p class="registry-start-label">{% if zh %}安装{% else %}Install{% endif %}</p>
+        <pre><code>{{ row.install | escape }}</code></pre>
+        {%- endif %}
+        {%- if row.self_test != '' %}
+        <p class="registry-start-label">{% if zh %}自检{% else %}Self-test{% endif %}</p>
+        <pre><code>{{ row.self_test | escape }}</code></pre>
+        {%- endif %}
+        {%- if row.first_command != '' %}
+        <p class="registry-start-label">{% if zh %}第一条命令{% else %}First command{% endif %}</p>
+        <pre><code>{{ row.first_command | escape }}</code></pre>
+        {%- endif %}
+        <p class="small"><a href="{{ '/capabilities/' | append: row.capability | append: '.md' | relative_url }}">{% if zh %}完整卡片（Markdown，英文）{% else %}Full card (Markdown){% endif %}</a></p>
+      </article>
+    {%- endfor %}
+    </div>
+    <p class="small db-figure-note">
+      {% if zh %}教学、写作、展示与目录类项目不在上表中，见 <a href="{{ '/llms.txt' | relative_url }}"><code>/llms.txt</code></a> 的 “Around the design flow” 一节；全部卡片合在一个文件里：<a href="{{ '/aipe.md' | relative_url }}"><code>/aipe.md</code></a>。
+      {% else %}Teaching, publishing, presentation and catalogue projects are listed under “Around the design flow” in <a href="{{ '/llms.txt' | relative_url }}"><code>/llms.txt</code></a>; every card in one file: <a href="{{ '/aipe.md' | relative_url }}"><code>/aipe.md</code></a>.{% endif %}
+    </p>
+  </div>
+</section>

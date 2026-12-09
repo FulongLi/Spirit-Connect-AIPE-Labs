@@ -311,8 +311,8 @@
         "offline-state-validation"
       ],
       "compatibility": {
-        "core": "0.1.x",
-        "engineering_state": "0.1.x",
+        "core": "0.2.x",
+        "engineering_state": "0.2.x",
         "integration": "native"
       },
       "connectors": [],
@@ -352,9 +352,48 @@
           "name": "validation-diagnostics"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/component-stress.md"
+          },
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/adoption-guide.md"
+          }
+        ],
+        "first_command": "aipe-core describe inverter-100kw/component-stress",
+        "install": "python -m pip install \"aipe-core[validation]==0.2.3\"",
+        "requires": [
+          "python>=3.10"
+        ],
+        "self_test": "aipe-core self-test --strict"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Core",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "offline-state-validation",
+          "task": "Validate an Engineering State or Component Stress document offline"
+        },
+        {
+          "capability": "component-stress-schema",
+          "next": [
+            "aipe.semiconductor-database",
+            "aipe.magnetics-design"
+          ],
+          "task": "Read the stress on a switch, magnetic or capacitor slot from a Component Stress document or set (worst case, weighted mean) to size the part"
+        },
+        {
+          "capability": "component-stress-schema",
+          "next": [
+            "aipe.electrical-design"
+          ],
+          "task": "Get example Component Stress documents (10 kW DAB, 100 kW three-phase inverter) to test a tool against"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -382,9 +421,10 @@
       "type": "standard",
       "validation": {
         "evidence": [
-          "tests/test_contract.py",
+          ".github/workflows/validate.yml",
+          "src/aipe_core/selftest.py",
           "tests/test_component_stress.py",
-          ".github/workflows/validate.yml"
+          "tests/test_contract.py"
         ],
         "limitations": [
           "Schema and semantic checks do not prove engineering correctness or authenticate artifacts.",
@@ -423,7 +463,7 @@
           "name": "report-data"
         }
       ],
-      "license": "NOASSERTION",
+      "license": "MIT",
       "maturity": "prototype",
       "name": "AIPE Doc",
       "outputs": [
@@ -432,7 +472,7 @@
           "name": "html-document"
         }
       ],
-      "repository": "https://github.com/FulongLi/AIPE-Doc",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Doc",
       "schema_version": "0.1.0",
       "status": "active",
       "tools": [
@@ -481,20 +521,25 @@
         "averaged-control-analysis",
         "dab-switching-circuit-generation",
         "waveform-analysis-engine",
-        "solver-tool-qualification"
+        "solver-tool-qualification",
+        "component-stress-production",
+        "three-phase-inverter-spwm-analysis",
+        "three-phase-inverter-circuit-generation"
       ],
       "compatibility": {
-        "core": "0.1.x",
-        "engineering_state": "0.1.x",
+        "core": "0.2.x",
+        "engineering_state": "0.2.x",
         "integration": "mapped"
       },
       "connectors": [],
       "dependencies": [],
-      "description": "Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).",
+      "description": "Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. For the three-phase two-level inverter with sine-triangle PWM (since v0.5.0): a switched ideal model with closed forms, the executed ngspice circuit with ideal elements, a cross-check and a dq current-loop design. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).",
       "documentation": [
         "README.md",
         "AGENTS.md",
         "docs/models.md",
+        "docs/component-stress.md",
+        "docs/three-phase-inverter.md",
         "docs/dab-simulation-models.md",
         "docs/dab-control.md",
         "docs/waveform-dataset.md",
@@ -519,6 +564,10 @@
         {
           "description": "ControlDesign (JSON or YAML): plant parameters, loop bandwidth and phase-margin targets, modulator configuration and protection limits of the digital SPS control baseline; defaults to the 10 kW case.",
           "name": "dab-control-design"
+        },
+        {
+          "description": "DC-link voltage, line-to-line RMS source voltage, fundamental frequency, pulse number, power, power factor or displacement angle and inductance per phase of the three-phase two-level inverter; JSON keys carry SI unit suffixes. InverterCircuitSpec (JSON or YAML) for the executed circuit.",
+          "name": "inverter-operating-point"
         },
         {
           "description": "Input and output voltage, output current, switching frequency and ripple fractions for CCM sizing of buck, boost, inverting buck-boost, SEPIC or Cuk stages.",
@@ -546,6 +595,22 @@
           "name": "dab-crosscheck"
         },
         {
+          "description": "AIPE-Core 0.2 Component Stress documents and sets for the dual active bridge - from the analytical model (with or without magnetising inductance), at the design's operating points with roles, and reduced from an executed ngspice run. Built from Core's typed objects, checked with Core's validator.",
+          "name": "component-stress"
+        },
+        {
+          "description": "Fundamental quantities, the switched ideal model (phase current with ripple, forward and reverse conduction of the switch positions, DC-link capacitor current) and the classical closed forms.",
+          "name": "inverter-spwm-analysis"
+        },
+        {
+          "description": "Run directory of the executed inverter circuit (summary schema aipe-inverter-waveform-summary/0.1) and the cross-check of the switched model against it (schema aipe-inverter-spwm-crosscheck/0.1) with run times; Component Stress documents and sets for the inverter from both.",
+          "name": "inverter-simulation-run"
+        },
+        {
+          "description": "PI gains, z-plane margins and step response of the dq current loop on the averaged plant.",
+          "name": "inverter-current-loop-design"
+        },
+        {
           "description": "Compensator coefficients, z-plane margins and closed-loop host-simulation traces (nominal, fault and input-sag scenarios); no firmware and no controller hardware involved.",
           "name": "dab-control-baseline"
         },
@@ -554,9 +619,60 @@
           "name": "dcdc-ccm-design"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md"
+          }
+        ],
+        "first_command": "aipe-electrical dab-sps analyse --v1 800 --v2 400 --turns-ratio-np-ns 2 --f-sw 100e3 --l-series-total 35e-6 --power 10000",
+        "install": "python -m pip install \"aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0\"",
+        "requires": [
+          "python>=3.10",
+          "git (the package is installed from its release tag, not from PyPI)",
+          "ngspice, only for dab-sim run and crosscheck, dab-control verify and inverter-sim run and crosscheck"
+        ],
+        "self_test": "aipe-electrical self-test"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "dab-sps-analysis",
+          "next": [
+            "aipe.semiconductor-database",
+            "aipe.magnetics-design"
+          ],
+          "task": "Compute the operating point, current stresses and waveforms of a dual-active-bridge converter with single-phase-shift modulation"
+        },
+        {
+          "capability": "three-phase-inverter-spwm-analysis",
+          "next": [
+            "aipe.semiconductor-database",
+            "aipe.magnetics-design"
+          ],
+          "task": "Compute the operating point, switch and DC-link currents of a three-phase two-level inverter with sine-triangle PWM"
+        },
+        {
+          "capability": "component-stress-production",
+          "next": [
+            "aipe.semiconductor-database",
+            "aipe.magnetics-design",
+            "aipe.thermal-design"
+          ],
+          "task": "Produce the Component Stress documents and sets that device, magnetics, capacitor and thermal design consume"
+        },
+        {
+          "capability": "switching-circuit-simulation",
+          "task": "Cross-check an analytical converter model against an executed ngspice circuit simulation, with the differences reported"
+        },
+        {
+          "capability": "averaged-control-analysis",
+          "task": "Design a converter's digital control loop on the averaged plant and check its stability margins"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -566,7 +682,10 @@
             "buck-loss-first-order",
             "averaged-control-analysis",
             "dab-switching-circuit-generation",
-            "waveform-analysis-engine"
+            "waveform-analysis-engine",
+            "component-stress-production",
+            "three-phase-inverter-spwm-analysis",
+            "three-phase-inverter-circuit-generation"
           ],
           "id": "python",
           "interfaces": [
@@ -591,6 +710,7 @@
           "capabilities": [
             "switching-circuit-simulation",
             "dab-switching-circuit-generation",
+            "three-phase-inverter-circuit-generation",
             "solver-tool-qualification",
             "waveform-analysis-engine"
           ],
@@ -623,6 +743,15 @@
           "tests/test_losses.py",
           "tests/test_piecewise.py",
           "tests/test_dab_crosscheck.py",
+          "tests/test_dab_stress.py",
+          "tests/test_dab_stress_ngspice.py",
+          "tests/test_stress_generic.py",
+          "tests/test_stress_reduction.py",
+          "tests/test_shared_parts.py",
+          "tests/test_inverter_spwm.py",
+          "tests/test_inverter_stress.py",
+          "tests/test_inverter_circuit.py",
+          "tests/test_inverter_ngspice.py",
           "tests/test_dab_ngspice.py",
           "tests/test_dab_level2_ngspice.py",
           "tests/test_dab_spec_netlist.py",
@@ -641,12 +770,14 @@
           "tests/test_pareto.py",
           "tests/test_json_io.py",
           "tests/test_cli.py",
+          "tests/test_selftest.py",
           ".github/workflows/ci.yml"
         ],
         "limitations": [
           "The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; |phi| <= pi/2.",
           "ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.",
-          "One modulation scheme (single phase shift) and one topology (dual active bridge). The analytical model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md). The design sweep never includes it.",
+          "One modulation scheme per topology: single phase shift for the dual active bridge, sine-triangle PWM for the three-phase two-level inverter (no space-vector PWM, no dead time, no LCL filter; the inverter circuit runs in open loop and is nearly lossless on purpose, its current-loop baseline is a design on the averaged plant without a closed-loop switching simulation). The analytical DAB model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md).",
+          "Component Stress from the analytical model marks every switching event as decided from the current direction (a necessary condition); only the reduction of a Level 2 run reads soft or hard from the drain-source voltage. Steady state only.",
           "Solver tests execute on every push against the ngspice package of the GitHub Ubuntu runner (ngspice 45.2 on 2026-12-01; 42 on Ubuntu 24.04) and CI fails if one is skipped; locally they are skipped when ngspice is absent. The simulated models are Level 1 ideal and Level 2 behavioural with datasheet-sourced or assumed parameters; no manufacturer SPICE model has been executed and there is no comparison with another simulator or with a measurement.",
           "The control baseline is a host-side model on a lossless cycle-averaged plant - no firmware was built, no loop gain was measured, and the loop margins are model margins.",
           "CCM sizing uses the small-ripple approximation with ESR/ESL neglected; the buck loss estimate omits gate drive, Coss, reverse recovery, dead time and core loss.",
@@ -1044,7 +1175,7 @@
             ],
             "python_api": "aipe_magnetics_database.api"
           },
-          "package": "aipe-magnetics-database 0.4.0",
+          "package": "aipe-magnetics-database 0.4.2",
           "platforms": [
             "linux",
             "windows",
@@ -1104,9 +1235,78 @@
           "name": "coverage-report"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "explorer",
+            "url": "https://aipe-labs.github.io/AIPE-Magnetics-Database/"
+          },
+          {
+            "kind": "dataset",
+            "url": "https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset"
+          },
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md"
+          }
+        ],
+        "first_command": "aipe-magnetics-db measurements find --material \"TDK N87\" --quantity core_loss -f \"100 kHz\" -t \"90 degC\"",
+        "install": "python -m pip install \"aipe-magnetics-database[mcp]==0.4.2\"",
+        "mcp": {
+          "command": "aipe-magnetics-db-mcp",
+          "transport": "stdio"
+        },
+        "plugins": [
+          {
+            "commands": [
+              "claude plugin marketplace add AIPE-Labs/AIPE-Magnetics-Database",
+              "claude plugin install aipe-magnetics-database@aipe-magnetics-database"
+            ],
+            "host": "claude-code"
+          }
+        ],
+        "requires": [
+          "python>=3.10"
+        ],
+        "self_test": "aipe-magnetics-db-mcp --self-test"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "magnetics-material-lookup",
+          "next": [
+            "aipe.magnetics-design"
+          ],
+          "task": "Look up a magnetic material or core and read its stored properties with units, source and licence"
+        },
+        {
+          "capability": "magnetics-material-lookup",
+          "next": [
+            "aipe.magnetics-design"
+          ],
+          "task": "Choose materials and cores for a design by which design quantities are stored, with ranges and provenance"
+        },
+        {
+          "capability": "magnetics-measurement-query",
+          "next": [
+            "aipe.magnetics-design"
+          ],
+          "task": "Find measured or datasheet loss, permeability and B-H tables that cover a frequency, flux density and temperature"
+        },
+        {
+          "capability": "magnetics-data-provenance",
+          "task": "Check where a value comes from and compare what several sources state for one material"
+        },
+        {
+          "capability": "magnetics-data-mcp-server",
+          "next": [
+            "aipe.magnetics-design"
+          ],
+          "task": "Give an AI agent read-only access to magnetic data through a local MCP server"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -1233,6 +1433,7 @@
         "magnetics-inductor-design",
         "magnetics-transformer-design",
         "magnetics-waveform-informed-transformer-design",
+        "magnetics-slot-design",
         "magnetics-measurement-requests",
         "magnetics-design-validation",
         "magnetics-engineering-report",
@@ -1242,7 +1443,7 @@
         "magnetics-core-state-export"
       ],
       "compatibility": {
-        "core": "0.1.x",
+        "core": "0.2.x",
         "engineering_state": "0.1.x",
         "integration": "native"
       },
@@ -1278,7 +1479,7 @@
         {
           "id": "aipe.core",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         }
       ],
       "description": "Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification evidence, inductor/transformer design calculations, local MCP server and standalone Codex / Claude Code plugins.",
@@ -1289,6 +1490,7 @@
         "docs/audit-v0.1.md",
         "docs/migration-v0.3.md",
         "docs/review-v0.3.0.md",
+        "docs/design-view.md",
         "docs/models.md",
         "docs/verification.md",
         "docs/api.md",
@@ -1325,6 +1527,12 @@
               "family": "engineering",
               "maturity": "usable",
               "verification": "L2"
+            },
+            "aipe.magnetics.design_magnetic_slot": {
+              "family": "engineering",
+              "maturity": "prototype",
+              "notes": "L1 is software correctness only (the slot entry equals the direct transformer design, quantities of the stress record cannot be overridden, invalid input is rejected). One entry that dispatches on the slot of an AIPE-Core Component Stress record: two windings run the waveform-informed transformer design; one winding runs a gapped ferrite inductor on an E or ETD pair or a ring-core powder inductor, as the request names. No loss, temperature or gap figure of the inductor designs has been compared with an independent reference; the gapped design takes turns and ranking from a 2-D field solution that is an order of magnitude; the manufacturer loss fits used for powder cores are not confirmed against a manufacturer document",
+              "verification": "L1"
             },
             "aipe.magnetics.design_transformer": {
               "family": "engineering",
@@ -1417,7 +1625,7 @@
               "status": "reference-and-user-import"
             }
           ],
-          "package": "aipe-magnetics-design 0.4.0",
+          "package": "aipe-magnetics-design 0.7.0",
           "platforms": [
             "linux",
             "windows",
@@ -1462,7 +1670,7 @@
             "requires_registry_service": false
           },
           "verification_evidence": [
-            "src/aipe_magnetics_design/verification/evidence/v0.4.0.json"
+            "src/aipe_magnetics_design/verification/evidence/v0.7.0.json"
           ]
         }
       },
@@ -1516,9 +1724,71 @@
           "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.1.0/schemas/engineering-state.schema.json"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/api.md"
+          },
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/magnetic-slot.md"
+          }
+        ],
+        "first_command": "aipe-magnetics-design demo dab-10kw",
+        "install": "python -m pip install \"aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0\"",
+        "mcp": {
+          "command": "aipe-magnetics-design-mcp",
+          "transport": "stdio"
+        },
+        "plugins": [
+          {
+            "commands": [
+              "claude plugin marketplace add AIPE-Labs/AIPE-Magnetics-Design",
+              "claude plugin install aipe-magnetics-design@aipe-magnetics-design"
+            ],
+            "host": "claude-code"
+          }
+        ],
+        "requires": [
+          "python>=3.10"
+        ],
+        "self_test": "aipe-magnetics-design verify --check-bundled"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "magnetics-waveform-informed-transformer-design",
+          "next": [
+            "aipe.thermal-design",
+            "aipe.field-simulation",
+            "aipe.cad-agent"
+          ],
+          "task": "Design the transformer of a dual-active-bridge converter from its winding waveforms at one operating point"
+        },
+        {
+          "capability": "magnetics-slot-design",
+          "next": [
+            "aipe.thermal-design",
+            "aipe.field-simulation",
+            "aipe.cad-agent"
+          ],
+          "task": "Size the transformer or inductor for one magnetic slot of a Component Stress record or set (inductor figures have no independent reference)"
+        },
+        {
+          "capability": "magnetics-core-loss-estimation",
+          "next": [
+            "aipe.thermal-design"
+          ],
+          "task": "Estimate the core loss of a magnetic material for a given flux excitation and temperature"
+        },
+        {
+          "capability": "magnetics-measurement-requests",
+          "task": "List the measurements a magnetic material still needs before a design on it can be trusted"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -1528,6 +1798,7 @@
             "magnetics-inductor-design",
             "magnetics-transformer-design",
             "magnetics-waveform-informed-transformer-design",
+            "magnetics-slot-design",
             "magnetics-measurement-requests",
             "magnetics-design-validation",
             "magnetics-engineering-report",
@@ -1647,9 +1918,9 @@
           "tests/mcp/test_server.py",
           "tests/integrations/test_core_roundtrip.py",
           "tests/plugins/test_packaging.py",
-          "docs/verification-report-v0.4.0.md",
-          "src/aipe_magnetics_design/verification/evidence/v0.4.0.json",
-          "docs/release-verification-v0.4.0.md",
+          "docs/verification-report-v0.7.0.md",
+          "src/aipe_magnetics_design/verification/evidence/v0.7.0.json",
+          "docs/release-verification-v0.7.0.md",
           ".github/workflows/ci.yml",
           "tests/test_database_integration.py"
         ],
@@ -2252,9 +2523,68 @@
           "name": "candidate-device-record"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "explorer",
+            "url": "https://aipe-labs.github.io/AIPE-Semiconductor-Database/"
+          },
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md"
+          }
+        ],
+        "first_command": "aipe-devices devices --query C3M0040120K",
+        "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1\"",
+        "mcp": {
+          "command": "aipe-devices-mcp",
+          "transport": "stdio"
+        },
+        "plugins": [
+          {
+            "commands": [
+              "claude plugin marketplace add AIPE-Labs/AIPE-Semiconductor-Database",
+              "claude plugin install aipe-semiconductor-database@aipe-semiconductor-database"
+            ],
+            "host": "claude-code"
+          }
+        ],
+        "requires": [
+          "python>=3.10",
+          "git"
+        ],
+        "self_test": "aipe-devices self-test"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
       "schema_version": "0.1.0",
       "status": "active",
+      "tasks": [
+        {
+          "capability": "semiconductor-query",
+          "task": "Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status"
+        },
+        {
+          "capability": "semiconductor-switch-loss-evaluation",
+          "next": [
+            "aipe.thermal-design"
+          ],
+          "task": "Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated"
+        },
+        {
+          "capability": "semiconductor-position-screening",
+          "next": [
+            "aipe.thermal-design"
+          ],
+          "task": "Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked"
+        },
+        {
+          "capability": "semiconductor-switch-loss-evaluation",
+          "next": [
+            "aipe.thermal-design"
+          ],
+          "task": "Hand the loss of the chosen device over junction temperature and over the period to thermal design"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -3135,8 +3465,8 @@
         "thermal-design-constraints"
       ],
       "compatibility": {
-        "core": "0.1.x",
-        "engineering_state": "0.1.x",
+        "core": "0.2.x",
+        "engineering_state": "0.2.x",
         "integration": "mapped"
       },
       "connectors": [],
@@ -3144,7 +3474,7 @@
         {
           "id": "aipe.core",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         }
       ],
       "description": "Analytical thermal design evaluation for power semiconductors and their cooling (SI units), independent of the converter topology: switch positions with paralleled devices on shared heat sinks or cold plates, junction / case / sink temperatures with the electrothermal loop closed, junction-temperature ripple over the repetition period from a loss profile and a Foster or Cauer impedance, sets of operating points (sized on the worst, weighted means); plate-fin heat-sink correlation model (natural and forced convection, pressure drop and fan operating point, fin efficiency, spreading resistance, heat-load solve, seeded Pareto optimiser), steady-state shared-sink thermal networks with Foster/Cauer transient impedances, loss(Tj) <-> Tj electrothermal iteration, natural / forced-air / liquid cold-plate comparison with explicit review items, Stage A heat-sink geometry screening with junction-limit checks, the AIPE 10 kW DAB case and a 100 kW inverter case with placeholder devices. No CFD, FEM or measured values.",
@@ -3164,7 +3494,7 @@
         "aipe.thermal-design": {
           "cli": "aipe-thermal",
           "heatsink_model_version": "1.0.0",
-          "package": "aipe-thermal 0.3.0",
+          "package": "aipe-thermal 0.3.2",
           "python": ">=3.10",
           "python_package": "aipe_thermal",
           "replaces": {
@@ -3172,6 +3502,7 @@
             "pea.thermal": "aipe_thermal"
           },
           "result_schemas": [
+            "aipe-thermal-self-test/0.1",
             "aipe-thermal-system/0.1",
             "aipe-thermal-system-set/0.1",
             "aipe-inverter-thermal-case/0.1",
@@ -3195,7 +3526,7 @@
           "name": "switch-positions"
         },
         {
-          "description": "AIPE-Core 0.2.0 Component Stress document or set (Python, aipe_thermal.stress): slots and groups become positions and sinks; the caller supplies the part's thermal data and a loss law, or the loss profile from a device-loss model.",
+          "description": "AIPE-Core 0.2 Component Stress document or set (Python, aipe_thermal.stress): slots and groups become positions and sinks; the caller supplies the part's thermal data and a loss law, or the loss profile from a device-loss model.",
           "name": "component-stress",
           "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.2.0/schemas/component-stress.schema.json"
         },
@@ -3214,7 +3545,7 @@
         {
           "description": "Optional AIPE-Core Engineering State whose semiconductor losses, ambient temperature and limits are mapped to the device paths by the caller (AIPE-Workflows thermal adapter).",
           "name": "engineering-state",
-          "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.1.0/schemas/engineering-state.schema.json"
+          "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.2.0/schemas/engineering-state.schema.json"
         }
       ],
       "license": "MIT",
@@ -3246,9 +3577,57 @@
           "name": "dab-thermal-case"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md"
+          }
+        ],
+        "first_command": "aipe-thermal inverter-case",
+        "install": "python -m pip install \"aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2\"",
+        "requires": [
+          "python>=3.10",
+          "git (the package is installed from its GitHub tag; numpy, scipy and aipe-core come from PyPI)"
+        ],
+        "self_test": "aipe-thermal self-test"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Thermal-Design",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "thermal-system-evaluation",
+          "next": [
+            "aipe.field-simulation"
+          ],
+          "task": "Find the junction, case and sink temperatures of a converter's switch positions for given losses and cooling"
+        },
+        {
+          "capability": "junction-temperature-ripple",
+          "task": "Check the junction-temperature ripple at the fundamental frequency from a loss profile (inverter switches)"
+        },
+        {
+          "capability": "electrothermal-iteration",
+          "task": "Close the electrothermal loop when device losses depend on junction temperature"
+        },
+        {
+          "capability": "cooling-concept-comparison",
+          "next": [
+            "aipe.cad-agent",
+            "aipe.field-simulation"
+          ],
+          "task": "Compare natural convection, forced air and a liquid cold plate for the same devices"
+        },
+        {
+          "capability": "heatsink-stage-a-screening",
+          "next": [
+            "aipe.cad-agent",
+            "aipe.field-simulation"
+          ],
+          "task": "Size a plate-fin heat sink (natural or forced air) for a loss budget and a junction-temperature limit"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -3297,10 +3676,11 @@
           "tests/test_regression_recorded.py",
           "tests/test_manifest.py",
           "tests/test_system.py",
+          "tests/test_selftest.py",
           "docs/validation.md"
         ],
         "limitations": [
-          "The optional adapter aipe_thermal.stress reads AIPE-Core 0.2.0 Component Stress documents; the compatibility fields of this manifest still say 0.1.x because the Registry schema does not accept 0.2.x yet. The Engineering State mapping is done by the caller (AIPE-Workflows).",
+          "AIPE-Core is optional: aipe_thermal.stress and the inverter case read Component Stress documents with aipe-core 0.2.1 or later (the schema identifiers are those of Core 0.2.0, unchanged in 0.2.1); the rest of the package runs without it. The Engineering State mapping is done by the caller (AIPE-Workflows).",
           "The 100 kW inverter case uses placeholder device and cold-plate data to show the ripple calculation; it is not a design result. docs/high-power.md lists what a liquid-cooled module design needs that the models do not have (chip cross-coupling, pin-fin coolers, coolant heating along the flow path, pump curves, lifetime).",
           "Ripple model: junction-to-case impedance only, case and sink at their mean temperature, loss profile evaluated at the mean junction temperature, equal sharing between parallel devices. Cost is not modelled.",
           "Tested means: analytic limit checks of every correlation, migrated unit tests of the networks, electrothermal loop, cooling comparison, screening and CLI, and regression comparisons against the numbers recorded by the AIPE DAB workflow run of 2026-10-21 (cooling 63.0 / 64.3 / 79.2 degC, Stage A knee 0.4405 K/W and 0.2783 kg, heat-sink model 1.426012 K/W and 1.609200 kg).",

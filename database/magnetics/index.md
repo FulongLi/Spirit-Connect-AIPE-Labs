@@ -2,7 +2,7 @@
 layout: default
 title: Magnetic Database
 permalink: /database/magnetics/
-description: AIPE Magnetics Database v0.4.0 — open, provenance-tracked soft-magnetic material properties, core dimensions and measured core-loss, permeability and B-H tables in SI units, with an online explorer, a Hugging Face dataset and a read-only MCP server.
+description: AIPE Magnetics Database v0.4.2 — open, provenance-tracked soft-magnetic material properties, core dimensions and measured core-loss, permeability and B-H tables in SI units, with an online explorer, a Hugging Face dataset and a read-only MCP server.
 ---
 
 <header class="hero">
@@ -15,7 +15,7 @@ description: AIPE Magnetics Database v0.4.0 — open, provenance-tracked soft-ma
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">Hugging Face dataset ↗</a>
       <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database" rel="noopener">GitHub ↗</a>
     </div>
-    <p class="small db-figure-note">AIPE Magnetics Database v0.4.0, released 1 December 2026. Status: prototype. All figures on this page are from that release.</p>
+    <p class="small db-figure-note">AIPE Magnetics Database v0.4.2, released 8 December 2026; the data are unchanged since v0.4.0. Status: prototype. All figures on this page are from that release.</p>
   </div>
 </header>
 

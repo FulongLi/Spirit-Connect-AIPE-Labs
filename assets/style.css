@@ -2255,3 +2255,16 @@ img { max-width: 100%; height: auto; }
 .newsletter-sections li::before { content: counter(nl, decimal-leading-zero); grid-row: span 2; color: var(--muted); font: 700 .85rem var(--font-display); padding-top: .15rem; }
 .newsletter-sections strong { color: var(--fg); }
 .newsletter-sections span { color: var(--fg-dim); font-size: .92rem; }
+
+/* ── Find a tool by task (/start/): generated from the pinned Registry index ── */
+.registry-task-table td:first-child { font-weight: 500; }
+.registry-task-table td { vertical-align: top; }
+.registry-start-card { min-width: 0; scroll-margin-top: 6rem; }
+.registry-start-card h3 code { font-size: .8em; font-weight: 500; color: var(--muted); }
+.registry-start-status { display: inline-block; margin: .2rem 0 .6rem; padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.registry-start-status.is-verified { color: var(--fg); border-color: var(--border-hover); }
+.registry-start-label { margin: .9rem 0 .3rem; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.registry-start-card pre { margin: 0; padding: .7rem .9rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--border); overflow-x: auto; font-size: .84rem; }
+.section-alt .registry-start-card pre { background: var(--bg); }
+.home-task-entry { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.2rem; margin: 1.6rem 0 0; }
+.home-task-entry .small { color: var(--muted); }

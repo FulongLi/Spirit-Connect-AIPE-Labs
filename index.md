@@ -26,6 +26,10 @@ image: /images/background/sst.png
       <div><dt>Engineering articles</dt><dd><a href="{{ '/resources/blog/' | relative_url }}">{{ article_count }}</a></dd></div>
       <div><dt>Engineering domains</dt><dd><a href="{{ '/engineering/' | relative_url }}">{{ hub.domains.size }}</a></dd></div>
     </dl>
+    <p class="home-task-entry">
+      <a class="btn btn-primary" href="{{ '/start/' | relative_url }}">Find a tool by task →</a>
+      <span class="small">AI agents: start at <a href="{{ '/llms.txt' | relative_url }}"><code>/llms.txt</code></a></span>
+    </p>
   </div>
 </header>
 

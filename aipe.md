@@ -1,48 +1,48 @@
-# AIPE — AI for Power Engineering
+# AIPE Labs
 
-Generated from validated capability manifests. Open-source first, commercial compatible.
+AIPE Labs publishes open engineering data, tools and agent workflows for power electronics.
+This index lists what exists today, how to start each one, and what usually comes next.
+12 of 18 capabilities are released and pinned at a version; the others are work in progress and are marked so.
 
-Capabilities are **graduated** or **incubating**. The Registry assigns the stage; a repository cannot
-declare itself graduated. Graduated means: reviewed, living under https://github.com/AIPE-Labs/ and pinned
-here at a tagged release. Incubating capabilities are work in progress and may change or move.
+Generated from validated capability manifests. Shorter forms of this file: `llms.txt` (this opening and
+the task table) and `capabilities/<id>.md` (one capability each).
 
-Capabilities are also listed in two groups. The **design flow** is what a converter design passes
-through: contracts, data, design, simulation, CAD, PCB and the workflow that connects them.
-**Periphery** is everything around it: teaching, publishing, presentation and catalogues. The group
-says nothing about quality or stage.
-The same information is machine-readable in `graduation.json`.
+## Find by task
 
-## Graduated capabilities
-
-### Design flow
-
-| Capability | Type | Maturity | Integration | Release | Canonical repository |
-| --- | --- | --- | --- | --- | --- |
-| AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
-| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
-| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
-| AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
-| AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
-| AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
-| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
-| AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
-| AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
-| AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
-| AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
-| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
-
-## Incubating capabilities
-
-### Periphery
-
-| Capability | Type | Maturity | Integration | Release | Canonical repository |
-| --- | --- | --- | --- | --- | --- |
-| AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
-| AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-Doc) |
-| AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
-| Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
-| AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
-| AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |
+| Task | Capability | How to start | Usual next step |
+| --- | --- | --- | --- |
+| *No task declared; from its description:* Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold plates and full converter assemblies, with STEP/FCStd ... | AIPE CAD Agent (`aipe.cad-agent`), `v0.2.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| Validate an Engineering State or Component Stress document offline | AIPE Core (`aipe.core`), `v0.2.3` | `python -m pip install "aipe-core[validation]==0.2.3"`; self-test `aipe-core self-test --strict` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/component-stress.md); [documentation](https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/adoption-guide.md) | not declared |
+| Read the stress on a switch, magnetic or capacitor slot from a Component Stress document or set (worst case, weighted mean) to size the part | AIPE Core (`aipe.core`), `v0.2.3` | `python -m pip install "aipe-core[validation]==0.2.3"`; self-test `aipe-core self-test --strict` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/component-stress.md); [documentation](https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/adoption-guide.md) | AIPE Semiconductor Database (`aipe.semiconductor-database`), AIPE Magnetics Design (`aipe.magnetics-design`) |
+| Get example Component Stress documents (10 kW DAB, 100 kW three-phase inverter) to test a tool against | AIPE Core (`aipe.core`), `v0.2.3` | `python -m pip install "aipe-core[validation]==0.2.3"`; self-test `aipe-core self-test --strict` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/component-stress.md); [documentation](https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/adoption-guide.md) | AIPE Electrical Design (`aipe.electrical-design`) |
+| Compute the operating point, current stresses and waveforms of a dual-active-bridge converter with single-phase-shift modulation | AIPE Electrical Design (`aipe.electrical-design`), `v0.6.0` | `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"`; self-test `aipe-electrical self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md) | AIPE Semiconductor Database (`aipe.semiconductor-database`), AIPE Magnetics Design (`aipe.magnetics-design`) |
+| Compute the operating point, switch and DC-link currents of a three-phase two-level inverter with sine-triangle PWM | AIPE Electrical Design (`aipe.electrical-design`), `v0.6.0` | `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"`; self-test `aipe-electrical self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md) | AIPE Semiconductor Database (`aipe.semiconductor-database`), AIPE Magnetics Design (`aipe.magnetics-design`) |
+| Produce the Component Stress documents and sets that device, magnetics, capacitor and thermal design consume | AIPE Electrical Design (`aipe.electrical-design`), `v0.6.0` | `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"`; self-test `aipe-electrical self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md) | AIPE Semiconductor Database (`aipe.semiconductor-database`), AIPE Magnetics Design (`aipe.magnetics-design`), AIPE Thermal Design (`aipe.thermal-design`) |
+| Cross-check an analytical converter model against an executed ngspice circuit simulation, with the differences reported | AIPE Electrical Design (`aipe.electrical-design`), `v0.6.0` | `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"`; self-test `aipe-electrical self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md) | not declared |
+| Design a converter's digital control loop on the averaged plant and check its stability margins | AIPE Electrical Design (`aipe.electrical-design`), `v0.6.0` | `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"`; self-test `aipe-electrical self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md) | not declared |
+| *No task declared; from its description:* Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ElmerSolver FEM) for power-electronics thermal conduction, 2-D ... | AIPE Field Simulation (`aipe.field-simulation`), `v0.2.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| Look up a magnetic material or core and read its stored properties with units, source and licence | AIPE Magnetics Database (`aipe.magnetics-database`), `v0.4.2` | `python -m pip install "aipe-magnetics-database[mcp]==0.4.2"`; self-test `aipe-magnetics-db-mcp --self-test` (verified 2026-12-09); MCP server `aipe-magnetics-db-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Magnetics-Database/); [dataset](https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md) | AIPE Magnetics Design (`aipe.magnetics-design`) |
+| Choose materials and cores for a design by which design quantities are stored, with ranges and provenance | AIPE Magnetics Database (`aipe.magnetics-database`), `v0.4.2` | `python -m pip install "aipe-magnetics-database[mcp]==0.4.2"`; self-test `aipe-magnetics-db-mcp --self-test` (verified 2026-12-09); MCP server `aipe-magnetics-db-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Magnetics-Database/); [dataset](https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md) | AIPE Magnetics Design (`aipe.magnetics-design`) |
+| Find measured or datasheet loss, permeability and B-H tables that cover a frequency, flux density and temperature | AIPE Magnetics Database (`aipe.magnetics-database`), `v0.4.2` | `python -m pip install "aipe-magnetics-database[mcp]==0.4.2"`; self-test `aipe-magnetics-db-mcp --self-test` (verified 2026-12-09); MCP server `aipe-magnetics-db-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Magnetics-Database/); [dataset](https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md) | AIPE Magnetics Design (`aipe.magnetics-design`) |
+| Check where a value comes from and compare what several sources state for one material | AIPE Magnetics Database (`aipe.magnetics-database`), `v0.4.2` | `python -m pip install "aipe-magnetics-database[mcp]==0.4.2"`; self-test `aipe-magnetics-db-mcp --self-test` (verified 2026-12-09); MCP server `aipe-magnetics-db-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Magnetics-Database/); [dataset](https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md) | not declared |
+| Give an AI agent read-only access to magnetic data through a local MCP server | AIPE Magnetics Database (`aipe.magnetics-database`), `v0.4.2` | `python -m pip install "aipe-magnetics-database[mcp]==0.4.2"`; self-test `aipe-magnetics-db-mcp --self-test` (verified 2026-12-09); MCP server `aipe-magnetics-db-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Magnetics-Database/); [dataset](https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md) | AIPE Magnetics Design (`aipe.magnetics-design`) |
+| Design the transformer of a dual-active-bridge converter from its winding waveforms at one operating point | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.7.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0"`; self-test `aipe-magnetics-design verify --check-bundled` (verified 2026-12-09); MCP server `aipe-magnetics-design-mcp`; [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/api.md); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/magnetic-slot.md) | AIPE Thermal Design (`aipe.thermal-design`), AIPE Field Simulation (`aipe.field-simulation`), AIPE CAD Agent (`aipe.cad-agent`) |
+| Size the transformer or inductor for one magnetic slot of a Component Stress record or set (inductor figures have no independent reference) | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.7.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0"`; self-test `aipe-magnetics-design verify --check-bundled` (verified 2026-12-09); MCP server `aipe-magnetics-design-mcp`; [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/api.md); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/magnetic-slot.md) | AIPE Thermal Design (`aipe.thermal-design`), AIPE Field Simulation (`aipe.field-simulation`), AIPE CAD Agent (`aipe.cad-agent`) |
+| Estimate the core loss of a magnetic material for a given flux excitation and temperature | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.7.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0"`; self-test `aipe-magnetics-design verify --check-bundled` (verified 2026-12-09); MCP server `aipe-magnetics-design-mcp`; [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/api.md); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/magnetic-slot.md) | AIPE Thermal Design (`aipe.thermal-design`) |
+| List the measurements a magnetic material still needs before a design on it can be trusted | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.7.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0"`; self-test `aipe-magnetics-design verify --check-bundled` (verified 2026-12-09); MCP server `aipe-magnetics-design-mcp`; [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/api.md); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/magnetic-slot.md) | not declared |
+| *No task declared; from its description:* Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part ... | AIPE PCB Agent (`aipe.pcb-agent`), `v0.2.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes. | AIPE Registry (`aipe.registry`), `v0.2.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`; self-test `aipe-devices self-test` (verified 2026-12-09); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md) | not declared |
+| Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`; self-test `aipe-devices self-test` (verified 2026-12-09); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
+| Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`; self-test `aipe-devices self-test` (verified 2026-12-09); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
+| Hand the loss of the chosen device over junction temperature and over the period to thermal design | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`; self-test `aipe-devices self-test` (verified 2026-12-09); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
+| *No task declared; from its description:* Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, control analysis, digital-control debugging, CAD packaging, ... | AIPE Simulation Skills (`aipe.simulation-skills`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| Find the junction, case and sink temperatures of a converter's switch positions for given losses and cooling | AIPE Thermal Design (`aipe.thermal-design`), `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"`; self-test `aipe-thermal self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md) | AIPE Field Simulation (`aipe.field-simulation`) |
+| Check the junction-temperature ripple at the fundamental frequency from a loss profile (inverter switches) | AIPE Thermal Design (`aipe.thermal-design`), `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"`; self-test `aipe-thermal self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md) | not declared |
+| Close the electrothermal loop when device losses depend on junction temperature | AIPE Thermal Design (`aipe.thermal-design`), `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"`; self-test `aipe-thermal self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md) | not declared |
+| Compare natural convection, forced air and a liquid cold plate for the same devices | AIPE Thermal Design (`aipe.thermal-design`), `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"`; self-test `aipe-thermal self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md) | AIPE CAD Agent (`aipe.cad-agent`), AIPE Field Simulation (`aipe.field-simulation`) |
+| Size a plate-fin heat sink (natural or forced air) for a loss budget and a junction-temperature limit | AIPE Thermal Design (`aipe.thermal-design`), `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"`; self-test `aipe-thermal self-test` (verified 2026-12-09); [documentation](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md) | AIPE CAD Agent (`aipe.cad-agent`), AIPE Field Simulation (`aipe.field-simulation`) |
+| *No task declared; from its description:* System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics ... | AIPE Workflows (`aipe.workflows`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
 
 ## AIPE CAD Agent
 
@@ -50,9 +50,15 @@ Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sin
 
 Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-CAD-Agent. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: parametric-transformer-cad, heat-sink-cad, cold-plate-cad, converter-assembly-cad, cad-interference-clearance-check.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [CadQuery](https://cadquery.readthedocs.io/): open_source; optional; interfaces: python.
 - [FreeCAD](https://www.freecad.org/): open_source; required; interfaces: cli, python.
@@ -76,54 +82,94 @@ Licence: `MIT`. Validation: `tested`.
 
 Versioned SI Engineering State and Component Stress schemas, evidence conventions, validation package and semantic interoperability contracts.
 
-Stage: **graduated**, release `v0.2.0`. Group: design flow.
+Stage: **graduated**, release `v0.2.3`. Group: design flow.
+
+Repository: https://github.com/AIPE-Labs/AIPE-Core. Licence: `MIT`. Validation: `tested`.
 
 Capabilities: engineering-state-schema, component-stress-schema, engineering-evidence-contracts, offline-state-validation.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Install: `python -m pip install "aipe-core[validation]==0.2.3"`
+- Needs, not installed by the command above: python>=3.10
+- Self-test: `aipe-core self-test --strict` (verified 2026-12-09)
+- First command: `aipe-core describe inverter-100kw/component-stress`
+- Documentation: https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/component-stress.md
+- Documentation: https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/adoption-guide.md
+
+Tasks:
+
+- Validate an Engineering State or Component Stress document offline (`offline-state-validation`).
+- Read the stress on a switch, magnetic or capacitor slot from a Component Stress document or set (worst case, weighted mean) to size the part (`component-stress-schema`). Usual next step: `aipe.semiconductor-database`, `aipe.magnetics-design`.
+- Get example Component Stress documents (10 kW DAB, 100 kW three-phase inverter) to test a tool against (`component-stress-schema`). Usual next step: `aipe.electrical-design`.
+
+Used by (derived from declared dependencies): `aipe.academy`, `aipe.field-simulation`, `aipe.ieee-paper-agent`, `aipe.magnetics-design`, `aipe.pcb-agent`, `aipe.registry`, `aipe.semiconductor-database`, `aipe.simulation-skills`, `aipe.sketch`, `aipe.thermal-design`, `aipe.workflows`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: Schema and semantic checks do not prove engineering correctness or authenticate artifacts.
 - Limitation: The checker resolves schemas from the files shipped with the package and never downloads them.
 - Limitation: The Component Stress examples are ideal-switch analytical fixtures, not designs.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/README.md)
-- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/component-stress.md)
-- [Documentation: docs/adoption-guide.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/adoption-guide.md)
-- [Documentation: docs/migration-0.2.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/migration-0.2.md)
-- [Documentation: docs/metadata.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/metadata.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/validation.md)
-- [Documentation: contracts/README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/contracts/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/d1d2de7c032775d761cf32dec61a716f77f168ff/README.md)
+- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Core/blob/d1d2de7c032775d761cf32dec61a716f77f168ff/docs/component-stress.md)
+- [Documentation: docs/adoption-guide.md](https://github.com/AIPE-Labs/AIPE-Core/blob/d1d2de7c032775d761cf32dec61a716f77f168ff/docs/adoption-guide.md)
+- [Documentation: docs/migration-0.2.md](https://github.com/AIPE-Labs/AIPE-Core/blob/d1d2de7c032775d761cf32dec61a716f77f168ff/docs/migration-0.2.md)
+- [Documentation: docs/metadata.md](https://github.com/AIPE-Labs/AIPE-Core/blob/d1d2de7c032775d761cf32dec61a716f77f168ff/docs/metadata.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Core/blob/d1d2de7c032775d761cf32dec61a716f77f168ff/docs/validation.md)
+- [Documentation: contracts/README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/d1d2de7c032775d761cf32dec61a716f77f168ff/contracts/README.md)
 
 ## AIPE Electrical Design
 
-Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
+Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. For the three-phase two-level inverter with sine-triangle PWM (since v0.5.0): a switched ideal model with closed forms, the executed ngspice circuit with ideal elements, a cross-check and a dq current-loop design. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
 
-Stage: **graduated**, release `v0.3.0`. Group: design flow.
+Stage: **graduated**, release `v0.6.0`. Group: design flow.
 
-Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification.
+Repository: https://github.com/AIPE-Labs/AIPE-Electrical-Design. Licence: `MIT`. Validation: `tested`.
 
-Licence: `MIT`. Validation: `tested`.
+Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification, component-stress-production, three-phase-inverter-spwm-analysis, three-phase-inverter-circuit-generation.
+
+How to start:
+
+- Install: `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"`
+- Needs, not installed by the command above: python>=3.10
+- Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
+- Needs, not installed by the command above: ngspice, only for dab-sim run and crosscheck, dab-control verify and inverter-sim run and crosscheck
+- Self-test: `aipe-electrical self-test` (verified 2026-12-09)
+- First command: `aipe-electrical dab-sps analyse --v1 800 --v2 400 --turns-ratio-np-ns 2 --f-sw 100e3 --l-series-total 35e-6 --power 10000`
+- Documentation: https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md
+
+Tasks:
+
+- Compute the operating point, current stresses and waveforms of a dual-active-bridge converter with single-phase-shift modulation (`dab-sps-analysis`). Usual next step: `aipe.semiconductor-database`, `aipe.magnetics-design`.
+- Compute the operating point, switch and DC-link currents of a three-phase two-level inverter with sine-triangle PWM (`three-phase-inverter-spwm-analysis`). Usual next step: `aipe.semiconductor-database`, `aipe.magnetics-design`.
+- Produce the Component Stress documents and sets that device, magnetics, capacitor and thermal design consume (`component-stress-production`). Usual next step: `aipe.semiconductor-database`, `aipe.magnetics-design`, `aipe.thermal-design`.
+- Cross-check an analytical converter model against an executed ngspice circuit simulation, with the differences reported (`switching-circuit-simulation`).
+- Design a converter's digital control loop on the averaged plant and check its stability margins (`averaged-control-analysis`).
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [ngspice](https://ngspice.sourceforge.io/): open_source; optional; interfaces: cli, netlist.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; \|phi\| &lt;= pi/2.
 - Limitation: ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.
-- Limitation: One modulation scheme (single phase shift) and one topology (dual active bridge). The analytical model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md). The design sweep never includes it.
+- Limitation: One modulation scheme per topology: single phase shift for the dual active bridge, sine-triangle PWM for the three-phase two-level inverter (no space-vector PWM, no dead time, no LCL filter; the inverter circuit runs in open loop and is nearly lossless on purpose, its current-loop baseline is a design on the averaged plant without a closed-loop switching simulation). The analytical DAB model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md).
+- Limitation: Component Stress from the analytical model marks every switching event as decided from the current direction (a necessary condition); only the reduction of a Level 2 run reads soft or hard from the drain-source voltage. Steady state only.
 - Limitation: Solver tests execute on every push against the ngspice package of the GitHub Ubuntu runner (ngspice 45.2 on 2026-12-01; 42 on Ubuntu 24.04) and CI fails if one is skipped; locally they are skipped when ngspice is absent. The simulated models are Level 1 ideal and Level 2 behavioural with datasheet-sourced or assumed parameters; no manufacturer SPICE model has been executed and there is no comparison with another simulator or with a measurement.
 - Limitation: The control baseline is a host-side model on a lossless cycle-averaged plant - no firmware was built, no loop gain was measured, and the loop margins are model margins.
 - Limitation: CCM sizing uses the small-ripple approximation with ESR/ESL neglected; the buck loss estimate omits gate drive, Coss, reverse recovery, dead time and core loss.
 - Limitation: The design-space sweep screens the electrical operating point only; losses, magnetics, thermal behaviour and cost are not modelled.
 - Limitation: Mapping of results into Core engineering state is performed by the AIPE-Workflows adapter; this package emits unit-tagged quantities, not engineering-state documents.
 - Limitation: Thermal models formerly under pea.thermal are provided by AIPE-Thermal-Design (aipe_thermal), not by this package.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/AGENTS.md)
-- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/models.md)
-- [Documentation: docs/dab-simulation-models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/dab-simulation-models.md)
-- [Documentation: docs/dab-control.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/dab-control.md)
-- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/waveform-dataset.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/validation.md)
-- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/migration.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/CHANGELOG.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/AGENTS.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/models.md)
+- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/component-stress.md)
+- [Documentation: docs/three-phase-inverter.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/three-phase-inverter.md)
+- [Documentation: docs/dab-simulation-models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/dab-simulation-models.md)
+- [Documentation: docs/dab-control.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/dab-control.md)
+- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/waveform-dataset.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/validation.md)
+- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/docs/migration.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/31d76ee037376651ac481f7f40103d3864a9b8f2/CHANGELOG.md)
 
 ## AIPE Field Simulation
 
@@ -131,9 +177,15 @@ Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid con
 
 Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Field-Simulation. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: fem-thermal-conduction, fem-magnetostatics-2d, fem-eddy-current-2d, analytic-benchmark-verification, simulation-case-provenance.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Elmer FEM (ElmerSolver, ElmerGrid)](https://www.elmerfem.org/): open_source; required; interfaces: cli, sif.
 - [Gmsh](https://gmsh.info/): open_source; required; interfaces: python, cli.
@@ -160,11 +212,33 @@ Licence: `MIT`. Validation: `tested`.
 
 Standardised, provenance-tracked magnetic data: material properties, core geometries and parts, measured core-loss tables, complex permeability / permittivity and B-H curves from Princeton MagNet, Paderborn LEA, OpenMagnetics MAS, HEFMAG and further sources in Magnetic Data Schema v0.2, with deduplication, licences, query API, CLI and a read-only MCP server.
 
-Stage: **graduated**, release `v0.4.0`. Group: design flow.
+Stage: **graduated**, release `v0.4.2`. Group: design flow.
+
+Repository: https://github.com/AIPE-Labs/AIPE-Magnetics-Database. Licence: `MIT`. Validation: `tested`.
 
 Capabilities: magnetics-record-schema, magnetics-data-import, magnetics-data-validation, magnetics-data-migration, magnetics-waveform-storage, magnetics-source-adapters, magnetics-material-lookup, magnetics-measurement-query, magnetics-data-provenance, magnetics-data-mcp-server, magnetics-data-agent-plugin.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Install: `python -m pip install "aipe-magnetics-database[mcp]==0.4.2"`
+- Needs, not installed by the command above: python>=3.10
+- Self-test: `aipe-magnetics-db-mcp --self-test` (verified 2026-12-09)
+- First command: `aipe-magnetics-db measurements find --material "TDK N87" --quantity core_loss -f "100 kHz" -t "90 degC"`
+- MCP server: `aipe-magnetics-db-mcp` (stdio)
+- Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Magnetics-Database` then `claude plugin install aipe-magnetics-database@aipe-magnetics-database`
+- Explorer: https://aipe-labs.github.io/AIPE-Magnetics-Database/
+- Dataset: https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset
+- Documentation: https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md
+
+Tasks:
+
+- Look up a magnetic material or core and read its stored properties with units, source and licence (`magnetics-material-lookup`). Usual next step: `aipe.magnetics-design`.
+- Choose materials and cores for a design by which design quantities are stored, with ranges and provenance (`magnetics-material-lookup`). Usual next step: `aipe.magnetics-design`.
+- Find measured or datasheet loss, permeability and B-H tables that cover a frequency, flux density and temperature (`magnetics-measurement-query`). Usual next step: `aipe.magnetics-design`.
+- Check where a value comes from and compare what several sources state for one material (`magnetics-data-provenance`).
+- Give an AI agent read-only access to magnetic data through a local MCP server (`magnetics-data-mcp-server`). Usual next step: `aipe.magnetics-design`.
+
+Used by (derived from declared dependencies): `aipe.magnetics-design`, `aipe.workflows`.
 
 - [Claude Code](https://code.claude.com/): free_proprietary; optional; interfaces: cli.
 - [OpenAI Codex CLI](https://github.com/openai/codex): open_source; optional; interfaces: cli.
@@ -173,28 +247,48 @@ Licence: `MIT`. Validation: `tested`.
 - Limitation: Third-party values are unreviewed; many MAS values originate from manufacturer datasheets whose terms are not covered by the MAS licence.
 - Limitation: Paderborn LEA records are GPL-3.0-only and kept as a separate copyleft subtree.
 - Limitation: Code is MIT; every data record keeps the licence of its source (LICENSING.md), and the curated datasheet catalogue stays NOASSERTION.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/README.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/CHANGELOG.md)
-- [Documentation: docs/data-format.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/data-format.md)
-- [Documentation: docs/data-standard-v0.2.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/data-standard-v0.2.md)
-- [Documentation: docs/source-catalogue.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/source-catalogue.md)
-- [Documentation: docs/ingestion.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/ingestion.md)
-- [Documentation: docs/provenance-and-limitations.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/provenance-and-limitations.md)
-- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/api.md)
-- [Documentation: docs/design-view.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/design-view.md)
-- [Documentation: docs/contributing-data.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/contributing-data.md)
-- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/migration-v0.3.md)
-- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/LICENSING.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/README.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/CHANGELOG.md)
+- [Documentation: docs/data-format.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/data-format.md)
+- [Documentation: docs/data-standard-v0.2.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/data-standard-v0.2.md)
+- [Documentation: docs/source-catalogue.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/source-catalogue.md)
+- [Documentation: docs/ingestion.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/ingestion.md)
+- [Documentation: docs/provenance-and-limitations.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/provenance-and-limitations.md)
+- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/api.md)
+- [Documentation: docs/design-view.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/design-view.md)
+- [Documentation: docs/contributing-data.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/contributing-data.md)
+- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/docs/migration-v0.3.md)
+- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/8794bd208068b1469156361ac56217334f445e26/LICENSING.md)
 
 ## AIPE Magnetics Design
 
 Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification evidence, inductor/transformer design calculations, local MCP server and standalone Codex / Claude Code plugins.
 
-Stage: **graduated**, release `v0.4.0`. Group: design flow.
+Stage: **graduated**, release `v0.7.0`. Group: design flow.
 
-Capabilities: magnetics-material-comparison, magnetics-core-loss-estimation, magnetics-hysteresis-evaluation, magnetics-inductor-design, magnetics-transformer-design, magnetics-waveform-informed-transformer-design, magnetics-measurement-requests, magnetics-design-validation, magnetics-engineering-report, magnetics-verification-suite, magnetics-design-mcp-server, magnetics-design-agent-plugin, magnetics-core-state-export.
+Repository: https://github.com/AIPE-Labs/AIPE-Magnetics-Design. Licence: `MIT`. Validation: `tested`.
 
-Licence: `MIT`. Validation: `tested`.
+Capabilities: magnetics-material-comparison, magnetics-core-loss-estimation, magnetics-hysteresis-evaluation, magnetics-inductor-design, magnetics-transformer-design, magnetics-waveform-informed-transformer-design, magnetics-slot-design, magnetics-measurement-requests, magnetics-design-validation, magnetics-engineering-report, magnetics-verification-suite, magnetics-design-mcp-server, magnetics-design-agent-plugin, magnetics-core-state-export.
+
+How to start:
+
+- Install: `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0"`
+- Needs, not installed by the command above: python>=3.10
+- Self-test: `aipe-magnetics-design verify --check-bundled` (verified 2026-12-09)
+- First command: `aipe-magnetics-design demo dab-10kw`
+- MCP server: `aipe-magnetics-design-mcp` (stdio)
+- Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Magnetics-Design` then `claude plugin install aipe-magnetics-design@aipe-magnetics-design`
+- Documentation: https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/api.md
+- Documentation: https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/magnetic-slot.md
+
+Tasks:
+
+- Design the transformer of a dual-active-bridge converter from its winding waveforms at one operating point (`magnetics-waveform-informed-transformer-design`). Usual next step: `aipe.thermal-design`, `aipe.field-simulation`, `aipe.cad-agent`.
+- Size the transformer or inductor for one magnetic slot of a Component Stress record or set (inductor figures have no independent reference) (`magnetics-slot-design`). Usual next step: `aipe.thermal-design`, `aipe.field-simulation`, `aipe.cad-agent`.
+- Estimate the core loss of a magnetic material for a given flux excitation and temperature (`magnetics-core-loss-estimation`). Usual next step: `aipe.thermal-design`.
+- List the measurements a magnetic material still needs before a design on it can be trusted (`magnetics-measurement-requests`).
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Claude Code](https://code.claude.com/): free_proprietary; optional; interfaces: cli.
 - [OpenAI Codex CLI](https://github.com/openai/codex): open_source; optional; interfaces: cli.
@@ -205,22 +299,23 @@ Licence: `MIT`. Validation: `tested`.
 - Limitation: Model implementations are verified against analytical, independent-numerical and published references (L2); no experimental (L3) validation is bundled.
 - Limitation: Material and core parameters are datasheet-derived with locators and remain review_status unreviewed until an owner review.
 - Limitation: No magnetic datasets are stored in this repository; all data come from AIPE-Magnetics-Database under its per-source licences.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/README.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/CHANGELOG.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/architecture.md)
-- [Documentation: docs/audit-v0.1.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/audit-v0.1.md)
-- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/migration-v0.3.md)
-- [Documentation: docs/review-v0.3.0.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/review-v0.3.0.md)
-- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/models.md)
-- [Documentation: docs/verification.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/verification.md)
-- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/api.md)
-- [Documentation: docs/mcp.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/mcp.md)
-- [Documentation: docs/plugins.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/plugins.md)
-- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/core-integration.md)
-- [Documentation: docs/sources.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/sources.md)
-- [Documentation: docs/demo-dab-10kw.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/demo-dab-10kw.md)
-- [Documentation: docs/waveform-informed-design.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/docs/waveform-informed-design.md)
-- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/bce602a44e8fedcce921155d2010ca7354f52b0d/LICENSING.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/README.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/CHANGELOG.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/architecture.md)
+- [Documentation: docs/audit-v0.1.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/audit-v0.1.md)
+- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/migration-v0.3.md)
+- [Documentation: docs/review-v0.3.0.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/review-v0.3.0.md)
+- [Documentation: docs/design-view.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/design-view.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/models.md)
+- [Documentation: docs/verification.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/verification.md)
+- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/api.md)
+- [Documentation: docs/mcp.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/mcp.md)
+- [Documentation: docs/plugins.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/plugins.md)
+- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/core-integration.md)
+- [Documentation: docs/sources.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/sources.md)
+- [Documentation: docs/demo-dab-10kw.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/demo-dab-10kw.md)
+- [Documentation: docs/waveform-informed-design.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/docs/waveform-informed-design.md)
+- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/77019980818ff2225c6676027f802b9d972d4437/LICENSING.md)
 
 ## AIPE PCB Agent
 
@@ -228,9 +323,13 @@ Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hier
 
 Stage: **graduated**, release `v0.2.1`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-PCB-Agent. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: kicad-schematic-generation, kicad-footprint-library-preparation, kicad-board-placement, grid-routing, native-erc-drc-verification, manufacturing-export-manifests, pcb-layout-metrics, insulation-coordination-rules, power-electronics-knowledge-retrieval, requirement-driven-pcb-generation.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [KiCad 10 (kicad-cli, pcbnew Python)](https://www.kicad.org/): open_source; required; interfaces: cli, python.
 - [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
@@ -253,28 +352,55 @@ Licence: `MIT`. Validation: `tested`.
 
 Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
 
-Stage: **graduated**, release `v0.2.0`. Group: design flow.
+Stage: **graduated**, release `v0.2.1`. Group: design flow.
+
+Repository: https://github.com/AIPE-Labs/AIPE-Registry. Licence: `MIT`. Validation: `tested`.
 
 Capabilities: capability-discovery, capability-manifest-validation, deterministic-registry-publication.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflows`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
 - Limitation: Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.
 - Limitation: Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/99bff86e7b1fe1aac85f9413a4fa9465c076670a/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/99bff86e7b1fe1aac85f9413a4fa9465c076670a/CONTRIBUTING.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c/CONTRIBUTING.md)
 
 ## AIPE Semiconductor Database
 
 Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation on actual waveform stress, evidence-tiered device screening, datasheet candidate import and prioritised measurement requests.
 
-Stage: **graduated**, release `v3.3.0`. Group: design flow.
+Stage: **graduated**, release `v3.4.1`. Group: design flow.
+
+Repository: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database. Licence: `MIT`. Validation: `tested`.
 
 Capabilities: semiconductor-data, semiconductor-query, semiconductor-core-candidate-export, semiconductor-loss-evaluation, semiconductor-switch-loss-evaluation, semiconductor-position-screening, semiconductor-dab-screening, semiconductor-measurement-requests, candidate-device-import, semiconductor-mcp-server, semiconductor-agent-plugin, semiconductor-data-contribution.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Install: `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`
+- Needs, not installed by the command above: python>=3.10
+- Needs, not installed by the command above: git
+- Self-test: `aipe-devices self-test` (verified 2026-12-09)
+- First command: `aipe-devices devices --query C3M0040120K`
+- MCP server: `aipe-devices-mcp` (stdio)
+- Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Semiconductor-Database` then `claude plugin install aipe-semiconductor-database@aipe-semiconductor-database`
+- Explorer: https://aipe-labs.github.io/AIPE-Semiconductor-Database/
+- Documentation: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md
+
+Tasks:
+
+- Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status (`semiconductor-query`).
+- Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated (`semiconductor-switch-loss-evaluation`). Usual next step: `aipe.thermal-design`.
+- Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked (`semiconductor-position-screening`). Usual next step: `aipe.thermal-design`.
+- Hand the loss of the chosen device over junction temperature and over the period to thermal design (`semiconductor-switch-loss-evaluation`). Usual next step: `aipe.thermal-design`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Claude Code](https://claude.com/claude-code): commercial; optional; interfaces: mcp.
 - [Codex](https://developers.openai.com/codex): commercial; optional; interfaces: mcp.
@@ -287,17 +413,17 @@ Licence: `MIT`. Validation: `tested`.
 - Limitation: Code is MIT; redistribution and commercial-use rights in the manufacturer data are not established (LICENSING.md).
 - Limitation: DAB losses derive from manufacturer PLECS tensors and datasheet points; ZVS turn-on loss is zero by assumption without Coss/Eoss evidence.
 - Limitation: Candidate device records are unreviewed datasheet transcriptions and are not canonical evidence.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/README.md)
-- [Documentation: docs/layers.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/docs/layers.md)
-- [Documentation: docs/loss-evaluation.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/docs/loss-evaluation.md)
-- [Documentation: docs/dab-loss-screening.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/docs/dab-loss-screening.md)
-- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/docs/core-integration.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/docs/architecture.md)
-- [Documentation: docs/agents.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/docs/agents.md)
-- [Documentation: site/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/site/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/CONTRIBUTING.md)
-- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/LICENSING.md)
-- [Documentation: data/candidates/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b/data/candidates/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/README.md)
+- [Documentation: docs/layers.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/layers.md)
+- [Documentation: docs/loss-evaluation.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/loss-evaluation.md)
+- [Documentation: docs/dab-loss-screening.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/dab-loss-screening.md)
+- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/core-integration.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/architecture.md)
+- [Documentation: docs/agents.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/agents.md)
+- [Documentation: site/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/site/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/CONTRIBUTING.md)
+- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/LICENSING.md)
+- [Documentation: data/candidates/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/data/candidates/README.md)
 
 ## AIPE Simulation Skills
 
@@ -305,9 +431,15 @@ Simulation-tool usage skills for power electronics: procedural workflows for cir
 
 Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Simulation-Skills. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: circuit-simulation-tool-usage, control-analysis-tool-usage, mechanical-packaging, pcb-power-stage-review, field-analysis-problem-setup, digital-control-debugging.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [ANSYS](https://www.ansys.com/): commercial; optional; interfaces: scripting.
 - [CalculiX](https://www.calculix.de/): open_source; optional; interfaces: cli, inp.
@@ -343,25 +475,44 @@ Licence: `MIT`. Validation: `tested`.
 
 Analytical thermal design evaluation for power semiconductors and their cooling (SI units), independent of the converter topology: switch positions with paralleled devices on shared heat sinks or cold plates, junction / case / sink temperatures with the electrothermal loop closed, junction-temperature ripple over the repetition period from a loss profile and a Foster or Cauer impedance, sets of operating points (sized on the worst, weighted means); plate-fin heat-sink correlation model (natural and forced convection, pressure drop and fan operating point, fin efficiency, spreading resistance, heat-load solve, seeded Pareto optimiser), steady-state shared-sink thermal networks with Foster/Cauer transient impedances, loss(Tj) &lt;-> Tj electrothermal iteration, natural / forced-air / liquid cold-plate comparison with explicit review items, Stage A heat-sink geometry screening with junction-limit checks, the AIPE 10 kW DAB case and a 100 kW inverter case with placeholder devices. No CFD, FEM or measured values.
 
-Stage: **graduated**, release `v0.3.0`. Group: design flow.
+Stage: **graduated**, release `v0.3.2`. Group: design flow.
+
+Repository: https://github.com/AIPE-Labs/AIPE-Thermal-Design. Licence: `MIT`. Validation: `tested`.
 
 Capabilities: thermal-system-evaluation, junction-temperature-ripple, operating-set-thermal-evaluation, thermal-network-steady-state, thermal-network-transient-foster-cauer, electrothermal-iteration, cooling-concept-comparison, heatsink-correlation-model, heatsink-pareto-optimisation, heatsink-stage-a-screening, thermal-design-constraints.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Install: `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"`
+- Needs, not installed by the command above: python>=3.10
+- Needs, not installed by the command above: git (the package is installed from its GitHub tag; numpy, scipy and aipe-core come from PyPI)
+- Self-test: `aipe-thermal self-test` (verified 2026-12-09)
+- First command: `aipe-thermal inverter-case`
+- Documentation: https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md
+
+Tasks:
+
+- Find the junction, case and sink temperatures of a converter's switch positions for given losses and cooling (`thermal-system-evaluation`). Usual next step: `aipe.field-simulation`.
+- Check the junction-temperature ripple at the fundamental frequency from a loss profile (inverter switches) (`junction-temperature-ripple`).
+- Close the electrothermal loop when device losses depend on junction temperature (`electrothermal-iteration`).
+- Compare natural convection, forced air and a liquid cold plate for the same devices (`cooling-concept-comparison`). Usual next step: `aipe.cad-agent`, `aipe.field-simulation`.
+- Size a plate-fin heat sink (natural or forced air) for a loss budget and a junction-temperature limit (`heatsink-stage-a-screening`). Usual next step: `aipe.cad-agent`, `aipe.field-simulation`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Python with NumPy and SciPy](https://www.python.org/): open_source; required; interfaces: python, cli.
-- Limitation: The optional adapter aipe_thermal.stress reads AIPE-Core 0.2.0 Component Stress documents; the compatibility fields of this manifest still say 0.1.x because the Registry schema does not accept 0.2.x yet. The Engineering State mapping is done by the caller (AIPE-Workflows).
+- Limitation: AIPE-Core is optional: aipe_thermal.stress and the inverter case read Component Stress documents with aipe-core 0.2.1 or later (the schema identifiers are those of Core 0.2.0, unchanged in 0.2.1); the rest of the package runs without it. The Engineering State mapping is done by the caller (AIPE-Workflows).
 - Limitation: The 100 kW inverter case uses placeholder device and cold-plate data to show the ripple calculation; it is not a design result. docs/high-power.md lists what a liquid-cooled module design needs that the models do not have (chip cross-coupling, pin-fin coolers, coolant heating along the flow path, pump curves, lifetime).
 - Limitation: Ripple model: junction-to-case impedance only, case and sink at their mean temperature, loss profile evaluated at the mean junction temperature, equal sharing between parallel devices. Cost is not modelled.
 - Limitation: Tested means: analytic limit checks of every correlation, migrated unit tests of the networks, electrothermal loop, cooling comparison, screening and CLI, and regression comparisons against the numbers recorded by the AIPE DAB workflow run of 2026-10-21 (cooling 63.0 / 64.3 / 79.2 degC, Stage A knee 0.4405 K/W and 0.2783 kg, heat-sink model 1.426012 K/W and 1.609200 kg).
 - Limitation: No CFD, FEM or measured validation of any heat sink, cold plate or device temperature; Stage B (FEM/CFD) is only flagged, not performed.
 - Limitation: The DAB case uses stated placeholders (reference-design turn-off loss, same-family R_DS(on) temperature factor); device losses should come from the semiconductor database evaluator.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/84ad530aef29f2f9d0dcdc256881b40585f4be9d/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/84ad530aef29f2f9d0dcdc256881b40585f4be9d/AGENTS.md)
-- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/84ad530aef29f2f9d0dcdc256881b40585f4be9d/docs/models.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/84ad530aef29f2f9d0dcdc256881b40585f4be9d/docs/validation.md)
-- [Documentation: docs/high-power.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/84ad530aef29f2f9d0dcdc256881b40585f4be9d/docs/high-power.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/84ad530aef29f2f9d0dcdc256881b40585f4be9d/CHANGELOG.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8d3d846d7bf93bd64e2a47a4c142864fa757efe1/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8d3d846d7bf93bd64e2a47a4c142864fa757efe1/AGENTS.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8d3d846d7bf93bd64e2a47a4c142864fa757efe1/docs/models.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8d3d846d7bf93bd64e2a47a4c142864fa757efe1/docs/validation.md)
+- [Documentation: docs/high-power.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8d3d846d7bf93bd64e2a47a4c142864fa757efe1/docs/high-power.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8d3d846d7bf93bd64e2a47a4c142864fa757efe1/CHANGELOG.md)
 
 ## AIPE Workflows
 
@@ -369,9 +520,13 @@ System-level engineering workflow engine executing typed, checkpointed task grap
 
 Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Workflows. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: engineering-workflow-execution, workflow-task-graph, capability-discovery-client, environment-tool-qualification, engineering-state-provenance, verification-gate-ledger, engineering-report-assembly, workflow-run-comparison.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Elmer FEM](https://github.com/ElmerCSC/elmerfem): open_source; optional; interfaces: cli, sif.
 - [FreeCAD](https://www.freecad.org/): open_source; optional; interfaces: cli, python.
@@ -400,9 +555,15 @@ Original, AI-native Power and Energy Engineering curriculum in four domains (Fou
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/AIPE-Academy. Licence: `CC-BY-4.0`. Validation: `tested`.
+
 Capabilities: guided-engineering-education, open-source-converter-labs, reproducible-engineering-labs, academic-reference-baseline, codex-skill, claude-code-plugin.
 
-Licence: `CC-BY-4.0`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.presentation`.
 
 - [Matplotlib](https://matplotlib.org/): open_source; optional; interfaces: python.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
@@ -422,17 +583,21 @@ AIPE-branded HTML document and slide templates (A4 and 16:9 print layouts) with 
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Doc. Licence: `MIT`. Validation: `schema_validated`.
+
 Capabilities: engineering-document-templates, html-report-presentation.
 
-Licence: `NOASSERTION`. Validation: `schema_validated`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Node.js](https://nodejs.org/): open_source; optional; interfaces: cli.
 - Limitation: check.mjs validates local links, ids and language pairs of the shipped templates; it does not validate engineering content.
 - Limitation: PDF export relies on the browser print engine; no automated PDF generation is included.
 - Limitation: Repository content has no declared licence (NOASSERTION); brand assets are AIPE Labs material.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/README.md)
-- [Documentation: docs/guide.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/docs/guide.html)
-- [Documentation: templates/report-engineering.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/templates/report-engineering.html)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Doc/blob/543d5e6a1c264cac2a81992900104fffc32e964e/README.md)
+- [Documentation: docs/guide.html](https://github.com/AIPE-Labs/AIPE-Doc/blob/543d5e6a1c264cac2a81992900104fffc32e964e/docs/guide.html)
+- [Documentation: templates/report-engineering.html](https://github.com/AIPE-Labs/AIPE-Doc/blob/543d5e6a1c264cac2a81992900104fffc32e964e/templates/report-engineering.html)
 
 ## AIPE IEEE Paper Agent
 
@@ -440,9 +605,13 @@ Evidence-linked research planning and IEEE venue-specific manuscript production.
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/AIPE-IEEE-Paper-Agent. Licence: `NOASSERTION`. Validation: `tested`.
+
 Capabilities: research-evidence-planning, ieee-manuscript-production.
 
-Licence: `NOASSERTION`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: Semantic Core mapping only; no automatic state converter.
@@ -457,9 +626,13 @@ Community-curated external engineering tools with dated maintenance, licence and
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/awesome-open-source-power-electronics. Licence: `NOASSERTION`. Validation: `tested`.
+
 Capabilities: external-tool-discovery, external-tool-maintenance-audit.
 
-Licence: `NOASSERTION`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli.
 - Limitation: No external solver or MCP execution validated. Catalogue inclusion does not imply AIPE support.
@@ -473,9 +646,13 @@ Jekyll presentation and stable public URLs for Registry capabilities and Academy
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/Spirit-Connect-AIPE-Labs. Licence: `CC-BY-4.0`. Validation: `tested`.
+
 Capabilities: ecosystem-presentation, academy-publication.
 
-Licence: `CC-BY-4.0`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Jekyll](https://jekyllrb.com/): open_source; required; interfaces: cli.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
@@ -491,9 +668,13 @@ AI-powered electrical schematic generation for power electronics and circuit eng
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/AIPE-Sketcher. Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Validation: `tested`.
+
 Capabilities: schematic-generation, circuit-connectivity-validation.
 
-Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Claude Code](https://code.claude.com/): free_proprietary; optional; interfaces: cli, gui.
 - [OpenAI Codex](https://github.com/openai/codex): open_source; optional; interfaces: cli, gui.
@@ -508,3 +689,47 @@ Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Vali
 - [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/architecture.md)
 - [Documentation: LICENSE](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/LICENSE)
 - [Documentation: THIRD_PARTY_NOTICES.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/THIRD_PARTY_NOTICES.md)
+
+## Stages and groups
+
+Capabilities are **graduated** or **incubating**. The Registry assigns the stage; a repository cannot
+declare itself graduated. Graduated means: reviewed, living under https://github.com/AIPE-Labs/ and pinned
+here at a tagged release. Incubating capabilities are work in progress and may change or move.
+
+Capabilities are also listed in two groups. The **design flow** is what a converter design passes
+through: contracts, data, design, simulation, CAD, PCB and the workflow that connects them.
+**Periphery** is everything around it: teaching, publishing, presentation and catalogues. The group
+says nothing about quality or stage.
+The same information is machine-readable in `graduation.json`.
+
+### Graduated capabilities
+
+#### Design flow
+
+| Capability | Type | Maturity | Integration | Release | Canonical repository |
+| --- | --- | --- | --- | --- | --- |
+| AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
+| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.3` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
+| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.6.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
+| AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
+| AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.2` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
+| AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.7.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
+| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
+| AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
+| AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.4.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
+| AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
+| AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.3.2` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
+| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
+
+### Incubating capabilities
+
+#### Periphery
+
+| Capability | Type | Maturity | Integration | Release | Canonical repository |
+| --- | --- | --- | --- | --- | --- |
+| AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
+| AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-Doc) |
+| AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
+| Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
+| AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
+| AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |

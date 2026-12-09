@@ -19,6 +19,28 @@ python tools/check_public_build.py _site
 python tools/check_site_links.py _site
 ```
 
+### Registry pin and the task-first index
+
+`_data/registry_pin.yml` names the one AIPE-Registry release the site is built from (repository, tag, commit).
+The sync refuses a Registry checkout that is not exactly that commit, carrying that tag, unmodified. Moving
+the pin is a one-line change and a rebuild:
+
+```sh
+# 1. edit the tag and commit in _data/registry_pin.yml
+git -C ../AIPE-Registry fetch --tags && git -C ../AIPE-Registry checkout <tag>
+python tools/sync_ecosystem.py --registry ../AIPE-Registry --academy ../AIPE-Academy   # Academy at its pinned revision
+python tools/hub_data.py --write && python tools/hub_data.py --check
+```
+
+From Registry 0.3 the sync also serves, byte for byte, `generated/llms.txt` as `/llms.txt`, the capability
+cards as `/capabilities/<id>.md` and `graduation.json`, so every relative link inside `llms.txt` resolves on
+the site. `_data/registry_start.json` holds the "Find by task" and "How to start" tables of `llms.txt` as
+data; `/start/` and `/zh/start/` (`_includes/registry-start.html`) render it and state the Registry release
+and the date of the "verified" marks. Nothing is added on the site: a capability that has not declared a
+start is shown with the Registry's own `missing: …` mark. A layout of `llms.txt` the parser does not know
+fails the sync. The home page links `/start/` for people and `/llms.txt` for agents;
+`tools/check_public_build.py` checks the served bytes, the links and both rendered pages.
+
 Before refresh, validate the Registry and Academy source checkouts and commit
 their changes. The synchronizer reads generated Registry JSON/Markdown and the
 Academy catalogue, verifies lesson hashes/references, converts relative links,
@@ -181,7 +203,7 @@ index of its own language.
 
 ## Delivery boundary
 
-**Update, 2026-12-04.** The Registry snapshot is now the published release
+**Update, 2026-12-04 (pin moved to `v0.3.2` on 2026-12-09, see above).** The Registry snapshot was then the published release
 `v0.2.1` of [AIPE-Labs/AIPE-Registry](https://github.com/AIPE-Labs/AIPE-Registry)
 (commit `86c19ba`), recorded in `_data/ecosystem-lock.json`. The release tag was
 used rather than `main`, because builds follow reviewed, immutable revisions;

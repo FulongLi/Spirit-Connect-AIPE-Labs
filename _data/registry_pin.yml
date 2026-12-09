@@ -1,0 +1,5 @@
+# The AIPE-Registry release this site is built from. Everything the site says about capabilities (aipe.json,
+# aipe.md, llms.txt, the capability cards and the /start/ page) is generated from this release by
+# tools/sync_ecosystem.py, which refuses any other checkout. To move the pin: change the line below, check out
+# that tag of the Registry, and run the sync (docs/ecosystem-v0.1.md).
+registry: {repository: AIPE-Labs/AIPE-Registry, tag: v0.3.2, commit: "f0311185fcc5ecf8cdeda90a3a4bcb0474905626"}
