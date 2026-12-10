@@ -28,6 +28,10 @@ image: /images/background/sst.png
       <div><dt>工程文章</dt><dd><a href="{{ '/zh/resources/blog/' | relative_url }}">{{ article_count }}</a></dd></div>
       <div><dt>工程领域</dt><dd><a href="{{ '/zh/engineering/' | relative_url }}">{{ hub.domains.size }}</a></dd></div>
     </dl>
+    <p class="home-task-entry">
+      <a class="btn btn-primary" href="{{ '/zh/start/' | relative_url }}">按任务找工具 →</a>
+      <span class="small">AI 智能体请从 <a href="{{ '/llms.txt' | relative_url }}"><code>/llms.txt</code></a> 开始</span>
+    </p>
   </div>
 </header>
 

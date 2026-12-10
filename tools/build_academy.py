@@ -17,8 +17,12 @@ if digest(source_bytes(academy/"generated/lessons.json")) != source_lock["catalo
 with tempfile.TemporaryDirectory() as folder:
     registry=Path(folder)
     (registry/"generated").mkdir()
-    for name in ("aipe.json","aipe.md"):
-        shutil.copyfile(ROOT/name,registry/"generated"/name)
+    # The committed Registry files stand in for the Registry checkout, which CI does not fetch.
+    for name in ("aipe.json","aipe.md","llms.txt","graduation.json"):
+        if (ROOT/name).is_file():
+            shutil.copyfile(ROOT/name,registry/"generated"/name)
+    if (ROOT/"capabilities").is_dir():
+        shutil.copytree(ROOT/"capabilities",registry/"generated/capabilities")
     plan=make_plan(registry,academy)
     verify_plan_set(plan,lock)
     for relative,content in plan.items():

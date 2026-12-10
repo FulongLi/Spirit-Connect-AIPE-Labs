@@ -16,6 +16,14 @@ Managed outputs:
   _data/academic_references.json     verbatim copy of the Academy reference projection
   _data/academy_graph.json           verbatim copy of the Academy knowledge graph
   aipe.json, aipe.md                 Registry endpoints
+  llms.txt, capabilities/<id>.md,    Registry task-first index and capability cards, served unchanged so
+  graduation.json                    that the relative links inside llms.txt resolve on the site
+  _data/registry_start.json          the "Find by task" and "How to start" tables of llms.txt as data,
+                                     for the rendered /start/ page (nothing is added or computed)
+
+The Registry release is pinned in _data/registry_pin.yml (repository, tag, commit). A sync refuses a
+Registry checkout that is not exactly that commit, with that tag, and clean. To move the pin, change that
+one line, check out the tag and run the sync again.
   _data/ecosystem-lock.json          provenance and hashes of everything above
 """
 from __future__ import annotations
@@ -36,6 +44,10 @@ GRAPH_OUT = "_data/knowledge_graph.yml"
 REFERENCES_OUT = "_data/academic_references.json"
 ACADEMY_GRAPH_OUT = "_data/academy_graph.json"
 RESOURCES_OVERLAY = "_data/knowledge_graph_resources.yml"
+PIN = "_data/registry_pin.yml"
+LLMS_OUT = "llms.txt"
+START_OUT = "_data/registry_start.json"
+CARD = re.compile(r"capabilities/(aipe\.[a-z0-9-]+)\.md")
 SUPPORTED_CATALOGUES = {"0.1.0", "0.2.0"}
 CANONICAL_ACADEMY = "FulongLi/AIPE-Academy"
 SITE_LANGUAGE = {"en": "en", "zh-CN": "zh"}
@@ -77,6 +89,101 @@ def provenance(root):
 
 def encode_json(obj):
     return (json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=True)+"\n").encode("utf-8")
+
+
+def served_text(path):
+    """A Registry file that the site serves unchanged. It must stay a static file: no front matter, no Liquid."""
+    data = source_bytes(path)
+    text = data.decode("utf-8")
+    if text.lstrip("\ufeff \t\r\n").startswith("---") or "{%" in text or "{{" in text:
+        raise ValueError(f"Registry file would be processed by Jekyll: {path.name}")
+    return data
+
+
+def table_rows(lines, header):
+    """Cells of the Markdown table that starts with `header`; a pipe inside a cell is written \\|."""
+    if lines[:1] != [header] or not re.fullmatch(r"\|( --- \|)+", lines[1] if len(lines) > 1 else ""):
+        raise ValueError(f"llms.txt: expected the table {header}")
+    width, rows = header.count("|") - 1, []
+    for line in lines[2:]:
+        if not line.startswith("|"):
+            break
+        cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line)[1:-1]]
+        if len(cells) != width:
+            raise ValueError(f"llms.txt: malformed table row: {line[:80]}")
+        rows.append(cells)
+    if not rows:
+        raise ValueError(f"llms.txt: empty table {header}")
+    return rows
+
+
+def code(cell):
+    return cell[1:-1] if len(cell) > 1 and cell.startswith("`") and cell.endswith("`") else cell
+
+
+def parse_llms(text, names):
+    """The two tables of the Registry's llms.txt as data. Wording, order and status marks are the Registry's;
+    a layout this function does not know is an error, never a guess."""
+    sections = {}
+    for block in re.split(r"^## ", text, flags=re.M)[1:]:
+        title, _, body = block.partition("\n")
+        sections[title.strip()] = [line for line in body.split("\n") if line.strip()]
+    for needed in ("Find by task", "How to start"):
+        if needed not in sections:
+            raise ValueError(f"llms.txt: no section {needed}")
+    summary = re.search(r"^> (.+)$", text, flags=re.M)
+
+    def capability(cell):
+        match = re.fullmatch(r"\[`(aipe\.[a-z0-9-]+)`\]\(capabilities/\1\.md\)(?: `([^`]+)`)?", cell)
+        if not match or match[1] not in names:
+            raise ValueError(f"llms.txt: unknown capability cell: {cell}")
+        return match[1], match[2]
+
+    tasks = []
+    for task, cap, following in table_rows(sections["Find by task"], "| Task | Capability | Usual next step |"):
+        ident, _ = capability(cap)
+        undeclared = task.startswith("*No task declared.*")
+        nxt = re.findall(r"`(aipe\.[a-z0-9-]+)`", following)
+        if any(n not in names for n in nxt) or (following and not nxt):
+            raise ValueError(f"llms.txt: unknown next step: {following}")
+        tasks.append({"task": task.removeprefix("*No task declared.*").strip(), "declared": not undeclared,
+                      "capability": ident, "name": names[ident], "next": [{"id": n, "name": names[n]} for n in nxt]})
+    lines = sections["How to start"]
+    at = next((i for i, line in enumerate(lines) if line.startswith("| Capability |")), None)
+    if at is None:
+        raise ValueError("llms.txt: no How to start table")
+    start = []
+    for cap, install, self_test, first, status in table_rows(lines[at:], "| Capability | Install | Self-test | First command | Status |"):
+        ident, release = capability(cap)
+        verified = re.fullmatch(r"verified (\d{4}-\d{2}-\d{2})", status)
+        start.append({"capability": ident, "name": names[ident], "release": release, "install": code(install),
+                      "self_test": code(self_test), "first_command": code(first), "status": status,
+                      "verified": verified[1] if verified else None})
+    dates = sorted({row["verified"] for row in start if row["verified"]})
+    return {"summary": summary[1] if summary else "", "legend": " ".join(lines[:at]), "tasks": tasks, "start": start,
+            "verified_dates": dates}
+
+
+def registry_pin(site):
+    path = Path(site) / PIN
+    if not path.is_file():
+        raise ValueError(f"Missing {PIN}")
+    pin = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("registry") or {}
+    if (not re.fullmatch(r"[\w.-]+/[\w.-]+", str(pin.get("repository", ""))) or not re.fullmatch(r"v\d+\.\d+\.\d+", str(pin.get("tag", "")))
+            or not re.fullmatch(r"[0-9a-f]{40}", str(pin.get("commit", "")))):
+        raise ValueError(f"{PIN} needs registry: {{repository, tag, commit}}")
+    return pin
+
+
+def check_pin(registry, site):
+    """The Registry checkout must be exactly the pinned release: that commit, carrying that tag, unmodified."""
+    pin, found = registry_pin(site), provenance(registry)
+    tagged = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"refs/tags/{pin['tag']}^{{commit}}"], cwd=registry, capture_output=True, text=True)
+    if found["revision"] != pin["commit"] or tagged.stdout.strip() != pin["commit"]:
+        raise ValueError(f"Registry checkout is at {found['revision']}; {PIN} pins {pin['tag']} = {pin['commit']}")
+    if found["dirty"] or found["checkout_repository"] != pin["repository"]:
+        raise ValueError(f"Registry checkout must be an unmodified clone of {pin['repository']}")
+    return pin
 
 
 def page(metadata, body):
@@ -141,7 +248,7 @@ def render_knowledge_graph(graph, lessons_by_slug, overlay):
     return (header + body).encode("utf-8")
 
 
-def make_plan(registry, academy, site=ROOT):
+def make_plan(registry, academy, site=ROOT, tag=None):
     registry, academy = registry.resolve(), academy.resolve()
     index_bytes = source_bytes(registry / "generated/aipe.json")
     index = json.loads(index_bytes)
@@ -190,6 +297,23 @@ def make_plan(registry, academy, site=ROOT):
                 raise ValueError(f"Lesson {lesson['slug']} cites unknown academic reference {ref}")
 
     plan = {"aipe.json": index_bytes, "aipe.md": source_bytes(registry / "generated/aipe.md")}
+    llms = registry / "generated/llms.txt"
+    if llms.is_file():
+        # Task-first index (Registry 0.3 and later): served unchanged with every file it links.
+        plan[LLMS_OUT] = served_text(llms)
+        plan["graduation.json"] = source_bytes(registry / "generated/graduation.json")
+        json.loads(plan["graduation.json"])
+        for card in sorted((registry / "generated/capabilities").iterdir()):
+            relative = f"capabilities/{card.name}"
+            if not CARD.fullmatch(relative) or relative[13:-3] not in ids:
+                raise ValueError(f"Unexpected capability card: {card.name}")
+            plan[relative] = served_text(card)
+        text = plan[LLMS_OUT].decode("utf-8")
+        links = re.findall(r"\]\(([^)\s]+)\)", text)
+        broken = sorted({link for link in links if not link.startswith("https://") and link not in plan})
+        if broken or not links:
+            raise ValueError(f"llms.txt links files the site would not serve: {broken}")
+        plan[START_OUT] = encode_json(parse_llms(text, {r["id"]: r["name"] for r in index["capabilities"]}))
     source_hashes = {}
     academy_provenance = provenance(academy)
 
@@ -280,7 +404,7 @@ def make_plan(registry, academy, site=ROOT):
         academy_lock["references_sha256"] = digest(references_bytes)
     academy_lock["files"] = dict(sorted(source_hashes.items()))
     lock = {"schema_version":"0.1.0", "sources":{
-        "registry":{"repository":"AIPE-Labs/AIPE-Registry", **provenance(registry), "aipe_json_sha256":digest(index_bytes)},
+        "registry":{"repository":"AIPE-Labs/AIPE-Registry", **provenance(registry), **({"tag":tag} if tag else {}), "aipe_json_sha256":digest(index_bytes)},
         "academy":academy_lock},
         "artifacts":{path:digest(content) for path,content in sorted(plan.items())}}
     plan[LOCK] = encode_json(lock)
@@ -288,7 +412,8 @@ def make_plan(registry, academy, site=ROOT):
 
 
 def allowed_output(relative):
-    return relative in {"aipe.json", "aipe.md", LOCK, GRAPH_OUT, REFERENCES_OUT, ACADEMY_GRAPH_OUT} or relative.startswith(("academy/", "assets/academy/"))
+    return (relative in {"aipe.json", "aipe.md", LLMS_OUT, "graduation.json", START_OUT, LOCK, GRAPH_OUT, REFERENCES_OUT, ACADEMY_GRAPH_OUT}
+            or relative.startswith(("academy/", "assets/academy/")) or bool(CARD.fullmatch(relative)))
 
 
 def write_plan(plan, output):
@@ -337,7 +462,8 @@ def main():
         if args.check:
             print(f"Verified {verify(args.output)} generated presentation artifacts")
         elif args.registry and args.academy:
-            plan=make_plan(args.registry,args.academy,args.output)
+            pin=check_pin(args.registry,args.output)
+            plan=make_plan(args.registry,args.academy,args.output,tag=pin["tag"])
             write_plan(plan,args.output)
             print(f"Synced {len(plan)-1} artifacts; inspect source revisions and diff before committing")
         else:

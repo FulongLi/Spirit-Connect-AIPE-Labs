@@ -13,6 +13,31 @@ site = Path(sys.argv[1])
 for name in ("aipe.json", "aipe.md"):
     if (site/name).read_bytes() != (root/name).read_bytes():
         raise SystemExit(f"Registry endpoint changed during rendering: {name}")
+# The Registry's task-first index is served unchanged, with every file it links, and /start/ renders it.
+import re
+llms = (root/"llms.txt").read_text(encoding="utf-8")
+linked = sorted({link for link in re.findall(r"\]\(([^)\s]+)\)", llms) if not link.startswith("https://")})
+cards = [link for link in linked if link.startswith("capabilities/")]
+if not cards or len(cards) != len(list((root/"capabilities").glob("*.md"))):
+    raise SystemExit("llms.txt does not link every capability card")
+for name in ["llms.txt", *linked]:
+    if not (site/name).is_file() or (site/name).read_bytes() != (root/name).read_bytes():
+        raise SystemExit(f"Registry file is not served unchanged: /{name}")
+start = json.loads((root/"_data/registry_start.json").read_text(encoding="utf-8"))
+pin = yaml.safe_load((root/"_data/registry_pin.yml").read_text(encoding="utf-8"))["registry"]
+for prefix in ("", "zh/"):
+    rendered = (site/prefix/"start/index.html").read_text(encoding="utf-8")
+    if "{%" in rendered or rendered.count('class="card registry-start-card"') != len(start["start"]) or rendered.count("<tr>") != len(start["tasks"]) + 1:
+        raise SystemExit(f"/{prefix}start/ does not show every task and capability of the Registry index")
+    for row in start["start"]:
+        if f">{row['status']}<" not in rendered:
+            raise SystemExit(f"/{prefix}start/ does not show the Registry status of {row['capability']}")
+    if f"AIPE-Registry {pin['tag']}" not in rendered or pin["commit"][:7] not in rendered or not all(d in rendered for d in start["verified_dates"]):
+        raise SystemExit(f"/{prefix}start/ does not state its Registry release and the date of the verified marks")
+    home = (site/prefix/"index.html").read_text(encoding="utf-8")
+    if f'href="/{prefix}start/"' not in home or 'href="/llms.txt"' not in home:
+        raise SystemExit(f"/{prefix} lacks the task entry or the /llms.txt line")
+print(f"llms.txt served unchanged; {len(linked)} relative links resolve ({len(cards)} capability cards)")
 references = {c["id"] for c in json.loads((root/"_data/academic_references.json").read_text(encoding="utf-8"))["courses"]} if (root/"_data/academic_references.json").is_file() else set()
 for source in sorted((root/"academy").glob("*.md")):
     metadata = yaml.safe_load(source.read_text(encoding="utf-8").split("---",2)[1])

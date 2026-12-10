@@ -212,5 +212,129 @@ class SyncV2Tests(unittest.TestCase):
             self.plan()
 
 
+LLMS = """# AIPE Labs
+
+> Summary line.
+
+## Find by task
+
+| Task | Capability | Usual next step |
+| --- | --- | --- |
+| *No task declared.* A thing ... | [`aipe.b`](capabilities/aipe.b.md) |  |
+| Do a \\| b | [`aipe.core`](capabilities/aipe.core.md) | `aipe.b` |
+
+## How to start
+
+Legend line.
+
+| Capability | Install | Self-test | First command | Status |
+| --- | --- | --- | --- | --- |
+| [`aipe.b`](capabilities/aipe.b.md) `v0.2.0` |  |  |  | missing: install, self_test |
+| [`aipe.core`](capabilities/aipe.core.md) `v0.2.3` | `pip install x` | `x self-test` | `x run` | verified 2026-12-09 |
+
+## Optional
+
+- [Full index](aipe.md) and [manifests](aipe.json), [stages](graduation.json).
+"""
+
+
+class TaskIndexTests(unittest.TestCase):
+    """Registry 0.3: llms.txt, its capability cards and the data behind /start/."""
+
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.base=Path(self.temp.name)
+        self.registry, self.academy = self.base/"registry", self.base/"academy"
+        (self.registry/"generated/capabilities").mkdir(parents=True)
+        (self.academy/"generated").mkdir(parents=True)
+        (self.academy/"curriculum").mkdir()
+        body="# L\n\nText.\n"
+        (self.academy/"curriculum/l.md").write_text(body,encoding="utf-8")
+        lesson={"slug":"l","domain":"foundations","url":"/academy/foundations/l/","source":"curriculum/l.md","sha256":hashlib.sha256(body.encode()).hexdigest(),"title":"L","prerequisites":[],"next":[],"language":"en","status":"available","type":"lesson","estimated_time":5}
+        (self.academy/"generated/lessons.json").write_text(json.dumps({"schema_version":"0.1.0","lessons":[lesson]}),encoding="utf-8")
+        generated=self.registry/"generated"
+        (generated/"aipe.json").write_text(json.dumps({"schema_version":"0.1.0","capabilities":[{"id":"aipe.b","name":"B"},{"id":"aipe.core","name":"Core"}]}),encoding="utf-8")
+        (generated/"aipe.md").write_text("# Registry\n",encoding="utf-8")
+        (generated/"graduation.json").write_text("{}",encoding="utf-8")
+        (generated/"llms.txt").write_text(LLMS,encoding="utf-8")
+        for ident in ("aipe.b","aipe.core"):
+            (generated/"capabilities"/f"{ident}.md").write_text(f"# {ident}\n",encoding="utf-8")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def plan(self):
+        return sync.make_plan(self.registry,self.academy,self.base/"site")
+
+    def test_index_and_cards_are_served_unchanged(self):
+        plan=self.plan()
+        self.assertEqual(plan["llms.txt"],LLMS.encode())
+        self.assertEqual(plan["capabilities/aipe.core.md"],b"# aipe.core\n")
+        self.assertIn("graduation.json",plan)
+        sync.write_plan(plan,self.base/"site")
+        self.assertEqual(sync.verify(self.base/"site"),len(plan)-1)
+
+    def test_tables_become_data_without_additions(self):
+        data=json.loads(self.plan()["_data/registry_start.json"])
+        self.assertEqual(data["tasks"],[
+            {"task":"A thing ...","declared":False,"capability":"aipe.b","name":"B","next":[]},
+            {"task":"Do a | b","declared":True,"capability":"aipe.core","name":"Core","next":[{"id":"aipe.b","name":"B"}]}])
+        self.assertEqual(data["start"][0],{"capability":"aipe.b","name":"B","release":"v0.2.0","install":"","self_test":"","first_command":"","status":"missing: install, self_test","verified":None})
+        self.assertEqual((data["start"][1]["install"],data["start"][1]["status"],data["start"][1]["verified"]),("pip install x","verified 2026-12-09","2026-12-09"))
+        self.assertEqual((data["verified_dates"],data["legend"],data["summary"]),(["2026-12-09"],"Legend line.","Summary line."))
+
+    def test_link_to_a_file_that_is_not_served_is_rejected(self):
+        (self.registry/"generated/capabilities/aipe.b.md").unlink()
+        with self.assertRaisesRegex(ValueError,"would not serve"):
+            self.plan()
+
+    def test_unknown_layout_is_an_error_not_a_guess(self):
+        (self.registry/"generated/llms.txt").write_text(LLMS.replace("| Task | Capability | Usual next step |","| Task | Capability |"),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"expected the table"):
+            self.plan()
+
+    def test_card_that_jekyll_would_process_is_rejected(self):
+        (self.registry/"generated/capabilities/aipe.b.md").write_text("---\nlayout: x\n---\n",encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"processed by Jekyll"):
+            self.plan()
+
+    def test_sync_refuses_a_checkout_that_is_not_the_pin(self):
+        (self.base/"site/_data").mkdir(parents=True)
+        (self.base/"site/_data/registry_pin.yml").write_text("registry: {repository: AIPE-Labs/AIPE-Registry, tag: v9.9.9, commit: "+"a"*40+"}\n",encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"pins v9.9.9"):
+            sync.check_pin(self.registry,self.base/"site")
+
+
+class PinnedRegistry(unittest.TestCase):
+    """The committed site: one pin, and everything Registry-derived agrees with it."""
+
+    def test_lock_records_the_pinned_release(self):
+        pin=sync.registry_pin(ROOT)
+        lock=json.loads((ROOT/"_data/ecosystem-lock.json").read_text(encoding="utf-8"))["sources"]["registry"]
+        self.assertEqual((lock["tag"],lock["revision"],lock["checkout_repository"],lock["dirty"]),(pin["tag"],pin["commit"],pin["repository"],False))
+
+    def test_start_data_is_exactly_what_llms_txt_says(self):
+        names={c["id"]:c["name"] for c in json.loads((ROOT/"aipe.json").read_text(encoding="utf-8"))["capabilities"]}
+        text=(ROOT/"llms.txt").read_text(encoding="utf-8")
+        data=json.loads((ROOT/"_data/registry_start.json").read_text(encoding="utf-8"))
+        self.assertEqual(data,sync.parse_llms(text,names))
+        self.assertEqual(len(data["tasks"]),text.split("## How to start")[0].count("](capabilities/"))
+        for row in data["start"]:
+            self.assertTrue(row["verified"] or row["status"].startswith("missing: "),row)
+            self.assertEqual(bool(row["install"] and row["self_test"]),bool(row["verified"]),row)
+
+    def test_every_link_in_llms_txt_is_a_served_file(self):
+        import re
+        links=[l for l in re.findall(r"\]\(([^)\s]+)\)",(ROOT/"llms.txt").read_text(encoding="utf-8")) if not l.startswith("https://")]
+        self.assertTrue(links)
+        for link in links:
+            self.assertTrue((ROOT/link).is_file(),link)
+        self.assertEqual({l for l in links if l.startswith("capabilities/")},{f"capabilities/{p.name}" for p in (ROOT/"capabilities").glob("*.md")})
+
+    def test_no_served_registry_file_has_front_matter(self):
+        for path in [ROOT/"llms.txt",*sorted((ROOT/"capabilities").glob("*.md"))]:
+            self.assertFalse(path.read_text(encoding="utf-8").startswith("---"),path.name)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,7 @@ layout: default
 title: 磁性元件数据库
 lang: zh
 permalink: /zh/database/magnetics/
-description: AIPE 磁性元件数据库 v0.4.0 —— 开放、可溯源的软磁材料属性、磁芯尺寸，以及实测磁芯损耗、磁导率与 B-H 数据表，统一采用 SI 单位；提供在线数据浏览器、Hugging Face 数据集和只读 MCP 服务。
+description: AIPE 磁性元件数据库 v0.4.2 —— 开放、可溯源的软磁材料属性、磁芯尺寸，以及实测磁芯损耗、磁导率与 B-H 数据表，统一采用 SI 单位；提供在线数据浏览器、Hugging Face 数据集和只读 MCP 服务。
 ---
 
 <header class="hero">
@@ -16,7 +16,7 @@ description: AIPE 磁性元件数据库 v0.4.0 —— 开放、可溯源的软�
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">Hugging Face 数据集 ↗</a>
       <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database" rel="noopener">GitHub ↗</a>
     </div>
-    <p class="small db-figure-note">AIPE Magnetics Database v0.4.0，2026 年 12 月 1 日发布，目前为原型阶段。本页数字均取自该版本。</p>
+    <p class="small db-figure-note">AIPE Magnetics Database v0.4.2，2026 年 12 月 8 日发布（数据自 v0.4.0 起未变），目前为原型阶段。本页数字均取自该版本。</p>
   </div>
 </header>
 

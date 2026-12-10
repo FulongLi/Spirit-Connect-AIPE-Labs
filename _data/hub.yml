@@ -149,7 +149,7 @@ status_labels:
 # `pending_repository: true` marks Registry entries whose canonical GitHub
 # repository is still empty; remove the flag once the repository is published.
 # Card statuses were checked against each repository on 2026-10-19; Registry
-# data refreshed from AIPE-Registry v0.2.1 on 2026-12-04.
+# data refreshed from AIPE-Registry v0.3.2 on 2026-12-09.
 artifacts:
   # ── Data & Models ──
   - registry: aipe.semiconductor-database
@@ -171,12 +171,12 @@ artifacts:
     domains: [magnetics]
     featured: 2
     card:
-      # v0.4.0 on GitHub (2026-12-01), prototype. Values are as published by their
+      # v0.4.2 on GitHub (2026-12-08; data unchanged since v0.4.0), prototype. Values are as published by their
       # sources and are not verified by AIPE.
       status: in-development
       summary:
-        en: "v0.4.0: 1,164 materials, 21,237 core shapes and parts, and 1,764 measurement tables, each value with its source and licence. Data only; values are not verified by AIPE."
-        zh: "v0.4.0：1,164 种材料、21,237 个磁芯形状与料号、1,764 张测量数据表，每个数值都带来源与许可证。只提供数据，数值未经 AIPE 验证。"
+        en: "v0.4.2: 1,164 materials, 21,237 core shapes and parts, and 1,764 measurement tables, each value with its source and licence. Data only; values are not verified by AIPE."
+        zh: "v0.4.2：1,164 种材料、21,237 个磁芯形状与料号、1,764 张测量数据表，每个数值都带来源与许可证。只提供数据，数值未经 AIPE 验证。"
     links:
       - url: /database/magnetics/
         localised: true
@@ -291,15 +291,15 @@ artifacts:
     domains: [converters, control, magnetics]
     featured: 4
   - registry: aipe.electrical-design
-    zh_summary: "功率变换器的电路级设计库 aipe_electrical（原 AIPE Design Agent）：单移相双有源桥的无损解析模型、实际执行的 ngspice 开关仿真、数字控制基线，以及解析结果与仿真结果的交叉校核；另有 CCM DC-DC 参数整定与一阶 Buck 损耗。"
+    zh_summary: "功率变换器的电路级设计库 aipe_electrical（原 AIPE Design Agent）：单移相双有源桥的无损解析模型、实际执行的 ngspice 开关仿真、数字控制基线，以及解析结果与仿真结果的交叉校核；三相两电平逆变器（正弦三角波 PWM）的理想开关模型、ngspice 电路、交叉校核与 dq 电流环设计；另有 CCM DC-DC 参数整定与一阶 Buck 损耗。"
     category: tools
     domains: [converters]
     featured: 5
     card:
       status: prototype
       summary:
-        en: "Circuit-level converter design library (aipe_electrical, formerly the AIPE Design Agent): for the single-phase-shift dual active bridge, the lossless analytical model, the executed ngspice switching simulation, a digital control baseline and a cross-check of analysis against simulation; also CCM DC-DC sizing and first-order buck losses."
-        zh: "功率变换器的电路级设计库 aipe_electrical（原 AIPE Design Agent）：单移相双有源桥的无损解析模型、实际执行的 ngspice 开关仿真、数字控制基线，以及解析与仿真结果的交叉校核；另有 CCM DC-DC 参数整定与一阶 Buck 损耗。"
+        en: "Circuit-level converter design library (aipe_electrical, formerly the AIPE Design Agent): for the single-phase-shift dual active bridge, the lossless analytical model, the executed ngspice switching simulation, a digital control baseline and a cross-check of analysis against simulation; for the three-phase two-level inverter, a switched ideal model, the executed ngspice circuit and a dq current-loop design; also CCM DC-DC sizing and first-order buck losses."
+        zh: "功率变换器的电路级设计库 aipe_electrical（原 AIPE Design Agent）：单移相双有源桥的无损解析模型、实际执行的 ngspice 开关仿真、数字控制基线，以及解析与仿真结果的交叉校核；三相两电平逆变器的理想开关模型、ngspice 电路与 dq 电流环设计；另有 CCM DC-DC 参数整定与一阶 Buck 损耗。"
   # Placed without a card: the Magnetics Design workflow card under Workflows
   # presents this project.
   - registry: aipe.magnetics-design
