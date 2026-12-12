@@ -1,5 +1,6 @@
 ---
 layout: default
+published: false  # hidden for now; see docs/site-structure.md to restore
 title: News
 permalink: /news/
 description: Milestones and project updates from Spirit Connect and AIPE Labs.

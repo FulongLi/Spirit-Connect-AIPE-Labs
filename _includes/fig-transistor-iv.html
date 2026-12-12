@@ -1,6 +1,6 @@
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 <figure class="db-figure">
-  <span class="db-figure-title">{% if zh %}输出特性{% else %}Output characteristics{% endif %}</span>
+  <span class="db-figure-title">{% if zh %}输出特性（目标格式，示意）{% else %}Output characteristics (target format, illustration){% endif %}</span>
   <svg viewBox="0 0 440 268" role="img" aria-label="{% if zh %}不同栅源电压下漏极电流与漏源电压的关系曲线{% else %}Drain current versus drain-source voltage for four gate-source voltages{% endif %}">
     <g class="fig-grid">
       <line x1="147" y1="26" x2="147" y2="228"/>
@@ -43,9 +43,9 @@
   </svg>
   <figcaption>
     {% if zh %}
-      <b>数据来源：</b>数据手册曲线数字化 + 曲线追踪仪实测。每条记录存储 25 °C / 125 °C / 175 °C 下的 I<sub>D</sub>–V<sub>DS</sub> 族曲线，用于导出 R<sub>DS(on)</sub>、跨导与去饱和阈值。
+      <b>目标：</b>在多个结温下的 I<sub>D</sub>–V<sub>DS</sub> 族曲线，用于导出 R<sub>DS(on)</sub>、跨导与去饱和阈值。目前的记录只有厂商仿真模型给出的导通特性，没有实测曲线。
     {% else %}
-      <b>Source:</b> digitised datasheet families plus curve-tracer measurements. Each record stores I<sub>D</sub>–V<sub>DS</sub> families at 25 / 125 / 175 °C, from which R<sub>DS(on)</sub>, transconductance and de-saturation thresholds are extracted.
+      <b>Target:</b> I<sub>D</sub>–V<sub>DS</sub> families at several junction temperatures, from which R<sub>DS(on)</sub>, transconductance and de-saturation thresholds are extracted. Today's records carry the conduction characteristic of the manufacturer's simulation model, not measured curves.
     {% endif %}
   </figcaption>
 </figure>

@@ -1,0 +1,27 @@
+{%- comment -%}
+  The install, self-test, first command, MCP server and plugin lines of one capability, exactly as its
+  manifest declares them in the pinned Registry (_data/registry.json). Nothing is written by hand, so the
+  lines move with the Registry pin. Params: id (capability id), lang.
+{%- endcomment -%}
+{%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- assign qs_cap = site.data.registry.capabilities | where: "id", include.id | first -%}
+{%- assign qs = qs_cap.quickstart -%}
+{%- assign qs_row = site.data.registry_start.start | where: "capability", include.id | first -%}
+<div class="registry-start-card registry-quickstart">
+  <p class="registry-start-status{% if qs_row.verified %} is-verified{% endif %}">{{ qs_row.release }} · {{ qs_row.status | escape }}</p>
+  <p class="registry-start-label">{% if zh %}安装{% else %}Install{% endif %}</p>
+  <pre><code>{{ qs.install | escape }}</code></pre>
+  <p class="registry-start-label">{% if zh %}自检{% else %}Self-test{% endif %}</p>
+  <pre><code>{{ qs.self_test | escape }}</code></pre>
+  <p class="registry-start-label">{% if zh %}第一条命令{% else %}First command{% endif %}</p>
+  <pre><code>{{ qs.first_command | escape }}</code></pre>
+  {%- if qs.mcp %}
+  <p class="registry-start-label">{% if zh %}MCP 服务（{{ qs.mcp.transport }}）{% else %}MCP server ({{ qs.mcp.transport }}){% endif %}</p>
+  <pre><code>{{ qs.mcp.command | escape }}</code></pre>
+  {%- endif %}
+  {%- for plugin in qs.plugins %}
+  <p class="registry-start-label">{% if zh %}插件：{% else %}Plugin: {% endif %}{{ plugin.host }}</p>
+  <pre><code>{{ plugin.commands | join: "
+" | escape }}</code></pre>
+  {%- endfor %}
+</div>

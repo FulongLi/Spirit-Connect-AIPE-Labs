@@ -140,6 +140,16 @@ for prefix in ("", "/zh"):
     main_menu = (site/prefix.strip("/")/"index.html").read_text(encoding="utf-8").split('id="mainmenu"', 1)[1].split("</nav>", 1)[0]
     if f'href="{prefix}/support/"' not in main_menu:
         raise SystemExit(f"Main menu lacks {prefix}/support/")
+# News is hidden for now: not built, not linked, not in the sitemap. Page titles end with the public name.
+for prefix in ("", "zh/"):
+    if (site/prefix/"news/index.html").exists():
+        raise SystemExit(f"/{prefix}news/ is published although it is hidden")
+for page in site.rglob("*"):
+    if page.suffix in {".html", ".xml", ".json", ".txt"} and re.search(r'["/>]news/["<]', page.read_text(encoding="utf-8", errors="ignore")):
+        raise SystemExit(f"{page.relative_to(site)} still refers to the hidden news page")
+title = re.search(r"<title>(.*?)</title>", (site/"company/about/index.html").read_text(encoding="utf-8"), re.S)[1]
+if not title.strip().endswith("| AIPE Labs") or "Spirit Connect" in title:
+    raise SystemExit(f"Page title does not end with the public name: {title}")
 # Team and Careers are unpublished: no links to them, their URLs redirect and the sitemap omits them.
 sitemap = (site/"sitemap.xml").read_text(encoding="utf-8")
 site_url = yaml.safe_load((root/"_config.yml").read_text(encoding="utf-8"))["url"]

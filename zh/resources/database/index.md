@@ -30,9 +30,9 @@ description: 面向电力电子分析、元件选型、建模与设计自动化�
         <div class="database-collection-copy">
           <div class="database-collection-meta"><span>数据库 01</span><span>功率半导体</span></div>
           <h2>晶体管<br>数据库</h2>
-          <p>SiC、GaN、IGBT 与硅器件的规格、开关特性、热特性和选型参考。</p>
+          <p>163 条 Wolfspeed SiC 器件记录，由厂商仿真模型重建，带工况、来源与权利状态。是模型值，目前还没有实验室测量数据。</p>
           <ul class="database-chip-list" aria-label="晶体管数据库覆盖内容">
-            <li>I–V 与 C–V 曲线</li><li>双脉冲波形</li><li>E<sub>on</sub> / E<sub>off</sub></li><li>Z<sub>th</sub> 热网络</li>
+            <li>163 个 SiC 器件</li><li>导通特性表</li><li>E<sub>on</sub> / E<sub>off</sub> 表</li><li>结到壳 Z<sub>th</sub></li>
           </ul>
           <strong>浏览晶体管数据 →</strong>
         </div>
@@ -73,10 +73,10 @@ description: 面向电力电子分析、元件选型、建模与设计自动化�
     <div class="database-principles">
       <div><span>01</span><h3>曲线优先，而非标称值</h3><p>C<sub>oss</sub>(V)、P<sub>v</sub>(f, B̂, T)、µ(H<sub>dc</sub>) 与 Z<sub>th</sub>(t) 保留决定设计能否闭合的真实行为。</p></div>
       <div><span>02</span><h3>条件始终与数值同行</h3><p>偏置、温度、栅极电阻、回路电感和激励波形随每个数值保存，确保比较有意义。</p></div>
-      <div><span>03</span><h3>数据来源可追溯</h3><p>数字化与实测记录均保留来源、版本、夹具和不确定度，便于后续评审。</p></div>
+      <div><span>03</span><h3>数据来源可追溯</h3><p>每条记录都保留来源、版本和数据类别，模型值、数据手册值和实测值不会混淆。</p></div>
       <div><span>04</span><h3>模型闭合整个设计环</h3><p>开关能量、磁芯损耗和热网络围绕工作点或任务剖面联合求解。</p></div>
       <div><span>05</span><h3>默认机器可读</h3><p>结构化曲线和曲面可直接进入脚本、优化器与设计 Agent，无需再次抄录。</p></div>
-      <div><span>06</span><h3>通过测量持续扩展</h3><p>尚未收录的器件可以按照相同数据结构完成表征，让私有与公开工程流程保持一致。</p></div>
+      <div><span>06</span><h3>通过测量持续扩展</h3><p>实测数据可以按相同的数据结构贡献进来；两个数据库都开放了贡献表单。</p></div>
     </div>
   </div>
 </section>
@@ -88,9 +88,9 @@ description: 面向电力电子分析、元件选型、建模与设计自动化�
       <h2>需要我们尚未收录的器件或磁芯？</h2>
     </div>
     <div>
-      <p>我们按需表征半导体与磁性元件，并以同样可复用、可追溯的格式交付数据。</p>
+      <p>如果您需要对某个器件或磁芯做表征，欢迎联系我们。公开数据库中目前还没有我们自己的实验室测量数据；也欢迎通过仓库贡献实测数据。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/zh/contact/' | relative_url }}">申请表征服务</a>
+        <a class="btn btn-primary" href="{{ '/zh/contact/' | relative_url }}">联系我们</a>
         <a class="btn btn-ghost" href="{{ '/zh/power/devices/characterisation/' | relative_url }}">我们如何测量</a>
       </div>
     </div>
