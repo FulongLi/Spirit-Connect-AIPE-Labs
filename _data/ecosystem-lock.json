@@ -20,8 +20,8 @@
     "academy/solar-pv-fundamentals.md": "da42fb83882c1f7eca1e4dafd0ed66f936375276d37c1c93eccab7ef3e82a8d9",
     "academy/systems-applications.md": "7538026540e91f60c07ba653dcb52ac49de2f778a79f7fab3af4b9e04bf533a2",
     "academy/three-phase-fundamentals.md": "ded7a6e8b1bf7e5ac473a7ad56024a1cf2ac211c6402fb4dce76aa48c4b32447",
-    "aipe.json": "2608c33d128471bc905ca5556c62843f7cb5a05a4b7fa9d5faae09e23997e37b",
-    "aipe.md": "097a04d467bab17ac812633e4973140b43f103ce48655e156f01520626dd7f97",
+    "aipe.json": "9884e35f5189f1dc2bda655353d9e1d62618b08d71c507c4354570252d91fb66",
+    "aipe.md": "9e724b1d9ce161c6fcc0a6fe469eb5c5348ca312c73c6bd6ed6e9255a96c633d",
     "assets/academy/migrated/buck/buck-waveforms.svg": "f1e4f94ab7f690d28304ffed8c23ed46d641ccf0c0257dfbe635f5346d4b9574",
     "assets/academy/migrated/buck/buck_ccm_analysis.m": "1d928af3e0b755b18bd53a2cb732f984fb2403f7384c3f23828ecaba66422318",
     "assets/academy/migrated/buck/buck_open_loop.cir": "8c1c58c4c452a5e89e547b7da56f77509f22358ae7ac8ec03cd382050f7aec1f",
@@ -32,20 +32,20 @@
     "capabilities/aipe.core.md": "b23fbd2440ada783c3f77aed1d1c1441e8dd0d63e32a5e1d5b2b65ebba1620ad",
     "capabilities/aipe.doc.md": "39e6cb4518a09050edfcbfa8ff4c0fc3225d83c91e8abdbf3b113293336f5232",
     "capabilities/aipe.electrical-design.md": "9f4600e1b95af12f0b535c18490fa3fd00f402a598d979ea4b669a57c4c1ebd6",
-    "capabilities/aipe.field-simulation.md": "a959d8ee80b3601186de65b745a61f989f80a51d67e3db9f8c0c404f26f375d8",
+    "capabilities/aipe.field-simulation.md": "1c25d96ec88028f0c0f671f80e365428bc1c554751c9072a63f90d868685dedf",
     "capabilities/aipe.ieee-paper-agent.md": "54699f25fcdf547b1326e8d3ecc3ac54ec1bfed35119370efc4415a68a7ad08d",
     "capabilities/aipe.magnetics-database.md": "e2ef7f51b28876b74988e8038e5e1033eb5a9aced0982ccdbca68008b25d922a",
     "capabilities/aipe.magnetics-design.md": "0b0344d29d3a6130ad69a492b3557afd572da5ccbdbdc6b8bba1521c4ce5e7c5",
     "capabilities/aipe.open-source-catalogue.md": "36028381ea7b27df2dbf29ff87dd8edc689bef72763adf2d2a0c10524a6a80a3",
-    "capabilities/aipe.pcb-agent.md": "e0c9e514f92069434d1ef072c32d6df627eb78c84605137a897b098b5f9d3447",
+    "capabilities/aipe.pcb-agent.md": "5b60d88da52c38d93f90cb3daa6dd204b760bc51998e852953d07a525c1bde29",
     "capabilities/aipe.presentation.md": "d4d60afe1f1c0f5a0ec91426c64a2b4d8ea7001b2ad0dd9bb0269a5b717320d2",
     "capabilities/aipe.registry.md": "ab4a7ebae2a8d59cecd54a28b00b07f513c939f059a90c85f65d28233a5e5a14",
     "capabilities/aipe.semiconductor-database.md": "75779b620d54c0baa6faef812d990376efa6d333158da0b4446181ec9799d230",
     "capabilities/aipe.simulation-skills.md": "c2630a2438df9ec9b35f561d5bb0de9664d8c02aa7abcf99ff309637f99c341f",
-    "capabilities/aipe.sketch.md": "d09c06db86686a65ad1d4933910e0de533f2a4a861e63823d008ca8bc1557ef3",
+    "capabilities/aipe.sketch.md": "4f649fd02f79c9a7b6ec23697b3674f6be64e7cee4474db0f5b156635d2b0dfb",
     "capabilities/aipe.thermal-design.md": "59f5a188d99cbaccd29c6eaccfe40c13ab0d28df95fbe445b4ae17f3f0f47a78",
-    "capabilities/aipe.workflows.md": "b68b17da9143e3ffe2e37cc690f2468ecef13b7635af6b9de373c577886138d1",
-    "graduation.json": "bf07f3ce83a166e1467ba7948140d70b9788cfc5415948a08b8f396711d461cd",
+    "capabilities/aipe.workflows.md": "37231456c26bd837f1372cb68dc5c317cba69caeb2e77ffa588cc822d53607c9",
+    "graduation.json": "dca8842302042a1ef1cb19d781525dfc74f57eca8bc3b8eddad55eb8ba457df6",
     "llms.txt": "a05f3cb32761cefacf58730cfad6737b55bb0bdeb4a25955af3aede31b73ff27"
   },
   "schema_version": "0.1.0",
@@ -83,12 +83,12 @@
       "revision": "f4d8d4d4b35fc6de376c58afd127c43ba0fec20a"
     },
     "registry": {
-      "aipe_json_sha256": "2608c33d128471bc905ca5556c62843f7cb5a05a4b7fa9d5faae09e23997e37b",
+      "aipe_json_sha256": "9884e35f5189f1dc2bda655353d9e1d62618b08d71c507c4354570252d91fb66",
       "checkout_repository": "AIPE-Labs/AIPE-Registry",
       "dirty": false,
       "repository": "AIPE-Labs/AIPE-Registry",
-      "revision": "f3e780c02ad8d9a76266258e7f5d2f6b04db141a",
-      "tag": "v0.3.3"
+      "revision": "601f3d8389792c8387bf9744e9f60e5c30845258",
+      "tag": "v0.3.4"
     }
   }
 }
