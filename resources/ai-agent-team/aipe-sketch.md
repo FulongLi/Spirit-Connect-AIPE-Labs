@@ -130,7 +130,6 @@ known limits and test details are in the repository
 ## Licence
 {: #licence }
 
-AIPE Sketcher is source-available, not open source. It is **free for personal,
-non-commercial use**; commercial use requires prior written permission. See the
+AIPE Sketcher is **open source under the MIT License**. See the
 [LICENSE](https://github.com/FulongLi/AIPE-Sketcher/blob/main/LICENSE). The bundled
 electrical symbol sheet is separate third-party material released under CC0 1.0.

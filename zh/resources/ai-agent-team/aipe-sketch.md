@@ -117,7 +117,6 @@ AIPE Sketcher 不导出 SPICE、仿真模型或 PCB 文件。
 ## 许可
 {: #licence }
 
-AIPE Sketcher 是源代码公开的项目，但并非开源软件。
-**个人非商业用途免费**；商业用途需事先获得书面许可。详见
+AIPE Sketcher **以 MIT 许可证开源**。详见
 [LICENSE](https://github.com/FulongLi/AIPE-Sketcher/blob/main/LICENSE)。
 随附的电气符号库是单独的第三方素材，采用 CC0 1.0 许可。

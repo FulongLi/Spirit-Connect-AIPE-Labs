@@ -54,12 +54,13 @@
     plugin:
       marketplace: FulongLi/AIPE-Sketcher
       id: aipe-sketcher@aipe-sketcher
-  # Source-available, not open source. The bundled CC0 symbol sheet is separate.
+  # MIT since AIPE-Sketcher main 7e0539d (2026-12-12); the tag v0.2.0 predates it.
+  # The bundled CC0 symbol sheet is separate.
   licence:
     url: https://github.com/FulongLi/AIPE-Sketcher/blob/main/LICENSE
     label:
-      en: "Free for personal, non-commercial use"
-      zh: "个人非商业用途免费"
+      en: "Open source under the MIT License"
+      zh: "MIT 许可证开源"
 
 - key: pcb-agent
   name: AIPE PCB Agent
