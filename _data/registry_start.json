@@ -18,8 +18,8 @@
       "name": "AIPE Core",
       "release": "v0.2.3",
       "self_test": "aipe-core self-test --strict",
-      "status": "verified 2026-12-09",
-      "verified": "2026-12-09"
+      "status": "verified 2026-12-10",
+      "verified": "2026-12-10"
     },
     {
       "capability": "aipe.electrical-design",
@@ -28,8 +28,8 @@
       "name": "AIPE Electrical Design",
       "release": "v0.6.0",
       "self_test": "aipe-electrical self-test",
-      "status": "verified 2026-12-09",
-      "verified": "2026-12-09"
+      "status": "verified 2026-12-10",
+      "verified": "2026-12-10"
     },
     {
       "capability": "aipe.field-simulation",
@@ -44,22 +44,22 @@
     {
       "capability": "aipe.magnetics-database",
       "first_command": "aipe-magnetics-db measurements find --material \"TDK N87\" --quantity core_loss -f \"100 kHz\" -t \"90 degC\"",
-      "install": "python -m pip install \"aipe-magnetics-database[mcp]==0.4.2\"",
+      "install": "python -m pip install \"aipe-magnetics-database[mcp]==0.5.0\"",
       "name": "AIPE Magnetics Database",
-      "release": "v0.4.2",
+      "release": "v0.5.0",
       "self_test": "aipe-magnetics-db-mcp --self-test",
-      "status": "verified 2026-12-09",
-      "verified": "2026-12-09"
+      "status": "verified 2026-12-10",
+      "verified": "2026-12-10"
     },
     {
       "capability": "aipe.magnetics-design",
       "first_command": "aipe-magnetics-design demo dab-10kw",
-      "install": "python -m pip install \"aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0\"",
+      "install": "python -m pip install \"aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0\"",
       "name": "AIPE Magnetics Design",
-      "release": "v0.7.0",
+      "release": "v0.8.0",
       "self_test": "aipe-magnetics-design verify --check-bundled",
-      "status": "verified 2026-12-09",
-      "verified": "2026-12-09"
+      "status": "verified 2026-12-10",
+      "verified": "2026-12-10"
     },
     {
       "capability": "aipe.pcb-agent",
@@ -76,7 +76,7 @@
       "first_command": "",
       "install": "",
       "name": "AIPE Registry",
-      "release": "v0.2.1",
+      "release": "v0.3.2",
       "self_test": "",
       "status": "missing: install, self_test",
       "verified": null
@@ -88,8 +88,8 @@
       "name": "AIPE Semiconductor Database",
       "release": "v3.4.1",
       "self_test": "aipe-devices self-test",
-      "status": "verified 2026-12-09",
-      "verified": "2026-12-09"
+      "status": "verified 2026-12-10",
+      "verified": "2026-12-10"
     },
     {
       "capability": "aipe.simulation-skills",
@@ -108,8 +108,8 @@
       "name": "AIPE Thermal Design",
       "release": "v0.3.2",
       "self_test": "aipe-thermal self-test",
-      "status": "verified 2026-12-09",
-      "verified": "2026-12-09"
+      "status": "verified 2026-12-10",
+      "verified": "2026-12-10"
     },
     {
       "capability": "aipe.workflows",
@@ -484,6 +484,6 @@
     }
   ],
   "verified_dates": [
-    "2026-12-09"
+    "2026-12-10"
   ]
 }

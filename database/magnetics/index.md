@@ -2,7 +2,7 @@
 layout: default
 title: Magnetic Database
 permalink: /database/magnetics/
-description: AIPE Magnetics Database v0.4.2 — open, provenance-tracked soft-magnetic material properties, core dimensions and measured core-loss, permeability and B-H tables in SI units, with an online explorer, a Hugging Face dataset and a read-only MCP server.
+description: AIPE Magnetics Database v0.5.0 — open, provenance-tracked soft-magnetic material properties, core dimensions and measured core-loss, permeability and B-H tables in SI units, with an online explorer, a Hugging Face dataset and a read-only MCP server.
 ---
 
 <header class="hero">
@@ -15,7 +15,7 @@ description: AIPE Magnetics Database v0.4.2 — open, provenance-tracked soft-ma
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">Hugging Face dataset ↗</a>
       <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database" rel="noopener">GitHub ↗</a>
     </div>
-    <p class="small db-figure-note">AIPE Magnetics Database v0.4.2, released 8 December 2026; the data are unchanged since v0.4.0. Status: prototype. All figures on this page are from that release.</p>
+    <p class="small db-figure-note">AIPE Magnetics Database v0.5.0, released 9 December 2026. Status: prototype. All figures on this page are from that release.</p>
   </div>
 </header>
 
@@ -54,7 +54,7 @@ description: AIPE Magnetics Database v0.4.2 — open, provenance-tracked soft-ma
       </div>
       <div class="card">
         <h3>As a dataset</h3>
-        <p>The original files, the normalised records and Parquet tables are on Hugging Face (release of 27 November 2026) and load with the <code>datasets</code> library.</p>
+        <p>The original files, the normalised records and Parquet tables are on Hugging Face and load with the <code>datasets</code> library. The Hugging Face release of 27 November 2026 holds the data of v0.4; the detail v0.5.0 added to core shape records is not in it yet.</p>
         <p class="small"><a href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">AIPE-Labs/AIPE-Magnetics-Dataset ↗</a></p>
       </div>
       <div class="card">
@@ -119,7 +119,7 @@ description: AIPE Magnetics Database v0.4.2 — open, provenance-tracked soft-ma
       <div class="card">
         <h3>Design view</h3>
         <p>For every material and every core, the API, the CLI and the MCP server report which of the quantities a magnetic design needs are present, partial or missing, and why. A design tool can then choose materials and cores by the data that exist. Nothing is computed, fitted or interpolated.</p>
-        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/design-view.md" rel="noopener">Design view documentation ↗</a></p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.5.0/docs/design-view.md" rel="noopener">Design view documentation ↗</a></p>
       </div>
     </div>
   </div>
@@ -158,7 +158,7 @@ description: AIPE Magnetics Database v0.4.2 — open, provenance-tracked soft-ma
       </div>
     </div>
     <p class="small db-figure-note">
-      Details: <a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/provenance-and-limitations.md" rel="noopener">provenance and limitations ↗</a>.
+      Details: <a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.5.0/docs/provenance-and-limitations.md" rel="noopener">provenance and limitations ↗</a>.
     </p>
   </div>
 </section>
@@ -171,7 +171,7 @@ description: AIPE Magnetics Database v0.4.2 — open, provenance-tracked soft-ma
     </p>
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/issues/new?template=contribute-data.yml" rel="noopener">Contribute data ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/contributing-data.md" rel="noopener">How contributions are handled ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.5.0/docs/contributing-data.md" rel="noopener">How contributions are handled ↗</a>
       <a class="btn btn-ghost" href="{{ '/contact/' | relative_url }}">Contact us</a>
     </div>
     <p class="small db-figure-note">

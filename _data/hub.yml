@@ -149,7 +149,7 @@ status_labels:
 # `pending_repository: true` marks Registry entries whose canonical GitHub
 # repository is still empty; remove the flag once the repository is published.
 # Card statuses were checked against each repository on 2026-10-19; Registry
-# data refreshed from AIPE-Registry v0.3.2 on 2026-12-09.
+# data refreshed from AIPE-Registry v0.3.3 on 2026-12-12.
 artifacts:
   # ── Data & Models ──
   - registry: aipe.semiconductor-database
@@ -171,12 +171,12 @@ artifacts:
     domains: [magnetics]
     featured: 2
     card:
-      # v0.4.2 on GitHub (2026-12-08; data unchanged since v0.4.0), prototype. Values are as published by their
+      # v0.5.0 on GitHub (2026-12-09; record counts unchanged since v0.4.0), prototype. Values are as published by their
       # sources and are not verified by AIPE.
       status: in-development
       summary:
-        en: "v0.4.2: 1,164 materials, 21,237 core shapes and parts, and 1,764 measurement tables, each value with its source and licence. Data only; values are not verified by AIPE."
-        zh: "v0.4.2：1,164 种材料、21,237 个磁芯形状与料号、1,764 张测量数据表，每个数值都带来源与许可证。只提供数据，数值未经 AIPE 验证。"
+        en: "v0.5.0: 1,164 materials, 21,237 core shapes and parts, and 1,764 measurement tables, each value with its source and licence. Data only; values are not verified by AIPE."
+        zh: "v0.5.0：1,164 种材料、21,237 个磁芯形状与料号、1,764 张测量数据表，每个数值都带来源与许可证。只提供数据，数值未经 AIPE 验证。"
     links:
       - url: /database/magnetics/
         localised: true

@@ -29,10 +29,10 @@ image: /images/background/sst.png
   <div class="container">
     <div class="hub-section-heading">
       <div><span class="section-kicker">AIPE 插件</span><h2>从一条提示词开始。</h2></div>
-      <p>把下面的提示词粘贴到 Codex、Claude Code 或其他 Coding Agent 中。它会让智能体读取 <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>——AIPE 公开的、面向智能体的工程能力索引。</p>
+      <p>把下面的提示词粘贴到 Codex、Claude Code 或其他 Coding Agent 中。它会让智能体读取 <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>——AIPE 公开的、面向智能体的索引：每项能力做什么、怎么开始、下一步通常用什么。</p>
     </div>
     <div class="agent-link plugin-prompt">
-      <code id="aipe-plugin-prompt">请阅读 https://aipel.co.uk/aipe.md，找出与我的任务相关的 AIPE 工程能力，并帮助我使用合适的工具和智能体。</code>
+      <code id="aipe-plugin-prompt">请阅读 https://aipel.co.uk/llms.txt，找出与我的任务相关的 AIPE 工程能力，并帮助我使用合适的工具和智能体。</code>
       <button class="copy-btn" type="button" data-copy-target="aipe-plugin-prompt" data-copied-label="已复制" aria-live="polite">复制提示词</button>
     </div>
     <div class="plugin-status">
@@ -110,7 +110,7 @@ image: /images/background/sst.png
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">开发者在哪里查看技术细节？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>智能体读取 <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a> 索引，脚本可以通过 <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a> 获取相同的信息。每个智能体的仓库都说明了各自的设置与检查方法。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>智能体读取 <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>，或包含全部能力卡片的 <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>，脚本可以通过 <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a> 获取相同的信息。每个智能体的仓库都说明了各自的设置与检查方法。</p></div></div>
       </div>
     </div>
   </div>
