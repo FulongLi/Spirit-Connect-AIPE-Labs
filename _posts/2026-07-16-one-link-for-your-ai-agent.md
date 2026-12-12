@@ -6,6 +6,8 @@ author: "Dr. Fulong Li"
 zh_url: /zh/resources/blog/
 ---
 
+*Update, 12 December 2026: the entry point for agents is now [`https://aipel.co.uk/llms.txt`]({{ '/llms.txt' | relative_url }}), a shorter index organised by task; `aipe.md` remains as the full file. The post below is as published.*
+
 AI coding agents like Claude Code and Codex are becoming the place where engineering
 work actually happens. But when you ask them about power electronics, they work from
 general knowledge — not from real device characterisation data, magnetics databases,

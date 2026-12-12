@@ -76,7 +76,7 @@ image: /images/background/sst.png
       <p class="lead">把 AIPE 的数据、工程工具、仿真技能与设计工作流带入 Codex、Claude Code 或其他 Coding Agent，在你自己的项目中直接使用。</p>
     </div>
     <div class="home-plugin-actions">
-      <p><strong>现在即可使用</strong>，无需安装任何内容。<strong>下一步：</strong>可安装的 AIPE 插件。</p>
+      <p><strong>现在可用：</strong>读取索引无需安装，各项能力可以单独安装。<strong>尚未提供：</strong>覆盖整个生态的统一插件。</p>
       <a class="btn btn-primary" href="{{ '/zh/plugin/' | relative_url }}">了解 AIPE 插件</a>
     </div>
   </div>

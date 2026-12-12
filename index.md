@@ -74,7 +74,7 @@ image: /images/background/sst.png
       <p class="lead">Bring AIPE data, engineering tools, simulation skills and design workflows into Codex, Claude Code or another coding agent, and work inside your own project.</p>
     </div>
     <div class="home-plugin-actions">
-      <p><strong>Available now</strong> without installing anything. <strong>Coming next:</strong> an installable AIPE Plugin.</p>
+      <p><strong>Available now:</strong> the index needs no installation, and each capability installs on its own. <strong>Not yet:</strong> one plugin for the whole ecosystem.</p>
       <a class="btn btn-primary" href="{{ '/plugin/' | relative_url }}">Explore AIPE Plugin</a>
     </div>
   </div>

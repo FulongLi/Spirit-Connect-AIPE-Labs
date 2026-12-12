@@ -2268,3 +2268,5 @@ img { max-width: 100%; height: auto; }
 .section-alt .registry-start-card pre { background: var(--bg); }
 .home-task-entry { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.2rem; margin: 1.6rem 0 0; }
 .home-task-entry .small { color: var(--muted); }
+.hub-project-state { display: inline-flex; align-items: center; gap: .5rem; flex: none; }
+.hub-project-release { font-size: .78rem; color: var(--muted); }

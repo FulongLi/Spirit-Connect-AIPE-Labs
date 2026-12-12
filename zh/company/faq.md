@@ -3,7 +3,7 @@ layout: default
 title: 常见问题
 lang: zh
 permalink: /zh/company/faq/
-description: 关于 AIPE Labs、aipe.md、Coding Agent 接入、开放资源、工程应用与合作方式的常见问题。
+description: 关于 AIPE Labs、llms.txt 与 aipe.md、Coding Agent 接入、开放资源、工程应用与合作方式的常见问题。
 ---
 
 <header class="hero hero-compact">
@@ -22,18 +22,18 @@ description: 关于 AIPE Labs、aipe.md、Coding Agent 接入、开放资源、�
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">aipe.md 是什么？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p><code>aipe.md</code> 是一份面向 AI 智能体的公开 Markdown 索引。它介绍 AIPE Labs 当前发布的资源，并把智能体引导到相关的工具、软件包、专业智能体、数据库、案例和工程参考。它是整个生态的入口，本身不是模型或独立应用。</p></div></div>
+        <button class="faq-q" aria-expanded="false">llms.txt 和 aipe.md 是什么？<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p><a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a> 是面向 AI 智能体的入口：一份简短的公开索引，按工程任务列出 AIPE Labs 发布的内容，并说明每项能力怎么开始、下一步通常用什么。<a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a> 是完整文件，把所有能力卡片放在一起。同样的内容也有给人看的页面：<a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a>。这两个文件本身都不是模型或独立应用。</p></div></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">如何在 Claude 或 Codex 中使用？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>把 <strong>https://aipel.co.uk/aipe.md</strong> 粘贴给具备联网能力的 Coding Agent，让它先读取索引，再描述你的任务。例如：“阅读这份 AIPE Labs 索引，找到相关资源，帮我规划磁性元件有限元分析。”读取公开索引不需要注册 AIPE Labs 账号或申请 API Key。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>把 <strong>https://aipel.co.uk/llms.txt</strong> 粘贴给具备联网能力的 Coding Agent，让它先读取索引，再描述你的任务。例如：“阅读这份 AIPE Labs 索引，找到相关能力，帮我为 100 kHz 变压器选择磁芯材料。”读取公开索引不需要注册 AIPE Labs 账号或申请 API Key。</p></div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Claude/Codex 插件需要安装吗？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>不需要。“插件”是当前智能体入口的便捷名称，并不是浏览器扩展或需要安装的软件包。Coding Agent 会读取 <code>aipe.md</code>，再访问其中已经发布的链接。随着项目发展，后续可能会增加集成程度更高的 Skill 和专业智能体。</p></div></div>
+        <button class="faq-q" aria-expanded="false">需要安装什么吗？<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>读取索引不需要安装任何东西。使用某项能力通常需要安装：每项能力都是一个 Python 包，有自己的安装命令，和自检命令一起列在<a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a>页面的“怎么开始”部分。AIPE Core 和 AIPE Magnetics Database 可以直接从 PyPI 安装；两个数据库和 AIPE Magnetics Design 还提供本地 MCP 服务和 Claude Code 插件。能一次安装并统一调度整个生态的插件目前还没有。</p></div></div>
       </div>
 
       <div class="faq-item">
@@ -48,7 +48,7 @@ description: 关于 AIPE Labs、aipe.md、Coding Agent 接入、开放资源、�
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">哪些内容现在可以使用，哪些仍在建设？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>公开的 <code>aipe.md</code> 索引以及其中当前链接的资源已经可以使用。AIPE Labs 正在持续整理和扩展软件包、专业智能体、工程数据、仿真与有限元工作流和验证案例。更完整的 AI 辅助工程能力仍在建设中，因此网站会区分已发布资源与规划中的能力。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>公开索引以及其中列出的能力已经可以使用。<a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a>页面逐项标明安装命令和自检是否已经声明并检查通过，其中有几项仍标为缺失。更完整的 AI 辅助工程能力仍在建设中，因此网站会区分已发布资源与规划中的能力。</p></div></div>
       </div>
 
       <div class="faq-item">
@@ -58,7 +58,7 @@ description: 关于 AIPE Labs、aipe.md、Coding Agent 接入、开放资源、�
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">AIPE Labs 免费且开源吗？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>公开索引可以免费访问，许多关联工具和资源也会以开放方式发布。不同仓库、数据集和软件包可能采用不同许可证和使用条款，使用时请查看对应来源。商业工程服务、私有试点和深度集成会单独讨论。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>索引可以免费读取。已发布的设计流程各仓库，代码采用 MIT 许可证。两个数据库中，AIPE 自己的数据层以 CC BY 4.0 提供，第三方数据沿用其来源的许可证。仍在孵化的项目可能有其他条款，请查看各仓库的说明。AIPE、AIPE Labs 和 AI for Power Engineering 这些名称及其标志不在上述许可证范围内。商业工程服务、私有试点和深度集成会单独讨论。</p></div></div>
       </div>
 
       <div class="faq-item">

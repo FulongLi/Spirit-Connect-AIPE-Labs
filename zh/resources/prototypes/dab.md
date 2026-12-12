@@ -27,7 +27,7 @@ description: 由 AIPE-Workflows 执行的 10 kW 双有源桥仿真驱动工程�
 
 <section class="section"><div class="container">
   <h2>安装与运行</h2>
-  <p class="small">本页记录的是 2026 年 10 月的参考运行。此后各仓库已更名，并在 <a href="https://github.com/AIPE-Labs">AIPE-Labs</a> 下发布：解析模型、ngspice 电路仿真与控制代码现位于 AIPE-Electrical-Design，散热设计位于 AIPE-Thermal-Design，变压器设计位于 AIPE-Magnetics-Design。下文使用的是现在的仓库名；针对已发布版本、经过测试的完整命令见 AIPE-Workflows 的 <a href="https://github.com/AIPE-Labs/AIPE-Workflows/blob/main/docs/reproducibility.md">docs/reproducibility.md</a>（英文）（2026 年 12 月 4 日补充）。</p>
+  <p class="small">本页记录的是 2026 年 10 月的参考运行。此后各仓库已更名，并在 <a href="https://github.com/AIPE-Labs">AIPE-Labs</a> 下发布：解析模型、ngspice 电路仿真与控制代码现位于 AIPE-Electrical-Design，散热设计位于 AIPE-Thermal-Design，变压器设计位于 AIPE-Magnetics-Design。下文使用的是现在的仓库名；针对已发布版本、经过测试的完整命令见 AIPE-Workflows 的 <a href="https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.3.0/docs/reproducibility.md">docs/reproducibility.md</a>（英文）（2026 年 12 月 4 日补充；本页数字已于 2026 年 12 月 12 日对照 AIPE-Workflows v0.3.0 和 AIPE-PCB-Agent v0.2.1 核对）。</p>
   <p>Windows 或 Linux 工作站，Python 3.10+，并在同级目录检出 <a href="https://github.com/AIPE-Labs/AIPE-Core">AIPE-Core</a>、<a href="https://github.com/AIPE-Labs/AIPE-Registry">AIPE-Registry</a>、<a href="https://github.com/AIPE-Labs/AIPE-Electrical-Design">AIPE-Electrical-Design</a>、<a href="https://github.com/AIPE-Labs/AIPE-Thermal-Design">AIPE-Thermal-Design</a>、<a href="https://github.com/AIPE-Labs/AIPE-Simulation-Skills">AIPE-Simulation-Skills</a>、<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database">AIPE-Semiconductor-Database</a>、<a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database">AIPE-Magnetics-Database</a>、<a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Design">AIPE-Magnetics-Design</a>、<a href="https://github.com/AIPE-Labs/AIPE-Field-Simulation">AIPE-Field-Simulation</a>、<a href="https://github.com/AIPE-Labs/AIPE-CAD-Agent">AIPE-CAD-Agent</a> 与 <a href="https://github.com/AIPE-Labs/AIPE-Workflows">AIPE-Workflows</a>；ngspice、Gmsh、Elmer 与 FreeCAD 请从官方发布渠道获取（doctor 会报告缺失工具的官方下载渠道与许可，不会自动安装；缺少工具的阶段会被报告为阻塞，绝不伪造结果）。</p>
 <pre><code>python -m pip install -e ../AIPE-Simulation-Skills -e ../AIPE-Electrical-Design -e ../AIPE-Thermal-Design -e ../AIPE-Semiconductor-Database
 python -m pip install -e ../AIPE-Magnetics-Database[hdf5] -e ../AIPE-Magnetics-Design -e ../AIPE-Field-Simulation -e ../AIPE-CAD-Agent -e ../AIPE-Workflows
@@ -41,7 +41,7 @@ aipe-workflows report &lt;run-id&gt;</code></pre>
 
 <section class="section"><div class="container">
   <h2>示例结果</h2>
-  <p>2026 年 10 月 21 日的参考运行（ngspice 47、Gmsh 4.15.2、Elmer 9.0、FreeCAD 1.1.4，Windows 11）；完整的信封、网表、摘要、有限元工况文件、CAD 元数据与图表见 <a href="https://github.com/AIPE-Labs/AIPE-Workflows/tree/main/examples/dab-10kw/results">examples/dab-10kw/results</a>。</p>
+  <p>2026 年 10 月 21 日的参考运行（ngspice 47、Gmsh 4.15.2、Elmer 9.0、FreeCAD 1.1.4，Windows 11）；完整的信封、网表、摘要、有限元工况文件、CAD 元数据与图表见 <a href="https://github.com/AIPE-Labs/AIPE-Workflows/tree/v0.3.0/examples/dab-10kw/results">examples/dab-10kw/results</a>。</p>
   <table>
     <thead><tr><th>阶段</th><th>执行结果</th><th>交叉校核</th></tr></thead>
     <tbody>

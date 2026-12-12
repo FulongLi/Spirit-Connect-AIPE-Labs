@@ -1,6 +1,9 @@
 {%- comment -%}
   Minimal Hub project card: name, a one- or two-sentence summary, a status
-  badge only while the project is still being developed, and its links.
+  badge and its links. A Registry artifact shows the Registry's maturity and,
+  when the Registry pins one, its release; nothing about its status is written
+  by hand. A website-owned artifact shows `card.status` while it is still
+  being developed.
   Params: item (an entry of site.data.hub.artifacts with a `card`), lang.
 
   The card shows no Registry IDs, capability lists or integration metadata;
@@ -10,10 +13,15 @@
 {%- if pc_lang == 'zh' -%}{%- assign pc_lp = '/zh' -%}{%- else -%}{%- assign pc_lp = '' -%}{%- endif -%}
 {%- assign pc_item = include.item -%}
 {%- assign pc_page = nil -%}
+{%- assign pc_status = pc_item.card.status -%}
+{%- assign pc_release = nil -%}
 {%- if pc_item.registry -%}
   {%- assign pc_rec = site.data.registry.capabilities | where: "id", pc_item.registry | first -%}
   {%- assign pc_name = pc_rec.name -%}
   {%- assign pc_repo = pc_rec.repository -%}
+  {%- assign pc_status = pc_rec.maturity -%}
+  {%- assign pc_start = site.data.registry_start.start | where: "capability", pc_item.registry | first -%}
+  {%- assign pc_release = pc_start.release -%}
 {%- else -%}
   {%- assign pc_name = pc_item.title[pc_lang] -%}
   {%- assign pc_repo = pc_item.url -%}
@@ -25,8 +33,11 @@
 <article class="hub-project-card">
   <div class="hub-project-head">
     <h3><a href="{% if pc_page %}{{ pc_page | relative_url }}{% else %}{{ pc_repo }}{% endif %}"{% unless pc_page %} rel="noopener"{% endunless %}>{{ pc_name }}</a></h3>
-    {%- if pc_item.card.status %}
-    {% include status-badge.html status=pc_item.card.status lang=pc_lang %}
+    {%- if pc_status or pc_release %}
+    <span class="hub-project-state">
+      {%- if pc_release %}<code class="hub-project-release">{{ pc_release }}</code>{% endif -%}
+      {%- if pc_status %}{% include status-badge.html status=pc_status lang=pc_lang %}{% endif -%}
+    </span>
     {%- endif %}
   </div>
   <p>{{ pc_item.card.summary[pc_lang] }}</p>

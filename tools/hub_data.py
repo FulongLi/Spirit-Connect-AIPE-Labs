@@ -182,6 +182,8 @@ def validate(root=ROOT):
                 errors.append(f"{where}: only artifacts in a Hub category can carry a card")
             if set(card.get("summary", {})) != set(languages):
                 errors.append(f"{where}: card summary needs en and zh")
+            if "status" in card and item.get("registry"):
+                errors.append(f"{where}: a Registry card takes its status from the Registry, not from card.status")
             if "status" in card and card["status"] not in hub["status_labels"]:
                 errors.append(f"{where}: unknown card status {card['status']}")
         if "registry" in item:

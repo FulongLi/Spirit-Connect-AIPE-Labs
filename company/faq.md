@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 permalink: /company/faq/
-description: Frequently asked questions about AIPE Labs, aipe.md, coding-agent access, open-source resources, engineering use, and collaboration.
+description: Frequently asked questions about AIPE Labs, llms.txt and aipe.md, coding-agent access, open-source resources, engineering use, and collaboration.
 ---
 
 <header class="hero hero-compact">
@@ -21,18 +21,18 @@ description: Frequently asked questions about AIPE Labs, aipe.md, coding-agent a
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">What is aipe.md?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p><code>aipe.md</code> is a public Markdown index written for AI agents. It describes the resources AIPE Labs currently publishes and links the agent to the most relevant tools, packages, specialist agents, databases, prototype design references, and engineering guidance. It is the entry point to the ecosystem, not a model or application by itself.</p></div></div>
+        <button class="faq-q" aria-expanded="false">What are llms.txt and aipe.md?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p><a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a> is the entry point for AI agents: a short public index of what AIPE Labs publishes, organised by engineering task, with how to start each capability and what usually comes next. <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a> is the full file, with every capability card in one place. People can read the same index as a page: <a href="{{ '/start/' | relative_url }}">Find a tool by task</a>. Neither file is a model or an application by itself.</p></div></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">How do I use it with Claude or Codex?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Paste <strong>https://aipel.co.uk/aipe.md</strong> into a coding agent that can access the web and ask it to read the index before describing your task. For example: “Read this AIPE Labs index, find the relevant resources, and help me plan a magnetic finite-element analysis.” You do not need an AIPE Labs account or API key to read the public index.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Paste <strong>https://aipel.co.uk/llms.txt</strong> into a coding agent that can access the web and ask it to read the index before describing your task. For example: “Read this AIPE Labs index, find the relevant capabilities, and help me choose a core material for a 100 kHz transformer.” You do not need an AIPE Labs account or API key to read the public index.</p></div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Is the Claude/Codex Plugin something I install?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>No. “Plugin” is a convenient name for the current agent entry point. There is no browser extension or software package to install: your coding agent reads <code>aipe.md</code> and follows the published links. More deeply integrated skills and agents may be added as the project develops.</p></div></div>
+        <button class="faq-q" aria-expanded="false">Is there something to install?<span class="faq-icon"></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>Reading the index needs no installation. Using a capability usually does: each one is a Python package with its own install command, listed with a self-test under “How to start” on <a href="{{ '/start/' | relative_url }}">Find a tool by task</a>. AIPE Core and AIPE Magnetics Database install from PyPI, and the two databases and AIPE Magnetics Design also provide a local MCP server and a Claude Code plugin. A single plugin that installs and coordinates the whole ecosystem does not exist yet.</p></div></div>
       </div>
 
       <div class="faq-item">
@@ -47,7 +47,7 @@ description: Frequently asked questions about AIPE Labs, aipe.md, coding-agent a
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">What is available now, and what is still being built?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>The public <code>aipe.md</code> index and the resources it currently links to are available now. AIPE Labs is actively organising and expanding its packages, specialist agents, engineering data, simulation and finite-element workflows, and validation examples. Broader AI-assisted engineering capabilities remain under development, so the website distinguishes published resources from planned capabilities.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>The public index and the capabilities it lists are available now. <a href="{{ '/start/' | relative_url }}">Find a tool by task</a> shows, for each one, whether an install command and a self-test have been declared and checked; several are still marked as missing. Broader AI-assisted engineering capabilities remain under development, so the website distinguishes published resources from planned capabilities.</p></div></div>
       </div>
 
       <div class="faq-item">
@@ -57,7 +57,7 @@ description: Frequently asked questions about AIPE Labs, aipe.md, coding-agent a
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Is AIPE Labs free and open source?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>The public index is free to access, and many linked tools and resources are openly published. Each repository, dataset, or package may have its own licence and usage terms, so users should check the relevant source. Commercial engineering work, private pilots, and deeper integrations are discussed separately.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>The index is free to read. The code of the released design-flow repositories is under the MIT licence. In the two databases, AIPE’s own data layer is offered under CC BY 4.0 and third-party data keep the licence of their source. Projects that are still incubating may have other terms, so check each repository. The names AIPE, AIPE Labs and AI for Power Engineering and their logos are not covered by these licences. Commercial engineering work, private pilots, and deeper integrations are discussed separately.</p></div></div>
       </div>
 
       <div class="faq-item">

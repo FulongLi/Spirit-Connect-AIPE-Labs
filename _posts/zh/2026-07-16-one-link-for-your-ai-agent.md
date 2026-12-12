@@ -10,6 +10,8 @@ translation_key: one-link-for-your-ai-agent
 en_url: /resources/blog/one-link-for-your-ai-agent/
 ---
 
+*2026 年 12 月 12 日更新：面向智能体的入口现在是 [`https://aipel.co.uk/llms.txt`]({{ '/llms.txt' | relative_url }})，一份按任务组织的更短的索引；`aipe.md` 作为完整文件保留。以下为原文。*
+
 Claude Code、Codex 等 AI 编程助手，正在逐渐成为工程工作真正发生的地方。但当你向它们询问电力电子问题时，它们通常只能依靠通用知识，而不是实际的器件表征数据、磁性元件数据库或经过验证的设计参考。
 
 我们希望用一个刻意保持简单的方法改变这种情况：**只需要一条链接。**
