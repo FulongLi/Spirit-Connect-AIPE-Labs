@@ -7,7 +7,7 @@ image: /images/background/sst.png
 ---
 {%- comment -%}
   Public product page with two sections: the unified AIPE Plugin entry point
-  (today a capability-discovery prompt for aipe.md; installation and
+  (today a capability-discovery prompt for llms.txt; installation and
   orchestration are planned) and the standalone agent cards from
   _data/agents.yml. Implementation detail lives in
   docs/aipe-plugin-architecture.md, not here.
@@ -30,10 +30,10 @@ image: /images/background/sst.png
   <div class="container">
     <div class="hub-section-heading">
       <div><span class="section-kicker">AIPE Plugin</span><h2>Start with one prompt.</h2></div>
-      <p>Paste this into Codex, Claude Code or another coding agent. It points the agent to <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>, AIPE’s public, agent-readable index of engineering capabilities.</p>
+      <p>Paste this into Codex, Claude Code or another coding agent. It points the agent to <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>, AIPE’s public, agent-readable index: what each capability does, how to start it and what usually comes next.</p>
     </div>
     <div class="agent-link plugin-prompt">
-      <code id="aipe-plugin-prompt">Read https://aipel.co.uk/aipe.md, identify the AIPE engineering capabilities relevant to my task, and help me use the appropriate tools and agents.</code>
+      <code id="aipe-plugin-prompt">Read https://aipel.co.uk/llms.txt, identify the AIPE engineering capabilities relevant to my task, and help me use the appropriate tools and agents.</code>
       <button class="copy-btn" type="button" data-copy-target="aipe-plugin-prompt" aria-live="polite">Copy prompt</button>
     </div>
     <div class="plugin-status">
@@ -111,7 +111,7 @@ image: /images/background/sst.png
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Where are the technical details for developers?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Agents read <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>; scripts can use the same index as <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a>. Each agent’s repository documents its own setup and checks.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Agents read <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>, or every capability card in one file, <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>; scripts can use the same index as <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a>. Each agent’s repository documents its own setup and checks.</p></div></div>
       </div>
     </div>
   </div>

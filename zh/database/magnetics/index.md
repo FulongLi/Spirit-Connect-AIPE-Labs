@@ -3,7 +3,7 @@ layout: default
 title: 磁性元件数据库
 lang: zh
 permalink: /zh/database/magnetics/
-description: AIPE 磁性元件数据库 v0.4.2 —— 开放、可溯源的软磁材料属性、磁芯尺寸，以及实测磁芯损耗、磁导率与 B-H 数据表，统一采用 SI 单位；提供在线数据浏览器、Hugging Face 数据集和只读 MCP 服务。
+description: AIPE 磁性元件数据库 v0.5.0 —— 开放、可溯源的软磁材料属性、磁芯尺寸，以及实测磁芯损耗、磁导率与 B-H 数据表，统一采用 SI 单位；提供在线数据浏览器、Hugging Face 数据集和只读 MCP 服务。
 ---
 
 <header class="hero">
@@ -16,7 +16,7 @@ description: AIPE 磁性元件数据库 v0.4.2 —— 开放、可溯源的软�
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">Hugging Face 数据集 ↗</a>
       <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database" rel="noopener">GitHub ↗</a>
     </div>
-    <p class="small db-figure-note">AIPE Magnetics Database v0.4.2，2026 年 12 月 8 日发布（数据自 v0.4.0 起未变），目前为原型阶段。本页数字均取自该版本。</p>
+    <p class="small db-figure-note">AIPE Magnetics Database v0.5.0，2026 年 12 月 9 日发布，目前为原型阶段。本页数字均取自该版本。</p>
   </div>
 </header>
 
@@ -55,7 +55,7 @@ description: AIPE 磁性元件数据库 v0.4.2 —— 开放、可溯源的软�
       </div>
       <div class="card">
         <h3>作为数据集加载</h3>
-        <p>原始文件、规范化记录和 Parquet 表发布在 Hugging Face（2026 年 11 月 27 日版本），可用 <code>datasets</code> 库直接加载。</p>
+        <p>原始文件、规范化记录和 Parquet 表发布在 Hugging Face，可用 <code>datasets</code> 库直接加载。Hugging Face 上 2026 年 11 月 27 日的版本对应 v0.4 的数据，v0.5.0 为磁芯形状记录新增的细节尚未包含在内。</p>
         <p class="small"><a href="https://huggingface.co/datasets/AIPE-Labs/AIPE-Magnetics-Dataset" rel="noopener">AIPE-Labs/AIPE-Magnetics-Dataset ↗</a></p>
       </div>
       <div class="card">
@@ -119,7 +119,7 @@ description: AIPE 磁性元件数据库 v0.4.2 —— 开放、可溯源的软�
       <div class="card">
         <h3>设计视图</h3>
         <p>对每种材料和每个磁芯，API、命令行和 MCP 服务都会说明：磁性元件设计所需的各项数据是齐全、部分具备还是缺失，以及原因。设计工具可以据此按“有哪些数据”来挑选材料和磁芯。这里不做任何计算、拟合或插值。</p>
-        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/design-view.md" rel="noopener">设计视图文档（英文）↗</a></p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.5.0/docs/design-view.md" rel="noopener">设计视图文档（英文）↗</a></p>
       </div>
     </div>
   </div>
@@ -158,7 +158,7 @@ description: AIPE 磁性元件数据库 v0.4.2 —— 开放、可溯源的软�
       </div>
     </div>
     <p class="small db-figure-note">
-      详见<a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/provenance-and-limitations.md" rel="noopener">数据来源与局限说明（英文）↗</a>。
+      详见<a href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.5.0/docs/provenance-and-limitations.md" rel="noopener">数据来源与局限说明（英文）↗</a>。
     </p>
   </div>
 </section>
@@ -171,7 +171,7 @@ description: AIPE 磁性元件数据库 v0.4.2 —— 开放、可溯源的软�
     </p>
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/issues/new?template=contribute-data.yml" rel="noopener">贡献数据 ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.0/docs/contributing-data.md" rel="noopener">贡献流程说明（英文）↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.5.0/docs/contributing-data.md" rel="noopener">贡献流程说明（英文）↗</a>
       <a class="btn btn-ghost" href="{{ '/zh/contact/' | relative_url }}">联系我们</a>
     </div>
     <p class="small db-figure-note">
