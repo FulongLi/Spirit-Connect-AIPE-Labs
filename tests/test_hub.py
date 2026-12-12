@@ -169,6 +169,7 @@ class HubDataTests(unittest.TestCase):
         errors = self.errors()
         self.assertIn("aipe.sketch: card summary needs en and zh", errors)
         self.assertIn("unknown card status finished", errors)
+        self.assertIn("aipe.sketch: a Registry card takes its status from the Registry, not from card.status", errors)
 
     def test_hub_cards_only_in_public_categories(self):
         def change(data):
@@ -185,12 +186,20 @@ class HubDataTests(unittest.TestCase):
         self.edit_yaml("_data/hub.yml", change)
         self.assertIn("categories.workflows: needs at least one artifact with a card", self.errors())
 
-    def test_excluded_projects_stay_placed_without_cards(self):
+    def test_tools_page_shows_every_graduated_design_flow_tool(self):
+        """/hub/tools/ and /hub/workflows/ list every graduated design-flow capability whose Registry type is
+        tool, agent or skill collection; the catalogue of external tools stays placed without a card."""
         hub = yaml.safe_load((ROOT/"_data/hub.yml").read_text(encoding="utf-8"))
         placed = {a.get("registry"): a for a in hub["artifacts"] if a.get("registry")}
-        for capability in ("aipe.simulation-skills", "aipe.magnetics-design", "aipe.open-source-catalogue"):
-            self.assertIn(capability, placed)
-            self.assertNotIn("card", placed[capability])
+        registry = json.loads((ROOT/"aipe.json").read_text(encoding="utf-8"))["capabilities"]
+        stages = json.loads((ROOT/"graduation.json").read_text(encoding="utf-8"))["capabilities"]
+        expected = [r["id"] for r in registry if r["type"] in {"tool", "agent", "skill_collection"}
+                    and stages[r["id"]]["stage"] == "graduated" and stages[r["id"]]["group"] == "design-flow"]
+        self.assertGreaterEqual(len(expected), 8)
+        for capability in expected:
+            self.assertIn("card", placed[capability], capability)
+            self.assertNotIn("status", placed[capability]["card"], capability)
+        self.assertNotIn("card", placed["aipe.open-source-catalogue"])
 
     def test_knowledge_graph_references_must_exist(self):
         def change(data):

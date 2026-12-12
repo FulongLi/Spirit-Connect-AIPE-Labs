@@ -29,9 +29,9 @@ description: Power semiconductor and magnetics databases for power electronics a
         <div class="database-collection-copy">
           <div class="database-collection-meta"><span>Library 01</span><span>Power semiconductors</span></div>
           <h2>Transistor<br>Database</h2>
-          <p>SiC, GaN, IGBT and silicon device specifications, switching characteristics, thermal properties and selection references.</p>
+          <p>163 Wolfspeed SiC device records rebuilt from the manufacturer's simulation models, with conditions, source and rights status. Model values; no laboratory measurement yet.</p>
           <ul class="database-chip-list" aria-label="Transistor database coverage">
-            <li>I–V &amp; C–V curves</li><li>Double-pulse waveforms</li><li>E<sub>on</sub> / E<sub>off</sub></li><li>Z<sub>th</sub> networks</li>
+            <li>163 SiC devices</li><li>Conduction tables</li><li>E<sub>on</sub> / E<sub>off</sub> tables</li><li>Z<sub>th</sub> junction to case</li>
           </ul>
           <strong>Browse transistor data →</strong>
         </div>
@@ -72,10 +72,10 @@ description: Power semiconductor and magnetics databases for power electronics a
     <div class="database-principles">
       <div><span>01</span><h3>Curves over headline numbers</h3><p>C<sub>oss</sub>(V), P<sub>v</sub>(f, B̂, T), µ(H<sub>dc</sub>) and Z<sub>th</sub>(t) preserve the behaviour that decides whether a design closes.</p></div>
       <div><span>02</span><h3>Conditions stay attached</h3><p>Bias, temperature, gate resistance, loop inductance and excitation waveform travel with every value, so comparisons remain meaningful.</p></div>
-      <div><span>03</span><h3>Sources remain traceable</h3><p>Digitised and measured records retain their source, revision, fixture and uncertainty for later review.</p></div>
+      <div><span>03</span><h3>Sources remain traceable</h3><p>Every record keeps its source, version and data class, so a model value, a datasheet value and a measurement are never confused.</p></div>
       <div><span>04</span><h3>Models close the loop</h3><p>Switching energy, core loss and thermal networks solve together against an operating or mission profile.</p></div>
       <div><span>05</span><h3>Machine-readable by default</h3><p>Structured curves and surfaces feed scripts, optimisers and design agents without another transcription step.</p></div>
-      <div><span>06</span><h3>Expandable through measurement</h3><p>Missing parts can be characterised using the same schema, keeping private and public engineering workflows aligned.</p></div>
+      <div><span>06</span><h3>Expandable through measurement</h3><p>Measured data can be contributed in the same schema; both databases have an open contribution form.</p></div>
     </div>
   </div>
 </section>
@@ -87,9 +87,9 @@ description: Power semiconductor and magnetics databases for power electronics a
       <h2>Need a device or core we do not list?</h2>
     </div>
     <div>
-      <p>We characterise semiconductor and magnetic components to order, then return the data in the same reusable, traceable format.</p>
+      <p>If you need a device or a core characterised, get in touch. The public databases hold no laboratory measurement of ours yet; measured data that others contribute are welcome through the repositories.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Request a characterisation</a>
+        <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in touch</a>
         <a class="btn btn-ghost" href="{{ '/power/devices/characterisation/' | relative_url }}">How we measure</a>
       </div>
     </div>

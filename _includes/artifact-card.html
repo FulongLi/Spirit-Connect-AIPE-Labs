@@ -89,8 +89,8 @@
       <dd>
         {%- if item.domains.size > 0 -%}
           {%- for key in item.domains -%}
-            {%- assign domain = site.data.hub.domains | where: "key", key | first -%}
-            {{ domain.title[card_lang] }}{% unless forloop.last %} · {% endunless %}
+            {%- assign card_domain = site.data.hub.domains | where: "key", key | first -%}
+            {{ card_domain.title[card_lang] }}{% unless forloop.last %} · {% endunless %}
           {%- endfor -%}
         {%- else -%}{{ t.hub_cross_domain }}{%- endif -%}
       </dd>

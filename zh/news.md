@@ -1,5 +1,6 @@
 ---
 layout: default
+published: false  # hidden for now; see docs/site-structure.md to restore
 title: 新闻
 lang: zh
 permalink: /zh/news/

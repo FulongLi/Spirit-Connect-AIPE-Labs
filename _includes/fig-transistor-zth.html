@@ -1,6 +1,6 @@
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 <figure class="db-figure">
-  <span class="db-figure-title">{% if zh %}瞬态热阻抗{% else %}Transient thermal impedance{% endif %}</span>
+  <span class="db-figure-title">{% if zh %}瞬态热阻抗（示意）{% else %}Transient thermal impedance (illustration){% endif %}</span>
   <svg viewBox="0 0 440 268" role="img" aria-label="{% if zh %}结到壳瞬态热阻抗随脉宽的双对数曲线{% else %}Junction-to-case transient thermal impedance versus pulse width, log-log{% endif %}">
     <g class="fig-grid">
       <line x1="131" y1="26" x2="131" y2="228"/>
@@ -41,9 +41,9 @@
   </svg>
   <figcaption>
     {% if zh %}
-      <b>以 Foster / Cauer 网络形式存储。</b>每个封装给出 R–C 阶梯参数而非单一 R<sub>th</sub>，可直接接入电-热联合仿真，在任务剖面下逐周期求解结温波动 ΔT<sub>j</sub>——寿命模型需要的正是 ΔT<sub>j</sub>。
+      <b>以 Foster / Cauer 网络形式存储。</b>R–C 阶梯参数而非单一 R<sub>th</sub>，可直接接入电-热联合仿真，逐周期求解结温波动 ΔT<sub>j</sub>。目前的热阻抗数据同样来自厂商仿真模型。
     {% else %}
-      <b>Stored as a Foster/Cauer network, not a single number.</b> Each package carries R–C ladder parameters that drop straight into an electro-thermal co-simulation, so junction-temperature swing ΔT<sub>j</sub> can be solved cycle by cycle over a mission profile — and ΔT<sub>j</sub> is exactly what a lifetime model needs.
+      <b>Stored as a Foster/Cauer network, not a single number.</b> R–C ladder parameters drop straight into an electro-thermal co-simulation, so junction-temperature swing ΔT<sub>j</sub> can be solved cycle by cycle. Today's thermal impedance data also come from the manufacturer's simulation model.
     {% endif %}
   </figcaption>
 </figure>

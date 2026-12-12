@@ -1,6 +1,6 @@
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 <figure class="db-figure">
-  <span class="db-figure-title">{% if zh %}开关损耗与电流、结温{% else %}Switching energy vs. current and T<sub>j</sub>{% endif %}</span>
+  <span class="db-figure-title">{% if zh %}开关损耗与电流、结温（示意）{% else %}Switching energy vs. current and T<sub>j</sub> (illustration){% endif %}</span>
   <svg viewBox="0 0 440 268" role="img" aria-label="{% if zh %}开通与关断能量随漏极电流在两个结温下的变化{% else %}Turn-on and turn-off energy versus drain current at two junction temperatures{% endif %}">
     <g class="fig-grid">
       <line x1="147" y1="26" x2="147" y2="228"/>
@@ -45,9 +45,9 @@
   </svg>
   <figcaption>
     {% if zh %}
-      <b>损耗模型的输入。</b>E<sub>on</sub>/E<sub>off</sub> 以 (I, V<sub>DC</sub>, T<sub>j</sub>, R<sub>g</sub>) 四维查表形式存储，可直接驱动任务剖面下的效率与结温迭代，无需为每个工作点重新仿真。
+      <b>损耗模型的输入。</b>E<sub>on</sub>/E<sub>off</sub> 以查表形式存储，可直接驱动效率与结温迭代，无需为每个工作点重新仿真。目前的表格来自厂商仿真模型，不是双脉冲实测。
     {% else %}
-      <b>This is what a loss model consumes.</b> E<sub>on</sub> and E<sub>off</sub> are stored as a four-dimensional lookup over (I, V<sub>DC</sub>, T<sub>j</sub>, R<sub>g</sub>), so a mission-profile efficiency and junction-temperature iteration runs directly off the table instead of re-simulating every operating point.
+      <b>This is what a loss model consumes.</b> E<sub>on</sub> and E<sub>off</sub> stored as lookup tables let an efficiency and junction-temperature iteration run directly off the table instead of re-simulating every operating point. Today's tables come from the manufacturer's simulation model, not from double-pulse measurements.
     {% endif %}
   </figcaption>
 </figure>

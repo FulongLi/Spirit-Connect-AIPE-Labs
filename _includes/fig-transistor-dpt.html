@@ -1,6 +1,6 @@
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 <figure class="db-figure">
-  <span class="db-figure-title">{% if zh %}双脉冲测试波形（原始记录）{% else %}Double-pulse test waveform (raw record){% endif %}</span>
+  <span class="db-figure-title">{% if zh %}双脉冲测试波形（目标格式，示意）{% else %}Double-pulse test waveform (target format, illustration){% endif %}</span>
   <svg viewBox="0 0 880 330" role="img" aria-label="{% if zh %}双脉冲测试中的栅极电压、漏极电流与漏源电压波形{% else %}Gate voltage, drain current and drain-source voltage during a double-pulse test{% endif %}">
     <g class="fig-grid">
       <line x1="70" y1="100" x2="840" y2="100"/>
@@ -49,9 +49,9 @@
   </svg>
   <figcaption>
     {% if zh %}
-      <b>每个器件都有实测记录。</b>在给定母线电压、栅极电阻、回路电感与结温下采集完整的 v/i 波形，据此积分得到 E<sub>on</sub>、E<sub>off</sub>，并提取 dv/dt、di/dt、电压过冲与振铃频率。数据手册的单点损耗数值无法覆盖你的实际换流回路，波形可以。
+      <b>目标：实测波形，而不只是一个数值。</b>在给定母线电压、栅极电阻、回路电感与结温下采集完整的 v/i 波形，可以积分得到 E<sub>on</sub>、E<sub>off</sub>，并提取 dv/dt、di/dt、电压过冲与振铃频率。数据库目前还没有任何实测波形。
     {% else %}
-      <b>Every device carries measured waveforms, not just a number.</b> Full v/i captures at a stated DC-link voltage, gate resistance, loop inductance and junction temperature give integrated E<sub>on</sub> and E<sub>off</sub> plus dv/dt, di/dt, overshoot and ringing frequency. A single datasheet energy figure does not transfer to your commutation loop — a waveform does.
+      <b>Target: measured waveforms, not just a number.</b> Full v/i captures at a stated DC-link voltage, gate resistance, loop inductance and junction temperature would give integrated E<sub>on</sub> and E<sub>off</sub> plus dv/dt, di/dt, overshoot and ringing frequency. The database holds no measured waveform yet.
     {% endif %}
   </figcaption>
 </figure>

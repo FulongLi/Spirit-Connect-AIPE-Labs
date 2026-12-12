@@ -50,8 +50,19 @@ class WithdrawnCompanyPages(unittest.TestCase):
     def test_company_column_keeps_the_other_pages(self):
         footer = (ROOT / "_includes/footer.html").read_text(encoding="utf-8")
         company = footer.split("t.footer_company", 1)[1].split("</p>", 1)[0]
-        for path in ("/company/about/", "/company/faq/", "/news/", "/subscribe/", "/contact/"):
+        for path in ("/company/about/", "/company/faq/", "/subscribe/", "/contact/"):
             self.assertIn(f"'{path}'", company)
+
+    def test_news_is_hidden_for_now(self):
+        """The News page is not published and nothing links it; its source stays in the repository."""
+        for path in ("news.md", "zh/news.md"):
+            self.assertIs(yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---", 2)[1])["published"], False, path)
+        for path in list((ROOT / "_includes").glob("*.html")) + list((ROOT / "_layouts").glob("*.html")):
+            self.assertNotIn("/news/", path.read_text(encoding="utf-8"), path.name)
+
+    def test_page_titles_end_with_the_public_name(self):
+        config = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
+        self.assertEqual(config["title"], "AIPE Labs")
 
 
 if __name__ == "__main__":

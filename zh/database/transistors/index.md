@@ -3,35 +3,71 @@ layout: default
 title: 晶体管数据库
 lang: zh
 permalink: /zh/database/transistors/
-description: SiC、GaN、IGBT 与硅 MOSFET 数据库 —— 实测开关波形、电容曲线、开关损耗表与热网络，服务于电力电子设计自动化。
+description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录，由厂商仿真模型重建，带单位、工况、来源与权利状态；提供损耗评估、只读器件页面和 MCP 服务。目前还没有实验室测量数据。
 ---
 
 <header class="hero">
   <div class="container">
     {% include hub-breadcrumb.html category='data' %}
     <h1>晶体管数据库</h1>
-    <p class="lead">在你的任务需求下进行 SiC/GaN/IGBT 选型。</p>
+    <p class="lead">带单位、工况、来源与权利状态的功率半导体器件记录。目前收录的是 Wolfspeed SiC 的模型数据，还没有实验室测量数据。</p>
+    <div class="hero-actions section-actions">
+      <a class="btn btn-primary" href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">打开器件页面 ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/CONTRIBUTING.md" rel="noopener">贡献数据 ↗</a>
+    </div>
+    <p class="small db-figure-note">AIPE Semiconductor Database v3.4.1，2026 年 12 月 9 日发布。本页数字均取自该版本。</p>
   </div>
 </header>
 
 <section class="section">
   <div class="container">
-    <h2>综合器件库</h2>
-    <p class="lead">
-      我们的晶体管数据库包含各类功率半导体器件的详细规格、开关特性与热特性。
+    <h2>现在有什么</h2>
+    <p class="lead section-lead-spaced">
+      一家厂商、一种技术，而且只有模型值。下面的数字就是全部内容。
     </p>
     <div class="grid">
       <div class="card">
-        <h3>宽禁带器件</h3>
-        <p>碳化硅（SiC）与氮化镓（GaN）晶体管，附全面的开关损耗数据与热模型。</p>
+        <h3>163 条器件记录</h3>
+        <p>全部是 Wolfspeed SiC：119 个分立器件和 44 个模块模型，由厂商的仿真模型文件重建。它们是模型值，不是实测值。</p>
       </div>
       <div class="card">
-        <h3>传统半导体</h3>
-        <p>IGBT 与 MOSFET 器件库，含数据手册参数与经验证的性能模型。</p>
+        <h3>19 条数据手册候选记录</h3>
+        <p>从 Infineon、onsemi、ROHM、STMicroelectronics、Microchip 和 Wolfspeed 的数据手册转录，尚未审核。只有这些记录带有电压和电流额定值。</p>
       </div>
       <div class="card">
-        <h3>任务需求分析</h3>
-        <p>针对你特定的工况、效率目标与热约束进行优化的器件选型。</p>
+        <h3>0 条实验室测量</h3>
+        <p>目前没有任何实测数据可以印证这些数值。实测数据的贡献通道已经开放。</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>每条记录都有</h3>
+        <ul class="db-spec-list">
+          <li><b>静态导通特性</b> <span>导通压降随电流和温度变化</span></li>
+          <li><b>反向导通与反向恢复</b> <span>第三象限</span></li>
+          <li><b>开关能量</b> <span>E<sub>on</sub>、E<sub>off</sub> 表</span></li>
+          <li><b>热阻抗</b> <span>结到壳</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>所有记录都没有</h3>
+        <ul class="db-spec-list">
+          <li><b>电容、E<sub>oss</sub></b> <span>163 个器件中 0 个</span></li>
+          <li><b>栅极电荷</b> <span>163 个器件中 0 个</span></li>
+          <li><b>额定值、SOA、可靠性</b> <span>19 条候选记录中有部分额定值</span></li>
+          <li><b>GaN、IGBT、硅器件</b> <span>没有</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>每个数值都带</h3>
+        <ul class="db-spec-list">
+          <li><b>单位</b> <span>SI</span></li>
+          <li><b>工况</b> <span>按来源给出的条件</span></li>
+          <li><b>数据类别</b> <span>厂商模型、数据手册转录或实测</span></li>
+          <li><b>来源与权利状态</b> <span>逐条记录</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -39,10 +75,56 @@ description: SiC、GaN、IGBT 与硅 MOSFET 数据库 —— 实测开关波形�
 
 <section class="section section-alt">
   <div class="container">
-    <h2>一条器件记录包含什么</h2>
+    <h2>怎么用</h2>
+    <div class="grid grid-two">
+      <div class="card">
+        <h3>在浏览器里看</h3>
+        <p>一个只读页面，向人展示同样的记录。</p>
+        <p class="small"><a href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">器件页面 ↗</a></p>
+        <h3>损耗评估</h3>
+        <p>根据 Component Stress 记录，软件包可以计算一个开关位置的导通损耗和开关损耗，支持任意数量的器件并联，可以针对单个工作点或一组工作点，并把并联数量作为搜索变量来筛选器件。反向恢复不参与评估，只有带数据手册额定值的器件才会参与排序。记录无法支撑的量会报告为缺口，不会估算。</p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/loss-evaluation.md" rel="noopener">损耗评估文档（英文）↗</a> · <a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a></p>
+      </div>
+      <div class="card">
+        <h3>用 Python、命令行或 AI 智能体</h3>
+        {% include registry-quickstart.html id='aipe.semiconductor-database' lang='zh' %}
+        <p class="small">命令取自 AIPE Registry 的声明。<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md" rel="noopener">智能体配置说明（英文）↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>权利与局限</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>是模型值，不是实测值</h3>
+        <p>每条记录都标记为厂商模型数据。软件包算出的任何损耗结果，目前都没有实测数据作为依据。</p>
+      </div>
+      <div class="card">
+        <h3>Wolfspeed 模型数据</h3>
+        <p>依据仓库所有者 2026 年 12 月 8 日的判断进行再分发。没有指明许可证，也没有厂商许可的记录。模型数据的来源和所有者是 Wolfspeed；AIPE 与 Wolfspeed 没有隶属关系，也未获其认可。</p>
+      </div>
+      <div class="card">
+        <h3>其他权利</h3>
+        <p>数据手册候选记录：权利尚未确定。代码：MIT。AIPE 自己的数据层：在 AIPE 拥有权利的范围内采用 CC BY 4.0。权利人可以通过 issue 要求更正或移除。</p>
+      </div>
+    </div>
+    <p class="small db-figure-note">
+      详见<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/LICENSING.md" rel="noopener">许可与数据权利（英文）↗</a> ·
+      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/limitations.md" rel="noopener">局限说明（英文）↗</a>。
+    </p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <span class="section-kicker">规划中 · 目前尚未收录</span>
+    <h2>目标记录格式</h2>
     <p class="lead section-lead-spaced">
-      仅凭型号和几个标称值无法完成变换器设计。每条记录都以<em>曲线与波形</em>的形式存储 ——
-      这才是损耗模型、热求解器或 AI 设计智能体真正可以直接使用的形式。
+      只有料号和几个标称数值，不足以设计一台变换器。目标是把每个器件都存成带测试条件的<em>曲线与波形</em>。
+      下面的图用来说明这种格式，是示意图，不是数据库里的数据。
     </p>
 
     <div class="db-figure-wide">
@@ -58,92 +140,19 @@ description: SiC、GaN、IGBT 与硅 MOSFET 数据库 —— 实测开关波形�
       {% include fig-transistor-esw.html lang=page.lang %}
       {% include fig-transistor-zth.html lang=page.lang %}
     </div>
-
-    <p class="small db-figure-note">
-      图示用于说明数据的存储形式。延伸阅读（英文）：
-      <a href="{{ '/resources/blog/' | relative_url }}">技术博客</a>。
-    </p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <h2>参数覆盖范围</h2>
-    <p class="lead section-lead-spaced">
-      每个器件所记录的字段，均附带测试条件。脱离条件的数值不成其为数据 ——
-      因此偏置、温度、驱动电压与回路电感始终与数值一同保存。
+    <h2>贡献实测数据</h2>
+    <p class="lead">
+      高校、企业、实验室和器件厂商都可以按 CC BY 4.0 或 CC0 贡献实测数据。不需要使用 git：把原始文件存入能分配 DOI 的平台，再填写 issue 表单即可。每份贡献都保留贡献者、许可证和原始文件，并由人工审核。
     </p>
-    <div class="grid">
-      <div class="card">
-        <h3>静态与封装</h3>
-        <ul class="db-spec-list">
-          <li><b>V<sub>DS</sub> / V<sub>CES</sub></b> <span>阻断电压</span></li>
-          <li><b>R<sub>DS(on)</sub>(T<sub>j</sub>)</b> <span>mΩ，归一化曲线</span></li>
-          <li><b>I<sub>D</sub>–V<sub>DS</sub> 曲线族</b> <span>按 V<sub>GS</sub>、按 T<sub>j</sub></span></li>
-          <li><b>V<sub>th</sub>、g<sub>fs</sub></b> <span>含阈值回滞</span></li>
-          <li><b>体二极管 / 续流管</b> <span>V<sub>F</sub>、Q<sub>rr</sub>、t<sub>rr</sub></span></li>
-          <li><b>封装与封装尺寸</b> <span>爬电距离、杂散电感、开尔文源</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>动态</h3>
-        <ul class="db-spec-list">
-          <li><b>C<sub>iss</sub>、C<sub>oss</sub>、C<sub>rss</sub>(V)</b> <span>完整曲线而非单点</span></li>
-          <li><b>Q<sub>g</sub>、Q<sub>gd</sub>、Q<sub>oss</sub>、E<sub>oss</sub></b> <span>由曲线积分得到</span></li>
-          <li><b>E<sub>on</sub>、E<sub>off</sub></b> <span>随 I、V<sub>DC</sub>、T<sub>j</sub>、R<sub>g</sub></span></li>
-          <li><b>dv/dt、di/dt</b> <span>实测，按驱动电阻</span></li>
-          <li><b>过冲与振铃</b> <span>附回路电感条件</span></li>
-          <li><b>原始双脉冲波形</b> <span>CSV，可重新分析</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>热与可靠性</h3>
-        <ul class="db-spec-list">
-          <li><b>R<sub>th(j-c)</sub>、R<sub>th(j-a)</sub></b> <span>K/W，附边界条件</span></li>
-          <li><b>Z<sub>th</sub> 网络</b> <span>Foster / Cauer R–C 阶梯</span></li>
-          <li><b>SOA 与短路能力</b> <span>耐受时间、能量</span></li>
-          <li><b>功率循环数据</b> <span>ΔT<sub>j</sub> 与失效循环数</span></li>
-          <li><b>降额规则</b> <span>电压、电流、温度</span></li>
-          <li><b>模型链接</b> <span>SPICE、PLECS、ANN 代理模型</span></li>
-        </ul>
-      </div>
-    </div>
-    <ul class="db-tags">
-      <li>SiC MOSFET</li>
-      <li>SiC JFET / 级联</li>
-      <li>GaN HEMT（增强型）</li>
-      <li>GaN 级联</li>
-      <li>Si MOSFET</li>
-      <li>Si 超结</li>
-      <li>IGBT（分立）</li>
-      <li>IGBT 模块</li>
-      <li>逆导与逆阻器件</li>
-      <li>SiC 肖特基二极管</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container">
-    <h2>如何服务于设计</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>在约束下筛选</h3>
-        <p>按阻断电压、电流、封装与成本过滤，再按<em>你的</em>工作点下计算出的损耗排序，而不是按数据手册的标称值排序。</p>
-      </div>
-      <div class="card">
-        <h3>闭合电-热回路</h3>
-        <p>开关损耗表与 Z<sub>th</sub> 网络联立求解，结温、损耗与降额随之收敛，而不是靠假设。</p>
-      </div>
-      <div class="card">
-        <h3>供智能体调用</h3>
-        <p>同一批记录向 AI 辅助设计流程开放，因此器件选择会连同支撑它的条件与实测数据一并给出。</p>
-      </div>
-    </div>
-    <div class="hero-actions section-actions align-left">
-      <a class="btn btn-primary" href="{{ '/zh/power/devices/characterisation/' | relative_url }}">器件表征</a>
+    <div class="hero-actions section-actions">
+      <a class="btn btn-primary" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/issues/new?template=contribute-data.yml" rel="noopener">贡献数据 ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/wanted-measurements.md" rel="noopener">需要的测量（英文）↗</a>
       <a class="btn btn-ghost" href="{{ '/zh/database/magnetics/' | relative_url }}">磁性元件数据库</a>
-      <a class="btn btn-ghost" href="{{ '/zh/contact/' | relative_url }}">申请访问</a>
     </div>
   </div>
 </section>
