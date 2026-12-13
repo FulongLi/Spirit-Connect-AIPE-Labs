@@ -3,13 +3,13 @@
   "start": [
     {
       "capability": "aipe.cad-agent",
-      "first_command": "",
-      "install": "",
+      "first_command": "aipe-cad describe",
+      "install": "python -m pip install \"aipe-cad @ git+https://github.com/AIPE-Labs/AIPE-CAD-Agent@v0.3.0\"",
       "name": "AIPE CAD Agent",
-      "release": "v0.2.0",
-      "self_test": "",
-      "status": "missing: install, self_test",
-      "verified": null
+      "release": "v0.3.0",
+      "self_test": "aipe-cad self-test",
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.core",
@@ -18,8 +18,8 @@
       "name": "AIPE Core",
       "release": "v0.2.3",
       "self_test": "aipe-core self-test --strict",
-      "status": "verified 2026-12-10",
-      "verified": "2026-12-10"
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.electrical-design",
@@ -28,18 +28,18 @@
       "name": "AIPE Electrical Design",
       "release": "v0.6.0",
       "self_test": "aipe-electrical self-test",
-      "status": "verified 2026-12-10",
-      "verified": "2026-12-10"
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.field-simulation",
-      "first_command": "",
-      "install": "",
+      "first_command": "aipe-fieldsim describe",
+      "install": "python -m pip install \"aipe-fieldsim[mesh,plots] @ git+https://github.com/AIPE-Labs/AIPE-Field-Simulation@v0.3.0\"",
       "name": "AIPE Field Simulation",
-      "release": "v0.2.0",
-      "self_test": "",
-      "status": "missing: install, self_test",
-      "verified": null
+      "release": "v0.3.0",
+      "self_test": "aipe-fieldsim self-test",
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.magnetics-database",
@@ -48,8 +48,8 @@
       "name": "AIPE Magnetics Database",
       "release": "v0.5.0",
       "self_test": "aipe-magnetics-db-mcp --self-test",
-      "status": "verified 2026-12-10",
-      "verified": "2026-12-10"
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.magnetics-design",
@@ -58,8 +58,8 @@
       "name": "AIPE Magnetics Design",
       "release": "v0.8.0",
       "self_test": "aipe-magnetics-design verify --check-bundled",
-      "status": "verified 2026-12-10",
-      "verified": "2026-12-10"
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.pcb-agent",
@@ -88,18 +88,18 @@
       "name": "AIPE Semiconductor Database",
       "release": "v3.4.1",
       "self_test": "aipe-devices self-test",
-      "status": "verified 2026-12-10",
-      "verified": "2026-12-10"
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.simulation-skills",
-      "first_command": "",
-      "install": "",
+      "first_command": "python AIPE-Simulation-Skills/scripts/list_skills.py",
+      "install": "git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
       "name": "AIPE Simulation Skills",
-      "release": "v0.3.0",
-      "self_test": "",
-      "status": "missing: install, self_test",
-      "verified": null
+      "release": "v0.3.1",
+      "self_test": "python AIPE-Simulation-Skills/scripts/validate_skills.py",
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.thermal-design",
@@ -108,8 +108,8 @@
       "name": "AIPE Thermal Design",
       "release": "v0.3.2",
       "self_test": "aipe-thermal self-test",
-      "status": "verified 2026-12-10",
-      "verified": "2026-12-10"
+      "status": "verified 2026-12-13",
+      "verified": "2026-12-13"
     },
     {
       "capability": "aipe.workflows",
@@ -126,10 +126,74 @@
   "tasks": [
     {
       "capability": "aipe.cad-agent",
-      "declared": false,
+      "declared": true,
+      "name": "AIPE CAD Agent",
+      "next": [
+        {
+          "id": "aipe.pcb-agent",
+          "name": "AIPE PCB Agent"
+        },
+        {
+          "id": "aipe.workflows",
+          "name": "AIPE Workflows"
+        }
+      ],
+      "task": "Build a transformer model (E-core, bobbin, windings) as STEP and FreeCAD files from SI-unit parameters"
+    },
+    {
+      "capability": "aipe.cad-agent",
+      "declared": true,
+      "name": "AIPE CAD Agent",
+      "next": [
+        {
+          "id": "aipe.pcb-agent",
+          "name": "AIPE PCB Agent"
+        },
+        {
+          "id": "aipe.workflows",
+          "name": "AIPE Workflows"
+        }
+      ],
+      "task": "Build a plate-fin heat sink with mounted TO-247 devices as STEP and FreeCAD files from SI-unit parameters"
+    },
+    {
+      "capability": "aipe.cad-agent",
+      "declared": true,
+      "name": "AIPE CAD Agent",
+      "next": [
+        {
+          "id": "aipe.pcb-agent",
+          "name": "AIPE PCB Agent"
+        },
+        {
+          "id": "aipe.workflows",
+          "name": "AIPE Workflows"
+        }
+      ],
+      "task": "Build a liquid cold plate with its coolant volume as STEP and FreeCAD files from SI-unit parameters"
+    },
+    {
+      "capability": "aipe.cad-agent",
+      "declared": true,
+      "name": "AIPE CAD Agent",
+      "next": [
+        {
+          "id": "aipe.pcb-agent",
+          "name": "AIPE PCB Agent"
+        },
+        {
+          "id": "aipe.workflows",
+          "name": "AIPE Workflows"
+        }
+      ],
+      "task": "Place cooling, transformer, boards and connectors on a chassis and get the mass and envelope of the converter"
+    },
+    {
+      "capability": "aipe.cad-agent",
+      "declared": true,
       "name": "AIPE CAD Agent",
       "next": [],
-      "task": "Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold ..."
+      "task": "Check a generated model for interference between parts and for air clearance between electrical nets"
     },
     {
       "capability": "aipe.core",
@@ -234,10 +298,42 @@
     },
     {
       "capability": "aipe.field-simulation",
-      "declared": false,
+      "declared": true,
+      "name": "AIPE Field Simulation",
+      "next": [
+        {
+          "id": "aipe.cad-agent",
+          "name": "AIPE CAD Agent"
+        },
+        {
+          "id": "aipe.workflows",
+          "name": "AIPE Workflows"
+        }
+      ],
+      "task": "Compute the leakage and magnetising inductance of a transformer winding window by 2-D finite elements"
+    },
+    {
+      "capability": "aipe.field-simulation",
+      "declared": true,
+      "name": "AIPE Field Simulation",
+      "next": [
+        {
+          "id": "aipe.cad-agent",
+          "name": "AIPE CAD Agent"
+        },
+        {
+          "id": "aipe.workflows",
+          "name": "AIPE Workflows"
+        }
+      ],
+      "task": "Compute the hot-spot temperature and thermal resistance of a plate-fin heat sink by 3-D conduction finite elements"
+    },
+    {
+      "capability": "aipe.field-simulation",
+      "declared": true,
       "name": "AIPE Field Simulation",
       "next": [],
-      "task": "Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ..."
+      "task": "Check a Gmsh and Elmer installation against analytic benchmarks with mesh-convergence studies"
     },
     {
       "capability": "aipe.magnetics-database",
@@ -412,10 +508,70 @@
     },
     {
       "capability": "aipe.simulation-skills",
-      "declared": false,
+      "declared": true,
+      "name": "AIPE Simulation Skills",
+      "next": [
+        {
+          "id": "aipe.electrical-design",
+          "name": "AIPE Electrical Design"
+        }
+      ],
+      "task": "Follow a written procedure for a switching-converter circuit simulation in ngspice, LTspice, PLECS, SIMetrix/SIMPLIS or Simulink"
+    },
+    {
+      "capability": "aipe.simulation-skills",
+      "declared": true,
+      "name": "AIPE Simulation Skills",
+      "next": [
+        {
+          "id": "aipe.electrical-design",
+          "name": "AIPE Electrical Design"
+        }
+      ],
+      "task": "Analyse an averaged converter control loop with python-control, or debug loop stability in PLECS or LTspice"
+    },
+    {
+      "capability": "aipe.simulation-skills",
+      "declared": true,
       "name": "AIPE Simulation Skills",
       "next": [],
-      "task": "Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, ..."
+      "task": "Port and debug a converter control loop on a DSP, MCU or FPGA: ADC and PWM timing, fixed-point scaling, latency"
+    },
+    {
+      "capability": "aipe.simulation-skills",
+      "declared": true,
+      "name": "AIPE Simulation Skills",
+      "next": [
+        {
+          "id": "aipe.field-simulation",
+          "name": "AIPE Field Simulation"
+        }
+      ],
+      "task": "Choose and set up a finite-element field analysis for a converter part: physics, boundary conditions, convergence plan"
+    },
+    {
+      "capability": "aipe.simulation-skills",
+      "declared": true,
+      "name": "AIPE Simulation Skills",
+      "next": [
+        {
+          "id": "aipe.pcb-agent",
+          "name": "AIPE PCB Agent"
+        }
+      ],
+      "task": "Review a converter power-stage PCB in KiCad: current paths, gate loop, creepage, ERC and DRC evidence"
+    },
+    {
+      "capability": "aipe.simulation-skills",
+      "declared": true,
+      "name": "AIPE Simulation Skills",
+      "next": [
+        {
+          "id": "aipe.cad-agent",
+          "name": "AIPE CAD Agent"
+        }
+      ],
+      "task": "Plan converter mechanical packaging in FreeCAD: envelope, mounting, keep-outs, interference checks"
     },
     {
       "capability": "aipe.thermal-design",
@@ -484,6 +640,6 @@
     }
   ],
   "verified_dates": [
-    "2026-12-10"
+    "2026-12-13"
   ]
 }
