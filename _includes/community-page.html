@@ -1,0 +1,144 @@
+{%- comment -%}
+  "Tell us what you need" (/community/, /zh/community/).
+  The wording about what to post, what happens to a post and what not to post follows the README of
+  AIPE-Labs/AIPE-Community. The list is _data/community_requests.json, the pinned copy of that repository's
+  generated/requests.json (tools/sync_community.py); nothing is added to an entry here. Raw posts are never
+  shown: an entry links to its post. No names of people appear, because the format carries none.
+  Params: lang.
+{%- endcomment -%}
+{%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- assign list = site.data.community_requests -%}
+{%- assign pin = site.data.community_pin.community -%}
+{%- assign repo = 'https://github.com/' | append: pin.repository -%}
+{%- assign discussions = repo | append: '/discussions' -%}
+<header class="hero">
+  <div class="container">
+    <h1>{% if zh %}告诉我们你需要什么{% else %}Tell us what you need{% endif %}</h1>
+    <p class="lead">{% if zh %}你希望 AIPE 的电力电子设计开放数据和工具提供什么？在这里提出来。我们记录每一条需求，以及它后来的处理结果。{% else %}Tell AIPE Labs what you want from its open data and tools for power-electronics design. We keep a record of each request and of what became of it.{% endif %}</p>
+    <div class="hero-actions section-actions">
+      <a class="btn btn-primary" href="{{ discussions }}/new?category=ideas" rel="noopener">{% if zh %}提出需求 ↗{% else %}Post a request ↗{% endif %}</a>
+      <a class="btn btn-ghost" href="{{ discussions }}" rel="noopener">{% if zh %}查看全部帖子 ↗{% else %}Read the posts ↗{% endif %}</a>
+      <a class="btn btn-ghost" href="#requests">{% if zh %}需求清单{% else %}The request list{% endif %}</a>
+    </div>
+    <p class="small db-figure-note">{% if zh %}发帖在 GitHub Discussions 上进行，需要 GitHub 账号。中文、英文均可。{% else %}Posts are made in GitHub Discussions, which needs a GitHub account. English and Chinese are both welcome.{% endif %}</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2>{% if zh %}怎么提{% else %}How to post{% endif %}</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>{% if zh %}提出需求{% else %}Ask for something{% endif %}</h3>
+        <p>{% if zh %}功能、数据、勘误或文档方面的需求，发到 Ideas。如果已经有人提过你需要的东西，请给那个帖子投票，并在评论里补充你的情况，不必重复发帖。{% else %}A feature, data, a correction or better documentation goes in Ideas. If someone has already asked for what you need, vote for that post and add your case as a comment instead of posting again.{% endif %}</p>
+        <p class="small"><a href="{{ discussions }}/new?category=ideas" rel="noopener">{% if zh %}在 Ideas 发帖 ↗{% else %}New post in Ideas ↗{% endif %}</a></p>
+      </div>
+      <div class="card">
+        <h3>{% if zh %}写得具体{% else %}Be specific{% endif %}</h3>
+        <p>{% if zh %}写出器件型号、材料、拓扑和工作点，以及你想设计或决定什么、目前卡在哪里。“多加一些 SiC 数据”无法处理；“某 1200 V、40 mΩ SiC MOSFET 在 800 V、25 至 175 °C 下的开关能量曲线，用于 10 kW DAB 的器件选型”就可以处理。{% else %}Name the part number, the material, the topology and the operating point, and say what you are trying to design or decide and what stops you today. “More SiC data” cannot be acted on. “Switching-energy curves of a 1200 V, 40 mΩ SiC MOSFET at 800 V and 25 to 175 °C, to choose devices for a 10 kW DAB” can.{% endif %}</p>
+      </div>
+      <div class="card">
+        <h3>{% if zh %}没有 GitHub 账号？{% else %}No GitHub account?{% endif %}</h3>
+        <p>{% if zh %}请发邮件到 <a href="mailto:{{ site.email }}">{{ site.email }}</a>，即<a href="{{ '/zh/contact/' | relative_url }}">联系页面</a>上的地址。通过邮件收到的需求，清单里只记录日期：不记姓名，不记邮箱地址。{% else %}Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>, the address on the <a href="{{ '/contact/' | relative_url }}">contact page</a>. A request that arrives by email is recorded in the list with its date only: no name and no address.{% endif %}</p>
+      </div>
+    </div>
+    <p class="small db-figure-note">{% if zh %}某个工具的具体缺陷（崩溃、可复现的错误结果），最好在该工具自己的仓库里提 issue；各工具见<a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a>。{% else %}A defect in one tool (a crash, a wrong result you can reproduce) is best reported as an issue in that tool's own repository; <a href="{{ '/start/' | relative_url }}">Find a tool by task</a> lists them.{% endif %}</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>{% if zh %}帖子发出之后{% else %}What happens to a post{% endif %}</h2>
+    <div class="grid grid-two">
+      <div class="card">
+        <h3>{% if zh %}从发帖到发布{% else %}From post to release{% endif %}</h3>
+        <ul class="db-spec-list">
+          <li><b>{% if zh %}已收到{% else %}Received{% endif %}</b> <span>{% if zh %}整理人已读帖，并把它加入清单，附原帖链接{% else %}a curator has read the post and added it to the list, with a link to it{% endif %}</span></li>
+          <li><b>{% if zh %}已接受 或 未采纳{% else %}Accepted or declined{% endif %}</b> <span>{% if zh %}每一条都由 AIPE 负责人决定；未采纳的条目用一句话说明原因{% else %}decided by the owner of AIPE for each entry; a declined entry states the reason in one sentence{% endif %}</span></li>
+          <li><b>{% if zh %}进行中{% else %}In progress{% endif %}</b> <span>{% if zh %}已开始实现{% else %}work has started{% endif %}</span></li>
+          <li><b>{% if zh %}已发布{% else %}Released{% endif %}</b> <span>{% if zh %}条目写明实现它的仓库和发布标签{% else %}the entry names the repository and the release tag that fulfil it{% endif %}</span></li>
+        </ul>
+        <p class="community-note">{% if zh %}与更早的帖子需求相同的，会关联到更早的那一条。票数在帖子上可见，清单不保存票数。我们不承诺回复时限。{% else %}A post that asks for the same thing as an earlier one is linked to the earlier entry. Vote counts are visible on the posts; the list does not store them. There is no promised response time.{% endif %}</p>
+      </div>
+      <div class="card">
+        <h3>{% if zh %}请不要发布{% else %}What not to post{% endif %}</h3>
+        <p>{% if zh %}帖子公开且长期保留。请不要发布：{% else %}Posts are public and permanent. Do not post:{% endif %}</p>
+        <ul>
+          <li>{% if zh %}保密材料，或属于你的雇主、客户的任何内容；{% else %}confidential material, or anything that belongs to your employer or a client;{% endif %}</li>
+          <li>{% if zh %}再分发权利不明确的文件：复制的数据手册、他人的测量数据、标准或付费工具的摘录。请改为给出来源链接；{% else %}files whose redistribution rights are unclear: copied datasheets, other people's measurement data, extracts from standards or paid tools. Link to the source instead;{% endif %}</li>
+          <li>{% if zh %}个人信息，无论是你自己的还是别人的。{% else %}personal data, your own or anyone else's.{% endif %}</li>
+        </ul>
+        <p class="community-note">{% if zh %}在这里发布想法，即表示你同意它可以被摘要收录到整理后的清单，并在 AIPE 的开源项目中实现。{% else %}By posting an idea you agree that it may be summarised in the curated list and implemented in AIPE's open projects.{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="requests">
+  <div class="container">
+    <h2>{% if zh %}需求清单{% else %}The request list{% endif %}</h2>
+    <p class="lead section-lead-spaced">{% if zh %}这是整理后的清单：每一条是对一个需求的摘要，链接回原帖，并带有状态。网站不直接展示帖子。{% else %}This is the curated list: each entry summarises a request, links back to the original post and carries a status. The website does not show posts directly.{% endif %}</p>
+    {%- if list.requests.size == 0 %}
+    <div class="card community-empty">
+      <h3>{% if zh %}还没有记录任何需求{% else %}No requests have been recorded yet{% endif %}</h3>
+      <p>{% if zh %}第一条可以由你来提。{% else %}Yours can be the first.{% endif %}</p>
+      <p class="small"><a href="{{ discussions }}/new?category=ideas" rel="noopener">{% if zh %}提出第一条需求 ↗{% else %}Post the first request ↗{% endif %}</a></p>
+    </div>
+    {%- else %}
+    <div class="community-requests">
+    {%- for entry in list.requests %}
+      <article class="card community-request" id="{{ entry.id | slugify }}">
+        <div class="community-request-head">
+          <h3>{{ entry.title | escape }}</h3>
+          <span class="status-badge community-status community-status-{{ entry.status | slugify }}">
+            {%- case entry.status -%}
+              {%- when 'received' -%}{% if zh %}已收到{% else %}Received{% endif %}
+              {%- when 'accepted' -%}{% if zh %}已接受{% else %}Accepted{% endif %}
+              {%- when 'in_progress' -%}{% if zh %}进行中{% else %}In progress{% endif %}
+              {%- when 'released' -%}{% if zh %}已发布{% else %}Released{% endif %}
+              {%- when 'declined' -%}{% if zh %}未采纳{% else %}Declined{% endif %}
+              {%- when 'duplicate' -%}{% if zh %}重复{% else %}Duplicate{% endif %}
+            {%- endcase -%}
+          </span>
+        </div>
+        <p>{% if zh and entry.summary_zh %}{{ entry.summary_zh | escape }}{% else %}{{ entry.summary | escape }}{% endif %}</p>
+        {%- if entry.decision %}
+        <p class="community-decision">{{ entry.decision | escape }}</p>
+        {%- endif %}
+        <dl class="community-meta">
+          <div><dt>{% if zh %}涉及{% else %}Concerns{% endif %}</dt><dd>
+            {%- if entry.capabilities.size > 0 -%}
+              {%- for ident in entry.capabilities -%}
+                {%- assign cap = site.data.registry.capabilities | where: "id", ident | first -%}
+                {% if cap %}{{ cap.name | escape }}{% else %}<code>{{ ident | escape }}</code>{% endif %}{% unless forloop.last %}, {% endunless %}
+              {%- endfor -%}
+            {%- else -%}{{ entry.capabilities_note | escape }}{%- endif -%}
+          </dd></div>
+          <div><dt>{% if zh %}原帖{% else %}Original post{% endif %}</dt><dd>
+            {%- for source in entry.sources -%}
+              {%- if source.channel == 'discussion' -%}
+                <a href="{{ source.url }}" rel="noopener">#{{ source.number }} ↗</a>
+              {%- else -%}
+                {% if zh %}邮件，{{ source.date }}{% else %}by email, {{ source.date }}{% endif %}
+              {%- endif -%}
+              {%- unless forloop.last %}, {% endunless -%}
+            {%- endfor -%}
+          </dd></div>
+          {%- if entry.release %}
+          <div><dt>{% if zh %}发布于{% else %}Released in{% endif %}</dt><dd><a href="https://github.com/{{ entry.release.repository }}/releases/tag/{{ entry.release.tag }}" rel="noopener">{{ entry.release.repository | split: '/' | last }} {{ entry.release.tag }} ↗</a></dd></div>
+          {%- endif %}
+          {%- if entry.duplicate_of %}
+          <div><dt>{% if zh %}与此相同{% else %}Same as{% endif %}</dt><dd><a href="#{{ entry.duplicate_of | slugify }}">{{ entry.duplicate_of }}</a></dd></div>
+          {%- endif %}
+          <div><dt>{% if zh %}编号 · 更新{% else %}Id · updated{% endif %}</dt><dd>{{ entry.id }} · {{ entry.updated }}</dd></div>
+        </dl>
+      </article>
+    {%- endfor %}
+    </div>
+    {%- endif %}
+    <p class="small db-figure-note">
+      {% if zh %}清单取自 <a href="{{ repo }}/tree/{{ pin.commit }}" rel="noopener">AIPE-Community</a> 的提交 <code>{{ pin.commit | slice: 0, 7 }}</code>，本页只在网站下次同步时更新；最新的帖子请直接看 <a href="{{ discussions }}" rel="noopener">Discussions ↗</a>。程序和 AI 智能体可读取同一份清单：<a href="{{ '/community/requests.json' | relative_url }}"><code>/community/requests.json</code></a>（格式 <code>{{ list.schema }}</code>）。
+      {% else %}The list is taken from <a href="{{ repo }}/tree/{{ pin.commit }}" rel="noopener">AIPE-Community</a> at commit <code>{{ pin.commit | slice: 0, 7 }}</code> and changes only when the site is next synchronised; for the newest posts read <a href="{{ discussions }}" rel="noopener">Discussions ↗</a>. Programs and AI agents can read the same list at <a href="{{ '/community/requests.json' | relative_url }}"><code>/community/requests.json</code></a> (format <code>{{ list.schema }}</code>).{% endif %}
+    </p>
+  </div>
+</section>

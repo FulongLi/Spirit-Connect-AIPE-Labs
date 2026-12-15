@@ -110,7 +110,7 @@ image: /images/background/sst.png
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">开发者在哪里查看技术细节？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>智能体读取 <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>，或包含全部能力卡片的 <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>，脚本可以通过 <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a> 获取相同的信息。每个智能体的仓库都说明了各自的设置与检查方法。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>智能体读取 <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>，或包含全部能力卡片的 <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>，脚本可以通过 <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a> 获取相同的信息。整理后的社区需求清单见 <a href="{{ '/community/requests.json' | relative_url }}"><code>community/requests.json</code></a>。每个智能体的仓库都说明了各自的设置与检查方法。</p></div></div>
       </div>
     </div>
   </div>

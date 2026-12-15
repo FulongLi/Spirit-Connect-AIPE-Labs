@@ -1,0 +1,67 @@
+{
+  "schema": "aipe.community/requests/1",
+  "registry": {
+    "repository": "AIPE-Labs/AIPE-Registry",
+    "tag": "v0.3.7",
+    "commit": "60362c9bb503cea66bb9e8413083b1de0021cdba"
+  },
+  "counts": {
+    "received": 1,
+    "accepted": 0,
+    "in_progress": 0,
+    "released": 1,
+    "declined": 1,
+    "duplicate": 1
+  },
+  "requests": [
+    {
+      "id": "REQ-0001",
+      "title": "FIXTURE core-loss data for a nanocrystalline material at 20 kHz",
+      "summary": "FIXTURE measured core-loss tables for a nanocrystalline tape-wound core between 10 kHz and 50 kHz.",
+      "summary_zh": "FIXTURE 某纳米晶带绕磁芯在 10 kHz 至 50 kHz 下的实测磁芯损耗表。",
+      "kind": "data",
+      "capabilities": ["aipe.magnetics-database"],
+      "sources": [
+        {"channel": "discussion", "number": 12, "url": "https://github.com/AIPE-Labs/AIPE-Community/discussions/12", "date": "2026-12-20"},
+        {"channel": "email", "date": "2026-12-22"}
+      ],
+      "status": "released",
+      "decision": "FIXTURE accepted because an openly licensed measurement set exists.",
+      "release": {"repository": "AIPE-Labs/AIPE-Magnetics-Database", "tag": "v0.6.0"},
+      "updated": "2027-01-15"
+    },
+    {
+      "id": "REQ-0002",
+      "title": "FIXTURE <script>alert(1)</script> gate-driver selection",
+      "summary": "FIXTURE a request outside every sub-project, with markup that must be escaped.",
+      "kind": "feature",
+      "capabilities": [],
+      "capabilities_note": "FIXTURE no sub-project covers gate drivers.",
+      "sources": [{"channel": "discussion", "number": 14, "url": "https://github.com/AIPE-Labs/AIPE-Community/discussions/14", "date": "2026-12-21"}],
+      "status": "declined",
+      "decision": "FIXTURE out of scope for now.",
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "REQ-0003",
+      "title": "FIXTURE loss tables for the same nanocrystalline core",
+      "summary": "FIXTURE asks for what REQ-0001 already asks.",
+      "kind": "data",
+      "capabilities": ["aipe.magnetics-database"],
+      "sources": [{"channel": "discussion", "number": 15, "url": "https://github.com/AIPE-Labs/AIPE-Community/discussions/15", "date": "2026-12-24"}],
+      "status": "duplicate",
+      "duplicate_of": "REQ-0001",
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "REQ-0004",
+      "title": "FIXTURE three-level inverter in the electrical design library",
+      "summary": "FIXTURE operating point and stresses of a three-level NPC inverter.",
+      "kind": "feature",
+      "capabilities": ["aipe.electrical-design", "aipe.unknown-capability"],
+      "sources": [{"channel": "discussion", "number": 16, "url": "https://github.com/AIPE-Labs/AIPE-Community/discussions/16", "date": "2026-12-25"}],
+      "status": "received",
+      "updated": "2026-12-26"
+    }
+  ]
+}

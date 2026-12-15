@@ -41,6 +41,29 @@ start is shown with the Registry's own `missing: …` mark. A layout of `llms.tx
 fails the sync. The home page links `/start/` for people and `/llms.txt` for agents;
 `tools/check_public_build.py` checks the served bytes, the links and both rendered pages.
 
+### Community request list
+
+`/community/` and `/zh/community/` ("Tell us what you need") show the curated list of community requests. The
+list is `generated/requests.json` of [AIPE-Labs/AIPE-Community](https://github.com/AIPE-Labs/AIPE-Community),
+format `aipe.community/requests/1`, pinned at the commit named in `_data/community_pin.yml` (that repository
+has no tags). The site never reads or shows raw posts; an entry links to its post.
+
+```sh
+# 1. edit the commit in _data/community_pin.yml
+git -C ../AIPE-Community fetch && git -C ../AIPE-Community checkout <commit>
+python tools/sync_community.py --community ../AIPE-Community
+python tools/sync_community.py --check
+```
+
+The sync refuses a checkout that is not exactly the pinned commit, unmodified, and a file whose shape it does
+not know. It writes the same bytes to `community/requests.json` (served at `/community/requests.json` for
+programs and agents) and `_data/community_requests.json` (read by `_includes/community-page.html`), and
+records the SHA-256 in `_data/community_lock.json`. Nothing refreshes the pin automatically.
+`tools/check_public_build.py` checks the served bytes and both pages; `tools/check_community_fixture.py`
+builds a copy of the site with `tests/fixtures/community-requests.json` to check the non-empty rendering,
+and the fixture is never deployed. The page's wording about what to post, what happens to a post and what not
+to post follows the README of AIPE-Community.
+
 Before refresh, validate the Registry and Academy source checkouts and commit
 their changes. The synchronizer reads generated Registry JSON/Markdown and the
 Academy catalogue, verifies lesson hashes/references, converts relative links,
