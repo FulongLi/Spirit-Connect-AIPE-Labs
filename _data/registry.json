@@ -2141,6 +2141,7 @@
         "docs/pcb-design-rules.md",
         "docs/knowledge-system.md",
         "docs/agent-interface.md",
+        "CHANGELOG.md",
         "docs/scope-and-limits.md",
         "docs/dab-10kw/architecture-review.md",
         "docs/dab-10kw/review-report.md",
@@ -2217,9 +2218,57 @@
           "name": "review-documents"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md"
+          }
+        ],
+        "first_command": "aipe-pcb describe",
+        "install": "python -m pip install \"aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0\"",
+        "requires": [
+          "python>=3.10",
+          "git (the package is installed from its release tag, not from PyPI)",
+          "a clone of this repository at the tag, for the board generators, the knowledge base and the tests (the wheel carries the code and the DAB requirement files, not examples/ or knowledge/)",
+          "KiCad 10 with kicad-cli, only for generating boards and running ERC, DRC and exports (pip cannot install it; on Ubuntu 24.04 automation/setup/install_kicad_ubuntu.sh does)"
+        ],
+        "self_test": "aipe-pcb self-test"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "requirement-driven-pcb-generation",
+          "next": [
+            "aipe.workflows"
+          ],
+          "task": "Generate the three boards of a 10 kW dual-active-bridge converter as KiCad 10 projects from requirement files"
+        },
+        {
+          "capability": "requirement-driven-pcb-generation",
+          "next": [
+            "aipe.workflows"
+          ],
+          "task": "Make the generated boards carry the MOSFETs chosen by a design run instead of the example's devices"
+        },
+        {
+          "capability": "native-erc-drc-verification",
+          "next": [
+            "aipe.workflows"
+          ],
+          "task": "Run KiCad ERC and DRC on a generated board and get the finding counts with hashed reports"
+        },
+        {
+          "capability": "insulation-coordination-rules",
+          "task": "Look up the clearance and creepage spacing the board rules use for a working voltage"
+        },
+        {
+          "capability": "power-electronics-knowledge-retrieval",
+          "task": "Find engineering rules and reference-design lessons for a power-electronics layout question"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -2289,6 +2338,7 @@
           "Tested means: the unit tests (pytest), run in CI both without KiCad and on a runner with KiCad 10 where no KiCad-dependent test may skip, plus the DAB boards regenerated from their requirement files in CI with native kicad-cli ERC/DRC; nothing has been fabricated, energised or measured.",
           "Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.",
           "Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).",
+          "The wheel installs one top-level Python package named automation; the name is generic, so install it into an environment of its own. Only self-test, describe, doctor and new-project work from the installed wheel; the board generators, the knowledge base and the tests need a clone of the repository.",
           "Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml."
         ],
         "status": "tested"
@@ -2415,7 +2465,7 @@
         "deterministic-registry-publication"
       ],
       "compatibility": {
-        "core": "0.1.x",
+        "core": "0.2.x",
         "engineering_state": "0.1.x",
         "integration": "none"
       },
@@ -2424,13 +2474,16 @@
         {
           "id": "aipe.core",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         }
       ],
-      "description": "Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.",
+      "description": "The index of AIPE capabilities and the gate for graduation. Pins each capability at a released commit, validates its manifest, and publishes a task-first index for agents (llms.txt), one card per capability and machine-readable files.",
       "documentation": [
         "README.md",
-        "CONTRIBUTING.md"
+        "CONTRIBUTING.md",
+        "docs/manifest-authoring.md",
+        "docs/graduation.md",
+        "CHANGELOG.md"
       ],
       "domains": [
         "power-engineering",
@@ -2444,17 +2497,70 @@
         }
       ],
       "license": "MIT",
-      "maturity": "prototype",
+      "maturity": "usable",
       "name": "AIPE Registry",
       "outputs": [
         {
           "description": "Sorted aipe.json and aipe.md capability indexes.",
           "name": "capability-index"
+        },
+        {
+          "description": "generated/llms.txt: what exists, a find-by-task table and one how-to-start row per released capability.",
+          "name": "agent-entry-file"
+        },
+        {
+          "description": "generated/capabilities/<id>.md: one card per capability.",
+          "name": "capability-cards"
+        },
+        {
+          "description": "generated/graduation.json: stage, release and pinned commit of every capability.",
+          "name": "graduation-record"
+        },
+        {
+          "description": "generated/quickstart-status.json: result of the last install and self-test run of each declared start.",
+          "name": "quickstart-status"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "llms_txt",
+            "url": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt"
+          },
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md"
+          }
+        ],
+        "first_command": "python AIPE-Registry/scripts/validate.py",
+        "install": "git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt",
+        "requires": [
+          "python>=3.10",
+          "git"
+        ],
+        "self_test": "python AIPE-Registry/scripts/build_registry.py --check"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
       "schema_version": "0.1.0",
-      "status": "experimental",
+      "status": "active",
+      "tasks": [
+        {
+          "capability": "capability-discovery",
+          "task": "Find which AIPE capability does a given engineering task and how to start it"
+        },
+        {
+          "capability": "deterministic-registry-publication",
+          "task": "Read the pinned release and commit of every AIPE capability"
+        },
+        {
+          "capability": "capability-manifest-validation",
+          "task": "Validate a capability manifest before a release"
+        },
+        {
+          "capability": "capability-manifest-validation",
+          "task": "Check a repository against the graduation checklist before asking for graduation"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -2488,7 +2594,10 @@
         "limitations": [
           "Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.",
           "Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.",
-          "Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit."
+          "Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.",
+          "Commands declared under quickstart are executed only by the weekly check (scripts/check_quickstart.py), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.",
+          "The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.",
+          "status and maturity of a capability are declared by its maintainers and are not checked by the Registry."
         ],
         "status": "tested"
       }
@@ -3858,7 +3967,7 @@
         "workflow-run-comparison"
       ],
       "compatibility": {
-        "core": "0.1.x",
+        "core": "0.2.x",
         "engineering_state": "0.1.x",
         "integration": "native"
       },
@@ -3867,37 +3976,32 @@
         {
           "id": "aipe.core",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.registry",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.electrical-design",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.thermal-design",
           "optional": true,
-          "version": "0.1.x"
-        },
-        {
-          "id": "aipe.simulation-skills",
-          "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.semiconductor-database",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.magnetics-design",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.magnetics-database",
@@ -3913,9 +4017,14 @@
           "id": "aipe.cad-agent",
           "optional": true,
           "version": "0.1.x"
+        },
+        {
+          "id": "aipe.pcb-agent",
+          "optional": true,
+          "version": "0.1.x"
         }
       ],
-      "description": "System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.",
+      "description": "System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical design with circuit simulation, thermal and magnetics design, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.",
       "documentation": [
         "README.md",
         "AGENTS.md",
@@ -3941,7 +4050,7 @@
           "name": "workflow-definition"
         },
         {
-          "description": "Core v0.1 Engineering State consumed and extended through adapters.",
+          "description": "Engineering State 0.1.0 consumed and extended through adapters.",
           "name": "engineering-state",
           "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.1.0/schemas/engineering-state.schema.json"
         },
@@ -3972,9 +4081,53 @@
           "name": "iteration-ledger"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/AGENTS.md"
+          },
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/docs/usage.md"
+          }
+        ],
+        "first_command": "aipe-workflows describe",
+        "install": "python -m pip install \"aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0\"",
+        "requires": [
+          "python>=3.10",
+          "git (the package is installed from its release tag, not from PyPI)",
+          "only for `run`, not for install, self-test, describe or plan: the specialist packages, each installed from its release tag (docs/usage.md lists them; pip does not bring them with this package)",
+          "only for the circuit tasks of `run`: ngspice; for the field tasks: Gmsh (Python wheel) and Elmer FEM; for the CAD tasks: FreeCAD providing freecadcmd; for the PCB task: KiCad providing kicad-cli. A task whose tool is absent is reported as not executed",
+          "only for validating Engineering States during `run` and `verify`: a checkout of AIPE-Core (--core)"
+        ],
+        "self_test": "aipe-workflows self-test"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "workflow-task-graph",
+          "task": "See which tasks of the 10 kW dual-active-bridge design workflow could run with what is installed, and why not"
+        },
+        {
+          "capability": "environment-tool-qualification",
+          "task": "Find which circuit, field, CAD and PCB tools are installed and pass a small qualification test"
+        },
+        {
+          "capability": "engineering-workflow-execution",
+          "task": "Run a converter design workflow from a specification to a checkpointed run record with hashed results"
+        },
+        {
+          "capability": "workflow-run-comparison",
+          "task": "Compare two workflow runs value by value within a stated relative tolerance"
+        },
+        {
+          "capability": "engineering-report-assembly",
+          "task": "Assemble a review report of a run with results, gate statuses and the tasks that were not executed"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -4014,7 +4167,7 @@
           ],
           "licence_class": "open_source",
           "limitations": [
-            "Qualified by an RC step-response test; circuit models are provided by AIPE-Simulation-Skills."
+            "Qualified by an RC step-response test; circuit models are provided by AIPE-Electrical-Design."
           ],
           "name": "ngspice",
           "optional": true,
@@ -4113,10 +4266,11 @@
           "url": "https://github.com/ElmerCSC/elmerfem"
         }
       ],
-      "type": "agent",
+      "type": "tool",
       "validation": {
         "evidence": [
           "tests/test_engine.py",
+          "tests/test_selftest.py",
           "tests/test_compare.py",
           "tests/test_adapter_mappings.py",
           ".github/workflows/validate.yml",
@@ -4125,7 +4279,8 @@
           "examples/dab-10kw/results/report.md"
         ],
         "limitations": [
-          "Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task depends on AIPE-PCB-Agent, which has no tagged release; in CI it is reported as not executed. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results). It checks boards generated beforehand and is not driven by this run's design data.",
+          "Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task is not executed in CI and is reported there as not executed: neither KiCad nor AIPE-PCB-Agent (released as v0.2.1 and v0.3.0) is installed on the CI runner, and the task checks three boards generated beforehand in an AIPE-PCB-Agent working copy rather than boards derived from this run's design data, so executing it would not test this run. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), made against a working copy of AIPE-PCB-Agent before its first tag.",
+          "`aipe-workflows self-test` exercises the engine alone on a built-in three-task graph (planning, execution, checkpoints, artifact hashes, gates, not-executed reporting, input change, run comparison). It calls no specialist capability and no circuit, field, CAD or PCB tool, validates no Engineering State against AIPE-Core unless a checkout is present, and shows nothing about any result of the DAB workflow.",
           "Elmer FEM in CI is a rolling nightly package that cannot be pinned; its version is recorded with every run and the FEM results are checked within the mesh-convergence spread, not bit for bit.",
           "CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.",
           "Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.",

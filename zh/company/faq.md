@@ -48,7 +48,7 @@ description: 关于 AIPE Labs、llms.txt 与 aipe.md、Coding Agent 接入、开
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">哪些内容现在可以使用，哪些仍在建设？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>公开索引以及其中列出的能力已经可以使用。<a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a>页面逐项标明安装命令和自检是否已经声明并检查通过，其中有几项仍标为缺失。更完整的 AI 辅助工程能力仍在建设中，因此网站会区分已发布资源与规划中的能力。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>公开索引以及其中列出的能力已经可以使用。<a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a>页面逐项列出安装命令和自检命令，以及最近一次检查通过的日期。更完整的 AI 辅助工程能力仍在建设中，因此网站会区分已发布资源与规划中的能力。</p></div></div>
       </div>
 
       <div class="faq-item">
