@@ -47,7 +47,7 @@ description: Frequently asked questions about AIPE Labs, llms.txt and aipe.md, c
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">What is available now, and what is still being built?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>The public index and the capabilities it lists are available now. <a href="{{ '/start/' | relative_url }}">Find a tool by task</a> shows, for each one, whether an install command and a self-test have been declared and checked; several are still marked as missing. Broader AI-assisted engineering capabilities remain under development, so the website distinguishes published resources from planned capabilities.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>The public index and the capabilities it lists are available now. <a href="{{ '/start/' | relative_url }}">Find a tool by task</a> shows, for each one, its install command and self-test and the date they were last checked. Broader AI-assisted engineering capabilities remain under development, so the website distinguishes published resources from planned capabilities.</p></div></div>
       </div>
 
       <div class="faq-item">

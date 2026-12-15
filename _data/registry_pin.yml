@@ -2,4 +2,4 @@
 # aipe.md, llms.txt, the capability cards and the /start/ page) is generated from this release by
 # tools/sync_ecosystem.py, which refuses any other checkout. To move the pin: change the line below, check out
 # that tag of the Registry, and run the sync (docs/ecosystem-v0.1.md).
-registry: {repository: AIPE-Labs/AIPE-Registry, tag: v0.3.5, commit: "7dca1c1155c9a2277f59a855c37d52236c154276"}
+registry: {repository: AIPE-Labs/AIPE-Registry, tag: v0.3.7, commit: "60362c9bb503cea66bb9e8413083b1de0021cdba"}

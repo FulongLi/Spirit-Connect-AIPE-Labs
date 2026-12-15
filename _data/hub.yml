@@ -150,7 +150,7 @@ status_labels:
 # `pending_repository: true` marks Registry entries whose canonical GitHub
 # repository is still empty; remove the flag once the repository is published.
 # Card statuses were checked against each repository on 2026-10-19; Registry
-# data refreshed from AIPE-Registry v0.3.5 on 2026-12-13.
+# data refreshed from AIPE-Registry v0.3.7 on 2026-12-15.
 artifacts:
   # ── Data & Models ──
   - registry: aipe.semiconductor-database
@@ -447,7 +447,7 @@ artifacts:
     category: platform
     domains: []
   - registry: aipe.registry
-    zh_summary: "发现并校验规范的 AIPE 能力，发布可复现的机器可读索引与 Markdown 索引。"
+    zh_summary: "AIPE 能力的索引，也是能力“毕业”的关口：把每项能力锁定在一个已发布的提交上，校验其清单，并发布面向智能体、按任务组织的索引（llms.txt）、每项能力一张卡片，以及机器可读文件。"
     category: platform
     domains: []
     links:
