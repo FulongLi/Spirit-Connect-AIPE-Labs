@@ -140,6 +140,28 @@ for prefix in ("", "/zh"):
     main_menu = (site/prefix.strip("/")/"index.html").read_text(encoding="utf-8").split('id="mainmenu"', 1)[1].split("</nav>", 1)[0]
     if f'href="{prefix}/support/"' not in main_menu:
         raise SystemExit(f"Main menu lacks {prefix}/support/")
+# Community requests: the pinned list is served unchanged, /community/ renders it in both languages (the empty
+# state while the list is empty), the footer links the page, and no test fixture reaches the site.
+community = (root/"community/requests.json").read_bytes()
+if (site/"community/requests.json").read_bytes() != community or (root/"_data/community_requests.json").read_bytes() != community:
+    raise SystemExit("Community request list is not served unchanged: /community/requests.json")
+community_entries = json.loads(community)["requests"]
+community_pin = yaml.safe_load((root/"_data/community_pin.yml").read_text(encoding="utf-8"))["community"]
+for prefix in ("", "zh/"):
+    rendered = (site/prefix/"community/index.html").read_text(encoding="utf-8")
+    if "{%" in rendered or "<h1>" not in rendered or rendered.count('class="card community-request"') != len(community_entries):
+        raise SystemExit(f"/{prefix}community/ does not render the pinned request list")
+    if ("community-empty" in rendered) != (not community_entries):
+        raise SystemExit(f"/{prefix}community/ shows the wrong state for a list of {len(community_entries)} requests")
+    for needle in ("https://github.com/AIPE-Labs/AIPE-Community/discussions", 'href="/community/requests.json"', community_pin["commit"][:7], "info@spiritconnect.co.uk"):
+        if needle not in rendered:
+            raise SystemExit(f"/{prefix}community/ lacks {needle}")
+    home = (site/prefix/"index.html").read_text(encoding="utf-8")
+    if f'href="/{prefix}community/"' not in home.split("<footer", 1)[1]:
+        raise SystemExit(f"Footer of /{prefix} does not link /{prefix}community/")
+for page in site.rglob("*"):
+    if page.suffix in {".html", ".json", ".xml", ".txt", ".md"} and "FIXTURE" in page.read_text(encoding="utf-8", errors="ignore"):
+        raise SystemExit(f"A test fixture reached the site: {page.relative_to(site)}")
 # News is hidden for now: not built, not linked, not in the sitemap. Page titles end with the public name.
 for prefix in ("", "zh/"):
     if (site/prefix/"news/index.html").exists():

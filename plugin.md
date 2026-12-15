@@ -111,7 +111,7 @@ image: /images/background/sst.png
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">Where are the technical details for developers?<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>Agents read <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>, or every capability card in one file, <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>; scripts can use the same index as <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a>. Each agent’s repository documents its own setup and checks.</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>Agents read <a href="{{ '/llms.txt' | relative_url }}"><code>llms.txt</code></a>, or every capability card in one file, <a href="{{ '/aipe.md' | relative_url }}"><code>aipe.md</code></a>; scripts can use the same index as <a href="{{ '/aipe.json' | relative_url }}"><code>aipe.json</code></a>. The curated list of community requests is <a href="{{ '/community/requests.json' | relative_url }}"><code>community/requests.json</code></a>. Each agent’s repository documents its own setup and checks.</p></div></div>
       </div>
     </div>
   </div>

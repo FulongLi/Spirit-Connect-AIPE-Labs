@@ -2270,3 +2270,17 @@ img { max-width: 100%; height: auto; }
 .home-task-entry .small { color: var(--muted); }
 .hub-project-state { display: inline-flex; align-items: center; gap: .5rem; flex: none; }
 .hub-project-release { font-size: .78rem; color: var(--muted); }
+
+/* ── Tell us what you need (/community/): the curated request list ── */
+.community-requests { display: grid; gap: 1rem; }
+.community-request-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.community-request-head h3 { margin: 0; }
+.community-status { flex: none; background: var(--bg-alt); color: var(--fg-dim); border: 1px solid var(--border); }
+.community-status-released { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.community-status-accepted, .community-status-in-progress { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+.community-decision { color: var(--fg-dim); font-style: italic; }
+.community-meta { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin: 1rem 0 0; font-size: .88rem; }
+.community-meta dt { color: var(--muted); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; }
+.community-meta dd { margin: .1rem 0 0; }
+.community-empty { max-width: 640px; }
+.section .card .community-note, .section .card .community-decision { margin-top: 1rem; font-size: .88rem; color: var(--muted); }

@@ -1,0 +1,5 @@
+# The commit of AIPE-Community whose curated request list (generated/requests.json) the site shows on
+# /community/ and serves unchanged at /community/requests.json. That repository has no releases or tags, so
+# the pin is a commit. To move it: change the line below, check out that commit of AIPE-Community, and run
+# tools/sync_community.py --community <checkout> (docs/ecosystem-v0.1.md). Nothing refreshes it automatically.
+community: {repository: AIPE-Labs/AIPE-Community, commit: "4eb8788988e8f4ee19ba92a6884bad13bfbbd406"}

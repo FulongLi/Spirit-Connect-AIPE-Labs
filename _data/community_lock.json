@@ -1,0 +1,14 @@
+{
+  "artifacts": [
+    "community/requests.json",
+    "_data/community_requests.json"
+  ],
+  "format": "aipe.community/requests/1",
+  "schema_version": "0.1.0",
+  "sha256": "28542cdb5214b02900b8bb28b00c55bc6e2fe6fadd1db4af57b019ba1069c020",
+  "source": {
+    "file": "generated/requests.json",
+    "repository": "AIPE-Labs/AIPE-Community",
+    "revision": "4eb8788988e8f4ee19ba92a6884bad13bfbbd406"
+  }
+}
