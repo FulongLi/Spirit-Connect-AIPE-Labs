@@ -283,6 +283,18 @@ class TaskIndexTests(unittest.TestCase):
         self.assertEqual((data["start"][1]["install"],data["start"][1]["status"],data["start"][1]["verified"]),("pip install x","verified 2026-12-09","2026-12-09"))
         self.assertEqual((data["verified_dates"],data["legend"],data["summary"]),(["2026-12-09"],"Legend line.","Summary line."))
 
+    def test_flow_diagram_is_served_unchanged_and_must_be_static(self):
+        svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>t</title><rect width="10" height="10"/></svg>\n'
+        (self.registry/"generated/flow.svg").write_text(svg,encoding="utf-8")
+        plan=self.plan()
+        self.assertEqual(plan["flow.svg"],svg.encode())
+        sync.write_plan(plan,self.base/"site")
+        self.assertEqual(sync.verify(self.base/"site"),len(plan)-1)
+        for active in ('<svg onload="x()"></svg>','<svg><script>x()</script></svg>','<svg><image href="https://example.com/a.png"/></svg>','<p>not an image</p>'):
+            (self.registry/"generated/flow.svg").write_text(active,encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"not a static SVG"):
+                self.plan()
+
     def test_link_to_a_file_that_is_not_served_is_rejected(self):
         (self.registry/"generated/capabilities/aipe.b.md").unlink()
         with self.assertRaisesRegex(ValueError,"would not serve"):
@@ -330,6 +342,24 @@ class PinnedRegistry(unittest.TestCase):
         for link in links:
             self.assertTrue((ROOT/link).is_file(),link)
         self.assertEqual({l for l in links if l.startswith("capabilities/")},{f"capabilities/{p.name}" for p in (ROOT/"capabilities").glob("*.md")})
+
+    def test_release_links_follow_the_pinned_releases(self):
+        """A hand-written link to a path at a release tag of a Registry repository names the release the Registry
+        pins, so a pin move that leaves one behind fails here. The DAB page records the October 2026 run and says
+        which releases it was checked against; it is the one exception."""
+        import re
+        stages=json.loads((ROOT/"graduation.json").read_text(encoding="utf-8"))["capabilities"]
+        pinned={v["repository"].removeprefix("https://github.com/"):v["release"] for v in stages.values() if v.get("release")}
+        checked=0
+        for path in [ROOT/"_data/hub.yml",ROOT/"_data/agents.yml",*ROOT.glob("database/**/*.md"),*ROOT.glob("zh/database/**/*.md"),
+                     *ROOT.glob("resources/**/*.md"),*ROOT.glob("zh/resources/**/*.md"),*ROOT.glob("hub/*.md"),*ROOT.glob("zh/hub/*.md"),*ROOT.glob("*.md")]:
+            if path.name=="dab.md" or path.name in {"aipe.md","README.md"}:
+                continue
+            for repo,tag in re.findall(r"github\.com/([\w.-]+/[\w.-]+)/(?:tree|blob)/(v\d[\w.]*)/",path.read_text(encoding="utf-8")):
+                if repo in pinned:
+                    checked+=1
+                    self.assertEqual(tag,pinned[repo],f"{path.relative_to(ROOT)} links {repo} at {tag}")
+        self.assertGreater(checked,10)
 
     def test_no_served_registry_file_has_front_matter(self):
         for path in [ROOT/"llms.txt",*sorted((ROOT/"capabilities").glob("*.md"))]:

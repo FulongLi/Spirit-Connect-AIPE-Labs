@@ -23,6 +23,14 @@ if not cards or len(cards) != len(list((root/"capabilities").glob("*.md"))):
 for name in ["llms.txt", *linked]:
     if not (site/name).is_file() or (site/name).read_bytes() != (root/name).read_bytes():
         raise SystemExit(f"Registry file is not served unchanged: /{name}")
+# The Registry's design-flow diagram is served unchanged and shown, with alt text and a link to the text index,
+# on the task page and the hub overview in both languages.
+if (site/"flow.svg").read_bytes() != (root/"flow.svg").read_bytes():
+    raise SystemExit("Registry file is not served unchanged: /flow.svg")
+for shown in ("start/index.html", "zh/start/index.html", "hub/index.html", "zh/hub/index.html"):
+    figure = re.search(r'<figure class="db-figure registry-flow">.*?</figure>', (site/shown).read_text(encoding="utf-8"), re.S)
+    if not figure or 'src="/flow.svg"' not in figure[0] or 'href="/llms.txt"' not in figure[0] or not re.search(r'alt="[^"]{120,}"', figure[0]):
+        raise SystemExit(f"/{shown} does not show the design-flow diagram with alt text and a link to the text index")
 start = json.loads((root/"_data/registry_start.json").read_text(encoding="utf-8"))
 pin = yaml.safe_load((root/"_data/registry_pin.yml").read_text(encoding="utf-8"))["registry"]
 for prefix in ("", "zh/"):

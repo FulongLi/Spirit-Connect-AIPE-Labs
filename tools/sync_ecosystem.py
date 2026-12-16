@@ -18,6 +18,8 @@ Managed outputs:
   aipe.json, aipe.md                 Registry endpoints
   llms.txt, capabilities/<id>.md,    Registry task-first index and capability cards, served unchanged so
   graduation.json                    that the relative links inside llms.txt resolve on the site
+  flow.svg                           the Registry's generated design-flow diagram (Registry 0.3.9 and later),
+                                     served unchanged; aipe.md shows it by that relative address
   _data/registry_start.json          the "Find by task" and "How to start" tables of llms.txt as data,
                                      for the rendered /start/ page (nothing is added or computed)
 
@@ -46,6 +48,8 @@ ACADEMY_GRAPH_OUT = "_data/academy_graph.json"
 RESOURCES_OVERLAY = "_data/knowledge_graph_resources.yml"
 PIN = "_data/registry_pin.yml"
 LLMS_OUT = "llms.txt"
+FLOW_OUT = "flow.svg"
+ACTIVE_SVG = re.compile(r"<\s*(?:script|foreignObject)\b|\bon\w+\s*=|(?:href|src)\s*=\s*['\"]\s*(?:javascript:|https?:|//)", re.I)
 START_OUT = "_data/registry_start.json"
 CARD = re.compile(r"capabilities/(aipe\.[a-z0-9-]+)\.md")
 SUPPORTED_CATALOGUES = {"0.1.0", "0.2.0"}
@@ -314,6 +318,14 @@ def make_plan(registry, academy, site=ROOT, tag=None):
         if broken or not links:
             raise ValueError(f"llms.txt links files the site would not serve: {broken}")
         plan[START_OUT] = encode_json(parse_llms(text, {r["id"]: r["name"] for r in index["capabilities"]}))
+    flow = registry / "generated/flow.svg"
+    if flow.is_file():
+        # Drawn by the Registry's build. Served as it is: a static image with no script, no handler and nothing
+        # fetched from elsewhere. It is never redrawn or translated here.
+        plan[FLOW_OUT] = served_text(flow)
+        drawing = plan[FLOW_OUT].decode("utf-8")
+        if not drawing.lstrip().startswith("<svg") or ACTIVE_SVG.search(drawing):
+            raise ValueError("flow.svg is not a static SVG image")
     source_hashes = {}
     academy_provenance = provenance(academy)
 
@@ -412,7 +424,7 @@ def make_plan(registry, academy, site=ROOT, tag=None):
 
 
 def allowed_output(relative):
-    return (relative in {"aipe.json", "aipe.md", LLMS_OUT, "graduation.json", START_OUT, LOCK, GRAPH_OUT, REFERENCES_OUT, ACADEMY_GRAPH_OUT}
+    return (relative in {"aipe.json", "aipe.md", LLMS_OUT, FLOW_OUT, "graduation.json", START_OUT, LOCK, GRAPH_OUT, REFERENCES_OUT, ACADEMY_GRAPH_OUT}
             or relative.startswith(("academy/", "assets/academy/")) or bool(CARD.fullmatch(relative)))
 
 
