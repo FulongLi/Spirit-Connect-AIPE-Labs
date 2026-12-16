@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as folder:
     registry=Path(folder)
     (registry/"generated").mkdir()
     # The committed Registry files stand in for the Registry checkout, which CI does not fetch.
-    for name in ("aipe.json","aipe.md","llms.txt","graduation.json"):
+    for name in ("aipe.json","aipe.md","llms.txt","graduation.json","flow.svg"):
         if (ROOT/name).is_file():
             shutil.copyfile(ROOT/name,registry/"generated"/name)
     if (ROOT/"capabilities").is_dir():

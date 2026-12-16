@@ -21,6 +21,9 @@
 
 <section class="section" id="tasks">
   <div class="container">
+    <div class="db-figure-wide registry-flow-wrap">
+      {% include registry-flow.html lang=include.lang %}
+    </div>
     <h2>{% if zh %}按任务查找{% else %}Find by task{% endif %}</h2>
     {% if zh %}<p class="lead section-lead-spaced">任务描述取自 Registry，为英文原文。</p>{% endif %}
     <div class="data-table-wrap">

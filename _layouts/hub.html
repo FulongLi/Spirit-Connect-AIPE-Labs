@@ -45,6 +45,9 @@ layout: default
       </a>
       {%- endfor %}
     </div>
+    <div class="db-figure-wide registry-flow-wrap registry-flow-hub">
+      {% include registry-flow.html lang=lang %}
+    </div>
     <p class="hub-note">{% if lang == 'zh' %}每个项目的详细技术信息见其文档与 <a href="{{ '/aipe.md' | relative_url }}">AIPE 注册表索引（英文）</a>。{% else %}Detailed technical metadata for each project is in its documentation and the <a href="{{ '/aipe.md' | relative_url }}">AIPE Registry index</a>.{% endif %}</p>
   </div>
 </section>

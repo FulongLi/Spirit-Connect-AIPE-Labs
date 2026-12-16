@@ -43,7 +43,7 @@ human engineering review.
 The main worked example is a 400 V to 200 V, 5 kW SiC synchronous buck with a power board
 and a control board, both routed with clean native ERC/DRC results, and a design review
 that lists its release holds. See the
-[V3 example package](https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/v0.2.1/examples/sic-buck-400v-200v-5kw).
+[V3 example package](https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/v0.4.1/examples/sic-buck-400v-200v-5kw).
 
 ## Getting started
 {: #quick-start }
@@ -63,7 +63,7 @@ KiCad executables on your machine; installing any software requires your confirm
 {% include agent-prompt.html agent='pcb-agent' lang='en' %}
 
 The [repository README](https://github.com/AIPE-Labs/AIPE-PCB-Agent) and its
-[workflow and acceptance gates](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.2.1/docs/agent-workflow.md)
+[workflow and acceptance gates](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/docs/agent-workflow.md)
 describe the full process and the reproduction instructions for each example.
 
 ## Important limitations
