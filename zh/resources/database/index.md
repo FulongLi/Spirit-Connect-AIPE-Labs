@@ -30,9 +30,9 @@ description: 面向电力电子分析、元件选型、建模与设计自动化�
         <div class="database-collection-copy">
           <div class="database-collection-meta"><span>数据库 01</span><span>功率半导体</span></div>
           <h2>晶体管<br>数据库</h2>
-          <p>163 条 Wolfspeed SiC 器件记录，由厂商仿真模型重建，带工况、来源与权利状态。是模型值，目前还没有实验室测量数据。</p>
+          <p>{{ site.data.semiconductor_database.canonical.total }} 条 Wolfspeed SiC 模型记录，以及由机器从 {{ site.data.semiconductor_database.datasheet.makers.size }} 家厂商数据手册转录、未经人工审核的 {{ site.data.semiconductor_database.datasheet.total }} 条记录。数据手册数值的权利尚未确定。目前还没有实验室测量数据。</p>
           <ul class="database-chip-list" aria-label="晶体管数据库覆盖内容">
-            <li>163 个 SiC 器件</li><li>导通特性表</li><li>E<sub>on</sub> / E<sub>off</sub> 表</li><li>结到壳 Z<sub>th</sub></li>
+            <li>{{ site.data.semiconductor_database.canonical.total }} 条模型记录</li><li>{{ site.data.semiconductor_database.datasheet.total }} 条数据手册记录</li><li>导通特性表</li><li>E<sub>on</sub> / E<sub>off</sub> 表</li><li>结到壳 Z<sub>th</sub></li>
           </ul>
           <strong>浏览晶体管数据 →</strong>
         </div>

@@ -41,9 +41,9 @@
   </svg>
   <figcaption>
     {% if zh %}
-      <b>为什么要存成曲线：</b>C<sub>oss</sub>(V) 曲线经积分得到 Q<sub>oss</sub> 与 E<sub>oss</sub>，用于谐振换流、ZVS 死区时间与零电压开关可行性判断；C<sub>rss</sub> 决定 dv/dt 抗扰与串扰裕度。数据库目前还没有电容数据。
+      <b>为什么要存成曲线：</b>C<sub>oss</sub>(V) 曲线经积分得到 Q<sub>oss</sub> 与 E<sub>oss</sub>，用于谐振换流、ZVS 死区时间与零电压开关可行性判断；C<sub>rss</sub> 决定 dv/dt 抗扰与串扰裕度。数据库目前还没有电容曲线；数据手册记录只带有数据手册在表格中给出的电容数值。
     {% else %}
-      <b>Why it should be a curve:</b> integrating C<sub>oss</sub>(V) gives Q<sub>oss</sub> and E<sub>oss</sub>, which set resonant commutation time, ZVS dead-time and whether zero-voltage switching closes at all. C<sub>rss</sub> sets dv/dt immunity and cross-talk margin. The database holds no capacitance data yet.
+      <b>Why it should be a curve:</b> integrating C<sub>oss</sub>(V) gives Q<sub>oss</sub> and E<sub>oss</sub>, which set resonant commutation time, ZVS dead-time and whether zero-voltage switching closes at all. C<sub>rss</sub> sets dv/dt immunity and cross-talk margin. The database holds no capacitance curve yet; the datasheet records carry only the capacitance values a datasheet prints in a table.
     {% endif %}
   </figcaption>
 </figure>

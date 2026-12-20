@@ -361,6 +361,53 @@ class PinnedRegistry(unittest.TestCase):
                     self.assertEqual(tag,pinned[repo],f"{path.relative_to(ROOT)} links {repo} at {tag}")
         self.assertGreater(checked,10)
 
+    def test_device_database_counts_follow_the_pinned_release(self):
+        """The device data pages take every count from _data/semiconductor_database.yml. That file names the
+        release its numbers were read from; when the Registry pins another release this fails until the numbers
+        are read again. The counts must agree with each other, with what the synced capability card states,
+        and with the hub card, and the pages must not type a count into prose."""
+        import re,yaml
+        db=yaml.safe_load((ROOT/"_data/semiconductor_database.yml").read_text(encoding="utf-8"))
+        stages=json.loads((ROOT/"graduation.json").read_text(encoding="utf-8"))["capabilities"]
+        self.assertEqual(db["release"],stages["aipe.semiconductor-database"]["release"])
+        ds=db["datasheet"]; batch=ds["batch"]
+        self.assertEqual(db["canonical"]["total"],db["canonical"]["discrete"]+db["canonical"]["modules"])
+        self.assertEqual(ds["total"],sum(m["records"] for m in ds["makers"]))
+        self.assertEqual(ds["total"],ds["machine_transcribed"]+ds["sample_checked"]+ds["reviewed_by_person"])
+        self.assertEqual(ds["total"],ds["sic_mosfet_discrete"]+ds["igbt"]+ds["si_mosfet"]+ds["diode"]+ds["gan"])
+        self.assertEqual(ds["reviewed_by_person"],0)
+        self.assertEqual(batch["listed"],batch["selected"]+batch["left_out_automotive"]
+                         +batch["left_out_other_voltage_class"]+batch["left_out_by_status"])
+        self.assertEqual(batch["selected"],batch["transcribed"]+batch["identity_only"])
+        card=(ROOT/"capabilities/aipe.semiconductor-database.md").read_text(encoding="utf-8")
+        for line in db["registry_limitations"]:
+            self.assertIn(line,card)
+        self.assertIn(f"({ds['total']} records on {db['released']}",card)
+        self.assertIn(f"({ds['sample_checked']} records sample_checked)",card)
+        self.assertIn("no person has reviewed any record",card)
+        hub=yaml.safe_load((ROOT/"_data/hub.yml").read_text(encoding="utf-8"))
+        item=next(a for a in hub["artifacts"] if a.get("registry")=="aipe.semiconductor-database")
+        en=item["card"]["summary"]["en"]; zh=item["card"]["summary"]["zh"]
+        self.assertEqual([int(n) for n in re.findall(r"\d+",en)],
+                         [db["canonical"]["total"],db["canonical"]["discrete"],db["canonical"]["modules"],
+                          ds["total"],len(ds["makers"]),ds["sample_checked"]])
+        self.assertEqual(sorted(re.findall(r"\d+",en)),sorted(re.findall(r"\d+",zh)))
+        for text in (en,zh):
+            self.assertRegex(text,"no person has reviewed|没有任何一条经过人工审核")
+            self.assertRegex(text,"no consent was obtained|没有取得同意")
+        for name in ("database/transistors/index.md","zh/database/transistors/index.md",
+                     "resources/database/index.md","zh/resources/database/index.md"):
+            page=(ROOT/name).read_text(encoding="utf-8")
+            prose=re.sub(r"\{\{.*?\}\}|\{%.*?%\}","",page,flags=re.S)
+            for n in (db["canonical"]["total"],ds["total"],ds["sic_mosfet_discrete"],ds["sample_checked"],
+                      ds["machine_transcribed"],batch["listed"],db["register"]["makers"]):
+                self.assertNotRegex(prose,rf"(?<![\d.]){n}(?![\d.])",f"{name} types the count {n} into prose")
+        for name in ("database/transistors/index.md","zh/database/transistors/index.md"):
+            page=(ROOT/name).read_text(encoding="utf-8")
+            self.assertIn("db.registry_limitations",page)
+            self.assertRegex(page,"no consent was obtained|没有取得同意")
+            self.assertRegex(page,"No person has reviewed any record|没有任何一条记录经过人工审核")
+
     def test_no_served_registry_file_has_front_matter(self):
         for path in [ROOT/"llms.txt",*sorted((ROOT/"capabilities").glob("*.md"))]:
             self.assertFalse(path.read_text(encoding="utf-8").startswith("---"),path.name)
