@@ -150,19 +150,20 @@ status_labels:
 # `pending_repository: true` marks Registry entries whose canonical GitHub
 # repository is still empty; remove the flag once the repository is published.
 # Card statuses were checked against each repository on 2026-10-19; Registry
-# data refreshed from AIPE-Registry v0.3.10 on 2026-12-16.
+# data refreshed from AIPE-Registry v0.3.12 on 2026-12-20.
 artifacts:
   # ── Data & Models ──
   - registry: aipe.semiconductor-database
-    zh_summary: "规范的 V3 功率半导体记录，包含 SI 单位曲线、来源权利信息与证据溯源，并提供一个保守的 Core 候选数据适配器。"
+    zh_summary: "规范的 V3 功率半导体记录，包含 SI 单位曲线、来源权利信息与证据溯源，一个保守的 Core 候选数据适配器，由机器转录的厂商数据手册数值（未经人工审核），以及一份厂商名录。"
     category: data
     domains: [devices]
     featured: 1
     card:
-      # Counts read from the README at tag v3.4.1 (2026-12-09).
+      # Counts read from the repository at tag v3.5.1 (2026-12-19); the same numbers are in
+      # _data/semiconductor_database.yml, and a test keeps the two equal.
       summary:
-        en: "163 device records, all Wolfspeed SiC (119 discrete, 44 module models), rebuilt from the manufacturer's simulation model files: model values, not measurements. 19 unreviewed datasheet transcriptions as candidates. No laboratory measurement yet."
-        zh: "163 条器件记录，全部为 Wolfspeed SiC（119 个分立器件、44 个模块模型），由厂商的仿真模型文件重建：是模型值，不是实测值。另有 19 条未经审核的数据手册转录记录作为候选。目前还没有实验室测量数据。"
+        en: "163 model records, all Wolfspeed SiC (119 discrete, 44 module models), rebuilt from the manufacturer's simulation model files: model values, not measurements. 501 datasheet records of 8 manufacturers, transcribed by machine; 80 were re-read by a second machine reading and no person has reviewed any; values printed only as curves are not included. Rights in the datasheet values are not established: where the makers' published terms were read, they restrict reuse and no consent was obtained. No laboratory measurement yet."
+        zh: "163 条模型记录，全部为 Wolfspeed SiC（119 个分立器件、44 个模块模型），由厂商的仿真模型文件重建：是模型值，不是实测值。另有 8 家厂商的 501 条数据手册记录，由机器转录；其中 80 条由第二次机器读取复核过，没有任何一条经过人工审核；只以曲线形式给出的数值没有收录。数据手册数值的权利尚未确定：对于已读过其公开条款的厂商，这些条款限制再利用，并且没有取得同意。目前还没有实验室测量数据。"
     links:
       - url: /database/transistors/
         localised: true

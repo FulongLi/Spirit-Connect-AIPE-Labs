@@ -3,20 +3,22 @@ layout: default
 title: 晶体管数据库
 lang: zh
 permalink: /zh/database/transistors/
-description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录，由厂商仿真模型重建，带单位、工况、来源与权利状态；提供损耗评估、只读器件页面和 MCP 服务。目前还没有实验室测量数据。
+description: AIPE 半导体数据库 —— 由厂商仿真模型重建的 Wolfspeed SiC 器件记录，以及由机器从多家厂商数据手册转录、未经人工审核的数值，带单位、工况、来源与权利状态。数据手册数值的权利尚未确定。目前还没有实验室测量数据。
 ---
+{%- assign db = site.data.semiconductor_database -%}
+{%- assign ds = db.datasheet -%}
 
 <header class="hero">
   <div class="container">
     {% include hub-breadcrumb.html category='data' %}
     <h1>晶体管数据库</h1>
-    <p class="lead">带单位、工况、来源与权利状态的功率半导体器件记录。目前收录的是 Wolfspeed SiC 的模型数据，还没有实验室测量数据。</p>
+    <p class="lead">带单位、工况、来源与权利状态的功率半导体器件记录。目前收录 Wolfspeed SiC 的模型数据，以及由机器从 {{ ds.makers.size }} 家厂商数据手册转录的数值。数据手册数值没有经过人工审核，也还没有实验室测量数据。</p>
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">打开器件页面 ↗</a>
       <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/CONTRIBUTING.md" rel="noopener">贡献数据 ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/CONTRIBUTING.md" rel="noopener">贡献数据 ↗</a>
     </div>
-    <p class="small db-figure-note">AIPE Semiconductor Database v3.4.1，2026 年 12 月 9 日发布。本页数字均取自该版本。</p>
+    <p class="small db-figure-note">AIPE Semiconductor Database {{ db.release }}，{{ db.released | date: "%Y 年 %-m 月 %-d 日" }}发布。本页数字均取自该版本。</p>
   </div>
 </header>
 
@@ -24,26 +26,60 @@ description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录�
   <div class="container">
     <h2>现在有什么</h2>
     <p class="lead section-lead-spaced">
-      一家厂商、一种技术，而且只有模型值。下面的数字就是全部内容。
+      两类可信程度不同的数据，没有任何实测数据。收录并不完整：没有收录的部分列在下面。
     </p>
     <div class="grid">
       <div class="card">
-        <h3>163 条器件记录</h3>
-        <p>全部是 Wolfspeed SiC：119 个分立器件和 44 个模块模型，由厂商的仿真模型文件重建。它们是模型值，不是实测值。</p>
+        <h3>{{ db.canonical.total }} 条模型记录</h3>
+        <p>全部是 Wolfspeed SiC：{{ db.canonical.discrete }} 个分立器件和 {{ db.canonical.modules }} 个模块模型，由厂商的仿真模型文件重建。它们是模型值，不是实测值。</p>
       </div>
       <div class="card">
-        <h3>19 条数据手册候选记录</h3>
-        <p>从 Infineon、onsemi、ROHM、STMicroelectronics、Microchip 和 Wolfspeed 的数据手册转录，尚未审核。只有这些记录带有电压和电流额定值。</p>
+        <h3>{{ ds.total }} 条数据手册记录</h3>
+        <p>由机器从 {{ ds.makers.size }} 家厂商的数据手册表格中转录，其中 {{ ds.sic_mosfet_discrete }} 条是分立 SiC MOSFET。{{ ds.machine_transcribed }} 条只经过一次机器读取，{{ ds.sample_checked }} 条由第二次机器读取复核过。没有任何一条记录经过人工审核。只以曲线形式给出的数值没有收录。</p>
       </div>
       <div class="card">
         <h3>0 条实验室测量</h3>
         <p>目前没有任何实测数据可以印证这些数值。实测数据的贡献通道已经开放。</p>
       </div>
     </div>
+    <p class="small db-figure-note">另有 {{ db.candidates }} 条较早的数据手册转录记录（候选记录），来自 Infineon、onsemi、ROHM、STMicroelectronics、Microchip 和 Wolfspeed，尚未审核。</p>
 
     <div class="grid">
       <div class="card">
-        <h3>每条记录都有</h3>
+        <h3>各厂商的数据手册记录数</h3>
+        <ul class="db-spec-list">
+          {%- for m in ds.makers %}
+          <li><b>{{ m.name }}</b> <span>{{ m.records }}</span></li>
+          {%- endfor %}
+        </ul>
+        <p class="community-note">厂商是这些数据的来源和所有者。这些记录不是由厂商提供的，也没有得到任何厂商的认可。</p>
+      </div>
+      <div class="card">
+        <h3>数据手册记录没有收录的部分</h3>
+        <ul class="db-spec-list">
+          <li><b>车规型号</b> <span>{{ ds.batch.left_out_automotive }} 个</span></li>
+          <li><b>其他电压等级</b> <span>{{ ds.batch.left_out_other_voltage_class }} 个；只收录了 1200 V 和 650/750 V</span></li>
+          <li><b>停产、最后供货、不推荐使用</b> <span>{{ ds.batch.left_out_by_status }} 个</span></li>
+          <li><b>数据手册无法获取</b> <span>{{ ds.batch.identity_only }} 个，只保留型号</span></li>
+          <li><b>曲线</b> <span>没有数字化</span></li>
+        </ul>
+        <p class="community-note">以上是相对于 Infineon、onsemi、ROHM、Vishay 和 Wolfspeed 在 {{ db.released | date: "%Y 年 %-m 月 %-d 日" }}各自官网上列出的 {{ ds.batch.listed }} 个分立 SiC MOSFET 统计的；其中选取了 {{ ds.batch.selected }} 个，转录了 {{ ds.batch.transcribed }} 个。<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/{{ db.release }}/docs/datasheet-coverage.md" rel="noopener">覆盖情况报告（英文）↗</a></p>
+      </div>
+      <div class="card">
+        <h3>尚未收录的厂商</h3>
+        <ul class="db-spec-list">
+          <li><b>厂商名录</b> <span>{{ db.register.makers }} 家</span></li>
+          <li><b>仅占位</b> <span>{{ db.register.placeholders }} 家，尚未收集任何数据</span></li>
+          <li><b>官网不允许自动读取</b> <span>{{ db.register.not_readable_automatically }} 家，包括 Fuji Electric 和 Microchip</span></li>
+          <li><b>其他技术</b> <span>只有 {{ ds.igbt }} 条 IGBT、{{ ds.si_mosfet }} 条硅 MOSFET、{{ ds.gan }} 条 GaN 和 {{ ds.diode }} 条二极管记录</span></li>
+        </ul>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/{{ db.release }}/docs/manufacturers.md" rel="noopener">厂商名录（英文）↗</a></p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>每条模型记录都有</h3>
         <ul class="db-spec-list">
           <li><b>静态导通特性</b> <span>导通压降随电流和温度变化</span></li>
           <li><b>反向导通与反向恢复</b> <span>第三象限</span></li>
@@ -52,13 +88,14 @@ description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录�
         </ul>
       </div>
       <div class="card">
-        <h3>所有记录都没有</h3>
+        <h3>模型记录都没有</h3>
         <ul class="db-spec-list">
-          <li><b>电容、E<sub>oss</sub></b> <span>163 个器件中 0 个</span></li>
-          <li><b>栅极电荷</b> <span>163 个器件中 0 个</span></li>
-          <li><b>额定值、SOA、可靠性</b> <span>19 条候选记录中有部分额定值</span></li>
-          <li><b>GaN、IGBT、硅器件</b> <span>没有</span></li>
+          <li><b>电容、E<sub>oss</sub></b> <span>{{ db.canonical.total }} 个器件中 0 个</span></li>
+          <li><b>栅极电荷</b> <span>{{ db.canonical.total }} 个器件中 0 个</span></li>
+          <li><b>额定值</b> <span>{{ db.canonical.total }} 个器件中 0 个</span></li>
+          <li><b>SOA、可靠性</b> <span>两类数据中都没有</span></li>
         </ul>
+        <p class="community-note">数据手册记录带有额定值、电容和栅极电荷，前提是数据手册在表格中给出了这些量。{{ db.canonical.total }} 条模型记录中有 {{ ds.linked_to_model_record }} 条关联到同一型号的数据手册记录。</p>
       </div>
       <div class="card">
         <h3>每个数值都带</h3>
@@ -67,6 +104,7 @@ description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录�
           <li><b>工况</b> <span>按来源给出的条件</span></li>
           <li><b>数据类别</b> <span>厂商模型、数据手册转录或实测</span></li>
           <li><b>来源与权利状态</b> <span>逐条记录</span></li>
+          <li><b>缺失的量</b> <span>标记为缺失，并写明原因</span></li>
         </ul>
       </div>
     </div>
@@ -82,13 +120,14 @@ description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录�
         <p>一个只读页面，向人展示同样的记录。</p>
         <p class="small"><a href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">器件页面 ↗</a></p>
         <h3>损耗评估</h3>
-        <p>根据 Component Stress 记录，软件包可以计算一个开关位置的导通损耗和开关损耗，支持任意数量的器件并联，可以针对单个工作点或一组工作点，并把并联数量作为搜索变量来筛选器件。反向恢复不参与评估，只有带数据手册额定值的器件才会参与排序。记录无法支撑的量会报告为缺口，不会估算。</p>
-        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/loss-evaluation.md" rel="noopener">损耗评估文档（英文）↗</a> · <a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a></p>
+        <p>根据 Component Stress 记录，软件包可以计算一个开关位置的导通损耗和开关损耗，支持任意数量的器件并联，可以针对单个工作点或一组工作点，并把并联数量作为搜索变量来筛选器件。反向恢复不参与评估，只有带数据手册额定值的器件才会参与排序，筛选目前还不读取这 {{ ds.total }} 条数据手册记录。记录无法支撑的量会报告为缺口，不会估算。</p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/loss-evaluation.md" rel="noopener">损耗评估文档（英文）↗</a> · <a href="{{ '/zh/start/' | relative_url }}">按任务找工具</a></p>
       </div>
       <div class="card">
         <h3>用 Python、命令行或 AI 智能体</h3>
         {% include registry-quickstart.html id='aipe.semiconductor-database' lang='zh' %}
-        <p class="small">命令取自 AIPE Registry 的声明。<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md" rel="noopener">智能体配置说明（英文）↗</a></p>
+        <p class="community-note">安装的软件包只带数据手册记录的索引。记录的数值在该版本的数据文件 <code>aipe-semiconductor-data-{{ db.release | remove_first: "v" }}.zip</code> 中，通过 <code>AIPE_DEVICES_DATA</code> 读取。</p>
+        <p class="small">命令取自 AIPE Registry 的声明。<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md" rel="noopener">智能体配置说明（英文）↗</a></p>
       </div>
     </div>
   </div>
@@ -99,21 +138,29 @@ description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录�
     <h2>权利与局限</h2>
     <div class="grid">
       <div class="card">
-        <h3>是模型值，不是实测值</h3>
-        <p>每条记录都标记为厂商模型数据。软件包算出的任何损耗结果，目前都没有实测数据作为依据。</p>
+        <h3>不是实测值，也未经人工审核</h3>
+        <p>模型记录是厂商模型数据。数据手册记录是机器转录的结果，没有任何人审核过。软件包算出的任何损耗结果，目前都没有实测数据作为依据。</p>
       </div>
       <div class="card">
         <h3>Wolfspeed 模型数据</h3>
         <p>依据仓库所有者 2026 年 12 月 8 日的判断进行再分发。没有指明许可证，也没有厂商许可的记录。模型数据的来源和所有者是 Wolfspeed；AIPE 与 Wolfspeed 没有隶属关系，也未获其认可。</p>
       </div>
       <div class="card">
-        <h3>其他权利</h3>
-        <p>数据手册候选记录：权利尚未确定。代码：MIT。AIPE 自己的数据层：在 AIPE 拥有权利的范围内采用 CC BY 4.0。权利人可以通过 issue 要求更正或移除。</p>
+        <h3>数据手册数值</h3>
+        <p>所有厂商的权利都尚未确定。对于已读过其公开条款的厂商，这些条款限制再利用，并且没有取得同意；仓库所有者决定在如此标注的前提下发布这些数值。AIPE 与任何一家厂商都没有隶属关系，也未获其认可。权利人可以通过 issue 要求更正或移除。</p>
       </div>
     </div>
+    <p class="small db-figure-note">AIPE Registry 对这个版本的原文表述（英文）：</p>
+    <ul class="small registry-limitations" lang="en">
+      {%- for line in db.registry_limitations %}
+      <li>{{ line | escape }}</li>
+      {%- endfor %}
+    </ul>
+    <p class="small">代码：MIT。AIPE 自己的数据层：在 AIPE 拥有权利的范围内采用 CC BY 4.0。</p>
     <p class="small db-figure-note">
-      详见<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/LICENSING.md" rel="noopener">许可与数据权利（英文）↗</a> ·
-      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/limitations.md" rel="noopener">局限说明（英文）↗</a>。
+      详见<a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/LICENSING.md" rel="noopener">许可与数据权利（英文）↗</a> ·
+      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/datasheet-tier.md" rel="noopener">数据手册记录的制作方法（英文）↗</a> ·
+      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/limitations.md" rel="noopener">局限说明（英文）↗</a>。
     </p>
   </div>
 </section>
@@ -151,7 +198,7 @@ description: AIPE 半导体数据库 —— 163 条 Wolfspeed SiC 器件记录�
     </p>
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/issues/new?template=contribute-data.yml" rel="noopener">贡献数据 ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/wanted-measurements.md" rel="noopener">需要的测量（英文）↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/wanted-measurements.md" rel="noopener">需要的测量（英文）↗</a>
       <a class="btn btn-ghost" href="{{ '/zh/database/magnetics/' | relative_url }}">磁性元件数据库</a>
     </div>
   </div>

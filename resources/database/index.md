@@ -29,9 +29,9 @@ description: Power semiconductor and magnetics databases for power electronics a
         <div class="database-collection-copy">
           <div class="database-collection-meta"><span>Library 01</span><span>Power semiconductors</span></div>
           <h2>Transistor<br>Database</h2>
-          <p>163 Wolfspeed SiC device records rebuilt from the manufacturer's simulation models, with conditions, source and rights status. Model values; no laboratory measurement yet.</p>
+          <p>{{ site.data.semiconductor_database.canonical.total }} Wolfspeed SiC model records, and {{ site.data.semiconductor_database.datasheet.total }} datasheet records of {{ site.data.semiconductor_database.datasheet.makers.size }} manufacturers transcribed by machine and not reviewed by a person. Rights in the datasheet values are not established. No laboratory measurement yet.</p>
           <ul class="database-chip-list" aria-label="Transistor database coverage">
-            <li>163 SiC devices</li><li>Conduction tables</li><li>E<sub>on</sub> / E<sub>off</sub> tables</li><li>Z<sub>th</sub> junction to case</li>
+            <li>{{ site.data.semiconductor_database.canonical.total }} model records</li><li>{{ site.data.semiconductor_database.datasheet.total }} datasheet records</li><li>Conduction tables</li><li>E<sub>on</sub> / E<sub>off</sub> tables</li><li>Z<sub>th</sub> junction to case</li>
           </ul>
           <strong>Browse transistor data →</strong>
         </div>
