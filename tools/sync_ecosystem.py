@@ -159,7 +159,8 @@ def parse_llms(text, names):
     start = []
     for cap, install, self_test, first, status in table_rows(lines[at:], "| Capability | Install | Self-test | First command | Status |"):
         ident, release = capability(cap)
-        verified = re.fullmatch(r"verified (\d{4}-\d{2}-\d{2})", status)
+        # "verified <date>", optionally followed by a note the Registry appends ("; data rights: see card").
+        verified = re.fullmatch(r"verified (\d{4}-\d{2}-\d{2})(?:; \S.*)?", status)
         start.append({"capability": ident, "name": names[ident], "release": release, "install": code(install),
                       "self_test": code(self_test), "first_command": code(first), "status": status,
                       "verified": verified[1] if verified else None})

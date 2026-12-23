@@ -15,7 +15,7 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">Open the device page ↗</a>
       <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/CONTRIBUTING.md" rel="noopener">Contribute data ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/CONTRIBUTING.md" rel="noopener">Contribute data ↗</a>
     </div>
     <p class="small db-figure-note">AIPE Semiconductor Database {{ db.release }}, released {{ db.released | date: "%-d %B %Y" }}. All figures on this page are from that release.</p>
   </div>
@@ -34,7 +34,7 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
       </div>
       <div class="card">
         <h3>{{ ds.total }} datasheet records</h3>
-        <p>Table values transcribed by machine from the datasheets of {{ ds.makers.size }} manufacturers; {{ ds.sic_mosfet_discrete }} are discrete SiC MOSFETs. {{ ds.machine_transcribed }} were read once by machine and {{ ds.sample_checked }} were re-read by a second machine reading. No person has reviewed any record. Values printed only as curves are not included.</p>
+        <p>Table values transcribed by machine from the datasheets of {{ ds.makers.size }} manufacturers; {{ ds.sic_mosfet_discrete }} discrete SiC MOSFETs, {{ ds.sic_mosfet_module }} SiC MOSFET modules, {{ ds.igbt_discrete }} discrete IGBTs, {{ ds.igbt_module }} IGBT modules and {{ ds.si_mosfet | plus: ds.diode | plus: ds.gan }} others. {{ ds.machine_transcribed }} were read once by machine. For {{ ds.sample_checked }}, a second machine reading found no difference; a datasheet with a difference stays among the first and its differences are listed, not resolved. No person has reviewed any record. Values printed only as curves are not included.</p>
       </div>
       <div class="card">
         <h3>0 laboratory measurements</h3>
@@ -56,13 +56,15 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
       <div class="card">
         <h3>Left out of the datasheet records</h3>
         <ul class="db-spec-list">
-          <li><b>Automotive variants</b> <span>{{ ds.batch.left_out_automotive }} parts</span></li>
-          <li><b>Other voltage classes</b> <span>{{ ds.batch.left_out_other_voltage_class }} parts; only 1200 V and 650/750 V were collected</span></li>
-          <li><b>Obsolete, last shipments, not recommended</b> <span>{{ ds.batch.left_out_by_status }} parts</span></li>
-          <li><b>Datasheet not retrievable</b> <span>{{ ds.batch.identity_only }} parts, held by name only</span></li>
+          <li><b>Automotive variants</b> <span>{{ ds.partlists.left_out_automotive }} part names</span></li>
+          <li><b>Other voltage classes</b> <span>{{ ds.partlists.left_out_other_voltage_class }}</span></li>
+          <li><b>Obsolete, last shipments, not recommended</b> <span>{{ ds.partlists.left_out_by_status }}</span></li>
+          <li><b>Not drawn within the budget</b> <span>{{ ds.partlists.left_out_not_drawn_within_budget }} IGBTs, older generation or random draw</span></li>
+          <li><b>Other module topologies</b> <span>{{ ds.partlists.left_out_other_topology }} IGBT modules</span></li>
+          <li><b>Datasheet not retrievable</b> <span>{{ ds.partlists.identity_only }}, held by name only</span></li>
           <li><b>Curves</b> <span>not digitised</span></li>
         </ul>
-        <p class="community-note">Counted against the {{ ds.batch.listed }} discrete SiC MOSFETs that Infineon, onsemi, ROHM, Vishay and Wolfspeed listed on their own sites on {{ db.released | date: "%-d %B %Y" }}; {{ ds.batch.selected }} were selected and {{ ds.batch.transcribed }} transcribed. <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/{{ db.release }}/docs/datasheet-coverage.md" rel="noopener">Coverage report ↗</a></p>
+        <p class="community-note">Counted against the {{ ds.partlists.listed }} part names in the lists that Infineon, onsemi, ROHM, Vishay, Wolfspeed and Mitsubishi Electric published on their own sites: discrete SiC MOSFETs, SiC MOSFET modules, and IGBT discretes and modules. {{ ds.partlists.selected }} were selected, printed in {{ ds.partlists.datasheets }} datasheets. One further listed part is a SiC diode module, not a MOSFET module. <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/{{ db.release }}/docs/datasheet-coverage.md" rel="noopener">Coverage report ↗</a></p>
       </div>
       <div class="card">
         <h3>Manufacturers not collected</h3>
@@ -70,7 +72,7 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
           <li><b>In the register</b> <span>{{ db.register.makers }} manufacturers</span></li>
           <li><b>Place-holders</b> <span>{{ db.register.placeholders }}, nothing collected</span></li>
           <li><b>Sites that refuse automated reading</b> <span>{{ db.register.not_readable_automatically }}, among them Fuji Electric and Microchip</span></li>
-          <li><b>Other technologies</b> <span>{{ ds.igbt }} IGBT, {{ ds.si_mosfet }} silicon MOSFET, {{ ds.gan }} GaN and {{ ds.diode }} diode records only</span></li>
+          <li><b>Other technologies</b> <span>{{ ds.si_mosfet }} silicon MOSFET, {{ ds.gan }} GaN and {{ ds.diode }} diode records only</span></li>
         </ul>
         <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/{{ db.release }}/docs/manufacturers.md" rel="noopener">Manufacturer register ↗</a></p>
       </div>
@@ -94,7 +96,7 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
           <li><b>Ratings</b> <span>0 of {{ db.canonical.total }} devices</span></li>
           <li><b>SOA, reliability</b> <span>none, in any collection</span></li>
         </ul>
-        <p class="community-note">The datasheet records carry ratings, capacitances and gate charge where the datasheet prints them in a table. {{ ds.linked_to_model_record }} of the {{ db.canonical.total }} model records are linked to a datasheet record of the same part.</p>
+        <p class="community-note">The datasheet records carry ratings, capacitances and gate charge where the datasheet prints them in a table. {{ ds.linked_to_model_record }} datasheet records are linked to a model record of the same part. For a module, each value says which element it belongs to and on what basis the datasheet prints it (per switch, per module, not stated); nothing is converted.</p>
       </div>
       <div class="card">
         <h3>With every value</h3>
@@ -119,14 +121,14 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
         <p>A read-only page shows the same records to people.</p>
         <p class="small"><a href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">Device page ↗</a></p>
         <h3>Loss evaluation</h3>
-        <p>From a Component Stress record, the package computes conduction and switching loss of a switch position, with any number of devices in parallel, over one operating point or a set, and screens devices with the parallel count as a search variable. Reverse recovery is not evaluated, only parts with datasheet ratings are ranked, and the screening does not read the {{ ds.total }} datasheet records yet. A quantity the records cannot support is reported as a gap, never estimated.</p>
-        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/loss-evaluation.md" rel="noopener">Loss evaluation documentation ↗</a> · <a href="{{ '/start/' | relative_url }}">Find a tool by task</a></p>
+        <p>From a Component Stress record, the package computes conduction and switching loss of a switch position, with any number of devices in parallel, over one operating point or a set, and screens devices with the parallel count as a search variable. Reverse recovery is not evaluated, only parts with datasheet ratings are ranked, and neither the evaluation nor the screening reads the {{ ds.total }} datasheet records yet. A quantity the records cannot support is reported as a gap, never estimated.</p>
+        <p class="small"><a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md" rel="noopener">Loss evaluation documentation ↗</a> · <a href="{{ '/start/' | relative_url }}">Find a tool by task</a></p>
       </div>
       <div class="card">
         <h3>From Python, the command line or an AI agent</h3>
         {% include registry-quickstart.html id='aipe.semiconductor-database' lang='en' %}
         <p class="community-note">The installed package lists the datasheet records from an index. Their values are in the release's data asset <code>aipe-semiconductor-data-{{ db.release | remove_first: "v" }}.zip</code>, read through <code>AIPE_DEVICES_DATA</code>.</p>
-        <p class="small">Commands as declared in the AIPE Registry. <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md" rel="noopener">Agent setup ↗</a></p>
+        <p class="small">Commands as declared in the AIPE Registry. <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/agents.md" rel="noopener">Agent setup ↗</a></p>
       </div>
     </div>
   </div>
@@ -151,15 +153,18 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
     </div>
     <p class="small db-figure-note">As the AIPE Registry states it for this release:</p>
     <ul class="small registry-limitations">
+      {%- for line in db.data_rights %}
+      <li>Data: {{ line | escape }} <a href="{{ db.data_rights_basis }}" rel="noopener">basis ↗</a></li>
+      {%- endfor %}
       {%- for line in db.registry_limitations %}
       <li>{{ line | escape }}</li>
       {%- endfor %}
     </ul>
     <p class="small">Code: MIT. AIPE's own data layer: CC BY 4.0, to the extent AIPE holds rights in it.</p>
     <p class="small db-figure-note">
-      Details: <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/LICENSING.md" rel="noopener">licensing and data rights ↗</a> ·
-      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/datasheet-tier.md" rel="noopener">how the datasheet records are made ↗</a> ·
-      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/limitations.md" rel="noopener">limitations ↗</a>.
+      Details: <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md" rel="noopener">licensing and data rights ↗</a> ·
+      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/datasheet-tier.md" rel="noopener">how the datasheet records are made ↗</a> ·
+      <a href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/limitations.md" rel="noopener">limitations ↗</a>.
     </p>
   </div>
 </section>
@@ -206,7 +211,7 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
     </p>
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/issues/new?template=contribute-data.yml" rel="noopener">Contribute data ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/wanted-measurements.md" rel="noopener">Wanted measurements ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/wanted-measurements.md" rel="noopener">Wanted measurements ↗</a>
       <a class="btn btn-ghost" href="{{ '/database/magnetics/' | relative_url }}">Magnetics database</a>
     </div>
   </div>

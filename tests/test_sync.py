@@ -283,6 +283,14 @@ class TaskIndexTests(unittest.TestCase):
         self.assertEqual((data["start"][1]["install"],data["start"][1]["status"],data["start"][1]["verified"]),("pip install x","verified 2026-12-09","2026-12-09"))
         self.assertEqual((data["verified_dates"],data["legend"],data["summary"]),(["2026-12-09"],"Legend line.","Summary line."))
 
+    def test_a_note_after_the_verified_date_keeps_the_row_verified(self):
+        """The Registry may append a note to a start row's status ("; data rights: see card"). The row is still
+        verified on that date and the status is shown as the Registry wrote it."""
+        path=self.registry/"generated/llms.txt"
+        path.write_text(path.read_text(encoding="utf-8").replace("| verified 2026-12-09 |","| verified 2026-12-09; data rights: see card |"),encoding="utf-8")
+        row=json.loads(self.plan()["_data/registry_start.json"])["start"][1]
+        self.assertEqual((row["status"],row["verified"]),("verified 2026-12-09; data rights: see card","2026-12-09"))
+
     def test_flow_diagram_is_served_unchanged_and_must_be_static(self):
         svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>t</title><rect width="10" height="10"/></svg>\n'
         (self.registry/"generated/flow.svg").write_text(svg,encoding="utf-8")
@@ -370,19 +378,22 @@ class PinnedRegistry(unittest.TestCase):
         db=yaml.safe_load((ROOT/"_data/semiconductor_database.yml").read_text(encoding="utf-8"))
         stages=json.loads((ROOT/"graduation.json").read_text(encoding="utf-8"))["capabilities"]
         self.assertEqual(db["release"],stages["aipe.semiconductor-database"]["release"])
-        ds=db["datasheet"]; batch=ds["batch"]
+        ds=db["datasheet"]; lists=ds["partlists"]
         self.assertEqual(db["canonical"]["total"],db["canonical"]["discrete"]+db["canonical"]["modules"])
         self.assertEqual(ds["total"],sum(m["records"] for m in ds["makers"]))
         self.assertEqual(ds["total"],ds["machine_transcribed"]+ds["sample_checked"]+ds["reviewed_by_person"])
-        self.assertEqual(ds["total"],ds["sic_mosfet_discrete"]+ds["igbt"]+ds["si_mosfet"]+ds["diode"]+ds["gan"])
+        self.assertEqual(ds["total"],ds["sic_mosfet_discrete"]+ds["sic_mosfet_module"]+ds["igbt_discrete"]
+                         +ds["igbt_module"]+ds["si_mosfet"]+ds["diode"]+ds["gan"])
         self.assertEqual(ds["reviewed_by_person"],0)
-        self.assertEqual(batch["listed"],batch["selected"]+batch["left_out_automotive"]
-                         +batch["left_out_other_voltage_class"]+batch["left_out_by_status"])
-        self.assertEqual(batch["selected"],batch["transcribed"]+batch["identity_only"])
+        self.assertEqual(lists["listed"],lists["selected"]+sum(v for k,v in lists.items() if k.startswith("left_out_")))
         card=(ROOT/"capabilities/aipe.semiconductor-database.md").read_text(encoding="utf-8")
         for line in db["registry_limitations"]:
             self.assertIn(line,card)
         self.assertIn(f"({ds['total']} records on {db['released']}",card)
+        data_lines=re.findall(r"^Data: (.*) \[basis\]\((.*)\)$",card,flags=re.M)
+        self.assertTrue(data_lines)
+        self.assertEqual([text for text,_ in data_lines],db["data_rights"])
+        self.assertEqual({url for _,url in data_lines},{db["data_rights_basis"]})
         self.assertIn(f"({ds['sample_checked']} records sample_checked)",card)
         self.assertIn("no person has reviewed any record",card)
         hub=yaml.safe_load((ROOT/"_data/hub.yml").read_text(encoding="utf-8"))
@@ -400,11 +411,13 @@ class PinnedRegistry(unittest.TestCase):
             page=(ROOT/name).read_text(encoding="utf-8")
             prose=re.sub(r"\{\{.*?\}\}|\{%.*?%\}","",page,flags=re.S)
             for n in (db["canonical"]["total"],ds["total"],ds["sic_mosfet_discrete"],ds["sample_checked"],
-                      ds["machine_transcribed"],batch["listed"],db["register"]["makers"]):
+                      ds["machine_transcribed"],lists["listed"],lists["selected"],db["register"]["makers"]):
                 self.assertNotRegex(prose,rf"(?<![\d.]){n}(?![\d.])",f"{name} types the count {n} into prose")
         for name in ("database/transistors/index.md","zh/database/transistors/index.md"):
             page=(ROOT/name).read_text(encoding="utf-8")
             self.assertIn("db.registry_limitations",page)
+            self.assertIn("db.data_rights",page)
+            self.assertNotRegex(page,"differences? (were|was) resolved|复核过")
             self.assertRegex(page,"no consent was obtained|没有取得同意")
             self.assertRegex(page,"No person has reviewed any record|没有任何一条记录经过人工审核")
 
