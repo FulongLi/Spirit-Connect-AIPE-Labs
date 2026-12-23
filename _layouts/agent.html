@@ -9,7 +9,7 @@ layout: default
   optionally names the section the Get started button opens (default
   quick-start). The video is a tutorial with standard controls; it loads
   only when played, showing its poster until then.
-  Without a video the hero shows a "Demo coming soon" placeholder; no media
+  Without a video the hero shows no preview at all (no promise of one); no media
   is ever linked that does not exist.
 {%- endcomment -%}
 {%- assign agent_lang = page.lang | default: 'en' -%}
@@ -18,7 +18,7 @@ layout: default
 {%- assign agent_video = agent.video | default: page.video -%}
 {%- assign agent_poster = agent.video_poster | default: page.video_poster -%}
 <header class="agent-hero">
-  <div class="container agent-hero-grid">
+  <div class="container agent-hero-grid{% unless agent_video %} agent-hero-solo{% endunless %}">
     <div class="agent-hero-copy">
       <p class="agent-eyebrow">{{ site.data.i18n[agent_lang].nav_agents }} · {{ page.role }}</p>
       <h1>{{ page.title }}</h1>
@@ -36,14 +36,6 @@ layout: default
       <video class="agent-tool-video agent-preview-video" controls playsinline preload="none" poster="{{ agent_poster | relative_url }}" aria-label="{{ page.video_alt | default: page.title }}">
         <source src="{{ agent_video | relative_url }}" type="video/mp4">
       </video>
-    </div>
-    {% else %}
-    <div class="agent-preview agent-preview-placeholder" role="img" aria-label="{% if agent_lang == 'zh' %}演示视频即将推出{% else %}Demo video coming soon{% endif %}">
-      <div class="agent-placeholder-inner">
-        <span class="agent-placeholder-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <strong>{% if agent_lang == 'zh' %}演示视频即将推出{% else %}Demo Coming Soon{% endif %}</strong>
-        <span>{% if agent_lang == 'zh' %}{{ agent.name | default: page.title }} 的视频演示将在这里发布。{% else %}A video walkthrough of {{ agent.name | default: page.title }} will appear here.{% endif %}</span>
-      </div>
     </div>
     {% endif %}
   </div>

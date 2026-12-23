@@ -11,8 +11,8 @@
 #   page         English detail page; the Chinese page is the same path under /zh
 #   status       optional; set it only while the project is still being developed,
 #                in line with its own repository (same values as _data/hub.yml)
-#   video        optional demo video. Without one, the page shows a
-#                "Demo coming soon" placeholder; never link media that does not exist
+#   video        optional demo video. Without one, the page shows no preview
+#                and promises none; never link media that does not exist
 #   summary      one sentence, en and zh
 #   prompt       a copyable instruction asking a coding agent to read the repository
 #                and use its documented capabilities, en and zh. For an agent with

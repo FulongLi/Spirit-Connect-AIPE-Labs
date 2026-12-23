@@ -40,10 +40,22 @@ human engineering review.
   SiC gate drivers and their layout, DC-link capacitors, isolated gate bias, sensing and
   thermal placement.
 
-The main worked example is a 400 V to 200 V, 5 kW SiC synchronous buck with a power board
-and a control board, both routed with clean native ERC/DRC results, and a design review
-that lists its release holds. See the
-[V3 example package](https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/v0.4.1/examples/sic-buck-400v-200v-5kw).
+There are two worked examples, each with its own status:
+
+- **10 kW dual-active-bridge, three boards** (primary power, secondary power, control). The
+  boards are generated and routed from their requirement files, and continuous integration
+  regenerates them. ERC and DRC report no error, but connections stay open on every board
+  (26, 23 and, depending on machine speed, 24 to 61), so the build ends as
+  `generated_not_clean` and none counts as clean. They are routing candidates, not finished
+  boards. See the
+  [DAB example](https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/v0.4.1/examples/dab-10kw)
+  and the [DAB workflow page]({{ '/resources/prototypes/dab/' | relative_url }}).
+- **400 V to 200 V, 5 kW SiC synchronous buck** with a power board and a control board. Its
+  V3 boards recorded zero native ERC/DRC findings on one workstation. The example is archived
+  and is not regenerated in continuous integration. See the
+  [V3 example package](https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/v0.4.1/examples/sic-buck-400v-200v-5kw).
+
+Nothing from either example has been fabricated, energised or measured.
 
 ## Getting started
 {: #quick-start }
@@ -71,6 +83,8 @@ describe the full process and the reproduction instructions for each example.
 
 - **Human engineering review is required.** The current release is blocked pending hardware
   qualification and human review; no fabrication or energisation is approved.
+- **The DAB boards are not clean.** Connections are still open on all three, and no Gerber
+  set is ready for manufacturing.
 - **Clean ERC/DRC is a CAD statement.** It shows that the drawing meets its rule set, not that
   the board is electrically, thermally, EMI or insulation safe.
 - **Not hardware-validated.** No example board has been built or tested, and knowledge-base
