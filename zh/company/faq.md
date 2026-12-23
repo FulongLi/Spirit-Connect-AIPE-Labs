@@ -58,7 +58,7 @@ description: 关于 AIPE Labs、llms.txt 与 aipe.md、Coding Agent 接入、开
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">AIPE Labs 免费且开源吗？<span class="faq-icon"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>索引可以免费读取。已发布的设计流程各仓库，代码采用 MIT 许可证。两个数据库中，AIPE 自己的数据层以 CC BY 4.0 提供，第三方数据沿用其来源的许可证。仍在孵化的项目可能有其他条款，请查看各仓库的说明。AIPE、AIPE Labs 和 AI for Power Engineering 这些名称及其标志不在上述许可证范围内。商业工程服务、私有试点和深度集成会单独讨论。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>索引可以免费读取。已发布的设计流程各仓库，代码采用 MIT 许可证。并非所有数据都是开放许可的。两个数据库中，AIPE 自己的数据层以 CC BY 4.0 提供，第三方数据沿用其来源的条款。没有指明许可证的地方，数据库会逐个数据集写明：半导体数据库发布的厂商模型数据依据的是仓库所有者自己的判断，没有数据所有者许可的记录；数据手册数值所属厂商的公开条款限制再利用，并且没有取得同意。准确表述见其<a href="{{ '/capabilities/aipe.semiconductor-database.md' | relative_url }}">能力卡片</a>（英文）中的 “Data:” 各行，以及<a href="{{ '/zh/database/transistors/' | relative_url }}#rights">器件数据页</a>。仍在孵化的项目可能有其他条款，请查看各仓库的说明。AIPE、AIPE Labs 和 AI for Power Engineering 这些名称及其标志不在上述许可证范围内。商业工程服务、私有试点和深度集成会单独讨论。</p></div></div>
       </div>
 
       <div class="faq-item">

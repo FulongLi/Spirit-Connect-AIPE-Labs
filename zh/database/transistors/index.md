@@ -137,7 +137,7 @@ description: AIPE 半导体数据库 —— 由厂商仿真模型重建的 Wolfs
 
 <section class="section">
   <div class="container">
-    <h2>权利与局限</h2>
+    <h2 id="rights">权利与局限</h2>
     <div class="grid">
       <div class="card">
         <h3>不是实测值，也未经人工审核</h3>

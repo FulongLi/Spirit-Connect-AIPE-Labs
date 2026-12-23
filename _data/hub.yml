@@ -403,8 +403,8 @@ artifacts:
     localised: true
     title: {en: "DAB converter engineering workflow", zh: "DAB 变换器工程工作流"}
     description:
-      en: "Executed 10 kW dual-active-bridge workflow: analytical SPS design, real ngspice switching simulation with waveform-derived metrics and an evidence-linked review package. The Gmsh/Elmer field checks and the FreeCAD geometry are executed; the PCB check fails on unfinished board routing; measurement and hardware stages are not executed."
-      zh: "已执行的 10 kW 双有源桥工作流：SPS 解析设计、真实 ngspice 开关仿真及由波形导出的指标，并生成关联证据的评审包。Gmsh/Elmer 场校核与 FreeCAD 几何已执行；PCB 检查因电路板布线未完成而未通过；测量与硬件阶段尚未执行。"
+      en: "Executed 10 kW dual-active-bridge workflow: analytical SPS design, real ngspice switching simulation with waveform-derived metrics and an evidence-linked review package. The Gmsh/Elmer field checks and the FreeCAD geometry are executed. The three PCB boards are generated and routed with no ERC or DRC error, but connections stay open on each, so none is clean and the PCB gate is not passed. Measurement and hardware stages are not executed."
+      zh: "已执行的 10 kW 双有源桥工作流：SPS 解析设计、真实 ngspice 开关仿真及由波形导出的指标，并生成关联证据的评审包。Gmsh/Elmer 场校核与 FreeCAD 几何已执行。三块 PCB 电路板已生成并完成布线，没有 ERC 或 DRC 错误，但每块板仍有未连接项，所以没有一块通过检查，PCB 检查门未通过。测量与硬件阶段尚未执行。"
   - id: site.sst-reference
     category: workflows
     type: reference_design
@@ -414,8 +414,8 @@ artifacts:
     localised: true
     title: {en: "Solid-state transformer design reference", zh: "固态变压器设计参考"}
     description:
-      en: "Modular solid-state transformer architecture and system-integration reference."
-      zh: "模块化固态变压器架构与系统集成参考。"
+      en: "Design concept and reading path for a modular solid-state transformer. No AIPE tool designs an SST today."
+      zh: "模块化固态变压器的设计构想与阅读路径。目前没有 AIPE 工具能设计 SST。"
   - id: site.rogowski-coil
     category: workflows
     type: reference_design

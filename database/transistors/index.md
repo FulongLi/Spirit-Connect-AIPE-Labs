@@ -136,7 +136,7 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
 
 <section class="section">
   <div class="container">
-    <h2>Rights and limits</h2>
+    <h2 id="rights">Rights and limits</h2>
     <div class="grid">
       <div class="card">
         <h3>Not measured, not reviewed</h3>
