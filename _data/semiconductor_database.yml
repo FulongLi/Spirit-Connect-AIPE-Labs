@@ -3,45 +3,59 @@
 # data/datasheets/index.json). Pages take every number from here, none is typed into prose.
 # tests/test_sync.py fails when `release` differs from the release in the pinned Registry, so the
 # numbers must be read again from the new tag whenever the pin moves this database.
-release: v3.5.1
-released: 2026-12-19
+release: v3.6.0
+released: 2026-12-23
 canonical: {total: 163, discrete: 119, modules: 44}
 candidates: 19
 datasheet:
-  total: 501
-  machine_transcribed: 421
-  sample_checked: 80
+  total: 998
+  machine_transcribed: 859
+  sample_checked: 139
   reviewed_by_person: 0
-  sic_mosfet_discrete: 484
-  igbt: 7
+  sic_mosfet_discrete: 483
+  sic_mosfet_module: 186
+  igbt_discrete: 198
+  igbt_module: 121
   si_mosfet: 4
   diode: 3
   gan: 3
-  linked_to_model_record: 59
+  linked_to_model_record: 88
   makers:
-    - {name: Infineon, records: 227}
-    - {name: Wolfspeed, records: 110}
-    - {name: onsemi, records: 74}
-    - {name: ROHM, records: 74}
+    - {name: Infineon, records: 520}
+    - {name: Wolfspeed, records: 165}
+    - {name: onsemi, records: 149}
+    - {name: ROHM, records: 102}
+    - {name: Mitsubishi Electric, records: 48}
     - {name: Vishay, records: 12}
-    - {name: Mitsubishi Electric, records: 2}
     - {name: Renesas, records: 1}
     - {name: Texas Instruments, records: 1}
-  # Batch 1: discrete SiC MOSFETs listed by five makers on their own sites on 2026-12-19.
-  batch:
-    listed: 837
-    selected: 482
-    transcribed: 480
-    identity_only: 2
-    left_out_automotive: 282
-    left_out_other_voltage_class: 67
-    left_out_by_status: 6
+  # The part lists of both batches (docs/datasheet-coverage.md, "What the makers list and what is held"):
+  # 16 lists that Infineon, onsemi, ROHM, Vishay, Wolfspeed and Mitsubishi Electric published on their own
+  # sites, read on 2026-12-19 (discrete SiC MOSFETs) and 2026-12-23 (SiC modules, IGBT discretes and modules).
+  partlists:
+    listed: 2853
+    selected: 1044
+    datasheets: 973
+    identity_only: 14
+    left_out_automotive: 554
+    left_out_other_voltage_class: 456
+    left_out_by_status: 316
+    left_out_not_drawn_within_budget: 245
+    left_out_other_topology: 237
+    left_out_not_a_mosfet_module: 1
 register:
   makers: 43
   placeholders: 27
   not_readable_automatically: 5
-# The two limitation sentences of the Registry capability card (capabilities/aipe.semiconductor-database.md),
-# word for word. A test checks that they are still in the synced card.
+# Sentences of the Registry capability card (capabilities/aipe.semiconductor-database.md), word for word.
+# A test checks that they are still in the synced card, and that `data_rights` holds every "Data:" line of
+# the card (without its trailing "[basis](...)" link, which the page adds from `data_rights_basis`).
 registry_limitations:
   - "Code is MIT. Manufacturer data keep their owners' rights. Wolfspeed model data: redistribution rests on the repository owner's determination of 2026-12-08; no licence is named. Datasheet values: rights not established; for the makers whose published terms were read, the terms restrict reuse and no consent was obtained, and the repository owner decided to publish the values labelled so (LICENSING.md)."
-  - "Datasheet tier (501 records on 2026-12-19, mostly discrete SiC MOSFETs): transcribed by machine from manufacturers' datasheets; 20 % of the batch's datasheets were re-read by a second machine reading (80 records sample_checked); no person has reviewed any record; values printed only as curves are not included."
+  - "Datasheet tier (998 records on 2026-12-23: SiC MOSFET and IGBT, discretes and modules): transcribed by machine from manufacturers' datasheets; 20 % of each batch's datasheets were re-read by a second machine reading (139 records sample_checked); no person has reviewed any record; values printed only as curves are not included."
+data_rights_basis: "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md"
+data_rights:
+  - "Wolfspeed model tables (163 canonical records): published on the repository owner's own determination; no permission from the data's owner is recorded; no licence named."
+  - "Values transcribed from manufacturers' datasheets (datasheet tier, 998 records): the source's published terms restrict reuse and no consent was obtained; no licence named; read by machine, not reviewed by a person."
+  - "Datasheet candidates of makers whose terms were read (15 records): the source's published terms restrict reuse and no consent was obtained; no licence named; not compared with the source since entry."
+  - "Datasheet candidates of makers whose terms were not read (4 records): rights not established; the source's terms have not been read; no licence named; not compared with the source since entry."
