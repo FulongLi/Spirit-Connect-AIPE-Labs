@@ -475,6 +475,8 @@ class PinnedRegistry(unittest.TestCase):
         self.assertEqual((db["register"]["makers"],db["register"]["placeholders"]),(semi["register_makers"],semi["placeholder_makers"]))
         self.assertEqual(semi["reviewed_by_person"],0)
         self.assertEqual(semi["laboratory_measurements"],0)
+        buck=figures["pthumb-pcb-design-workflow"]["values"]     # the workflow card says "no connection left open"
+        self.assertEqual((buck["boards"],buck["open_connections_total"],buck["drc_findings_total"]),(2,0,0))
         mag=figures["pfig-magdb-licences"]["values"]
         hub=(ROOT/"_data/hub.yml").read_text(encoding="utf-8")
         for name in ("database/magnetics/index.md","zh/database/magnetics/index.md"):

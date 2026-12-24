@@ -887,6 +887,13 @@ pthumb-magnetics-design:
   kind: computed
   script: tools/figures/magnetics_design.py
   command: aipe-magnetics-design loss estimate N87 --frequency "100 kHz" --temperature "100 degC" --flux "<50..200 step 10> mT" --json
+pthumb-magnetics-design-workflow:
+  capability: aipe.magnetics-design
+  release: v0.8.0
+  commit: ee9d704fedd62c19c558dadad657d865688e4b20
+  kind: computed
+  script: tools/figures/magnetics_design.py
+  command: aipe-magnetics-design demo dab-10kw --json
 pthumb-pcb-agent:
   capability: aipe.pcb-agent
   release: v0.4.1
@@ -894,6 +901,32 @@ pthumb-pcb-agent:
   script: tools/figures/pcb_agent.py
   kind: released_output
   source: examples/dab-10kw/manufacturing/primary-power/review/pcb_3d.png
+pthumb-pcb-design-workflow:
+  capability: aipe.pcb-agent
+  release: v0.4.1
+  commit: b20ae9ebc4bcb076524dca0d722154b1f491782b
+  script: tools/figures/pcb_agent.py
+  kind: released_output
+  source: examples/sic-buck-400v-200v-5kw/verification/routing_progress_<board>.json, examples/sic-buck-400v-200v-5kw/verification/drc/*/run.json
+  values:
+    boards: 2
+    open_connections_total: 0
+    drc_findings_total: 0
+    by_board:
+      power:
+        tracks: 3149
+        vias: 606
+        open_connections: 0
+        drc_findings: 0
+        source: examples/sic-buck-400v-200v-5kw/verification/routing_progress_power.json
+        source_sha256: 4bbdcc5d35054909a34dd74be4d7bbf528cbd19da6949ef691ede5ba10606981
+      control:
+        tracks: 4548
+        vias: 805
+        open_connections: 0
+        drc_findings: 0
+        source: examples/sic-buck-400v-200v-5kw/verification/routing_progress_control.json
+        source_sha256: 67b647b7e2610c09da9f8b2bb4df5c763ad2fdf03fe31e1dfc988cf41c8abe65
 pthumb-semiconductor-database:
   capability: aipe.semiconductor-database
   release: v3.6.0

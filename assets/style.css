@@ -2436,3 +2436,5 @@ img { max-width: 100%; height: auto; }
 .pj-start .agent-prompt { margin: 6px 0 0; max-width: 100%; }
 .pj-case-tiles.pj-case-tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .pj-case-tiles.pj-case-tiles-3 { grid-template-columns: 1fr; } }
+.hub-project-thumb:has(+ .hub-project-thumb-note) { margin-bottom: 0; }
+.hub-project-card.hub-project-card-picture p.hub-project-thumb-note { margin: .5rem 0 .35rem; min-height: 2.8em; font-size: .74rem; line-height: 1.4; color: var(--fg-dim); flex: none; }
