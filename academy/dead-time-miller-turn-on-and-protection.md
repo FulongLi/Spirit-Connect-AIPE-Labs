@@ -21,16 +21,16 @@ level: undergraduate
 math: true
 module: pe.gate-driving
 next_links:
-- title: Estimating conduction and switching loss
-  url: /academy/power-electronics/conduction-and-switching-loss-estimation/
+- title: 'From DC to three-phase AC: the two-level bridge'
+  url: /academy/power-electronics/two-level-inverter-switching-states/
 permalink: /academy/power-electronics/dead-time-miller-turn-on-and-protection/
 prerequisite_links:
 - title: High-side driving, bootstrap and isolation
   url: /academy/power-electronics/high-side-driving-and-isolation/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: aca463e3fe35650e4318b70a62fd3aca4b2039a3f6d1818bd8f2a7381254344f
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: 910de427eeceb7023a56cf9af4c184ce953eb019c007d3c862f30acb399ba970
 title: Dead time, Miller turn-on and protection
 track: practical-design
 translation_status: original
@@ -76,7 +76,7 @@ with $$\Delta t_{driver}$$ the spread of the driver delays, and the extremes tak
 
 <figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d6-voltage-error.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d6-voltage-error.svg" alt="Fundamental voltage error and fifth-harmonic current, both in percent, rising in proportion to the dead time up to 2 microseconds" loading="lazy"></picture></figure>
 
-*Figure 3. Effect of the dead time on the 10 kW inverter.*
+*Figure 3. Effect of the dead time on the 10 kW inverter that the later modules build.*
 
 During the dead time the leg is not controlled: the load current flows through a diode and picks the rail, as Figure 1 shows. Each period loses or gains one dead time of output voltage, against the direction of the current:
 
@@ -84,7 +84,7 @@ $$
 \Delta V = V_{dc}\,t_d\,f_{sw}
 $$
 
-Over a fundamental period this error is a square wave in step with the current. Its fundamental, $$\tfrac{4}{\pi}\Delta V$$, opposes the current; its fifth and seventh harmonics distort it.
+Where the leg makes a sinusoidal output current, as in an inverter, the error over one output period is a square wave in step with the current. Its fundamental, $$\tfrac{4}{\pi}\Delta V$$, opposes the current; its low harmonics distort the current, in a three-phase bridge the fifth and seventh.
 
 ## The off switch is disturbed
 
@@ -120,17 +120,16 @@ The fault current must then be turned off more slowly than a normal one, because
 
 ## Worked example
 
-One leg of the 10 kW inverter with the representative MOSFET and the gate resistances sized two lessons ago: 17.3 Ω for turn-on, 17.7 Ω for turn-off. Device figures and all detection times are **assumed**.
+One half-bridge leg with the representative MOSFET and the gate resistances sized two lessons ago. Device figures and all detection times are **assumed**.
 
-1. Timing, worst case of 25 °C and 150 °C: the outgoing channel conducts for up to 106.7 ns; the incoming gate reaches threshold after 11.9 ns at the earliest. The overlap would be 94.8 ns.
+1. Timing, worst case over temperature and current: the outgoing channel conducts for up to 106.7 ns, and the incoming gate reaches threshold after 11.9 ns at the earliest. The two would overlap for 94.8 ns.
 2. With 25 ns of driver mismatch the smallest safe dead time is 119.8 ns. The design takes 150 ns.
-3. Cost of 150 ns: 800 V × 150 ns × 10.05 kHz = 1.206 V per period, a fundamental error of 1.54 V or 0.46 % of the bridge voltage. A dead time of 2 μs, usual for IGBTs, would give 6.1 % and a fifth-harmonic current of 1.04 A, 4.6 % of the fundamental.
-4. Induced gate voltage at 150 °C, threshold 2.05 V. With 17.7 Ω to −4 V the gate peaks at 3.27 V and the switch conducts about 1.19 A for a moment; to 0 V it peaks at 7.66 V and would carry about 25.2 A. With a clamp and −4 V it peaks at −1.29 V and stays off; with a clamp and 0 V it still reaches 2.84 V.
-5. Short circuit, hot: the channel limits at 203.5 A, 9.0 times the load current, which at 800 V is 162.8 kW. In the withstand time of 3 μs that is 0.488 J.
-6. A normal turn-off through 19.7 Ω would cut this current at 14.9 A/ns and add 297 V through 20 nH: 1097 V, above the 960 V limit. Staying at the limit allows 8.0 A/ns, which needs 36.6 Ω in total.
-7. Budget: blanking 300 ns, filter 100 ns, driver delay 50 ns and soft turn-off 91 ns: 0.54 μs, 18 % of the withstand time.
+3. Cost: $$V_{dc}\,t_d\,f_{sw}$$ = 1.206 V of average output voltage, lost or gained with the sign of the current.
+4. Induced gate voltage when hot, where the threshold is 2.05 V. Held off at −4 V through the turn-off resistor, the gate peaks at 3.27 V and the switch conducts for a moment. With a clamp it peaks at −1.29 V and stays off.
+5. Short circuit, hot: the channel limits at 203.5 A.
+6. A normal turn-off of that current would reach 1097 V across the device, above the design limit of 960 V, so the driver turns off softly. Detection and soft turn-off take 0.54 μs of the 3 μs the device withstands.
 
-The sized turn-off resistance alone fails step 4, so the design adds an active clamp and keeps −4 V. Model results, not measurements; the model has no common-source inductance, which adds to the induced gate voltage.
+The sized turn-off resistance alone fails step 4, so the design adds an active clamp and keeps the negative gate voltage. Model results, not measurements; the model has no common-source inductance, which adds to the induced gate voltage.
 
 ## Try it
 
@@ -174,4 +173,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [High-side driving, bootstrap and isolation](/academy/power-electronics/high-side-driving-and-isolation/).
+Previous: [High-side driving, bootstrap and isolation](/academy/power-electronics/high-side-driving-and-isolation/). Next written lesson: [The two-level bridge](/academy/power-electronics/two-level-inverter-switching-states/).

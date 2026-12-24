@@ -54,6 +54,8 @@ layout: default
   {%- endfor -%}
 {%- endcapture -%}
 {%- assign stage_articles = site.data['blog-ownership'].posts | where: "academy_stage", stage.key | where: "language", lang | where_exp: "article", "article.migration_status != 'migrated'" -%}
+{%- assign cm_subject = site.data.curriculum_map.subjects | where: "domain", stage.key | first %}
+{%- comment -%}A deferred subject has no lessons and no resources: the one sentence stands under the header, and the two sections are left out.{%- endcomment -%}
 <header class="academy-hero academy-subject-hero" style="--subject-color: {{ stage.color }}">
   <div class="container">
     <nav class="hub-breadcrumb" aria-label="{% if lang == 'zh' %}位置{% else %}Breadcrumb{% endif %}">
@@ -62,6 +64,7 @@ layout: default
     <span class="section-kicker">{{ t.nav_academy }} · {{ stage.number }}</span>
     <h1>{{ stage.title[lang] }}</h1>
     <p class="lead">{{ stage.summary[lang] }}</p>
+    {%- if cm_subject.plan == 'deferred' %}<p class="academy-subject-deferred">{% include academy-subject-state.html subject=cm_subject lang=lang %}</p>{% endif %}
   </div>
 </header>
 
@@ -79,15 +82,18 @@ layout: default
   </div>
 </section>
 
+{%- unless cm_subject.plan == 'deferred' %}
 <section class="section section-alt" id="lessons">
   <div class="container">
     <div class="hub-section-heading">
       <div><span class="section-kicker">{{ t.academy_lessons_kicker }}</span><h2>{{ t.academy_lessons_title }}</h2></div>
       <p>{{ t.academy_lessons_intro }}</p>
     </div>
-    {%- assign cm_subject = site.data.curriculum_map.subjects | where: "domain", stage.key | first %}
-    <p class="academy-map-summary">{% if lang == 'zh' %}本学科：已写 {{ cm_subject.written }} 节课（含草稿），收入 {{ cm_subject.article_count }} 篇技术文章；另有 {{ cm_subject.planned_count }} 节课在计划中，尚不存在。{% else %}In this subject: {{ cm_subject.written }} {% if cm_subject.written == 1 %}lesson{% else %}lessons{% endif %} written (drafts included) and {{ cm_subject.article_count }} technical {% if cm_subject.article_count == 1 %}article{% else %}articles{% endif %} placed; {{ cm_subject.planned_count }} more lessons are planned and do not exist yet.{% endif %}</p>
+
+    <p class="academy-map-summary">{% include academy-subject-state.html subject=cm_subject lang=lang %}</p>
+    {%- unless cm_subject.plan == 'deferred' %}
     {% include academy-curriculum.html subject=stage.key lang=lang %}
+    {%- endunless %}
   </div>
 </section>
 
@@ -147,6 +153,7 @@ layout: default
     {%- endif %}
   </div>
 </section>
+{%- endunless %}
 
 {% include aipe-pathways.html current='academy' lang=lang %}
 <script defer src="{{ '/assets/knowledge-map.js' | relative_url }}"></script>

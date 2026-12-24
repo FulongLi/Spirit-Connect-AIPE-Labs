@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/04-modeling-and-control/README.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: adcd1619f4fec35787f871547c46b98e30a052a36f760231c9f6fc60fbb04bd9
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: 558e6d1cb6338cc57dc586c766401bc65f3c6d9fcd37789476b8b4be7a00e012
 title: Dynamics, transfer functions and control
 track: modelling-and-control
 translation_status: original
@@ -38,6 +38,15 @@ translations:
   zh: null
 zh_url: /zh/academy/
 ---
+
+## Modules of this stage
+
+In the teaching order of the [curriculum map](https://github.com/FulongLi/AIPE-Academy/blob/main/generated/curriculum-map.md), which is the one order of the course:
+
+1. Converter modelling (`pe.modelling`)
+2. Feedback and digital control (`pe.control`)
+
+Transfer functions and feedback margins are prepared in the Foundations module `f.signals`. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
 
 ## Purpose
 

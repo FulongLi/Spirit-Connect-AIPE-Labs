@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/orientation/
 render_with_liquid: false
 source_path: curriculum/01-foundations/README.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
+source_revision: d192b573b3425644a1501a777d93b64eef152922
 source_sha256: f81b5b9165ed920d1e51d9de59f33616dac560073c1eeb6c4443d19cb220d82f
 title: Foundations readiness map
 track: learning-methods

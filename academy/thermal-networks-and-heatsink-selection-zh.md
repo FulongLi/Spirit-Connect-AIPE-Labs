@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 0df9cd3d6366ae0eb0bcc26cc8b87a54e049b40d12dfa0df90731f751a4acb0f
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: 87e328c46f057b9b4a5d7bd27a475e65acbf9cdbe85ee6d2c224f9b81c3469fc
 title: 热网络与散热器选型
 track: losses-and-thermal
 translation_status: machine-translation
@@ -120,13 +120,11 @@ $$
 
 六只代表性器件装在同一个散热器上，每只损耗 10.105 W，即[损耗估算](/academy/power-electronics/conduction-and-switching-loss-estimation-zh/)一课中 150 °C 时的损耗。各热阻和 40 °C 的环境温度均为**假设值**。
 
-1. 散热器：40 °C + 1.2 K/W × 60.6 W = 112.8 °C，这个温度本身对触碰和邻近的元件也是限制。
-2. 壳：再高 0.25 K/W × 10.105 W = 2.53 K，为 115.3 °C。结：再高 0.5 K/W × 10.105 W = 5.05 K，为 120.3 °C。
-3. 从一只器件看：0.5 + 0.25 + 6 × 1.2 = 7.95 K/W，40 °C + 7.95 K/W × 10.105 W = 120.3 °C。
-4. 结温 150 °C 对应的最大散热器热阻：(150 − 40 − 10.105 × 0.75)/(6 × 10.105) = 1.69 K/W。对应器件上限 175 °C，用 175 °C 时的损耗 10.85 W：1.95 K/W。选定 1.2 K/W 时，结温距设计上限还有 29.7 K。
-5. 不用绝缘垫、只涂硅脂（0.10 K/W）：结温低 1.5 K，为 118.8 °C。
-6. 环境温度：升到 69.7 °C 时结温到达设计上限。
-7. 换成便宜一些的 1.8 K/W 散热器：156.7 °C，比设计上限高 6.7 K；实际还会更高，因为损耗是按 150 °C 取的。
+1. 散热器，承担全部六只器件的损耗：40 °C + 1.2 K/W × 6 × 10.105 W = 112.8 °C。这样高的散热器温度本身也受触碰安全和邻近元件的限制。
+2. 壳：0.25 K/W 的绝缘垫只通过一只器件的损耗，壳温为 115.3 °C。结：器件内部的 0.5 K/W 同样只通过一只器件的损耗，结温为 120.3 °C。
+3. 从一只器件看：0.5 + 0.25 + 6 × 1.2 = 7.95 K/W。散热器要算六次，因为六只器件都在给它加热。
+4. 设计上限 150 °C 对应的最大散热器热阻：1.69 K/W。选定 1.2 K/W 时，结温距上限还有 29.7 K。
+5. 换成便宜一些的 1.8 K/W 散热器：156.7 °C，超过设计上限；实际还会更高，因为损耗是按 150 °C 取的。
 
 以上是采用假设参数的模型计算结果，不是测量值。计算只考虑稳态，不计散热器内的热扩展，也不考虑其他散热路径；各温度都是输出周期内的平均值。损耗不论结温高低都按 150 °C 取值，[电热迭代](/academy/power-electronics/electro-thermal-iteration-zh/)一课会修正这一点。
 

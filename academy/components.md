@@ -27,8 +27,8 @@ prerequisite_links:
   url: /academy/foundations/foundations/
 render_with_liquid: false
 source_path: curriculum/02-components/README.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: bc580623a495a2a2227aa8be07829ba76383b9de73e4a19ae01e8eac156d17c4
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: e983b99040112a73f3dc58f543771977def8b3149f9b5bb1c7ab5e0e5d7194ba
 title: Devices and switching models
 track: devices-and-components
 translation_status: original
@@ -37,6 +37,16 @@ translations:
   zh: null
 zh_url: /zh/academy/
 ---
+
+## Modules of this stage
+
+In the teaching order of the [curriculum map](https://github.com/FulongLi/AIPE-Academy/blob/main/generated/curriculum-map.md), which is the one order of the course:
+
+1. Converter fundamentals and topologies (`pe.topologies`)
+2. Power semiconductor devices (`pe.devices`)
+3. Passive and magnetic components (`pe.passives`)
+
+Gate drivers, layout and thermal limits, which the topic list below also names, are taught in stage 03, after the first converters. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
 
 ## Purpose
 

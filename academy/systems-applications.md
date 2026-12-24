@@ -24,8 +24,8 @@ prerequisite_links:
   url: /academy/power-electronics/practical-design/
 render_with_liquid: false
 source_path: curriculum/06-systems-and-applications/README.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: cef74ab2df57e0cfc3c5a7716bdec5b7a50ed54ead853cb2418c33a2f69b78df
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: de56721c378e55839fcde9e97c539e099a101dbb5b8c71ec4ef5bbf944401537
 title: Systems and applications
 track: systems-integration
 translation_status: original
@@ -34,6 +34,19 @@ translations:
   zh: null
 zh_url: /zh/academy/
 ---
+
+## Modules of this stage
+
+In the teaching order of the [curriculum map](https://github.com/FulongLi/AIPE-Academy/blob/main/generated/curriculum-map.md), which is the one order of the course:
+
+1. Isolated converters (`pe.isolated`)
+2. Resonant and soft-switched converters (`pe.resonant`)
+3. Systems and applications (`pe.applications`)
+4. Wireless power transfer (`pe.wireless-power`)
+5. Device characterisation (`pe.device-characterisation`)
+6. Reliability and lifetime (`pe.reliability`)
+
+Isolated and resonant converters are taught in this stage, before the applications; the last three modules are reading modules made of articles on the AIPE website. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
 
 ## Purpose
 

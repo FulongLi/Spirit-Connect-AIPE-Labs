@@ -30,8 +30,8 @@ next_links:
   url: /academy/power-electronics/buck-open-lab/
 - title: 'Buck converter: from principles to design'
   url: /academy/power-electronics/buck-converter/
-- title: Dynamics, transfer functions and control
-  url: /academy/power-electronics/dynamics-and-control/
+- title: What a gate driver must do
+  url: /academy/power-electronics/gate-drive-requirements/
 permalink: /academy/power-electronics/buck-converter-fundamentals/
 prerequisite_links:
 - title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
@@ -40,7 +40,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
+source_revision: d192b573b3425644a1501a777d93b64eef152922
 source_sha256: 283bd287b7f5e6140e0f51cc6dd54aeee621948f9a6e39d205525a173960b438
 title: 'Buck converter fundamentals: from switch states to ripple and conduction modes'
 track: dc-dc-conversion

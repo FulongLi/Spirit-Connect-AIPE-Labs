@@ -2,7 +2,8 @@
   The Academy curriculum map of one subject (_data/curriculum_map.json, arranged by the sync from the Academy's
   generated/curriculum-map.json). What exists comes first: a module with a written lesson, an outline or a
   placed article is shown with its state line and its links; planned lessons are a folded list of titles
-  without links or dates; modules with nothing yet are one folded list at the end.
+  without links or dates; modules with only planned lessons are one folded list at the end; deferred modules
+  (the map's `deferred`) are not listed, only counted in one line.
   Lessons are listed in the page language only. Params: subject (domain key), lang.
 {%- endcomment -%}
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
@@ -14,6 +15,7 @@
   {%- assign cm_articles = m.articles[include.lang] -%}
   {%- assign cm_other = m.lessons.en.size | plus: m.lessons.zh.size -%}
   {%- assign cm_has = cm_other | plus: m.article_count -%}
+  {%- if m.deferred -%}{%- continue -%}{%- endif -%}
   {%- if cm_has == 0 -%}{%- assign cm_empty = cm_empty | push: m -%}{%- continue -%}{%- endif %}
   <section class="academy-module" id="{{ m.id | replace: '.', '-' }}">
     <h3>{{ m.title[include.lang] }}</h3>
@@ -54,5 +56,8 @@
     <summary>{% if zh %}还有 {{ cm_empty.size }} 个模块尚无任何内容{% else %}{{ cm_empty.size }} more {% if cm_empty.size == 1 %}module{% else %}modules{% endif %} with nothing written yet{% endif %}</summary>
     <ul>{% for m in cm_empty %}<li>{{ m.title[include.lang] }}{% if zh %}：计划 {{ m.planned_count }} 节课{% else %}: {{ m.planned_count }} planned{% endif %}</li>{% endfor %}</ul>
   </details>
+  {%- endif %}
+  {%- if cm_subject.modules_deferred > 0 %}
+  <p class="academy-module-note academy-modules-deferred">{% if zh %}另有 {{ cm_subject.modules_deferred }} 个模块留待以后：目前先把电力电子课程写完。{% else %}{{ cm_subject.modules_deferred }} more {% if cm_subject.modules_deferred == 1 %}module is{% else %}modules are{% endif %} planned for later; the course is being completed in power electronics first.{% endif %}</p>
   {%- endif %}
 </div>

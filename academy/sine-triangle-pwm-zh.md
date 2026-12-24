@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: b632680fe0ee9b274623b13d99e38188fdd6480140a1de51e3494188a7320857
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: e6378c6c393af861714cbc8863a0ed65394296aec9bccc18f8d13d6390ef7dfd
 title: 正弦脉宽调制（SPWM）
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/sine-triangle-pwm-zh/
 ---
 
-<p class="academy-lesson-position">第 2 课（共 5 课）· 三相逆变器与调制</p>
+<p class="academy-lesson-position">第 2 课（共 4 课）· 三相逆变器与调制</p>
 
 逆变桥只能在两个电平之间切换，负载却需要正弦波。把正弦波和三角波作比较，是最简单的办法。
 
@@ -107,16 +107,16 @@ $$
 
 ## 算例
 
-逆变桥 $$V_{dc}$$ = 800 V，经每相 2.5 mH 电感向 400 V、50 Hz 三相电源输送 10 kW，功率因数 0.9（滞后）。开关频率 10.05 kHz，即每个基波周期 201 个载波周期（载波比）。电流以流出逆变桥为正，并滞后于电源电压。
+逆变桥 $$V_{dc}$$ = 800 V，经每相 2.5 mH 电感向 400 V、50 Hz 三相电源输送 10 kW，功率因数 0.9（滞后），开关频率 10.05 kHz。电流以流出逆变桥为正，并滞后于电源电压。
 
 1. 电源相电压峰值：$$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V。
-2. 相电流峰值，由 $$P = \tfrac32 E\,\hat I\cos\varphi$$ 得 $$\hat I$$ = 22.68 A（有效值 16.04 A）。
-3. 电感：$$\omega L$$ = 0.785 Ω，其电压峰值 17.8 V，超前电流 90°。
-4. 桥侧电压（相量相加）：$$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V，超前电源电压 2.75°。
-5. 调制比：$$M$$ = 334.7/400 = 0.837。若忽略电感压降则为 0.816。
+2. 相电流峰值，由 $$P = \tfrac32 E\,\hat I\cos\varphi$$ 得 $$\hat I$$ = 22.68 A。
+3. 电感：其电压 $$\omega L\,\hat I$$ 的峰值为 17.8 V，超前电流四分之一个基波周期。
+4. 桥侧电压（相量相加）：$$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V。
+5. 调制比：$$M = \hat U/(V_{dc}/2)$$ = 334.7/400 = 0.837。
 6. 裕量：在该母线电压下，$$M = 1$$ 时基波线电压有效值最大为 489.9 V。
 
-实验脚本生成各开关时刻，再从中读出相电压基波峰值为 334.7 V。线电压中最大的谐波是 401、403 次的 144.3 V（有效值）和 199、203 次的 116.4 V（有效值）。电流纹波有效值 0.74 A，为基波的 4.6 %。
+实验脚本生成各开关时刻，再从中读出同样的相电压基波。它还给出载波频率及其整数倍附近的各组谐波，以及电流纹波有效值 0.74 A。
 
 以上为理想开关、无死区模型的计算结果，不是测量值。
 

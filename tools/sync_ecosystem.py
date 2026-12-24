@@ -309,11 +309,19 @@ def curriculum_for_site(source_map):
                     articles["zh"].append({"title": twin["title"], "url": twin["url"].removeprefix(SITE_ORIGIN)})
             modules.append({"id": module["id"], "title": module["title"], "written": written, "total": written + len(planned),
                             "planned_count": len(planned), "article_count": len(external), "lessons": lessons,
-                            "articles": articles, "planned": [l["title"] for l in planned]})
+                            "articles": articles, "planned": [l["title"] for l in planned],
+                            "deferred": bool(module.get("deferred"))})
+        plan = subject.get("plan", "active")
+        if plan not in ("active", "partly-deferred", "deferred"):
+            raise ValueError(f"Curriculum map: unknown plan {plan!r} for {subject['domain']}")
+        if subject.get("modules_deferred", 0) != sum(m["deferred"] for m in modules) or any(
+                m["deferred"] and (m["written"] or m["planned_count"] or m["article_count"] or m["lessons"]["en"] or m["lessons"]["zh"]) for m in modules):
+            raise ValueError(f"Curriculum map: deferred modules of {subject['domain']} contradict their contents")
         subjects.append({"domain": subject["domain"], "order": subject["order"], "title": subject["title"],
                          "counts": subject["counts"], "written": sum(m["written"] for m in modules),
                          "article_count": sum(m["article_count"] for m in modules),
-                         "planned_count": sum(m["planned_count"] for m in modules), "modules": modules})
+                         "planned_count": sum(m["planned_count"] for m in modules),
+                         "plan": plan, "modules_deferred": subject.get("modules_deferred", 0), "modules": modules})
     return {"schema_version": source_map["schema_version"], "counts": source_map["counts"],
             "article_source": source_map["article_source"], "subjects": subjects}
 

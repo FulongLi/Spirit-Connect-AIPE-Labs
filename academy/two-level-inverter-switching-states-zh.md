@@ -28,8 +28,8 @@ permalink: /academy/power-electronics/two-level-inverter-switching-states-zh/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: e68882c94b160b8b7c6ca381d0df3df82c0a8cd605b0be68106f1ecf56539512
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: 9e988b2b58ff335780af831665175e0db0687dccf85bf073355bf14d811f688a
 title: 从直流到三相交流：两电平逆变桥
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -39,7 +39,7 @@ translations:
 zh_url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 ---
 
-<p class="academy-lesson-position">第 1 课（共 5 课）· 三相逆变器与调制</p>
+<p class="academy-lesson-position">第 1 课（共 4 课）· 三相逆变器与调制</p>
 
 六个开关加一个直流电压，就能得到三相交流。本课先不谈调制，只看逆变桥本身能输出什么。
 
@@ -178,4 +178,4 @@ python labs/power-electronics/inverter_switching_states.py --v-dc 600
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-下一课：[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)。
+上一节已写成的课：[死区、米勒误导通与保护](/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/)。下一课：[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)。

@@ -10,7 +10,7 @@
     "draft": 33,
     "external": 34,
     "outline": 8,
-    "planned": 99
+    "planned": 53
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -20,7 +20,7 @@
         "available": 2,
         "external": 1,
         "outline": 3,
-        "planned": 16
+        "planned": 15
       },
       "domain": "foundations",
       "modules": [
@@ -40,6 +40,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "f.learning-with-ai",
           "lessons": {
             "en": [
@@ -67,6 +68,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.quantities",
           "lessons": {
             "en": [],
@@ -89,6 +91,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.dc-circuits",
           "lessons": {
             "en": [
@@ -125,6 +128,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.calculus",
           "lessons": {
             "en": [],
@@ -147,6 +151,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.dynamics",
           "lessons": {
             "en": [],
@@ -170,6 +175,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.ac",
           "lessons": {
             "en": [],
@@ -193,6 +199,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.computation",
           "lessons": {
             "en": [],
@@ -216,6 +223,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.electromagnetism",
           "lessons": {
             "en": [],
@@ -238,6 +246,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.electronics",
           "lessons": {
             "en": [],
@@ -260,21 +269,21 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.magnetism",
           "lessons": {
             "en": [],
             "zh": []
           },
           "planned": [
-            "Magnetic circuits, inductance and saturation",
-            "Measuring voltage, current and power"
+            "Magnetic circuits, inductance and saturation"
           ],
-          "planned_count": 2,
+          "planned_count": 1,
           "title": {
             "en": "Magnetism and measurement",
             "zh": "磁学与工程测量"
           },
-          "total": 2,
+          "total": 1,
           "written": 0
         },
         {
@@ -283,6 +292,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.linear-algebra",
           "lessons": {
             "en": [],
@@ -305,6 +315,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "f.signals",
           "lessons": {
             "en": [],
@@ -323,8 +334,10 @@
           "written": 0
         }
       ],
+      "modules_deferred": 0,
       "order": 1,
-      "planned_count": 16,
+      "plan": "active",
+      "planned_count": 15,
       "title": {
         "en": "Foundations",
         "zh": "基础"
@@ -338,7 +351,7 @@
         "draft": 33,
         "external": 29,
         "outline": 5,
-        "planned": 29
+        "planned": 34
       },
       "domain": "power-electronics",
       "modules": [
@@ -348,6 +361,31 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
+          "id": "pe.topologies",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "The switching cell: buck, boost and the half-bridge",
+            "The steady-state equivalent circuit: conversion ratio with losses"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Converter fundamentals and topologies",
+            "zh": "变换器基础与拓扑"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "deferred": false,
           "id": "pe.devices",
           "lessons": {
             "en": [
@@ -398,15 +436,16 @@
             ]
           },
           "planned": [
+            "Power diodes and reverse recovery",
             "Inside a power MOSFET and an IGBT",
             "Safe operating area"
           ],
-          "planned_count": 2,
+          "planned_count": 3,
           "title": {
             "en": "Power semiconductor devices",
             "zh": "功率半导体器件"
           },
-          "total": 5,
+          "total": 6,
           "written": 3
         },
         {
@@ -415,48 +454,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "pe.passives",
           "lessons": {
             "en": [],
             "zh": []
           },
           "planned": [
-            "Capacitors in power converters",
-            "Inductors and transformers as components"
-          ],
-          "planned_count": 2,
-          "title": {
-            "en": "Passive and magnetic components",
-            "zh": "无源与磁性元件"
-          },
-          "total": 2,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "id": "pe.topologies",
-          "lessons": {
-            "en": [
-              {
-                "availability": "outline",
-                "kind": "stage",
-                "title": "Steady-state converters",
-                "url": "/academy/power-electronics/converters/"
-              }
-            ],
-            "zh": []
-          },
-          "planned": [
-            "Switching cells, volt-second and charge balance"
+            "Capacitors in power converters"
           ],
           "planned_count": 1,
           "title": {
-            "en": "Converter fundamentals and topologies",
-            "zh": "变换器基础与拓扑"
+            "en": "Passive and magnetic components",
+            "zh": "无源与磁性元件"
           },
           "total": 1,
           "written": 0
@@ -477,9 +487,16 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.buck",
           "lessons": {
             "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Steady-state converters",
+                "url": "/academy/power-electronics/converters/"
+              },
               {
                 "availability": "available",
                 "kind": "lesson",
@@ -501,15 +518,13 @@
             ],
             "zh": []
           },
-          "planned": [
-            "Buck converter in discontinuous conduction"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Buck converter",
             "zh": "Buck 变换器"
           },
-          "total": 4,
+          "total": 3,
           "written": 3
         },
         {
@@ -544,13 +559,14 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.boost",
           "lessons": {
             "en": [],
             "zh": []
           },
           "planned": [
-            "Boost converter switching lab"
+            "Boost converter fundamentals"
           ],
           "planned_count": 1,
           "title": {
@@ -566,29 +582,7 @@
             "en": [],
             "zh": []
           },
-          "id": "pe.simulation",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [
-            "Switching simulation with ngspice",
-            "Averaged versus switched models"
-          ],
-          "planned_count": 2,
-          "title": {
-            "en": "Simulation",
-            "zh": "仿真"
-          },
-          "total": 2,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
+          "deferred": false,
           "id": "pe.gate-driving",
           "lessons": {
             "en": [
@@ -647,20 +641,21 @@
             "en": [],
             "zh": []
           },
-          "id": "pe.magnetics",
+          "deferred": false,
+          "id": "pe.emi-pcb",
           "lessons": {
             "en": [],
             "zh": []
           },
           "planned": [
-            "Inductor design step by step",
-            "Core loss and winding loss",
-            "Transformer design for converters"
+            "Switching loops and PCB layout",
+            "Conducted EMI and filter design",
+            "Grounding and shielding"
           ],
           "planned_count": 3,
           "title": {
-            "en": "Magnetics design",
-            "zh": "磁性元件设计"
+            "en": "EMI and PCB design",
+            "zh": "EMI 与 PCB 设计"
           },
           "total": 3,
           "written": 0
@@ -671,6 +666,54 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
+          "id": "pe.magnetics",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Inductor design step by step",
+            "Core loss and winding loss"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Magnetics design",
+            "zh": "磁性元件设计"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "deferred": false,
+          "id": "pe.simulation",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Switching simulation with ngspice"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Simulation",
+            "zh": "仿真"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "deferred": false,
           "id": "pe.rectifiers",
           "lessons": {
             "en": [],
@@ -689,29 +732,12 @@
           "written": 0
         },
         {
-          "article_count": 2,
+          "article_count": 0,
           "articles": {
-            "en": [
-              {
-                "title": "Three-Phase dq Modelling: Coordinates, Power and Synchronisation",
-                "url": "/resources/blog/three-phase-dq-modelling/"
-              },
-              {
-                "title": "The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control",
-                "url": "/resources/blog/sst-dc-ac-output-stage/"
-              }
-            ],
-            "zh": [
-              {
-                "title": "三相 dq 建模：坐标、功率与同步",
-                "url": "/zh/resources/blog/three-phase-dq-modelling/"
-              },
-              {
-                "title": "固态变压器的 DC–AC 输出级：从电压合成到闭环控制",
-                "url": "/zh/resources/blog/sst-dc-ac-output-stage/"
-              }
-            ]
+            "en": [],
+            "zh": []
           },
+          "deferred": false,
           "id": "pe.inverters",
           "lessons": {
             "en": [
@@ -738,12 +764,6 @@
                 "kind": "lesson",
                 "title": "What the switches and the DC link carry",
                 "url": "/academy/power-electronics/inverter-device-and-dc-link-currents/"
-              },
-              {
-                "availability": "draft",
-                "kind": "lesson",
-                "title": "The dq frame and the current loop",
-                "url": "/academy/power-electronics/dq-frame-and-current-loop/"
               }
             ],
             "zh": [
@@ -770,28 +790,21 @@
                 "kind": "lesson",
                 "title": "开关和直流母线承受什么",
                 "url": "/academy/power-electronics/inverter-device-and-dc-link-currents-zh/"
-              },
-              {
-                "availability": "draft",
-                "kind": "lesson",
-                "title": "dq 坐标系与电流环",
-                "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
               }
             ]
           },
           "planned": [
             "Single-phase half- and full-bridge inverter",
-            "Dead time and output-voltage distortion",
             "Output filters: L, LC and LCL",
             "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge"
           ],
-          "planned_count": 4,
+          "planned_count": 3,
           "title": {
             "en": "DC/AC inverters",
             "zh": "DC/AC 逆变器"
           },
-          "total": 9,
-          "written": 5
+          "total": 7,
+          "written": 4
         },
         {
           "article_count": 0,
@@ -799,6 +812,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "pe.losses",
           "lessons": {
             "en": [
@@ -845,6 +859,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "pe.thermal",
           "lessons": {
             "en": [
@@ -888,13 +903,15 @@
               }
             ]
           },
-          "planned": [],
-          "planned_count": 0,
+          "planned": [
+            "Cooling surface-mount devices through the board"
+          ],
+          "planned_count": 1,
           "title": {
             "en": "Thermal management",
             "zh": "热管理"
           },
-          "total": 3,
+          "total": 4,
           "written": 3
         },
         {
@@ -913,6 +930,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.modelling",
           "lessons": {
             "en": [
@@ -926,15 +944,75 @@
             "zh": []
           },
           "planned": [
-            "Averaging and the small-signal model of the buck converter"
+            "Averaging and the small-signal model of the buck converter",
+            "Design-oriented analysis of transfer functions"
           ],
-          "planned_count": 1,
+          "planned_count": 2,
           "title": {
             "en": "Converter modelling",
             "zh": "变换器建模"
           },
-          "total": 1,
+          "total": 2,
           "written": 0
+        },
+        {
+          "article_count": 2,
+          "articles": {
+            "en": [
+              {
+                "title": "Three-Phase dq Modelling: Coordinates, Power and Synchronisation",
+                "url": "/resources/blog/three-phase-dq-modelling/"
+              },
+              {
+                "title": "The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control",
+                "url": "/resources/blog/sst-dc-ac-output-stage/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "三相 dq 建模：坐标、功率与同步",
+                "url": "/zh/resources/blog/three-phase-dq-modelling/"
+              },
+              {
+                "title": "固态变压器的 DC–AC 输出级：从电压合成到闭环控制",
+                "url": "/zh/resources/blog/sst-dc-ac-output-stage/"
+              }
+            ]
+          },
+          "deferred": false,
+          "id": "pe.control",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The dq frame and the current loop",
+                "url": "/academy/power-electronics/dq-frame-and-current-loop/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "dq 坐标系与电流环",
+                "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
+              }
+            ]
+          },
+          "planned": [
+            "Voltage-mode control and compensator design",
+            "Current-mode control",
+            "Input filter design and its interaction with the control loop",
+            "Cascaded loops, limits and anti-windup",
+            "Digital control: sampling, delay and discrete compensators"
+          ],
+          "planned_count": 5,
+          "title": {
+            "en": "Feedback and digital control",
+            "zh": "反馈与数字控制"
+          },
+          "total": 6,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -942,22 +1020,32 @@
             "en": [],
             "zh": []
           },
-          "id": "pe.control",
+          "deferred": false,
+          "id": "pe.practical",
           "lessons": {
-            "en": [],
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Magnetics and practical design",
+                "url": "/academy/power-electronics/practical-design/"
+              }
+            ],
             "zh": []
           },
           "planned": [
-            "Voltage-mode control and compensator design",
-            "Current-mode control",
-            "Digital control: sampling, delay and discrete compensators"
+            "From schematic to prototype: a bring-up plan",
+            "Probing switching waveforms",
+            "Measuring efficiency and loss",
+            "Pre-charge and converter protection",
+            "Insulation, creepage and clearance"
           ],
-          "planned_count": 3,
+          "planned_count": 5,
           "title": {
-            "en": "Feedback and digital control",
-            "zh": "反馈与数字控制"
+            "en": "Practical design",
+            "zh": "工程实践设计"
           },
-          "total": 3,
+          "total": 5,
           "written": 0
         },
         {
@@ -1016,13 +1104,14 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.isolated",
           "lessons": {
             "en": [],
             "zh": []
           },
           "planned": [
-            "Dual-active-bridge analysis lab"
+            "The transformer in a converter: model and design"
           ],
           "planned_count": 1,
           "title": {
@@ -1048,6 +1137,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.resonant",
           "lessons": {
             "en": [],
@@ -1060,6 +1150,36 @@
           "title": {
             "en": "Resonant and soft-switched converters",
             "zh": "谐振与软开关变换器"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "deferred": false,
+          "id": "pe.applications",
+          "lessons": {
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Systems and applications",
+                "url": "/academy/power-electronics/systems-applications/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [
+            "From specification to design review"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Systems and applications",
+            "zh": "系统与应用"
           },
           "total": 1,
           "written": 0
@@ -1096,6 +1216,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.wireless-power",
           "lessons": {
             "en": [],
@@ -1108,59 +1229,6 @@
             "zh": "无线电能传输"
           },
           "total": 0,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "id": "pe.practical",
-          "lessons": {
-            "en": [
-              {
-                "availability": "outline",
-                "kind": "stage",
-                "title": "Magnetics and practical design",
-                "url": "/academy/power-electronics/practical-design/"
-              }
-            ],
-            "zh": []
-          },
-          "planned": [
-            "From schematic to prototype: a bring-up plan"
-          ],
-          "planned_count": 1,
-          "title": {
-            "en": "Practical design",
-            "zh": "工程实践设计"
-          },
-          "total": 1,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "id": "pe.emi-pcb",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [
-            "Switching loops and PCB layout",
-            "Conducted EMI and input-filter design",
-            "Grounding, shielding and measurement practice"
-          ],
-          "planned_count": 3,
-          "title": {
-            "en": "EMI and PCB design",
-            "zh": "EMI 与 PCB 设计"
-          },
-          "total": 3,
           "written": 0
         },
         {
@@ -1227,6 +1295,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.device-characterisation",
           "lessons": {
             "en": [],
@@ -1289,6 +1358,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "pe.reliability",
           "lessons": {
             "en": [],
@@ -1302,39 +1372,12 @@
           },
           "total": 0,
           "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "id": "pe.applications",
-          "lessons": {
-            "en": [
-              {
-                "availability": "outline",
-                "kind": "stage",
-                "title": "Systems and applications",
-                "url": "/academy/power-electronics/systems-applications/"
-              }
-            ],
-            "zh": []
-          },
-          "planned": [
-            "From specification to design review"
-          ],
-          "planned_count": 1,
-          "title": {
-            "en": "Systems and applications",
-            "zh": "系统与应用"
-          },
-          "total": 1,
-          "written": 0
         }
       ],
+      "modules_deferred": 0,
       "order": 2,
-      "planned_count": 29,
+      "plan": "active",
+      "planned_count": 34,
       "title": {
         "en": "Power Electronics",
         "zh": "电力电子"
@@ -1346,7 +1389,7 @@
       "counts": {
         "available": 1,
         "external": 4,
-        "planned": 22
+        "planned": 4
       },
       "domain": "power-systems",
       "modules": [
@@ -1356,6 +1399,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "ps.three-phase",
           "lessons": {
             "en": [
@@ -1383,20 +1427,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.per-unit",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "The per-unit system"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Per-unit system",
             "zh": "标幺值系统"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1405,21 +1448,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.components",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Transmission lines and cables",
-            "Loads and generators as network elements"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Power system components, transmission and distribution",
             "zh": "电力系统元件、输电与配电"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1428,20 +1469,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.transformers",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Three-phase transformer connections and vector groups"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Transformers in power networks",
             "zh": "电力网络中的变压器"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1450,20 +1490,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.machines",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "The synchronous generator in the network"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Machines in power systems",
             "zh": "电力系统中的电机"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1472,22 +1511,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.power-flow",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "The power-flow problem and the bus admittance matrix",
-            "Newton-Raphson power flow",
-            "DC power flow and sensitivities"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Power flow",
             "zh": "潮流计算"
           },
-          "total": 3,
+          "total": 0,
           "written": 0
         },
         {
@@ -1496,22 +1532,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.faults",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Symmetrical faults and short-circuit level",
-            "Symmetrical components",
-            "Unbalanced faults"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Fault analysis and symmetrical components",
             "zh": "故障分析与对称分量"
           },
-          "total": 3,
+          "total": 0,
           "written": 0
         },
         {
@@ -1520,20 +1553,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.protection",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Overcurrent protection and coordination"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Protection and relaying",
             "zh": "保护与继电"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1542,21 +1574,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.stability",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "The swing equation and the equal-area criterion",
-            "Voltage stability and small-signal stability"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Power system stability and dynamics",
             "zh": "电力系统稳定性与动态"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1565,20 +1595,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.grid-control",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Frequency control and droop"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Grid operation and control",
             "zh": "电网运行与控制"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1597,6 +1626,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "ps.grid-converters",
           "lessons": {
             "en": [],
@@ -1622,20 +1652,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.converter-dominated",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Low-inertia power systems"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Converter-dominated power systems",
             "zh": "变换器主导的电力系统"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1644,20 +1673,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.dc-grids",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "HVDC and DC distribution"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "AC and DC power networks",
             "zh": "交流与直流电力网络"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1666,20 +1694,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "ps.microgrids",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Microgrid structure and droop control"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Microgrids",
             "zh": "微电网"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1714,6 +1741,7 @@
               }
             ]
           },
+          "deferred": false,
           "id": "ps.sst",
           "lessons": {
             "en": [],
@@ -1729,8 +1757,10 @@
           "written": 0
         }
       ],
+      "modules_deferred": 12,
       "order": 3,
-      "planned_count": 22,
+      "plan": "partly-deferred",
+      "planned_count": 4,
       "title": {
         "en": "Power Systems",
         "zh": "电力系统"
@@ -1739,9 +1769,7 @@
     },
     {
       "article_count": 0,
-      "counts": {
-        "planned": 19
-      },
+      "counts": {},
       "domain": "machines-and-drives",
       "modules": [
         {
@@ -1750,21 +1778,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.electromechanics",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Force, torque and back-EMF",
-            "Losses, efficiency and ratings of machines"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Electromechanical energy conversion",
             "zh": "机电能量转换"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1773,21 +1799,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.transformers",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "The ideal and the real transformer",
-            "Transformer tests, losses and regulation"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Transformer principles",
             "zh": "变压器原理"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1796,20 +1820,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.rotating-fields",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Windings, MMF and the rotating field"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Windings and rotating fields",
             "zh": "绕组与旋转磁场"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1818,21 +1841,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.dc-machines",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "DC machine: model and torque-speed curve",
-            "DC machine simulation lab"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "DC machines",
             "zh": "直流电机"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1841,21 +1862,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.drive-systems",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Mechanical load, inertia and four-quadrant operation",
-            "The DC drive with cascaded current and speed control"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Drive systems",
             "zh": "驱动系统"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1864,21 +1883,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.induction-machines",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Induction machine: slip and the equivalent circuit",
-            "Torque-speed curve, starting and parameter tests"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Induction machines",
             "zh": "感应电机"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1887,20 +1904,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.scalar-control",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Volts-per-hertz control"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Scalar control of induction machines",
             "zh": "感应电机标量控制"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1909,20 +1925,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.synchronous-machines",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Synchronous machine: phasor diagram and power angle"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Synchronous machines",
             "zh": "同步电机"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1931,21 +1946,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.pmsm",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "PMSM: construction, flux linkage and back-EMF",
-            "PMSM operating limits and field weakening"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Permanent-magnet synchronous machines",
             "zh": "永磁同步电机"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -1954,20 +1967,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.machine-dq-models",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Space vectors and the dq equations of AC machines"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "dq models of AC machines",
             "zh": "交流电机的 dq 模型"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -1976,27 +1988,26 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "md.foc",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Field-oriented control of a PMSM",
-            "Field-oriented control of induction machines",
-            "MTPA, field weakening and position estimation"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Field-oriented control",
             "zh": "磁场定向控制"
           },
-          "total": 3,
+          "total": 0,
           "written": 0
         }
       ],
+      "modules_deferred": 11,
       "order": 4,
-      "planned_count": 19,
+      "plan": "deferred",
+      "planned_count": 0,
       "title": {
         "en": "Electric Machines and Drives",
         "zh": "电机与驱动"
@@ -2006,8 +2017,7 @@
     {
       "article_count": 0,
       "counts": {
-        "available": 1,
-        "planned": 13
+        "available": 1
       },
       "domain": "renewable-energy",
       "modules": [
@@ -2017,20 +2027,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.conversion",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Energy, power and conversion efficiency"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Energy conversion fundamentals",
             "zh": "能量转换基础"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -2039,6 +2048,7 @@
             "en": [],
             "zh": []
           },
+          "deferred": false,
           "id": "re.pv",
           "lessons": {
             "en": [
@@ -2051,15 +2061,13 @@
             ],
             "zh": []
           },
-          "planned": [
-            "PV modules, strings and partial shading"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Solar PV fundamentals",
             "zh": "光伏基础"
           },
-          "total": 2,
+          "total": 1,
           "written": 1
         },
         {
@@ -2068,20 +2076,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.mppt",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Maximum power point tracking"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Maximum power point tracking",
             "zh": "最大功率点跟踪"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -2090,20 +2097,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.storage",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Storage technologies and sizing"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Energy storage",
             "zh": "储能"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -2112,21 +2118,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.batteries",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Battery models and state of charge",
-            "Battery management and charging"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Battery technologies and management",
             "zh": "电池技术与管理"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -2135,21 +2139,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.wind",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Wind turbine power curve and control regions",
-            "Wind generator and converter concepts"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Wind energy",
             "zh": "风力发电"
           },
-          "total": 2,
+          "total": 0,
           "written": 0
         },
         {
@@ -2158,20 +2160,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.pv-systems",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "PV inverter architectures"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "PV systems, inverters and grid interfaces",
             "zh": "光伏系统、逆变器与并网接口"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -2180,20 +2181,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.integration",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Hosting capacity and voltage rise"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Grid integration and stability",
             "zh": "并网集成与稳定性"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -2202,20 +2202,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.hybrid-systems",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "A PV-storage hybrid system"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Microgrids and hybrid energy systems",
             "zh": "微电网与混合能源系统"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -2224,20 +2223,19 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.energy-management",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "Rule-based and optimal dispatch"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Energy management",
             "zh": "能量管理"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         },
         {
@@ -2246,25 +2244,26 @@
             "en": [],
             "zh": []
           },
+          "deferred": true,
           "id": "re.system-design",
           "lessons": {
             "en": [],
             "zh": []
           },
-          "planned": [
-            "A renewable system design study"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Renewable energy system design",
             "zh": "可再生能源系统设计"
           },
-          "total": 1,
+          "total": 0,
           "written": 0
         }
       ],
+      "modules_deferred": 10,
       "order": 5,
-      "planned_count": 13,
+      "plan": "partly-deferred",
+      "planned_count": 0,
       "title": {
         "en": "Renewable Energy",
         "zh": "可再生能源"
