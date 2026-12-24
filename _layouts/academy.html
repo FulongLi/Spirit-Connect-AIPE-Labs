@@ -148,7 +148,7 @@ layout: default
 <section class="section post-content-section">
   <div class="container post-content-shell academy-lesson-shell">
     <div class="post-article-column">
-      <article class="post-article blog-post-article">
+      <article class="post-article blog-post-article academy-lesson-article">
         {% if page.lesson_status == 'outline' %}<p><strong>{{ t.academy_outline_notice }}</strong></p>{% endif %}
         {% if page.lesson_status == 'draft' %}<p class="academy-notice">{% if lang == 'zh' %}<strong>草稿。</strong>内容已足够用来学习，但请带着审慎去读；作者尚未通读定稿。{% else %}<strong>Draft.</strong> Complete enough to study with care; not yet read through and released by the author.{% endif %}</p>{% endif %}
         {% if page.translation_status == 'machine-translation' %}<p class="academy-notice">{% if lang == 'zh' %}<strong>机器翻译，尚未经人阅读。</strong>如有出入，以<a href="{{ page.en_url | relative_url }}">英文版</a>为准。{% else %}<strong>Machine translation, not yet read by a person.</strong>{% endif %}</p>{% endif %}

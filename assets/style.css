@@ -2422,3 +2422,11 @@ img { max-width: 100%; height: auto; }
 .academy-notice { padding: 10px 14px; border: 1px solid var(--border); border-left: 4px solid #7a5a00; border-radius: 4px 10px 10px 4px; background: var(--accent-soft); font-size: .92rem; }
 @media (max-width: 760px) { .academy-map { grid-template-columns: 1fr; } .academy-module-list li { flex-direction: column; gap: 2px; } }
 .academy-lesson-position { margin: 0 0 1.2rem; font-size: .88rem; font-weight: 600; color: var(--fg-dim); }
+/* Lessons on a phone: nothing may push the page wider than the screen. Tables and code blocks scroll inside
+   themselves; inline code, links and source-text formulas may break anywhere. */
+.post-article-column, .academy-lesson-article { min-width: 0; max-width: 100%; }
+/* Display formulas are bare text until MathJax has run (or when it cannot load): let that text wrap too. */
+.academy-lesson-article { overflow-wrap: anywhere; }
+.academy-lesson-article table { width: 100%; }
+.academy-lesson-article pre { max-width: 100%; }
+.academy-lesson-article :not(pre) > code, .academy-lesson-article a, .academy-lesson-article p, .academy-lesson-article li, .academy-lesson-article td { overflow-wrap: anywhere; }
