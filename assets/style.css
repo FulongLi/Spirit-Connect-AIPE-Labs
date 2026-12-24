@@ -2303,6 +2303,7 @@ img { max-width: 100%; height: auto; }
 .pj-section .afig-label { margin-bottom: 12px; }
 .pj-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .pj-pair + .pj-pair { margin-top: 12px; }
+.pj-pair-top { align-items: start; }
 .pj-case-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
 .pj-can { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .pj-can-tile b { display: block; font-size: 15px; font-weight: 600; color: var(--af-ink); }

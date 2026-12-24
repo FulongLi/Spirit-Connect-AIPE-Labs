@@ -60,12 +60,12 @@ def main():
         both("结温（°C）随散热器表面换热系数（W/m²K）的变化；10 kW 双有源桥原边半桥散热器，环境 40 °C",
              "Junction temperature in °C against the film coefficient on the fins in W/m²K; heat sink of one primary half-bridge of the 10 kW dual active bridge, 40 °C ambient"),
         curve(h, [(tj, 1, "", False)], xmin=0, xmax=80, ymin=40, ymax=140, yticks=[40, 60, 80, 100, 120, 140],
-              xticks=[0, 20, 40, 60, 80], xticks_narrow=[0, 40, 80], right=(20, 16),
+              xticks=[0, 20, 40, 60, 80], xticks_narrow=[0, 40, 80], right=(20, 16), points=True,
               marks=[(design_h, design_tj, both(f"设计点 {design_tj:.1f} °C", f"design point, {design_tj:.1f} °C"), "start", -12)],
               aria=both(f"结温随换热系数升高而下降：{h[0]:g} W/m²K 时 {tj[0]:.0f} °C，设计点 {design_h:g} W/m²K 时 {design_tj:.1f} °C，{h[-1]:g} W/m²K 时 {tj[-1]:.0f} °C。",
                         f"The junction temperature falls as the film coefficient rises: {tj[0]:.0f} °C at {h[0]:g} W/m²K, {design_tj:.1f} °C at the design point of {design_h:g} W/m²K and {tj[-1]:.0f} °C at {h[-1]:g} W/m²K.")),
-        both(f"有限元模型结果，不是实测；换热系数是给定值，不是 CFD 算出的。取自 {SOURCE} 中记录的运行（Gmsh {prov['gmsh']}，Elmer {prov['elmersolver']}），本站未重新求解。",
-             f"Finite-element model results, not measurements; the film coefficient is a supplied value, not computed by CFD. From the run recorded in {SOURCE} (Gmsh {prov['gmsh']}, Elmer {prov['elmersolver']}); not solved again here.")))
+        both(f"有限元模型结果，不是实测；只求解了图中标出的 {len(h)} 个点，连线仅为便于阅读；换热系数是给定值，不是 CFD 算出的。取自 {SOURCE} 中记录的运行（Gmsh {prov['gmsh']}，Elmer {prov['elmersolver']}），本站未重新求解。",
+             f"Finite-element model results, not measurements; only the {len(h)} marked points were solved and the line between them is a guide; the film coefficient is a supplied value, not computed by CFD. From the run recorded in {SOURCE} (Gmsh {prov['gmsh']}, Elmer {prov['elmersolver']}); not solved again here.")))
     write_record("pfig-fieldsim-junction-h", **rec, kind="released_output", source=SWEEP, source_sha256=sha(SWEEP), values={
         "design_h_W_per_m2K": design_h, "design_tj_C": round(design_tj, 1), "tj_at_lowest_h_C": round(tj[0], 1),
         "tj_at_highest_h_C": round(tj[-1], 1), "sweep_points": len(h)})

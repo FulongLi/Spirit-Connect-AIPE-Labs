@@ -125,6 +125,7 @@ magnetics-design:
       - {figure: pfig-magnetics-candidates, key: saturation_margin_percent, round: 0, unit: "%", label: {en: "margin to saturation", zh: "距饱和的裕度"}}
       - {figure: pfig-magnetics-candidates, key: total_loss_W, round: 1, unit: "W", label: {en: "estimated total loss", zh: "总损耗估算"}}
     figures: [pfig-magnetics-candidates.html, pfig-magnetics-loss-flux.html]
+    top: true   # a short bar card beside a curve: each card keeps its own height
   flow:
     step: 2
   limits:
@@ -170,6 +171,7 @@ thermal-design:
       - {figure: pfig-thermal-cooling, key: forced_sink_mass_kg, round: 2, unit: "kg", label: {en: "forced-air sink mass", zh: "风冷散热器质量"}}
       - {figure: pfig-thermal-cooling, key: natural_sink_mass_kg, round: 2, unit: "kg", label: {en: "natural-convection sink mass", zh: "自然对流散热器质量"}}
     figures: [pfig-thermal-cooling.html, pfig-thermal-front.html]
+    top: true   # a short bar card beside a curve: each card keeps its own height
   flow:
     step: 3
   limits:
@@ -211,6 +213,7 @@ field-simulation:
       - {figure: pfig-fieldsim-leakage, key: leakage_fem_uH, round: 2, unit: "µH", label: {en: "leakage inductance, FEM", zh: "漏感，有限元"}}
       - {figure: pfig-fieldsim-leakage, key: largest_difference_percent, unit: "%", label: {en: "largest gap to the 1-D estimate", zh: "与一维估算的最大差距"}}
     figures: [pfig-fieldsim-junction-h.html, pfig-fieldsim-leakage.html]
+    top: true   # a short bar card beside a curve: each card keeps its own height
   gallery:
     title: {en: "Two of its result pictures", zh: "它的两张结果图"}
     items:

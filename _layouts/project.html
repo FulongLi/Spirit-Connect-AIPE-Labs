@@ -92,7 +92,7 @@ layout: default
       {%- endfor %}
     </div>
     {%- endif %}
-    <div class="pj-pair">
+    <div class="pj-pair{% if pj.case.top %} pj-pair-top{% endif %}">
       {%- for f in pj.case.figures %}
       {% include {{ f }} lang=lang %}
       {%- endfor %}

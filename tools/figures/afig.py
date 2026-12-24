@@ -17,7 +17,7 @@ def fmt(v):
 
 
 def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, aria, refs=(), bands=(),
-          marks=(), notes=(), xunit="", right=None):
+          marks=(), notes=(), xunit="", right=None, points=False):
     """series: (ys, colour index 1-4, end label html or "", dashed?). refs: (y, label). bands: (x0, x1).
     marks: (x, y, label, anchor). notes: (x, y, dy, colour index, label), a line named beside it when its
     end is not a clear place for the name. Returns the two <svg> elements."""
@@ -46,6 +46,8 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
             d = "M" + " L".join(f"{fx(x):.1f},{fy(y):.1f}" for x, y in zip(xs, ys))
             dash = ' stroke-dasharray="7 5"' if dashed else ""
             p.append(f'<path class="afig-line afig-s{colour}"{dash} d="{d}"/>')
+            if points:                            # the series is a few solved values: show each one
+                p.extend(f'<circle class="afig-dot afig-f{colour}" cx="{fx(x):.1f}" cy="{fy(y):.1f}" r="3.5"/>' for x, y in zip(xs, ys))
         for ys, colour, label, dashed in series:
             if label:
                 p.append(f'<circle class="afig-dot afig-f{colour}" cx="{fx(xs[-1]):.1f}" cy="{fy(ys[-1]):.1f}" r="4"/>')
