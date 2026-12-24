@@ -17,13 +17,27 @@ layout: default
     {% include hub-breadcrumb.html category=pj.category %}
     <h1>{% if pj.title %}{{ pj.title[lang] }}{% else %}{{ cap.name }}{% endif %}</h1>
     <p class="lead">{{ pj.what[lang] }}</p>
-    <p class="pj-state"><code class="hub-project-release">{% if pj.title %}{{ cap.name }} {% endif %}{{ start.release }}</code>{% include status-badge.html status=cap.maturity lang=lang %}</p>
+    <p class="pj-state">{% if start.release %}<code class="hub-project-release">{% if pj.title %}{{ cap.name }} {% endif %}{{ start.release }}</code>{% endif %}{% include status-badge.html status=cap.maturity lang=lang %}</p>
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="#start">{% if zh %}开始使用{% else %}Start{% endif %}</a>
       <a class="btn btn-ghost" href="{{ cap.repository }}" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </header>
+
+{%- if pj.agent %}{% assign pj_agent = site.data.agents | where: "key", pj.agent | first %}{% endif %}
+{%- if pj_agent.video %}
+<section class="section pj-section pj-video-section">
+  <div class="container">
+    <figure class="afig pj-video">
+      <video controls playsinline preload="none" poster="{{ pj_agent.video_poster | relative_url }}" aria-label="{{ pj.video_alt[lang] }}">
+        <source src="{{ pj_agent.video | relative_url }}" type="video/mp4">
+      </video>
+      <figcaption>{{ pj.video_alt[lang] }}</figcaption>
+    </figure>
+  </div>
+</section>
+{%- endif %}
 
 <section class="section pj-section pj-numbers-section">
   <div class="container">
@@ -92,7 +106,7 @@ layout: default
       {%- endfor %}
     </div>
     {%- endif %}
-    <div class="pj-pair{% if pj.case.top %} pj-pair-top{% endif %}">
+    <div class="{% if pj.case.figures.size == 1 %}pj-single{% else %}pj-pair{% if pj.case.top %} pj-pair-top{% endif %}{% endif %}">
       {%- for f in pj.case.figures %}
       {% include {{ f }} lang=lang %}
       {%- endfor %}
@@ -124,6 +138,7 @@ layout: default
 </section>
 {%- endif %}
 
+{%- if pj.flow %}
 <section class="section pj-section">
   <div class="container">
     <p class="afig-label">{% if zh %}它在设计流程中的位置{% else %}Where it sits{% endif %}</p>
@@ -131,7 +146,7 @@ layout: default
     <figure class="afig pj-flow">
       {%- assign flow_ids = "aipe.electrical-design,aipe.magnetics-design,aipe.thermal-design,aipe.field-simulation,aipe.cad-agent,aipe.pcb-agent" | split: "," %}
       {%- comment -%}Each step links to its picture page when one exists (a project entry with `page`), otherwise to its capability card.{%- endcomment -%}
-      {%- assign fprev_i = 0 %}{%- assign fnext_i = 0 %}{%- if pj.flow.step != 'all' %}{%- assign fprev_i = pj.flow.step | minus: 1 %}{%- assign fnext_i = pj.flow.step | plus: 1 %}{%- endif %}
+      {%- assign fprev_i = 0 %}{%- assign fnext_i = 0 %}{%- if pj.flow.step != 'all' and pj.flow.step != 'shared' %}{%- assign fprev_i = pj.flow.step | minus: 1 %}{%- assign fnext_i = pj.flow.step | plus: 1 %}{%- endif %}
       {%- assign fprev = nil %}{%- assign fnext = nil %}
       <ol class="pj-flow-strip">
         {%- for fid in flow_ids %}
@@ -145,11 +160,12 @@ layout: default
         {%- endfor %}
       </ol>
       <div class="pj-flow-frame">
-        <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
+        <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% elsif pj.flow.step == 'shared' %}本工具在“每一步共用”一栏中。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% elsif pj.flow.step == 'shared' %}This tool is in the row shared by every step.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
         <span class="pj-flow-mark pj-flow-mark-{{ pj.flow.step }}" aria-hidden="true"></span>
       </div>
       <figcaption>
         {%- if pj.flow.step == 'all' %}{% if zh %}这个工作流把六个步骤作为一张任务图依次执行。{% else %}This workflow runs the six steps as one task graph.{% endif %}
+        {%- elsif pj.flow.step == 'shared' %}{% if zh %}不属于某一步：六个步骤都会用到它。{% else %}Not one of the six steps: every step draws on it.{% endif %}
         {%- else %}{% if zh %}第 {{ pj.flow.step }} 步，共六步。{% else %}Step {{ pj.flow.step }} of six.{% endif %}{% endif %}
         {%- if fprev %} {% if zh %}上一步：{% else %}Before it: {% endif %}<a href="{{ fprev | relative_url }}">{{ fprev_name }}</a>{% if zh %}。{% else %}.{% endif %}{% endif %}
         {%- if fnext %} {% if zh %}下一步：{% else %}After it: {% endif %}<a href="{{ fnext | relative_url }}">{{ fnext_name }}</a>{% if zh %}。{% else %}.{% endif %}{% endif %}
@@ -159,6 +175,8 @@ layout: default
     </figure>
   </div>
 </section>
+
+{%- endif %}
 
 <section class="section section-alt pj-section">
   <div class="container">
@@ -171,6 +189,7 @@ layout: default
   </div>
 </section>
 
+{%- if start %}
 <section class="section pj-section" id="start">
   <div class="container">
     <p class="afig-label">{% if zh %}开始使用{% else %}Start{% endif %}</p>
@@ -180,6 +199,8 @@ layout: default
     <p class="pj-caption">{% if zh %}命令取自 AIPE Registry 的声明。{% else %}Commands as declared in the AIPE Registry.{% endif %} <a href="{{ '/capabilities/' | append: pj.registry | append: '.md' | relative_url }}">{% if zh %}完整能力卡片（英文）{% else %}Full capability card{% endif %} →</a></p>
   </div>
 </section>
+
+{%- endif %}
 
 {%- if pj.record %}
 <section class="section section-alt pj-section">
@@ -195,4 +216,38 @@ layout: default
   </div>
 </section>
 {%- endif %}
+{%- if pj.guide %}
+{%- unless start %}
+{%- comment -%}No pinned release, so no Registry start block: a compact one from the tool's README, recorded by its figure script.{%- endcomment -%}
+{%- assign sr = site.data.project_figures[pj.start_record] %}
+<section class="section pj-section" id="start">
+  <div class="container">
+    <p class="afig-label">{% if zh %}开始使用{% else %}Start{% endif %}</p>
+    <div class="pj-start">
+      <div class="registry-start-card registry-quickstart">
+        <p class="registry-start-status">{% if zh %}没有发布版本{% else %}no released version{% endif %} · {% if zh %}提交{% else %}commit{% endif %} {{ sr.commit | slice: 0, 7 }}</p>
+        {%- for block in sr.values.blocks %}
+        <p class="registry-start-label">{% if zh %}插件：{% else %}Plugin: {% endif %}{{ block.host }}</p>
+        <pre><code>{{ block.commands | join: "
+" | escape }}</code></pre>
+        {%- endfor %}
+        <p class="registry-start-label">{% if sr.values.blocks %}{% if zh %}第一句请求{% else %}First request{% endif %}{% else %}{% if zh %}把这段提示词交给你的编码智能体{% else %}Give this prompt to your coding agent{% endif %}{% endif %}</p>
+        {% include agent-prompt.html agent=pj.agent lang=lang id='start-prompt' %}
+      </div>
+    </div>
+    <p class="pj-caption">{% if sr.values.blocks %}{% if zh %}Registry 没有为这个工具固定发布版本；命令取自仓库 README（提交 {{ sr.commit | slice: 0, 7 }}）。{% else %}The Registry pins no released version of this tool; commands from the repository's README at commit {{ sr.commit | slice: 0, 7 }}.{% endif %}{% else %}{% if zh %}Registry 没有为这个工具固定发布版本；提示词让智能体去读仓库（本页内容对应提交 {{ sr.commit | slice: 0, 7 }}）。{% else %}The Registry pins no released version of this tool; the prompt sends your agent to read the repository (this page was made from commit {{ sr.commit | slice: 0, 7 }}).{% endif %}{% endif %} <a href="{{ '/capabilities/' | append: pj.registry | append: '.md' | relative_url }}">{% if zh %}完整能力卡片（英文）{% else %}Full capability card{% endif %} →</a></p>
+  </div>
+</section>
+{%- endunless %}
+<section class="section section-alt pj-section" id="guide">
+  <div class="container">
+    <details class="pj-record">
+      <summary>{% if zh %}完整指南：安装、用法和细节{% else %}Full guide: installation, use and details{% endif %}</summary>
+      <div class="pj-record-body post-article">{{ content }}</div>
+    </details>
+  </div>
+</section>
+{%- else %}
 {{ content }}
+{%- endif %}
+

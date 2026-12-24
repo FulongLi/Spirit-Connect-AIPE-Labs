@@ -1,5 +1,6 @@
 ---
-layout: agent
+layout: project
+project: pcb-agent
 title: "AIPE PCB Agent：从设计需求到通过规则检查的 KiCad 设计"
 lang: zh
 permalink: /zh/resources/ai-agent-team/aipe-pcb-agent/

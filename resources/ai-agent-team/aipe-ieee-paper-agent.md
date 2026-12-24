@@ -1,5 +1,6 @@
 ---
-layout: agent
+layout: project
+project: ieee-paper-agent
 title: "AIPE IEEE Paper Agent: From Research Idea to IEEE Manuscript"
 permalink: /resources/ai-agent-team/aipe-ieee-paper-agent/
 description: "Use AIPE IEEE Paper Agent with Codex or Claude Code to turn a research idea into an evidence-linked paper plan and a LaTeX manuscript workspace built on official IEEE templates."

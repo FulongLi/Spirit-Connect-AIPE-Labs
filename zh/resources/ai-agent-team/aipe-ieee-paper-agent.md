@@ -1,5 +1,6 @@
 ---
-layout: agent
+layout: project
+project: ieee-paper-agent
 title: "AIPE IEEE Paper Agent：从研究想法到 IEEE 稿件"
 lang: zh
 permalink: /zh/resources/ai-agent-team/aipe-ieee-paper-agent/

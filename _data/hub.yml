@@ -254,6 +254,10 @@ artifacts:
     domains: [converters]
     featured: 3
     card:
+      thumb: pthumb-sketcher.html
+      line:
+        en: "Turns a circuit description into a clean SVG schematic and checks that the drawing matches it."
+        zh: "把电路描述画成整洁的 SVG 原理图，并检查图与描述一致。"
       summary:
         en: "Generate clear and structured electrical schematics automatically."
         zh: "自动生成清晰、结构化的电路原理图。"
@@ -266,10 +270,17 @@ artifacts:
     category: tools
     domains: [converters]
     card:
+      thumb: pthumb-pcb-agent.html
+      line:
+        en: "Generates KiCad boards from requirement files, runs KiCad's own checks and reports every open connection."
+        zh: "根据需求文件生成 KiCad 电路板，运行 KiCad 自带的检查，并报告每一条未布通的连接。"
       summary:
         en: "AI-assisted power-electronics PCB engineering with reproducible KiCad automation: requirement-driven schematics, footprint libraries, placement, grid routing, native ERC/DRC and hashed manufacturing exports. The three 10 kW DAB boards (primary power, secondary power, control) are generated and routed with no ERC or DRC error, but connections stay open on each (26, 23 and, depending on machine speed, 24 to 61), so none counts as clean. Nothing has been fabricated or energised."
         zh: "AI 辅助的电力电子 PCB 工程，基于可复现的 KiCad 自动化：需求驱动的原理图、封装库、布局、网格布线、原生 ERC/DRC 与带哈希的制造输出。10 kW DAB 三块板（原边功率、副边功率、控制）已生成并完成布线，没有 ERC 或 DRC 错误，但每块板仍有未连接项（26、23，控制板随机器速度在 24 至 61 之间），因此都不算通过。未制板、未通电。"
     links:
+      - url: /resources/ai-agent-team/aipe-pcb-agent/
+        localised: true
+        label: {en: "AIPE PCB Agent in pictures", zh: "图解 AIPE PCB Agent"}
       - url: https://github.com/AIPE-Labs/AIPE-PCB-Agent/tree/v0.4.1/examples/dab-10kw
         label: {en: "DAB boards", zh: "DAB 电路板"}
   - registry: aipe.ieee-paper-agent
@@ -277,6 +288,10 @@ artifacts:
     category: tools
     domains: []
     card:
+      thumb: pthumb-ieee-paper-agent.html
+      line:
+        en: "Turns a research idea into a paper plan tied to your evidence and a LaTeX workspace on an official IEEE template."
+        zh: "把研究想法变成与证据挂钩的论文计划，并在 IEEE 官方模板上建立 LaTeX 写作目录。"
       summary:
         en: "AI-assisted research planning and IEEE manuscript preparation."
         zh: "AI 辅助的科研规划与 IEEE 论文撰写。"
@@ -289,6 +304,10 @@ artifacts:
   # flow that have a page here (Sketcher, IEEE Paper Agent).
   - registry: aipe.simulation-skills
     card:
+      thumb: pthumb-simulation-skills.html
+      line:
+        en: "Written procedures that tell a coding agent how to use a simulation tool, with an open-source route where one exists."
+        zh: "告诉编码智能体如何使用仿真工具的书面流程，有开源途径时一并给出。"
       summary:
         en: "Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, control analysis, digital-control debugging, CAD packaging, PCB review and field-analysis problem setup, with an open-source default and optional proprietary variants."
         zh: "面向电力电子的仿真工具使用技能：电路仿真、控制分析、数字控制调试、CAD 封装、PCB 评审与场分析建模的操作流程，默认使用开源工具，并保留可选的商业软件方案。"
@@ -296,6 +315,10 @@ artifacts:
     category: tools
     domains: [converters, control, magnetics]
     featured: 4
+    links:
+      - url: /hub/tools/simulation-skills/
+        localised: true
+        label: {en: "AIPE Simulation Skills in pictures", zh: "图解 AIPE Simulation Skills"}
   - registry: aipe.electrical-design
     zh_summary: "功率变换器的电路级设计库 aipe_electrical（原 AIPE Design Agent）：单移相双有源桥的无损解析模型、实际执行的 ngspice 开关仿真、数字控制基线，以及解析结果与仿真结果的交叉校核；三相两电平逆变器（正弦三角波 PWM）的理想开关模型、ngspice 电路、交叉校核与 dq 电流环设计；另有 CCM DC-DC 参数整定与一阶 Buck 损耗。"
     category: tools

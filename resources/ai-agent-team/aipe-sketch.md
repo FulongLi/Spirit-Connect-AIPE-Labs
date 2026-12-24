@@ -1,5 +1,6 @@
 ---
-layout: agent
+layout: project
+project: sketcher
 title: "AIPE Sketcher — AI-Powered Electrical Schematic Generation"
 permalink: /resources/ai-agent-team/aipe-sketch/
 description: "Install AIPE Sketcher as a Codex or Claude Code plugin, describe a circuit in plain English, and get an electrically checked SVG schematic with a JSON validation report."

@@ -397,6 +397,40 @@ pfig-fieldsim-temperature:
   origin:
     en: Model result, not a measurement. Unchanged from the results recorded in AIPE-Field-Simulation v0.3.0; click for full size.
     zh: 模型结果，不是实测。原样取自 AIPE-Field-Simulation v0.3.0 中记录的结果；点击看原图。
+pfig-ieee-facts:
+  capability: aipe.ieee-paper-agent
+  release: null
+  commit: 5192c621f4d1d53a40734aca62c0d180afc99194
+  kind: computed
+  script: tools/figures/ieee_paper_agent.py
+  command: python scripts/create-manuscript.py --list-venues; create-manuscript.py demo-paper --venue ieee-transactions
+  values:
+    venues: 6
+    venue_ids:
+    - ieee-access
+    - ieee-conference
+    - ieee-ojcsys
+    - ieee-ojpel
+    - ieee-tai
+    - ieee-transactions
+    workspace_files: 23
+    check_latex_exit_code: 0
+pfig-ieee-sample:
+  capability: aipe.ieee-paper-agent
+  release: null
+  commit: 5192c621f4d1d53a40734aca62c0d180afc99194
+  kind: computed
+  script: tools/figures/ieee_paper_agent.py
+  command: python scripts/create-manuscript.py demo-paper --venue ieee-transactions --title "Working Title"; python scripts/check-latex.py manuscripts/demo-paper
+pfig-ieee-start:
+  capability: aipe.ieee-paper-agent
+  release: null
+  commit: 5192c621f4d1d53a40734aca62c0d180afc99194
+  kind: released_output
+  script: tools/figures/ieee_paper_agent.py
+  source: AGENTS.md, core/workflows/idea-to-paper.md
+  values:
+    prompt_targets_exist: true
 pfig-magnetics-candidates:
   capability: aipe.magnetics-design
   release: v0.8.0
@@ -446,6 +480,237 @@ pfig-magnetics-sample:
   kind: computed
   script: tools/figures/magnetics_design.py
   command: aipe-magnetics-design loss estimate N87 --frequency "100 kHz" --temperature "100 degC" --flux "100 mT" --json
+pfig-pcb-control:
+  capability: aipe.pcb-agent
+  release: v0.4.1
+  commit: b20ae9ebc4bcb076524dca0d722154b1f491782b
+  script: tools/figures/pcb_agent.py
+  kind: released_output
+  source: examples/dab-10kw/manufacturing/control/review/pcb_3d.png
+  file: assets/project-figures/pcb-agent/control-3d.png
+  sha256: 074dd367348840d69e51e6e04ea01d6973544b47c0d8166dc694e75c91a7d2b2
+  origin:
+    en: 'A CAD render, not hardware: nothing was fabricated, energised or measured. Unchanged from the example of AIPE-PCB-Agent v0.4.1; click for full size.'
+    zh: CAD 渲染图，不是实物：没有制板，没有通电，也没有测量。原样取自 AIPE-PCB-Agent v0.4.1 的算例；点击看原图。
+pfig-pcb-facts:
+  capability: aipe.pcb-agent
+  release: v0.4.1
+  commit: b20ae9ebc4bcb076524dca0d722154b1f491782b
+  script: tools/figures/pcb_agent.py
+  kind: computed
+  command: aipe-pcb self-test
+  values:
+    self_test_checks_passed: 25
+pfig-pcb-open:
+  capability: aipe.pcb-agent
+  release: v0.4.1
+  commit: b20ae9ebc4bcb076524dca0d722154b1f491782b
+  script: tools/figures/pcb_agent.py
+  kind: released_output
+  source: examples/dab-10kw/verification/summary_primary-power.json, examples/dab-10kw/verification/summary_secondary-power.json, examples/dab-10kw/verification/summary_control.json
+  source_sha256:
+    examples/dab-10kw/verification/summary_primary-power.json: 529c2fca3e47ce4a644b23010c90e5b892a6062a52f0c6201c96f61e00cdf235
+    examples/dab-10kw/verification/summary_secondary-power.json: df68616b56dc83a165617dd3464496fd1759a88c9053b7025053ec9896b97355
+    examples/dab-10kw/verification/summary_control.json: 732d9f6166347bdc77a23edd2905520b330e45e09a1bf96f226e9867268becd5
+  values:
+    boards: 3
+    rows:
+    - board: primary-power
+      erc_findings: 0
+      open_connections: 26
+      drc_other_findings: 18
+      drc_status: failed
+      tracks: 2501
+      vias: 436
+      netlist_equal: true
+    - board: secondary-power
+      erc_findings: 0
+      open_connections: 23
+      drc_other_findings: 18
+      drc_status: failed
+      tracks: 2598
+      vias: 449
+      netlist_equal: true
+    - board: control
+      erc_findings: 0
+      open_connections: 24
+      drc_other_findings: 28
+      drc_status: failed
+      tracks: 3090
+      vias: 622
+      netlist_equal: true
+    erc_findings_total: 0
+    open_connections_total: 73
+    tracks_total: 8189
+    vias_total: 1507
+    run_date: '2026-10-21'
+    control_open: 24
+pfig-pcb-primary-power:
+  capability: aipe.pcb-agent
+  release: v0.4.1
+  commit: b20ae9ebc4bcb076524dca0d722154b1f491782b
+  script: tools/figures/pcb_agent.py
+  kind: released_output
+  source: examples/dab-10kw/manufacturing/primary-power/review/pcb_3d.png
+  file: assets/project-figures/pcb-agent/primary-power-3d.png
+  sha256: c96fd352fb3d8e62aabb04de407400b4e2cdd9071dec40d5d65370f6eb8d060c
+  origin:
+    en: 'A CAD render, not hardware: nothing was fabricated, energised or measured. Unchanged from the example of AIPE-PCB-Agent v0.4.1; click for full size.'
+    zh: CAD 渲染图，不是实物：没有制板，没有通电，也没有测量。原样取自 AIPE-PCB-Agent v0.4.1 的算例；点击看原图。
+pfig-pcb-secondary-power:
+  capability: aipe.pcb-agent
+  release: v0.4.1
+  commit: b20ae9ebc4bcb076524dca0d722154b1f491782b
+  script: tools/figures/pcb_agent.py
+  kind: released_output
+  source: examples/dab-10kw/manufacturing/secondary-power/review/pcb_3d.png
+  file: assets/project-figures/pcb-agent/secondary-power-3d.png
+  sha256: d00c6f639031d24a37658c5dd9c80d2f93a6d3576b773584678af67ae6b10d92
+  origin:
+    en: 'A CAD render, not hardware: nothing was fabricated, energised or measured. Unchanged from the example of AIPE-PCB-Agent v0.4.1; click for full size.'
+    zh: CAD 渲染图，不是实物：没有制板，没有通电，也没有测量。原样取自 AIPE-PCB-Agent v0.4.1 的算例；点击看原图。
+pfig-sketcher-buck:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples buck --ir-only -o ir; aipe-sketcher render ir/buck.json -o out
+  file: assets/project-figures/sketcher/buck.svg
+  sha256: 8422be07a3f1a7c70a633e0e184166944ee32bdd41db9d3e29b34accae096f28
+  origin:
+    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
+    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
+pfig-sketcher-dab:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples dab --ir-only -o ir; aipe-sketcher render ir/dab.json -o out
+  file: assets/project-figures/sketcher/dab.svg
+  sha256: e3da9cc61263096bbb43a9d5c187023a7100fef3289fb7d8706f909dd7b3c452
+  origin:
+    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
+    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
+pfig-sketcher-llc-resonant:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples llc_resonant --ir-only -o ir; aipe-sketcher render ir/llc_resonant.json -o out
+  file: assets/project-figures/sketcher/llc_resonant.svg
+  sha256: a1d779b788c10b828d47a8bb59bf8bc06a79a497fdb18f4c22d88b0659069114
+  origin:
+    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
+    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
+pfig-sketcher-sample:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher render ir/dab.json -o out
+pfig-sketcher-scores:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples --all --ir-only -o ir; aipe-sketcher render ir/<name>.json -o out
+  values:
+    reference_circuits: 14
+    all_pass_connectivity: true
+    lowest_score: 96
+    highest_score: 100
+    dab_components: 23
+    dab_nets: 16
+    dab_score: 97
+    dab_candidates_evaluated: 12
+    scores:
+    - circuit: Twin Shunt Branches
+      score: 100
+    - circuit: Transformer Between Networks
+      score: 100
+    - circuit: Inductive branch
+      score: 100
+    - circuit: Boost Converter
+      score: 99
+    - circuit: Half Bridge
+      score: 99
+    - circuit: Full Bridge
+      score: 99
+    - circuit: Series R-L-C Chain
+      score: 99
+    - circuit: Buck Converter
+      score: 98
+    - circuit: Three-Phase Two-Level Inverter
+      score: 98
+    - circuit: Three Repeated Legs
+      score: 98
+    - circuit: Parallel R-C Block
+      score: 98
+    - circuit: Isolated passive network
+      score: 98
+    - circuit: Dual Active Bridge
+      score: 97
+    - circuit: LLC Resonant Converter
+      score: 96
+pfig-sketcher-start:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: released_output
+  script: tools/figures/sketcher.py
+  source: README.md
+  values:
+    blocks:
+    - host: Claude Code
+      commands:
+      - claude plugin marketplace add FulongLi/AIPE-Sketcher
+      - claude plugin install aipe-sketcher@aipe-sketcher
+    - host: Codex
+      commands:
+      - codex plugin marketplace add FulongLi/AIPE-Sketcher
+      - codex plugin add aipe-sketcher@aipe-sketcher
+pfig-sketcher-three-phase-inverter:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples three_phase_inverter --ir-only -o ir; aipe-sketcher render ir/three_phase_inverter.json -o out
+  file: assets/project-figures/sketcher/three_phase_inverter.svg
+  sha256: 4dc15671efa141aa6cb72e12ecd0ed7a74a7f475a471360447411e739a211f4d
+  origin:
+    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
+    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
+pfig-skills-access:
+  capability: aipe.simulation-skills
+  release: v0.3.1
+  commit: 6d904397292213f7650c1c6891b30ea9ef995044
+  kind: computed
+  script: tools/figures/simulation_skills.py
+  command: python scripts/list_skills.py; python scripts/validate_skills.py
+  values:
+    skills: 13
+    open_source: 5
+    commercial: 5
+    with_open_alternative: 7
+    by_access:
+      commercial: 5
+      mixed: 1
+      target-dependent: 1
+      free_proprietary: 1
+      open_source: 5
+pfig-skills-sample:
+  capability: aipe.simulation-skills
+  release: v0.3.1
+  commit: 6d904397292213f7650c1c6891b30ea9ef995044
+  kind: computed
+  script: tools/figures/simulation_skills.py
+  command: python scripts/list_skills.py
 pfig-thermal-cooling:
   capability: aipe.thermal-design
   release: v0.3.2
@@ -504,6 +769,13 @@ pthumb-field-simulation:
   script: tools/figures/field_simulation.py
   kind: released_output
   source: results/transformer/leakage_level2_B_leakage.png
+pthumb-ieee-paper-agent:
+  capability: aipe.ieee-paper-agent
+  release: null
+  commit: 5192c621f4d1d53a40734aca62c0d180afc99194
+  kind: computed
+  script: tools/figures/ieee_paper_agent.py
+  command: python scripts/create-manuscript.py --list-venues
 pthumb-magnetics-design:
   capability: aipe.magnetics-design
   release: v0.8.0
@@ -511,6 +783,27 @@ pthumb-magnetics-design:
   kind: computed
   script: tools/figures/magnetics_design.py
   command: aipe-magnetics-design loss estimate N87 --frequency "100 kHz" --temperature "100 degC" --flux "<50..200 step 10> mT" --json
+pthumb-pcb-agent:
+  capability: aipe.pcb-agent
+  release: v0.4.1
+  commit: b20ae9ebc4bcb076524dca0d722154b1f491782b
+  script: tools/figures/pcb_agent.py
+  kind: released_output
+  source: examples/dab-10kw/manufacturing/primary-power/review/pcb_3d.png
+pthumb-simulation-skills:
+  capability: aipe.simulation-skills
+  release: v0.3.1
+  commit: 6d904397292213f7650c1c6891b30ea9ef995044
+  kind: computed
+  script: tools/figures/simulation_skills.py
+  command: python scripts/list_skills.py
+pthumb-sketcher:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher render ir/buck.json -o out
 pthumb-thermal-design:
   capability: aipe.thermal-design
   release: v0.3.2

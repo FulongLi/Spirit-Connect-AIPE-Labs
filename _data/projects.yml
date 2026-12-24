@@ -270,3 +270,171 @@ cad-agent:
     - {en: "Windings are solid ring bodies: single turns, lead-outs and bends are not modelled.", zh: "绕组是实心环形体：不建立单匝导线、引出线和弯折。"}
     - {en: "Clearance is measured through air only. Creepage along surfaces is not traced, and no standard is claimed.", zh: "只测量空气中的间隙，不追踪沿面爬电距离，也不声称符合任何标准。"}
     - {en: "E-core transformers, plate-fin sinks, serpentine cold plates and TO-247 devices only.", zh: "只支持 E 型磁芯变压器、板翅散热器、蛇形流道冷板和 TO-247 器件。"}
+simulation-skills:
+  registry: aipe.simulation-skills
+  page: /hub/tools/simulation-skills/
+  category: tools
+  what:
+    en: "Written procedures that tell a coding agent how to use a simulation tool for a power-electronics task, each with an open-source route where one exists."
+    zh: "一组书面操作流程，告诉编码智能体如何用某个仿真工具完成电力电子任务；只要有开源途径，就一并给出。"
+  numbers:
+    - {figure: pfig-skills-access, key: skills, label: {en: "skills in the catalogue", zh: "个技能"}}
+    - {figure: pfig-skills-access, key: open_source, label: {en: "use open-source tools only", zh: "个只用开源工具"}}
+    - {figure: pfig-skills-access, key: with_open_alternative, label: {en: "name an open-source alternative", zh: "个指明了开源替代技能"}}
+  io:
+    core: {en: "written procedures", zh: "书面操作流程"}
+    inputs:
+      - {title: {en: "A task", zh: "一项任务"}, line: {en: "simulate, analyse, review", zh: "仿真、分析、评审"}}
+      - {title: {en: "A tool you have", zh: "你手头的工具"}, line: {en: "open-source or commercial", zh: "开源或商业软件"}}
+    outputs:
+      - {title: {en: "A procedure", zh: "操作流程"}, line: {en: "steps for the agent to follow", zh: "供智能体照做的步骤"}}
+      - {title: {en: "Checks to make", zh: "应做的检查"}, line: {en: "what to verify and record", zh: "需要核对和记录什么"}}
+    sample: pfig-skills-sample.html
+    sample_note: {en: "The first lines of the real output of the listing script.", zh: "列表脚本真实输出的前几行。"}
+  can:
+    - {title: {en: "Circuit simulation", zh: "电路仿真"}, text: {en: "Procedures for ngspice, LTspice, PLECS, SIMetrix/SIMPLIS and Simulink.", zh: "ngspice、LTspice、PLECS、SIMetrix/SIMPLIS 和 Simulink 的操作流程。"}}
+    - {title: {en: "Control analysis", zh: "控制分析"}, text: {en: "Analyse an averaged control loop with python-control, or debug loop stability.", zh: "用 python-control 分析平均模型控制环，或调试环路稳定性。"}}
+    - {title: {en: "Digital control", zh: "数字控制"}, text: {en: "Port and debug a loop on a DSP, MCU or FPGA: timing, scaling, latency.", zh: "在 DSP、MCU 或 FPGA 上移植和调试控制环：时序、定标、延迟。"}}
+    - {title: {en: "Field analysis", zh: "场分析"}, text: {en: "Choose the physics, boundary conditions and convergence plan of a finite-element study.", zh: "为有限元分析确定物理场、边界条件和收敛方案。"}}
+    - {title: {en: "PCB review", zh: "PCB 评审"}, text: {en: "Review a power stage in KiCad: current paths, gate loop, creepage, ERC and DRC evidence.", zh: "在 KiCad 中评审功率级：电流路径、栅极回路、爬电距离、ERC 和 DRC 证据。"}}
+    - {title: {en: "Packaging", zh: "结构布置"}, text: {en: "Plan mechanical packaging in FreeCAD: envelope, mounting, keep-outs.", zh: "在 FreeCAD 中规划结构布置：外形、安装、禁布区。"}}
+  case:
+    title: {en: "What the catalogue holds", zh: "目录里有什么"}
+    figures: [pfig-skills-access.html]
+  flow:
+    step: shared
+  limits:
+    - {en: "Almost everything is written procedure. The repository itself runs only two small examples: a python-control buck loop and one ideal ngspice buck netlist.", zh: "几乎全部内容都是书面流程。仓库自己只运行两个小例子：一个 python-control 的 Buck 控制环和一个理想的 ngspice Buck 网表。"}
+    - {en: "The skills for LTspice, PLECS, Simulink, SIMetrix/SIMPLIS, ANSYS and COMSOL have never been run against those tools, and no vendor software or model is bundled.", zh: "LTspice、PLECS、Simulink、SIMetrix/SIMPLIS、ANSYS 和 COMSOL 的技能从未在这些软件上实际运行过，也不附带任何厂商软件或模型。"}
+    - {en: "A passing self-test shows only that the catalogue is consistent, not that a procedure gives a correct engineering result.", zh: "自检通过只说明目录自身一致，不说明某个流程能得到正确的工程结果。"}
+    - {en: "No measurements.", zh: "没有实测。"}
+pcb-agent:
+  registry: aipe.pcb-agent
+  page: /resources/ai-agent-team/aipe-pcb-agent/
+  agent: pcb-agent
+  category: tools
+  guide: true
+  what:
+    en: "Generates KiCad boards for a power converter from requirement files, runs KiCad's own checks on them and reports every connection it could not route."
+    zh: "根据需求文件生成功率变换器的 KiCad 电路板，用 KiCad 自带的检查核对，并报告每一条没能布通的连接。"
+  numbers:
+    - {figure: pfig-pcb-open, key: boards, label: {en: "boards in its example", zh: "块电路板在算例中"}}
+    - {figure: pfig-pcb-open, key: erc_findings_total, label: {en: "ERC findings on the three boards", zh: "项 ERC 问题（三块板合计）"}}
+    - {figure: pfig-pcb-open, key: open_connections_total, label: {en: "connections still open", zh: "条连接仍未布通"}, note: {en: "26, 23 and 24 on the three boards, so none passes the design-rule check.", zh: "三块板分别为 26、23 和 24，所以没有一块通过设计规则检查。"}}
+    - {figure: pfig-pcb-facts, key: self_test_checks_passed, label: {en: "self-test checks passed here", zh: "项自检在本站通过"}, note: {en: "Without KiCad: the self-test generates no board and runs no ERC or DRC.", zh: "未安装 KiCad：自检不生成电路板，也不运行 ERC 或 DRC。"}}
+  io:
+    core: {en: "KiCad 10 automation", zh: "KiCad 10 自动化"}
+    inputs:
+      - {title: {en: "Requirement files", zh: "需求文件"}, line: {en: "specification, parts, interfaces", zh: "规格、器件、接口"}}
+      - {title: {en: "Insulation table", zh: "绝缘间距表"}, line: {en: "reference values, to be reviewed", zh: "参考值，待评审"}}
+      - {title: {en: "Chosen devices", zh: "选定的器件"}, line: {en: "from a design run, optional", zh: "来自一次设计运行，可选"}}
+    outputs:
+      - {title: {en: "KiCad projects", zh: "KiCad 工程"}, line: {en: "schematic and routed board", zh: "原理图和布线后的电路板"}}
+      - {title: {en: "Check reports", zh: "检查报告"}, line: {en: "ERC, DRC, netlist equality", zh: "ERC、DRC、网表一致性"}}
+      - {title: {en: "Exports", zh: "导出文件"}, line: {en: "Gerber, BOM, STEP, hashed", zh: "Gerber、BOM、STEP，带哈希"}}
+  can:
+    - {title: {en: "Schematics", zh: "原理图"}, text: {en: "Hierarchical schematics and footprint libraries from a shared part model.", zh: "由统一的器件模型生成层次化原理图和封装库。"}}
+    - {title: {en: "Placement", zh: "布局"}, text: {en: "Places parts with regard to courtyards and insulation distances.", zh: "布局时考虑器件占位和绝缘间距。"}}
+    - {title: {en: "Routing", zh: "布线"}, text: {en: "A grid router proposes the tracks; what it cannot reach is reported as open.", zh: "栅格布线器给出走线方案；布不通的连接作为未连接项报告。"}}
+    - {title: {en: "KiCad checks", zh: "KiCad 检查"}, text: {en: "Runs KiCad's own ERC and DRC and keeps the reports with their hashes.", zh: "运行 KiCad 自带的 ERC 和 DRC，并保存带哈希的报告。"}}
+    - {title: {en: "Device check", zh: "器件检查"}, text: {en: "Refuses a device whose voltage rating is below the bus voltage.", zh: "拒绝额定电压低于母线电压的器件。"}}
+    - {title: {en: "Spacing lookup", zh: "间距查询"}, text: {en: "Looks up the clearance and creepage the board rules use for a working voltage.", zh: "查询电路板规则在某一工作电压下使用的电气间隙和爬电距离。"}}
+  case:
+    title: {en: "Its example: the three boards of the 10 kW dual active bridge", zh: "它的算例：10 kW 双有源桥的三块电路板"}
+    figures: [pfig-pcb-open.html]
+  gallery:
+    title: {en: "The three boards as rendered by KiCad", zh: "KiCad 渲染的三块电路板"}
+    items:
+      - {figure: pfig-pcb-primary-power, title: {en: "Primary power board", zh: "原边功率板"}, text: {en: "The 800 V side.", zh: "800 V 一侧。"}, alt: {en: "3-D render of the primary power board: a green board with four TO-247 devices on two heat sinks along the top edge, blue film capacitors at both ends, gate-drive circuits in the middle and a 40-way connector at the bottom.", zh: "原边功率板的三维渲染图：绿色电路板，上边缘的两个散热器上装有四个 TO-247 器件，两端是蓝色薄膜电容，中间是栅极驱动电路，下方是 40 针连接器。"}}
+      - {figure: pfig-pcb-secondary-power, title: {en: "Secondary power board", zh: "副边功率板"}, text: {en: "The 400 V side.", zh: "400 V 一侧。"}, alt: {en: "3-D render of the secondary power board, similar to the primary board: four TO-247 devices on two heat sinks, blue film capacitors at one end, gate-drive circuits and a 40-way connector.", zh: "副边功率板的三维渲染图，与原边板相似：两个散热器上的四个 TO-247 器件，一端是蓝色薄膜电容，还有栅极驱动电路和 40 针连接器。"}}
+      - {figure: pfig-pcb-control, title: {en: "Control board", zh: "控制板"}, text: {en: "Carries a TMS320F280039C controlCARD.", zh: "承载 TMS320F280039C controlCARD。"}, alt: {en: "3-D render of the control board: a long card-edge socket along the top, two 40-way connectors at the bottom, green terminal blocks on the left and small signal circuits in between.", zh: "控制板的三维渲染图：上方是一条长的卡缘插座，下方是两个 40 针连接器，左侧是绿色接线端子，中间是小信号电路。"}}
+  flow:
+    step: 6
+  limits:
+    - {en: "No board of the example is finished: connections stay open on all three, and no Gerber set is manufacturing-ready while they are.", zh: "算例中没有一块板是完成的：三块板都有未布通的连接，在此之前任何 Gerber 文件都不能用于生产。"}
+    - {en: "Nothing has been fabricated, energised or measured.", zh: "没有制板，没有通电，也没有测量。"}
+    - {en: "Clean ERC or DRC results are statements about the generated files only. They establish neither electrical safety nor insulation compliance nor manufacturability.", zh: "ERC 或 DRC 无报错只是对生成文件的陈述，不代表电气安全、绝缘合规或可制造。"}
+    - {en: "Several pin tables and the controlCARD contact map of the example are transcribed assumptions.", zh: "算例中的若干引脚表和 controlCARD 触点表是抄录的假设。"}
+sketcher:
+  registry: aipe.sketch
+  page: /resources/ai-agent-team/aipe-sketch/
+  agent: sketch
+  category: tools
+  guide: true
+  start_record: pfig-sketcher-start
+  video_alt:
+    en: "AIPE Sketcher Quick Start tutorial (99 seconds, captions, no sound): install the plugin, describe a circuit, get a schematic."
+    zh: "AIPE Sketcher 快速入门教程（99 秒，带字幕，无声音）：安装插件、描述电路、获得原理图。"
+  what:
+    en: "Turns a circuit description into a clean SVG schematic and checks that the drawing is wired exactly as the description says."
+    zh: "把电路描述画成整洁的 SVG 原理图，并检查图上的连线与描述完全一致。"
+  numbers:
+    - {figure: pfig-sketcher-scores, key: reference_circuits, label: {en: "reference circuits built in", zh: "个内置参考电路"}}
+    - {figure: pfig-sketcher-scores, key: dab_components, label: {en: "components in its dual-active-bridge drawing", zh: "个元件在它画的双有源桥图中"}}
+    - {figure: pfig-sketcher-scores, key: dab_candidates_evaluated, label: {en: "layouts tried for that drawing", zh: "种版面方案被比较"}}
+  io:
+    core: {en: "layout, routing, read-back check", zh: "布局、走线、回读检查"}
+    inputs:
+      - {title: {en: "A request", zh: "一句请求"}, line: {en: "plain language, to your agent", zh: "用自然语言告诉智能体"}}
+      - {title: {en: "Or a named circuit", zh: "或一个电路名称"}, line: {en: "buck, LLC, dual active bridge", zh: "Buck、LLC、双有源桥"}}
+      - {title: {en: "Or Circuit IR", zh: "或 Circuit IR"}, line: {en: "explicit JSON", zh: "明确的 JSON 描述"}}
+    outputs:
+      - {title: {en: "SVG schematic", zh: "SVG 原理图"}, line: {en: "standard symbols", zh: "使用标准符号"}}
+      - {title: {en: "JSON report", zh: "JSON 报告"}, line: {en: "checks, score, assumptions", zh: "检查结果、评分、假设"}}
+    sample: pfig-sketcher-sample.html
+    sample_note: {en: "Part of the real report for its dual-active-bridge drawing, produced here.", zh: "在本站生成的双有源桥原理图的真实报告的一部分。"}
+  can:
+    - {title: {en: "Draws the schematic", zh: "绘制原理图"}, text: {en: "Places and routes the circuit with conventional layout rules.", zh: "按常规制图规则布局和走线。"}}
+    - {title: {en: "Reads it back", zh: "回读核对"}, text: {en: "Recovers the connectivity from the drawn wires and compares it with the description.", zh: "从画出的连线反推连接关系，与电路描述比较。"}}
+    - {title: {en: "Rates the layout", zh: "版面评分"}, text: {en: "Scores alignment, crossings, spacing and symmetry, and keeps the best candidate.", zh: "对对齐、交叉、间距和对称性打分，保留最好的方案。"}}
+    - {title: {en: "Works as a plugin", zh: "作为插件使用"}, text: {en: "Codex and Claude Code plugins; standard-library Python, no API key.", zh: "Codex 和 Claude Code 插件；只用 Python 标准库，不需要 API 密钥。"}}
+  case:
+    title: {en: "Run here on its own reference circuits", zh: "在本站用它自带的参考电路运行"}
+    figures: [pfig-sketcher-scores.html]
+  gallery:
+    title: {en: "Four schematics it drew here", zh: "它在本站画出的四张原理图"}
+    items:
+      - {figure: pfig-sketcher-dab, title: {en: "Dual active bridge", zh: "双有源桥"}, text: {en: "Two full bridges and a transformer.", zh: "两个全桥和一个变压器。"}, alt: {en: "Schematic of a dual active bridge: a DC source and capacitor, a full bridge of four switches, a series inductor and transformer, a second full bridge, an output capacitor and a load.", zh: "双有源桥原理图：直流电源和电容、四个开关组成的全桥、串联电感和变压器、第二个全桥、输出电容和负载。"}}
+      - {figure: pfig-sketcher-llc-resonant, title: {en: "LLC resonant converter", zh: "LLC 谐振变换器"}, text: {en: "Half bridge, resonant tank, rectifier.", zh: "半桥、谐振腔、整流器。"}, alt: {en: "Schematic of an LLC resonant converter: a half bridge, a resonant capacitor and inductor, a transformer, a rectifier and an output capacitor with load.", zh: "LLC 谐振变换器原理图：半桥、谐振电容和电感、变压器、整流器，以及带负载的输出电容。"}}
+      - {figure: pfig-sketcher-three-phase-inverter, title: {en: "Three-phase inverter", zh: "三相逆变器"}, text: {en: "Three legs of two switches.", zh: "三个桥臂，每个两只开关。"}, alt: {en: "Schematic of a three-phase two-level inverter: a DC link and three legs of two switches each, with three phase outputs.", zh: "三相两电平逆变器原理图：直流母线和三个桥臂，每个桥臂两只开关，三相输出。"}}
+      - {figure: pfig-sketcher-buck, title: {en: "Buck converter", zh: "Buck 变换器"}, text: {en: "The smallest reference circuit.", zh: "最小的参考电路。"}, alt: {en: "Schematic of a buck converter: a source, a switch, a diode, an inductor, an output capacitor and a load.", zh: "Buck 变换器原理图：电源、开关、二极管、电感、输出电容和负载。"}}
+  limits:
+    - {en: "The check shows that the drawing matches the description. It does not show that the circuit is correct, safe or fit for purpose.", zh: "检查只说明图与电路描述一致，不说明电路正确、安全或适用。"}
+    - {en: "No component ratings, losses, thermal behaviour or control stability are evaluated.", zh: "不评估元件额定值、损耗、热行为或控制稳定性。"}
+    - {en: "Not every symbol or layout is supported; unsupported cases are reported, not drawn.", zh: "并非所有符号和版面都支持；不支持的情况会报告出来，而不是硬画。"}
+    - {en: "The Registry pins no release of this tool yet, only a commit.", zh: "Registry 还没有为这个工具固定发布版本，只记录了一个提交。"}
+ieee-paper-agent:
+  registry: aipe.ieee-paper-agent
+  page: /resources/ai-agent-team/aipe-ieee-paper-agent/
+  agent: ieee-paper-agent
+  category: tools
+  guide: true
+  start_record: pfig-ieee-start
+  what:
+    en: "Helps a coding agent turn a research idea into a paper plan tied to your evidence, and sets up a LaTeX workspace on the official template of an IEEE venue."
+    zh: "帮助编码智能体把研究想法变成与你的证据挂钩的论文计划，并在 IEEE 官方模板上建立 LaTeX 写作目录。"
+  numbers:
+    - {figure: pfig-ieee-facts, key: venues, label: {en: "IEEE venue templates", zh: "个 IEEE 期刊与会议模板"}}
+    - {figure: pfig-ieee-facts, key: workspace_files, label: {en: "files in a new workspace", zh: "个文件在新建的写作目录中"}, note: {en: "Created here for IEEE Transactions.", zh: "在本站按 IEEE Transactions 模板创建。"}}
+  io:
+    core: {en: "workflows, templates, audits", zh: "工作流程、模板、检查"}
+    inputs:
+      - {title: {en: "A research idea", zh: "研究想法"}, line: {en: "problem, gap, claim", zh: "问题、空白、主张"}}
+      - {title: {en: "Your evidence", zh: "你的证据"}, line: {en: "results and references", zh: "结果和参考文献"}}
+      - {title: {en: "A venue", zh: "目标期刊或会议"}, line: {en: "one of six", zh: "六个之一"}}
+    outputs:
+      - {title: {en: "Paper plan", zh: "论文计划"}, line: {en: "claims, evidence, figures", zh: "主张、证据、图表"}}
+      - {title: {en: "LaTeX workspace", zh: "LaTeX 写作目录"}, line: {en: "official template, with TODOs", zh: "官方模板，带 TODO 标记"}}
+      - {title: {en: "Audit reports", zh: "检查报告"}, line: {en: "citations, LaTeX structure", zh: "引用、LaTeX 结构"}}
+    sample: pfig-ieee-sample.html
+    sample_note: {en: "What its two scripts really printed and created here.", zh: "它的两个脚本在本站真实创建和输出的内容。"}
+  can:
+    - {title: {en: "Plans the paper", zh: "规划论文"}, text: {en: "Research questions, two to four verifiable claims, and an evidence and figure plan.", zh: "研究问题、二到四条可验证的主张，以及证据和图表计划。"}}
+    - {title: {en: "Sets up the workspace", zh: "建立写作目录"}, text: {en: "Keeps each template's document class and front matter; works on Overleaf.", zh: "保留各模板的文档类和文前部分；可用于 Overleaf。"}}
+    - {title: {en: "Audits citations", zh: "检查引用"}, text: {en: "Finds missing entries and duplicate keys in the reference collection.", zh: "找出参考文献库中缺失的条目和重复的键。"}}
+    - {title: {en: "Checks the LaTeX", zh: "检查 LaTeX"}, text: {en: "Compares the structure with the venue profile, without compiling.", zh: "把结构与期刊或会议的要求比较，不编译。"}}
+  limits:
+    - {en: "You supply the evidence. It never produces results or reference data.", zh: "证据由你提供。它不产生实验结果或文献数据。"}
+    - {en: "The checks are static: they do not verify that a citation is true and do not compile a PDF.", zh: "检查是静态的：不核实引用是否属实，也不编译 PDF。"}
+    - {en: "A new workspace is full of explicit TODOs. It is not a paper ready to submit.", zh: "新建的写作目录里满是 TODO 标记，不是可以投稿的论文。"}
+    - {en: "The repository's licence is unresolved, and third-party templates keep their own rights.", zh: "仓库的许可证尚未确定，第三方模板保留各自的权利。"}
