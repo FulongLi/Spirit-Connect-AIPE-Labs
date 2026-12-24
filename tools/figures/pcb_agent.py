@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from record import write_record  # noqa: E402
 from afig import bars  # noqa: E402
-from common import cli_at, commit_of, both, figure, thumb_image, write, copy_image  # noqa: E402
+from common import cli_at, commit_of, both, figure, thumb_image, thumb_bars, write, copy_image  # noqa: E402
 
 RELEASE = "v0.4.1"
 SCRIPT = "pcb_agent.py"
@@ -73,6 +73,21 @@ def main():
         "boards": len(rows), "rows": rows, "erc_findings_total": sum(r["erc_findings"] for r in rows),
         "open_connections_total": sum(r["open_connections"] for r in rows), "tracks_total": sum(r["tracks"] for r in rows),
         "vias_total": sum(r["vias"] for r in rows), "run_date": run_date, "control_open": control})
+
+    # The older two-board example (5 kW SiC buck), for the "PCB Design" workflow card: router and DRC records.
+    buck = "examples/sic-buck-400v-200v-5kw/verification"
+    boards = {}
+    for board in ("power", "control"):
+        rel = f"{buck}/routing_progress_{board}.json"
+        r = json.loads((co / rel).read_text())
+        runs = [json.loads(p.read_text()) for p in sorted((co / buck / "drc").glob("*/run.json"))]
+        drc = next(x for x in reversed(runs) if x["source_sha256"] == r["board_sha256"])       # the DRC run of this very board file
+        boards[board] = {"tracks": r["tracks"], "vias": r["vias"], "open_connections": r["unresolved_count"],
+                         "drc_findings": drc["finding_count"], "source": rel, "source_sha256": hashlib.sha256((co / rel).read_bytes()).hexdigest()}
+    write("pthumb-pcb-design-workflow", thumb_bars(SCRIPT, SOURCE, [b["tracks"] for b in boards.values()]))
+    write_record("pthumb-pcb-design-workflow", **rec, kind="released_output", source=f"{buck}/routing_progress_<board>.json, {buck}/drc/*/run.json", values={
+        "boards": len(boards), "open_connections_total": sum(b["open_connections"] for b in boards.values()),
+        "drc_findings_total": sum(b["drc_findings"] for b in boards.values()), "by_board": boards})
 
     test = subprocess.run([cli, "self-test"], capture_output=True, text=True).stdout
     passed = re.search(r"PASS: (\d+) checks", test)

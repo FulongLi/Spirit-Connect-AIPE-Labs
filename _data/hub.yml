@@ -449,9 +449,19 @@ artifacts:
       zh: "原理图、完成布线的 KiCad 电路板、原生 ERC/DRC 检查与有记录的设计评审，由 AIPE PCB Agent 完成，并以 5 kW SiC Buck 为示例。硬件验证与人工评审仍未完成。"
     card:
       status: prototype
+      # Thumbnail and numbers from the example's own router and DRC records at the pinned PCB Agent release
+      # (record pthumb-pcb-design-workflow): two boards, no connection open, no DRC finding.
+      thumb: pthumb-pcb-design-workflow.html
+      line:
+        en: "From requirement files to KiCad boards checked by KiCad itself. Its 5 kW SiC buck example has two boards with no connection left open; it has not been built or tested."
+        zh: "从需求文件到由 KiCad 自身检查的电路板。5 kW SiC Buck 示例的两块板没有未布通的连接；尚未制板或测试。"
       summary:
         en: "From schematic sheets to routed, rule-checked KiCad boards and a recorded design review, built with AIPE PCB Agent. The 5 kW SiC buck example has not been built or tested."
         zh: "从原理图到完成布线并通过规则检查的 KiCad 电路板，再到有记录的设计评审，由 AIPE PCB Agent 完成。5 kW SiC Buck 示例尚未制板或测试。"
+    links:
+      - url: /resources/ai-agent-team/aipe-pcb-agent/
+        localised: true
+        label: {en: "AIPE PCB Agent in pictures", zh: "图解 AIPE PCB Agent"}
   - id: site.magnetics-design-workflow
     category: workflows
     type: workflow
@@ -464,9 +474,17 @@ artifacts:
       zh: "使用 AIPE Magnetics Design 进行材料比较、磁芯损耗估算以及电感与变压器选型。结果注明模型适用范围，尚未经过测量验证。"
     card:
       status: in-development
+      thumb: pthumb-magnetics-design-workflow.html
+      line:
+        en: "Compares candidate cores for a transformer or inductor and estimates the losses of each. The results are model estimates, not yet verified against measurements."
+        zh: "为变压器或电感比较候选磁芯，并估算各自的损耗。结果是模型估算，尚未经过测量验证。"
       summary:
         en: "Material comparison, core-loss estimation and inductor and transformer sizing with AIPE Magnetics Design. Results are not yet verified against measurements."
         zh: "使用 AIPE Magnetics Design 进行材料比较、磁芯损耗估算以及电感与变压器选型。结果尚未经过测量验证。"
+    links:
+      - url: /hub/tools/magnetics-design/
+        localised: true
+        label: {en: "AIPE Magnetics Design in pictures", zh: "图解 AIPE Magnetics Design"}
 
   # ── Reference designs ── (pages published by this website; kept at their
   # URLs and linked from Workflows, but not shown as workflow cards)

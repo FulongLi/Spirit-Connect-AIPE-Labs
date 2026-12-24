@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from record import write_record  # noqa: E402
 from afig import curve, bars  # noqa: E402
-from common import cli_at, commit_of, text_of, json_of, both, figure, sample, thumb_curve, write  # noqa: E402
+from common import cli_at, commit_of, text_of, json_of, both, figure, sample, thumb_curve, thumb_bars, write  # noqa: E402
 
 RELEASE = "v0.8.0"
 SCRIPT = "magnetics_design.py"
@@ -87,6 +87,9 @@ def main():
         "turns_primary": int(v["turns_primary"]), "turns_secondary": int(v["turns_secondary"]),
         "flux_density_peak_mT": round(v["flux_density_peak"] * 1e3, 1), "saturation_margin_percent": round(v["saturation_margin"] * 100, 1),
         "core_loss_W": round(v["core_loss"], 2), "copper_loss_W": round(v["copper_loss"], 2), "total_loss_W": round(v["total_loss"], 2)})
+
+    write("pthumb-magnetics-design-workflow", thumb_bars(SCRIPT, SOURCE, [c["total_loss_W"] for c in ok]))
+    write_record("pthumb-magnetics-design-workflow", **rec, command="aipe-magnetics-design demo dab-10kw --json")
 
     info = text_of(cli, ["info"])
     cat = re.search(r"catalogue: (\d+) materials, (\d+) cores, (\d+) manufacturers", info)
