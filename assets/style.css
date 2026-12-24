@@ -2430,3 +2430,4 @@ img { max-width: 100%; height: auto; }
 .academy-lesson-article table { width: 100%; }
 .academy-lesson-article pre { max-width: 100%; }
 .academy-lesson-article :not(pre) > code, .academy-lesson-article a, .academy-lesson-article p, .academy-lesson-article li, .academy-lesson-article td { overflow-wrap: anywhere; }
+.pj-start .agent-prompt { margin: 6px 0 0; max-width: 100%; }

@@ -422,6 +422,15 @@ pfig-ieee-sample:
   kind: computed
   script: tools/figures/ieee_paper_agent.py
   command: python scripts/create-manuscript.py demo-paper --venue ieee-transactions --title "Working Title"; python scripts/check-latex.py manuscripts/demo-paper
+pfig-ieee-start:
+  capability: aipe.ieee-paper-agent
+  release: null
+  commit: 5192c621f4d1d53a40734aca62c0d180afc99194
+  kind: released_output
+  script: tools/figures/ieee_paper_agent.py
+  source: AGENTS.md, core/workflows/idea-to-paper.md
+  values:
+    prompt_targets_exist: true
 pfig-magnetics-candidates:
   capability: aipe.magnetics-design
   release: v0.8.0
@@ -535,6 +544,7 @@ pfig-pcb-open:
     tracks_total: 8189
     vias_total: 1507
     run_date: '2026-10-21'
+    control_open: 24
 pfig-pcb-primary-power:
   capability: aipe.pcb-agent
   release: v0.4.1
@@ -647,6 +657,23 @@ pfig-sketcher-scores:
       score: 97
     - circuit: LLC Resonant Converter
       score: 96
+pfig-sketcher-start:
+  capability: aipe.sketch
+  release: null
+  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  kind: released_output
+  script: tools/figures/sketcher.py
+  source: README.md
+  values:
+    blocks:
+    - host: Claude Code
+      commands:
+      - claude plugin marketplace add FulongLi/AIPE-Sketcher
+      - claude plugin install aipe-sketcher@aipe-sketcher
+    - host: Codex
+      commands:
+      - codex plugin marketplace add FulongLi/AIPE-Sketcher
+      - codex plugin add aipe-sketcher@aipe-sketcher
 pfig-sketcher-three-phase-inverter:
   capability: aipe.sketch
   release: null

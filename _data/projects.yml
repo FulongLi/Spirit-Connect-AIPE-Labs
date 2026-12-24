@@ -361,6 +361,7 @@ sketcher:
   agent: sketch
   category: tools
   guide: true
+  start_record: pfig-sketcher-start
   video_alt:
     en: "AIPE Sketcher Quick Start tutorial (99 seconds, captions, no sound): install the plugin, describe a circuit, get a schematic."
     zh: "AIPE Sketcher 快速入门教程（99 秒，带字幕，无声音）：安装插件、描述电路、获得原理图。"
@@ -408,6 +409,7 @@ ieee-paper-agent:
   agent: ieee-paper-agent
   category: tools
   guide: true
+  start_record: pfig-ieee-start
   what:
     en: "Helps a coding agent turn a research idea into a paper plan tied to your evidence, and sets up a LaTeX workspace on the official template of an IEEE venue."
     zh: "帮助编码智能体把研究想法变成与你的证据挂钩的论文计划，并在 IEEE 官方模板上建立 LaTeX 写作目录。"

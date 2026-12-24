@@ -42,6 +42,10 @@ def main():
     write_record("pfig-ieee-sample", **rec, command="python scripts/create-manuscript.py demo-paper --venue ieee-transactions --title \"Working Title\"; python scripts/check-latex.py manuscripts/demo-paper")
     write_record("pfig-ieee-facts", **rec, command="python scripts/create-manuscript.py --list-venues; create-manuscript.py demo-paper --venue ieee-transactions", values={
         "venues": len(venues), "venue_ids": venues, "workspace_files": len(files), "check_latex_exit_code": check.returncode})
+    for needed in ("AGENTS.md", "core/workflows/idea-to-paper.md"):      # the files the site's prompt sends an agent to
+        if not (Path(co) / needed).is_file():
+            sys.exit(f"{needed} is no longer in the repository; the prompt in _data/agents.yml names it")
+    write_record("pfig-ieee-start", **{**rec, "kind": "released_output"}, source="AGENTS.md, core/workflows/idea-to-paper.md", values={"prompt_targets_exist": True})
     write("pthumb-ieee-paper-agent", thumb_number(SCRIPT, SOURCE, len(venues), "个 IEEE 期刊与会议模板", "IEEE venue templates"))
     write_record("pthumb-ieee-paper-agent", **rec, command="python scripts/create-manuscript.py --list-venues")
 

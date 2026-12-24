@@ -19,7 +19,7 @@ layout: default
     <p class="lead">{{ pj.what[lang] }}</p>
     <p class="pj-state">{% if start.release %}<code class="hub-project-release">{% if pj.title %}{{ cap.name }} {% endif %}{{ start.release }}</code>{% endif %}{% include status-badge.html status=cap.maturity lang=lang %}</p>
     <div class="hero-actions section-actions">
-      <a class="btn btn-primary" href="#{% if start %}start{% else %}guide{% endif %}">{% if zh %}开始使用{% else %}Start{% endif %}</a>
+      <a class="btn btn-primary" href="#start">{% if zh %}开始使用{% else %}Start{% endif %}</a>
       <a class="btn btn-ghost" href="{{ cap.repository }}" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -217,17 +217,34 @@ layout: default
 </section>
 {%- endif %}
 {%- if pj.guide %}
-<section class="section pj-section" id="guide">
+{%- unless start %}
+{%- comment -%}No pinned release, so no Registry start block: a compact one from the tool's README, recorded by its figure script.{%- endcomment -%}
+{%- assign sr = site.data.project_figures[pj.start_record] %}
+<section class="section pj-section" id="start">
   <div class="container">
-    {%- if start %}
+    <p class="afig-label">{% if zh %}开始使用{% else %}Start{% endif %}</p>
+    <div class="pj-start">
+      <div class="registry-start-card registry-quickstart">
+        <p class="registry-start-status">{% if zh %}没有发布版本{% else %}no released version{% endif %} · {% if zh %}提交{% else %}commit{% endif %} {{ sr.commit | slice: 0, 7 }}</p>
+        {%- for block in sr.values.blocks %}
+        <p class="registry-start-label">{% if zh %}插件：{% else %}Plugin: {% endif %}{{ block.host }}</p>
+        <pre><code>{{ block.commands | join: "
+" | escape }}</code></pre>
+        {%- endfor %}
+        <p class="registry-start-label">{% if sr.values.blocks %}{% if zh %}第一句请求{% else %}First request{% endif %}{% else %}{% if zh %}把这段提示词交给你的编码智能体{% else %}Give this prompt to your coding agent{% endif %}{% endif %}</p>
+        {% include agent-prompt.html agent=pj.agent lang=lang id='start-prompt' %}
+      </div>
+    </div>
+    <p class="pj-caption">{% if sr.values.blocks %}{% if zh %}Registry 没有为这个工具固定发布版本；命令取自仓库 README（提交 {{ sr.commit | slice: 0, 7 }}）。{% else %}The Registry pins no released version of this tool; commands from the repository's README at commit {{ sr.commit | slice: 0, 7 }}.{% endif %}{% else %}{% if zh %}Registry 没有为这个工具固定发布版本；提示词让智能体去读仓库（本页内容对应提交 {{ sr.commit | slice: 0, 7 }}）。{% else %}The Registry pins no released version of this tool; the prompt sends your agent to read the repository (this page was made from commit {{ sr.commit | slice: 0, 7 }}).{% endif %}{% endif %} <a href="{{ '/capabilities/' | append: pj.registry | append: '.md' | relative_url }}">{% if zh %}完整能力卡片（英文）{% else %}Full capability card{% endif %} →</a></p>
+  </div>
+</section>
+{%- endunless %}
+<section class="section section-alt pj-section" id="guide">
+  <div class="container">
     <details class="pj-record">
       <summary>{% if zh %}完整指南：安装、用法和细节{% else %}Full guide: installation, use and details{% endif %}</summary>
       <div class="pj-record-body post-article">{{ content }}</div>
     </details>
-    {%- else %}
-    <p class="afig-label">{% if zh %}安装和使用{% else %}Install and use{% endif %}</p>
-    <div class="pj-guide post-article">{{ content }}</div>
-    {%- endif %}
   </div>
 </section>
 {%- else %}

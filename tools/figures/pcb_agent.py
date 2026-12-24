@@ -56,6 +56,10 @@ def main():
         run_date = s["updated_utc"][:10]
     if any(r["drc_status"] != "failed" or r["erc_findings"] for r in rows):
         sys.exit("the example no longer has clean ERC and failed DRC on every board; rewrite the figure title")
+    import yaml
+    later = yaml.safe_load((Path(__file__).resolve().parents[2] / "_data/project_figures.yml").read_text(encoding="utf-8"))["pfig-dab-boards"]
+    later_control = next(b["open"] for b in later["values"]["boards"] if b["board"] == "control")
+    control = next(r["open_connections"] for r in rows if r["board"] == "control")
     zh = [(BOARDS[r["board"]][0], r["open_connections"], str(r["open_connections"])) for r in rows]
     en = [(BOARDS[r["board"]][1], r["open_connections"], str(r["open_connections"])) for r in rows]
     write("pfig-pcb-open", figure(
@@ -63,12 +67,12 @@ def main():
         both("三块板都还有未连接项，所以没有一块通过 DRC", "Every board still has open connections, so none passes the design-rule check"),
         both("布线后仍未连接的连接数；该版本算例中的三块 10 kW 双有源桥电路板", "Connections still open after routing; the three boards of the release's 10 kW dual-active-bridge example"),
         both(bars(zh, "三块电路板布线后仍未连接的连接数的横向条形图。"), bars(en, "Horizontal bars of the connections still open on each of the three boards after routing.")),
-        both(f"CAD 检查结果，不是实物。三块板的 ERC 均为 0 项；网表与电路板逐项一致。取自 {SOURCE} 算例中 {run_date} 的运行记录，本站未运行 KiCad。",
-             f"CAD check results, not hardware. ERC reports 0 findings on all three boards, and each board matches its netlist. From the run of {run_date} recorded in the example of {SOURCE}; KiCad was not run here.")))
+        both(f"CAD 检查结果，不是实物。三块板的 ERC 均为 0 项；网表与电路板逐项一致。取自 {SOURCE} 算例中 {run_date} 的运行记录，本站未运行 KiCad。DAB 工作流页面报告的是同样三块板在之后一次有时间上限的持续集成运行中的结果，那次控制板有 {later_control} 条连接未布通（这里是 {control} 条）。",
+             f"CAD check results, not hardware. ERC reports 0 findings on all three boards, and each board matches its netlist. From the run of {run_date} recorded in the example of {SOURCE}; KiCad was not run here. The DAB workflow page reports the same three boards from a later, time-limited continuous-integration run, in which the control board has {later_control} connections open (here {control}).")))
     write_record("pfig-pcb-open", **rec, kind="released_output", source=", ".join(sources), source_sha256=sources, values={
         "boards": len(rows), "rows": rows, "erc_findings_total": sum(r["erc_findings"] for r in rows),
         "open_connections_total": sum(r["open_connections"] for r in rows), "tracks_total": sum(r["tracks"] for r in rows),
-        "vias_total": sum(r["vias"] for r in rows), "run_date": run_date})
+        "vias_total": sum(r["vias"] for r in rows), "run_date": run_date, "control_open": control})
 
     test = subprocess.run([cli, "self-test"], capture_output=True, text=True).stdout
     passed = re.search(r"PASS: (\d+) checks", test)

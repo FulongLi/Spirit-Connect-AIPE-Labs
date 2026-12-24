@@ -71,6 +71,13 @@ def main():
              "limitations": dab["limitations"]}
     write("pfig-sketcher-sample", sample(SCRIPT, SOURCE, json.dumps(shown, indent=2)))
     write_record("pfig-sketcher-sample", **rec, command="aipe-sketcher render ir/dab.json -o out")
+    readme = " ".join((Path(args.checkout) / "README.md").read_text(encoding="utf-8").split())
+    blocks = [{"host": "Claude Code", "commands": ["claude plugin marketplace add FulongLi/AIPE-Sketcher", "claude plugin install aipe-sketcher@aipe-sketcher"]},
+              {"host": "Codex", "commands": ["codex plugin marketplace add FulongLi/AIPE-Sketcher", "codex plugin add aipe-sketcher@aipe-sketcher"]}]
+    missing = [c for b in blocks for c in b["commands"] if f"`{c}`" not in readme]
+    if missing:
+        sys.exit(f"README no longer gives these commands: {missing}")
+    write_record("pfig-sketcher-start", **{**rec, "kind": "released_output"}, source="README.md", values={"blocks": blocks})
     write("pthumb-sketcher", thumb_image(SCRIPT, SOURCE, "assets/project-figures/sketcher/buck.svg", "schematic"))
     write_record("pthumb-sketcher", **rec, command="aipe-sketcher render ir/buck.json -o out")
 
