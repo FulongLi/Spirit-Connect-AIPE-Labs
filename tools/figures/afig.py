@@ -41,7 +41,7 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
             p.append(f'<text class="afig-tk" x="{fx(t):.1f}" y="{g["h"]-8}" text-anchor="middle">{label}</text>')
         for y, label in refs:
             p.append(f'<line class="afig-ref" x1="{x0}" y1="{fy(y):.1f}" x2="{x1}" y2="{fy(y):.1f}"/>')
-            p.append(f'<text class="afig-rl" x="{x0+8}" y="{fy(y)-7:.1f}">{label}</text>')
+            p.append(f'<text class="afig-rl" x="{x0+8}" y="{fy(y)-9:.1f}">{label}</text>')
         for ys, colour, label, dashed in series:
             d = "M" + " L".join(f"{fx(x):.1f},{fy(y):.1f}" for x, y in zip(xs, ys))
             dash = ' stroke-dasharray="7 5"' if dashed else ""

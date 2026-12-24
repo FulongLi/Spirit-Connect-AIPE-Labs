@@ -9,8 +9,8 @@
 {%- assign ab_kinds = "300,540,720,1040" | split: "," -%}
 {%- for kind_w in ab_kinds -%}
 {%- assign ab_w = kind_w | plus: 0 -%}{%- assign kind = 'w' | append: kind_w -%}
-{%- if ab_w == 300 -%}{%- assign ab_w = 280 -%}{%- assign ab_x = 112 -%}{%- else -%}{%- assign ab_x = 150 -%}{%- endif -%}
-{%- assign ab_span = ab_w | minus: ab_x | minus: 50 %}
+{%- if ab_w == 300 -%}{%- assign ab_w = 280 -%}{%- assign ab_x = 140 -%}{%- else -%}{%- assign ab_x = 150 -%}{%- endif -%}
+{%- assign ab_span = ab_w | minus: ab_x | minus: 44 %}
 <svg class="afig-{{ kind }}" viewBox="0 0 {{ ab_w }} {{ ab_h }}" role="img" aria-label="{{ include.aria }}">
   <line class="afig-zero" x1="{{ ab_x }}" y1="0" x2="{{ ab_x }}" y2="{{ ab_h }}"/>
   {%- for r in include.rows -%}
