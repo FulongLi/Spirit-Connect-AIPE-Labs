@@ -1,0 +1,88 @@
+# The picture-first project pages (layout: project). One entry per page, English and Chinese together.
+# Numbers are never typed here: a number names a figure record in _data/project_figures.yml and a key of its
+# values, so it changes only when the figure scripts are run again at a new release. Status, version and the
+# start commands come from the synced Registry data.
+electrical-design:
+  registry: aipe.electrical-design
+  category: tools
+  what:
+    en: "Works out how a converter circuit behaves at an operating point, from an analytical model, and checks the result against an ngspice switching simulation."
+    zh: "用解析模型算出变换器电路在一个工作点上的表现，并用 ngspice 开关仿真核对结果。"
+  numbers:
+    - {figure: pfig-electrical-facts, key: topology_units, label: {en: "converter topologies modelled: dual active bridge, three-phase inverter", zh: "种已建模的拓扑：双有源桥、三相逆变器"}}
+    - {figure: pfig-electrical-facts, key: crosscheck_max_difference_percent, unit: "%", label: {en: "largest difference between model and ngspice at the 10 kW point, as the release states", zh: "10 kW 工作点上模型与 ngspice 的最大差异（该版本自述）"}}
+    - {figure: pfig-electrical-facts, key: ccm_sizing_stages, label: {en: "basic DC-DC stages with sizing formulas", zh: "种带设计公式的基本 DC-DC 电路"}}
+  io:
+    inputs:
+      - {en: "Port voltages", zh: "两端口电压"}
+      - {en: "Turns ratio", zh: "匝比"}
+      - {en: "Switching frequency", zh: "开关频率"}
+      - {en: "Series inductance", zh: "串联电感"}
+      - {en: "Power or phase shift", zh: "功率或移相角"}
+    outputs:
+      - {en: "Operating point: power, RMS and peak currents", zh: "工作点：功率、电流有效值与峰值"}
+      - {en: "Waveforms over one period", zh: "一个周期的波形"}
+      - {en: "Component Stress for device, magnetics and thermal design", zh: "供器件、磁件和热设计使用的 Component Stress"}
+      - {en: "ngspice run with a difference report", zh: "ngspice 运行结果与差异报告"}
+    sample: pfig-electrical-sample.html
+    sample_note: {en: "Part of the real answer to the first command below.", zh: "下面“第一条命令”真实输出的一部分。"}
+  can:
+    - {icon: wave, title: {en: "Analytical model", zh: "解析模型"}, text: {en: "Exact currents, power and switching instants of the single-phase-shift dual active bridge.", zh: "单移相双有源桥的精确电流、功率和开关时刻。"}}
+    - {icon: sim, title: {en: "Switching simulation", zh: "开关仿真"}, text: {en: "Generates the ngspice circuit, ideal or behavioural, and runs it.", zh: "生成理想或行为级的 ngspice 电路并运行。"}}
+    - {icon: check, title: {en: "Cross-check", zh: "交叉校核"}, text: {en: "Compares model and simulation quantity by quantity and reports every difference.", zh: "逐项比较模型与仿真，并报告每一处差异。"}}
+    - {icon: loop, title: {en: "Control baseline", zh: "控制基线"}, text: {en: "Designs the digital loops on the averaged plant and reports their margins.", zh: "在平均模型上设计数字控制环并给出裕度。"}}
+    - {icon: handoff, title: {en: "Hand-over", zh: "数据交接"}, text: {en: "Writes the stress on each switch, magnetic and capacitor for the next design step.", zh: "写出每个开关、磁件和电容承受的应力，交给下一步设计。"}}
+    - {icon: three, title: {en: "Three-phase inverter", zh: "三相逆变器"}, text: {en: "Two-level inverter with sine-triangle PWM, at 100 kW and 10 kW.", zh: "正弦三角 PWM 的两电平逆变器，100 kW 和 10 kW 两个算例。"}}
+  case:
+    title: {en: "Shown on its own example", zh: "用它自带的算例展示"}
+    lead: {en: "The 10 kW dual active bridge that the release ships as its example.", zh: "该版本自带的 10 kW 双有源桥算例。"}
+    figure: pfig-electrical-dab-waveform.html
+    side_figure: pfig-electrical-power-phase.html
+    numbers:
+      - {figure: pfig-electrical-dab-waveform, key: power_W, divide: 1000, unit: "kW", label: {en: "transferred power", zh: "传输功率"}}
+      - {figure: pfig-electrical-dab-waveform, key: phase_shift_deg, unit: "°", label: {en: "phase shift", zh: "移相角"}}
+      - {figure: pfig-electrical-dab-waveform, key: series_current_rms_A, round: 2, unit: "A", label: {en: "series current, RMS", zh: "串联电流有效值"}}
+      - {figure: pfig-electrical-dab-waveform, key: series_current_peak_A, round: 2, unit: "A", label: {en: "series current, peak", zh: "串联电流峰值"}}
+  flow:
+    step: 1
+    next: {label: {en: "Magnetics Design", zh: "磁件设计"}, url: /capabilities/aipe.magnetics-design.md}
+  limits:
+    - {en: "Two topologies, one modulation scheme each.", zh: "只有两种拓扑，每种只有一种调制方式。"}
+    - {en: "The analytical model is lossless: no dead time, no losses.", zh: "解析模型是无损的：没有死区，也不计损耗。"}
+    - {en: "ZVS is reported only as a current-direction condition, never as confirmed.", zh: "ZVS 只按电流方向这一必要条件给出，从不说“已确认”。"}
+    - {en: "No manufacturer SPICE model, and no comparison with a measurement.", zh: "没有运行厂商 SPICE 模型，也没有与实测对比。"}
+dab-workflow:
+  registry: aipe.workflows
+  category: workflows
+  title: {en: "DAB Converter Engineering Workflow", zh: "DAB 变换器工程工作流"}
+  what:
+    en: "One converter carried through the whole AIPE design flow: a 10 kW, 800 V to 400 V dual active bridge, from requirements to geometry and boards, with every result recorded as evidence."
+    zh: "把一台变换器走完整个 AIPE 设计流程：10 kW、800 V 转 400 V 的双有源桥，从需求到几何和电路板，每个结果都作为证据记录下来。"
+  numbers:
+    - {figure: pfig-dab-gates, key: executed, of: total, label: {en: "tasks executed in a normal run", zh: "个任务在普通运行中执行"}}
+    - {figure: pfig-dab-headline, key: level1_output_power_W, round: 0, unit: "W", label: {en: "simulated output power, ideal model", zh: "理想模型仿真的输出功率"}}
+    - {figure: pfig-dab-headline, key: transformer_total_loss_W, round: 1, unit: "W", label: {en: "loss of the selected transformer", zh: "所选变压器的损耗"}}
+    - {figure: pfig-dab-headline, key: junction_temperature_C, round: 1, unit: "°C", label: {en: "junction temperature, best cooling option", zh: "最优散热方案下的结温"}}
+  gates: true
+  can:
+    - {icon: graph, title: {en: "Runs the steps in order", zh: "按顺序执行各步骤"}, text: {en: "One task graph; each task is computed by a specialist tool at a tagged release.", zh: "一张任务图；每个任务由一个专业工具的已发布版本计算。"}}
+    - {icon: handoff, title: {en: "Keeps the evidence", zh: "保留证据"}, text: {en: "Every result enters the Engineering State with tool versions and file hashes.", zh: "每个结果都带着工具版本和文件哈希写入工程状态。"}}
+    - {icon: check, title: {en: "Says what did not run", zh: "说明哪些没有运行"}, text: {en: "Executed, blocked and failed are reported separately. Nothing is filled in.", zh: "已执行、被阻塞和失败分开报告，不会用别的结果填补。"}}
+    - {icon: loop, title: {en: "Repeats and compares", zh: "可重复、可比较"}, text: {en: "Continuous integration repeats the run on every push and compares each value.", zh: "每次推送，持续集成都会重复运行并逐值比较。"}}
+  gallery:
+    title: {en: "What the run produced", zh: "这次运行产出了什么"}
+    lead: {en: "Four figures taken unchanged from the released reference run.", zh: "以下四幅图原样取自已发布的参考运行。"}
+    items:
+      - {figure: pfig-dab-level2-waveforms, wide: true, title: {en: "Switching waveforms", zh: "开关波形"}, alt: {en: "Four stacked plots from the behavioural ngspice run over two switching periods: bridge voltages as square waves of about 800 V, series-path currents of about 14 A peak, DC port currents of about 12 A and 24.5 A, and port powers near 9.6 kW.", zh: "行为级 ngspice 运行两个开关周期的四幅曲线：约 800 V 的方波桥电压、峰值约 14 A 的串联电流、约 12 A 和 24.5 A 的直流端口电流，以及约 9.6 kW 的端口功率。"}, text: {en: "Behavioural ngspice model: bridge voltages, currents and port power.", zh: "行为级 ngspice 模型：桥电压、电流和端口功率。"}}
+      - {figure: pfig-dab-window-field, title: {en: "Leakage field", zh: "漏磁场"}, alt: {en: "Colour map of the magnetic flux density in the transformer window from the Elmer field simulation, highest between the windings at about 4.8 millitesla.", zh: "Elmer 场仿真得到的变压器窗口磁通密度分布图，绕组之间最高，约 4.8 毫特斯拉。"}, text: {en: "Gmsh and Elmer: flux density in the transformer window.", zh: "Gmsh 和 Elmer：变压器窗口内的磁通密度。"}}
+      - {figure: pfig-dab-heatsink-temperature, title: {en: "Heat-sink temperature", zh: "散热器温度"}, alt: {en: "Colour map of the temperature on the heat-sink base from the Elmer field simulation, with two warm spots under the devices at about 332.7 kelvin.", zh: "Elmer 场仿真得到的散热器底面温度分布图，器件下方有两个热点，约 332.7 开尔文。"}, text: {en: "Elmer: temperature on the base of the selected heat sink.", zh: "Elmer：所选散热器底面的温度。"}}
+      - {figure: pfig-dab-transformer-cad, wide: true, title: {en: "Transformer geometry", zh: "变压器几何"}, alt: {en: "Four views of the transformer built in FreeCAD: an isometric view and top, front and side views of an E core with a wound bobbin on a base plate, about 100 millimetres wide.", zh: "FreeCAD 中建立的变压器的四个视图：等轴测图以及俯视、正视和侧视图，E 型磁芯和绕线骨架装在底板上，宽约 100 毫米。"}, text: {en: "AIPE-CAD-Agent in FreeCAD: the selected core and windings.", zh: "AIPE-CAD-Agent 在 FreeCAD 中建立的所选磁芯和绕组。"}}
+  boards: true
+  flow:
+    step: all
+  limits:
+    - {en: "No board is clean: connections stay open on all three.", zh: "没有一块电路板通过检查：三块板都还有未连接项。"}
+    - {en: "No measurement and no hardware. Nothing was built.", zh: "没有实测，也没有硬件。没有制作任何实物。"}
+    - {en: "No CFD and no manufacturer SPICE model.", zh: "没有 CFD，也没有运行厂商 SPICE 模型。"}
+    - {en: "Three gates need a person or a laboratory. They read not_run.", zh: "有三个检查门需要人或实验室参与，状态为 not_run。"}
+  record: project-record-dab

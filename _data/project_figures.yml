@@ -1,0 +1,246 @@
+# Data figures of the project pages, written by the scripts in tools/figures/. Do not edit by hand.
+# tests/test_sync.py fails when a figure's release differs from the release the Registry pins.
+pfig-dab-boards:
+  capability: aipe.workflows
+  release: v0.5.1
+  commit: e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8
+  kind: released_output
+  script: tools/figures/dab_workflow.py
+  source: CHANGELOG.md, 0.5.1, the three routed boards
+  values:
+    boards:
+    - board: primary-power
+      outcome: generated_not_clean
+      open: 26
+      connections: 757
+      erc_errors: 0
+      erc_warnings: 0
+      drc_errors: 0
+      drc_warnings: 18
+      router_stopped_by: completed
+      minutes: 27
+    - board: secondary-power
+      outcome: generated_not_clean
+      open: 23
+      connections: 772
+      erc_errors: 0
+      erc_warnings: 0
+      drc_errors: 0
+      drc_warnings: 18
+      router_stopped_by: completed
+      minutes: 33
+    - board: control
+      outcome: generated_not_clean
+      open: 52
+      connections: 553
+      erc_errors: 0
+      erc_warnings: 0
+      drc_errors: 0
+      drc_warnings: 39
+      router_stopped_by: wall_time_limit
+      minutes: 54
+pfig-dab-gates:
+  capability: aipe.workflows
+  release: v0.5.1
+  commit: e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8
+  kind: released_output
+  script: tools/figures/dab_workflow.py
+  source: examples/dab-10kw/results-linux/workflow.json, run.json, verification.json
+  values:
+    tasks:
+    - id: requirements
+      gate: software
+      status: completed
+      long_running: false
+    - id: analytic-sps
+      gate: analytical
+      status: completed
+      long_running: false
+    - id: circuit-sim-level1
+      gate: circuit_simulation
+      status: completed
+      long_running: false
+    - id: circuit-sim-level1-convergence
+      gate: circuit_simulation
+      status: completed
+      long_running: false
+    - id: circuit-sim-level2
+      gate: circuit_simulation
+      status: completed
+      long_running: false
+    - id: magnetics-transformer-design
+      gate: analytical
+      status: completed
+      long_running: false
+    - id: semiconductor-screening
+      gate: analytical
+      status: completed
+      long_running: false
+    - id: control-baseline
+      gate: analytical
+      status: completed
+      long_running: false
+    - id: thermal-cooling-design
+      gate: analytical
+      status: completed
+      long_running: false
+    - id: fem-transformer-window
+      gate: field_simulation
+      status: completed
+      long_running: false
+    - id: fem-heatsink
+      gate: field_simulation
+      status: completed
+      long_running: false
+    - id: cad-transformer
+      gate: cad_pcb
+      status: completed
+      long_running: false
+    - id: cad-heatsink
+      gate: cad_pcb
+      status: completed
+      long_running: false
+    - id: pcb-primary-devices
+      gate: cad_pcb
+      status: completed
+      long_running: false
+    - id: pcb-secondary-devices
+      gate: cad_pcb
+      status: completed
+      long_running: false
+    - id: pcb-primary-routed
+      gate: cad_pcb
+      status: blocked
+      long_running: true
+    - id: pcb-secondary-routed
+      gate: cad_pcb
+      status: blocked
+      long_running: true
+    - id: pcb-control-routed
+      gate: cad_pcb
+      status: blocked
+      long_running: true
+    gates:
+    - id: analytical
+      status: pass
+    - id: software
+      status: pass
+    - id: circuit_simulation
+      status: pass
+    - id: field_simulation
+      status: pass
+    - id: cad_pcb
+      status: partial
+    - id: engineering_review
+      status: not_run
+    - id: experimental
+      status: not_run
+    - id: hardware_qualification
+      status: not_run
+    executed: 15
+    total: 18
+pfig-dab-headline:
+  capability: aipe.workflows
+  release: v0.5.1
+  commit: e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8
+  kind: released_output
+  script: tools/figures/dab_workflow.py
+  source: docs/reproducibility.md, headline quantities, Linux column
+  values:
+    level1_output_power_W: 9996.988
+    level1_series_current_rms_A: 13.677976
+    level2_total_loss_W: 131.226
+    transformer_total_loss_W: 35.0456
+    device_loss_primary_W: 9.0446
+    device_loss_secondary_W: 17.4493
+    semiconductor_loss_W: 105.975
+    junction_temperature_C: 63.043
+pfig-dab-heatsink-temperature:
+  capability: aipe.workflows
+  release: v0.5.1
+  commit: e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8
+  kind: released_output
+  script: tools/figures/dab_workflow.py
+  source: examples/dab-10kw/results-linux/tasks/fem-heatsink/fem/h31.1347_level1/base_bottom_temperature.png
+  file: assets/project-figures/dab/heatsink-temperature.png
+  sha256: dc2ba258f5a1a2e75d37e5a2cb47a6f8bd6c2a601a186824ab76ac32c61cd61e
+pfig-dab-level2-waveforms:
+  capability: aipe.workflows
+  release: v0.5.1
+  commit: e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8
+  kind: released_output
+  script: tools/figures/dab_workflow.py
+  source: examples/dab-10kw/results-linux/tasks/circuit-sim-level2/figure-overview.png
+  file: assets/project-figures/dab/level2-waveforms.png
+  sha256: 25a3d855258215fcf68f73697382b83a61182aabca4cc7fd44f9a1c6f1927c5f
+pfig-dab-transformer-cad:
+  capability: aipe.workflows
+  release: v0.5.1
+  commit: e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8
+  kind: released_output
+  script: tools/figures/dab_workflow.py
+  source: examples/dab-10kw/results-linux/tasks/cad-transformer/cad/renders/dab_transformer.png
+  file: assets/project-figures/dab/transformer-cad.png
+  sha256: 9e4705bb0f202178d498af07a3c8a817eef52f9ba4afdcb003420e43302dec3f
+pfig-dab-window-field:
+  capability: aipe.workflows
+  release: v0.5.1
+  commit: e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8
+  kind: released_output
+  script: tools/figures/dab_workflow.py
+  source: examples/dab-10kw/results-linux/tasks/fem-transformer-window/fem/leakage_level1/B_leakage.png
+  file: assets/project-figures/dab/window-field.png
+  sha256: 88ff792c6e10549370b5103ecc3ac589c521b169028d7feac05d0b18bea27adc
+pfig-electrical-dab-waveform:
+  capability: aipe.electrical-design
+  release: v0.6.0
+  commit: 31d76ee037376651ac481f7f40103d3864a9b8f2
+  kind: computed
+  script: tools/figures/electrical_design.py
+  command: aipe-electrical dab-sps waveform --input examples/dab-10kw-sps.json
+  values:
+    power_W: 10000.0
+    phase_shift_deg: 22.5
+    series_current_rms_A: 13.6775
+    series_current_peak_A: 14.2857
+    max_power_W: 22857.1
+pfig-electrical-facts:
+  capability: aipe.electrical-design
+  release: v0.6.0
+  commit: 31d76ee037376651ac481f7f40103d3864a9b8f2
+  kind: released_output
+  script: tools/figures/electrical_design.py
+  source: README.md
+  values:
+    topology_units: 2
+    crosscheck_max_difference_percent: 0.21
+    ccm_sizing_stages: 5
+    ccm_sizing_stage_names:
+    - buck
+    - boost
+    - inverting buck-boost
+    - SEPIC
+    - Cuk
+pfig-electrical-power-phase:
+  capability: aipe.electrical-design
+  release: v0.6.0
+  commit: 31d76ee037376651ac481f7f40103d3864a9b8f2
+  kind: computed
+  script: tools/figures/electrical_design.py
+  command: aipe-electrical dab-sps analyse --v1 800 --v2 400 --turns-ratio-np-ns 2 --f-sw 100e3 --l-series-total 35e-6 --phi-deg <0..90 step 5>
+  values:
+    max_power_kW: 22.857
+pfig-electrical-sample:
+  capability: aipe.electrical-design
+  release: v0.6.0
+  commit: 31d76ee037376651ac481f7f40103d3864a9b8f2
+  kind: computed
+  script: tools/figures/electrical_design.py
+  command: aipe-electrical dab-sps analyse|waveform --input examples/dab-10kw-sps.json
+pthumb-electrical-design:
+  capability: aipe.electrical-design
+  release: v0.6.0
+  commit: 31d76ee037376651ac481f7f40103d3864a9b8f2
+  kind: computed
+  script: tools/figures/electrical_design.py
+  command: aipe-electrical dab-sps analyse|waveform --input examples/dab-10kw-sps.json

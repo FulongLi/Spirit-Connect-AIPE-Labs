@@ -1,0 +1,26 @@
+{%- comment -%}The three routed boards as bars: routed against open connections, from the release's changelog (record pfig-dab-boards). Param: lang.{%- endcomment -%}
+{%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- assign pb = site.data.project_figures['pfig-dab-boards'] -%}
+<figure class="pj-boards">
+  {%- for b in pb.values.boards %}
+  {%- assign routed = b.connections | minus: b.open -%}
+  {%- assign pct = routed | times: 1000.0 | divided_by: b.connections | round | divided_by: 10.0 -%}
+  <div class="pj-board">
+    <div class="pj-board-head">
+      <strong>{% if zh %}{% case b.board %}{% when 'primary-power' %}原边功率板{% when 'secondary-power' %}副边功率板{% when 'control' %}控制板{% endcase %}{% else %}{% case b.board %}{% when 'primary-power' %}Primary power board{% when 'secondary-power' %}Secondary power board{% when 'control' %}Control board{% endcase %}{% endif %}</strong>
+      <span class="pj-board-state">{% if zh %}未通过{% else %}not clean{% endif %}</span>
+    </div>
+    <div class="pj-board-bar" role="img" aria-label="{% if zh %}{{ b.connections }} 个连接中已布通 {{ routed }} 个，{{ b.open }} 个未连接{% else %}{{ routed }} of {{ b.connections }} connections routed, {{ b.open }} open{% endif %}"><span style="width: {{ pct }}%"></span></div>
+    <div class="pj-board-figures">
+      <span><b>{{ b.open }}</b> {% if zh %}个未连接，共 {{ b.connections }} 个{% else %}open of {{ b.connections }}{% endif %}</span>
+      <span><b>{{ b.erc_errors }}</b> {% if zh %}个 ERC 错误{% else %}ERC errors{% endif %}</span>
+      <span><b>{{ b.drc_errors }}</b> {% if zh %}个 DRC 错误{% else %}DRC errors{% endif %}</span>
+      <span><b>{{ b.drc_warnings }}</b> {% if zh %}条悬空走线警告{% else %}dangling-track warnings{% endif %}</span>
+    </div>
+    {%- if b.router_stopped_by != 'completed' %}
+    <p class="pj-board-note">{% if zh %}布线器被时间上限停止，未连接数取决于机器速度。{% else %}The router was stopped by its time limit, so the count depends on machine speed.{% endif %}</p>
+    {%- endif %}
+  </div>
+  {%- endfor %}
+  <figcaption>{% if zh %}<b>CAD 检查结果，不是实物。</b>取自 AIPE-Workflows {{ pb.release }} 更新日志中 2026 年 12 月 15 日的持续集成构建。没有制板，没有通电，也没有测量。{% else %}<b>A CAD check result, not hardware.</b> From the continuous-integration build of 15 December 2026 in the changelog of AIPE-Workflows {{ pb.release }}. Nothing was fabricated, energised or measured.{% endif %}</figcaption>
+</figure>
