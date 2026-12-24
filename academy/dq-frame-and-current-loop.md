@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/dq-frame-and-current-loop-zh/
 ---
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 5 of 5 · Level: undergraduate · Suggested time: 50 minutes · Lab: `labs/power-electronics/inverter_dq_current_loop.py`
+<p class="academy-lesson-position">Lesson 5 of 5 · Three-phase inverter and modulation</p>
 
 So far the bridge voltage was set by hand. A real inverter regulates its current, and it does so on two constant quantities instead of three sinusoids.
 
@@ -160,7 +160,7 @@ Standard-library Python. With AIPE Electrical Design installed the script compar
 4. $$L$$ = 1 mH, $$R$$ = 10 mΩ, $$f_{sw}$$ = 20 kHz, crossover at $$f_{sw}/20$$. Find $$K_p$$, $$K_i$$ and the estimated phase margin.
 5. Someone doubles $$K_p$$ to make the loop faster. What happens to the phase margin?
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. Amplitude-invariant: the peak phase voltage, √2 × 400/√3 = 326.6 V. Power-invariant: √(3/2) × 326.6 = 400 V.
 2. $$P$$ = 1.5 × 326.6 × 10 = 4.90 kW. $$Q$$ = −1.5 × 326.6 × 5 = −2.45 kvar. Positive $$i_q$$ means the current leads.

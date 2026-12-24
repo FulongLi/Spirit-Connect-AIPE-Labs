@@ -259,6 +259,17 @@ def render_knowledge_graph(graph, lessons_by_slug, overlay):
     return (header + body).encode("utf-8")
 
 
+# The header line of a picture-first lesson ("> Module: `id` · <module title>, lesson 2 of 5 · Level ... · Lab ...").
+# The page shows type, status, time and the lab elsewhere, so only the position in the module is kept.
+LESSON_HEADER = re.compile(r"^> (?:Module: `[^`]+` · (?P<en>[^·\n]+?), lesson (?P<n>\d+) of (?P<of>\d+)|模块：`[^`]+` · (?P<zh>[^·\n，]+)，第 (?P<zn>\d+) 课（共 (?P<zof>\d+) 课）)\s*·[^\n]*$", re.M)
+
+
+def lesson_position(match):
+    if match["en"]:
+        return f'<p class="academy-lesson-position">Lesson {match["n"]} of {match["of"]} · {html.escape(match["en"])}</p>'
+    return f'<p class="academy-lesson-position">第 {match["zn"]} 课（共 {match["zof"]} 课）· {html.escape(match["zh"])}</p>'
+
+
 def lesson_figure(alt, src, plan):
     """An SVG figure standing alone on a line becomes a figure card. Where the narrow edition was copied, a
     screen under 600 px wide gets it; otherwise every screen gets the one file."""
@@ -432,6 +443,14 @@ def make_plan(registry, academy, site=ROOT, tag=None):
         body = re.sub(r"^# [^\n]+\n+", "", body, count=1)
         body = re.sub(r"(!?\[[^\]]*\]\()([^\s)]+)(\))", lambda m: m[1]+link_target(m[2],source)+m[3], body)
         body = re.sub(r"^!\[([^\]]*)\]\((/assets/academy/[^\s)]+\.svg)\)[ \t]*$", lambda m: lesson_figure(m[1], m[2], plan), body, flags=re.M)
+        # A bare "|" inside $$...$$ makes kramdown read the line as a table row and the formula reaches the page
+        # as raw text. \\vert draws the same bar and is not a table mark; "\\|" (a norm) is left alone.
+        body = re.sub(r"\$\$(.+?)\$\$", lambda m: "$$"+re.sub(r"(?<!\\)\|", r"\\vert ", m[1])+"$$", body)
+        # kramdown leaves the inside of an HTML block alone, so answers folded in <details> would reach the page
+        # as raw text with their $$ marks. markdown="1" makes it render them; the Academy source stays as it is.
+        body = re.sub(r"<details(?![^>]*\bmarkdown=)([^>]*)>", r'<details markdown="1"\1>', body)
+        if lesson.get("format") == "aipe-lesson-v3":
+            body = LESSON_HEADER.sub(lesson_position, body, count=1)
         lang = SITE_LANGUAGE.get(lesson["language"], "zh" if lesson["language"].startswith("zh") else "en")
         translations = {}
         for language, slug in (lesson.get("translations") or {}).items():

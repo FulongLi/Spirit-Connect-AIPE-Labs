@@ -17,7 +17,17 @@
   {%- if cm_has == 0 -%}{%- assign cm_empty = cm_empty | push: m -%}{%- continue -%}{%- endif %}
   <section class="academy-module" id="{{ m.id | replace: '.', '-' }}">
     <h3>{{ m.title[include.lang] }}</h3>
-    <p class="academy-module-state">{% if zh %}{{ m.total }} 节课中已写 {{ m.written }} 节 · {{ m.article_count }} 篇文章 · {{ m.planned_count }} 节计划中{% else %}{{ m.written }} of {{ m.total }} lessons written · {{ m.article_count }} {% if m.article_count == 1 %}article{% else %}articles{% endif %} · {{ m.planned_count }} planned{% endif %}</p>
+    <p class="academy-module-state">
+      {%- if zh -%}
+        {%- if m.written > 0 %}{{ m.total }} 节课中已写 {{ m.written }} 节{% elsif m.planned_count > 0 %}计划 {{ m.planned_count }} 节课{% endif -%}
+        {%- if m.article_count > 0 %}{% if m.written > 0 or m.planned_count > 0 %} · {% endif %}{{ m.article_count }} 篇文章{% endif -%}
+        {%- if m.written > 0 and m.planned_count > 0 %} · {{ m.planned_count }} 节计划中{% endif -%}
+      {%- else -%}
+        {%- if m.written > 0 %}{{ m.written }} of {{ m.total }} lessons written{% elsif m.planned_count == 1 %}1 lesson planned{% elsif m.planned_count > 1 %}{{ m.planned_count }} lessons planned{% endif -%}
+        {%- if m.article_count > 0 %}{% if m.written > 0 or m.planned_count > 0 %} · {% endif %}{{ m.article_count }} {% if m.article_count == 1 %}article{% else %}articles{% endif %}{% endif -%}
+        {%- if m.written > 0 and m.planned_count > 0 %} · {{ m.planned_count }} planned{% endif -%}
+      {%- endif -%}
+    </p>
     {%- if cm_lessons.size > 0 or cm_articles.size > 0 %}
     <ul class="academy-module-list">
       {%- for l in cm_lessons %}

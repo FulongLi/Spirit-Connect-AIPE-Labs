@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 ---
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 4 of 5 · Level: undergraduate · Suggested time: 45 minutes · Lab: `labs/power-electronics/inverter_currents.py`
+<p class="academy-lesson-position">Lesson 4 of 5 · Three-phase inverter and modulation</p>
 
 A device is not chosen on the output current but on the share of it that the device itself conducts. This lesson finds that share, for the switches, their diodes and the DC-link capacitor.
 
@@ -155,7 +155,7 @@ Otherwise it reports which part was skipped and why. Predict first: at power fac
 4. A colleague inserts the grid power factor into the formulas. When is that a good approximation, and when not?
 5. The switching frequency is doubled. What happens to the capacitor RMS current?
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. The upper diode D1: the current flows from the phase into the positive rail.
 2. $$I_{S,avg}$$ = 30 × (0.159 + 0.0625) = 6.65 A. $$I_{S,rms}$$ = 30 × √(0.125 + 0.0531) = 12.7 A.

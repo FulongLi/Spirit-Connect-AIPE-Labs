@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/sine-triangle-pwm-zh/
 ---
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 2 of 5 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_spwm.py`
+<p class="academy-lesson-position">Lesson 2 of 5 · Three-phase inverter and modulation</p>
 
 The bridge can only switch between two levels, yet the load should see a sine wave. Comparing a sine with a triangle is the simplest way to get there.
 
@@ -112,7 +112,7 @@ A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 
 1. Source phase voltage, peak: $$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V.
 2. Phase current, peak, from $$P = \tfrac32 E\,\hat I\cos\varphi$$: $$\hat I$$ = 22.68 A (16.04 A RMS).
 3. Inductor: $$\omega L$$ = 0.785 Ω, so its voltage is 17.8 V peak, 90° ahead of the current.
-4. Bridge voltage, as a phasor sum: $$\hat U = |E + j\omega L\,\hat I\,e^{-j\varphi}|$$ = 334.7 V, leading the source by 2.75°.
+4. Bridge voltage, as a phasor sum: $$\hat U = \vert E + j\omega L\,\hat I\,e^{-j\varphi}\vert $$ = 334.7 V, leading the source by 2.75°.
 5. Modulation index: $$M$$ = 334.7/400 = 0.837. Neglecting the inductor would give 0.816.
 6. Margin: at $$M = 1$$ this DC link reaches a fundamental of 489.9 V line-to-line RMS.
 
@@ -138,7 +138,7 @@ Standard-library Python. If AIPE Electrical Design is installed, the script also
 4. Why does the harmonic at exactly the switching frequency not appear in the phase current?
 5. The switching frequency is doubled and nothing else changes. What happens to the fundamental and to the ripple current?
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. 0.6124 × 0.9 × 600 = 331 V.
 2. $$d$$ = (1 + 0.5)/2 = 0.75; average 0.5 × 400 = +200 V.

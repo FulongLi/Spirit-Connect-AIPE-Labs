@@ -39,7 +39,7 @@ translations:
 zh_url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 ---
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 1 课（共 5 课）· 难度：本科 · 建议用时：35 分钟 · 实验：`labs/power-electronics/inverter_switching_states.py`
+<p class="academy-lesson-position">第 1 课（共 5 课）· 三相逆变器与调制</p>
 
 六个开关加一个直流电压，就能得到三相交流。本课先不谈调制，只看逆变桥本身能输出什么。
 
@@ -153,7 +153,7 @@ python labs/power-electronics/inverter_switching_states.py --v-dc 600
 4. 六拍运行时桥臂电压是方波，为什么相电压里没有 3 次谐波？
 5. 用六拍方式给一台 400 V（线电压有效值）的电机供电，需要多大的直流母线电压？
 
-<details><summary>答案</summary>
+<details markdown="1"><summary>答案</summary>
 
 1. $$s_a = 1$$ 且 $$s_b = 0$$ 的状态：V1 (1, 0, 0) 和 V6 (1, 0, 1)。
 2. 不能。$$v_{aO}$$ 确定为 +$$V_{dc}/2$$，但 $$v_{an}$$ 取决于三个桥臂，可能是 $$2V_{dc}/3$$、$$V_{dc}/3$$ 或 0。

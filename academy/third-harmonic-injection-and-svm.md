@@ -40,7 +40,7 @@ translations:
 zh_url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 ---
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 3 of 5 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/power-electronics/inverter_zero_sequence.py`
+<p class="academy-lesson-position">Lesson 3 of 5 · Three-phase inverter and modulation</p>
 
 Sine-triangle PWM stops at 78.5 % of the six-step fundamental. A signal that the load never sees recovers more than half of the rest.
 
@@ -143,7 +143,7 @@ Standard-library Python. AIPE Electrical Design v0.6.0 has no modulator with inj
 4. In which case would it flow?
 5. $$M$$ = 1 and $$\gamma$$ = 30°. Find $$d_1$$, $$d_2$$ and $$d_0$$.
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. The peaks to be lowered follow each other every 60°, alternately positive and negative (a+, c−, b+, a−, c+, b−). The signal must be negative at each positive peak and positive at each negative one, so it repeats every 120°: orders 3, 9, 15, ….
 2. Without: 0.612 × 700 = 429 V. With: 700/√2 = 495 V.

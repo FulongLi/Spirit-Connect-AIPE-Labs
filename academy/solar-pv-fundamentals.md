@@ -565,7 +565,7 @@ Further Learning.
 7. Model limits. Name two lab assumptions that fail for a module with one shaded
    cell and what the lab would then predict wrongly.
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. A sub-gap photon cannot free an electron and is not absorbed; the surplus of
    an above-gap photon becomes lattice heat within picoseconds.

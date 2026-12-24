@@ -44,7 +44,7 @@ translations:
 zh_url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 ---
 
-> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 1 of 5 · Level: undergraduate · Suggested time: 35 minutes · Lab: `labs/power-electronics/inverter_switching_states.py`
+<p class="academy-lesson-position">Lesson 1 of 5 · Three-phase inverter and modulation</p>
 
 Six switches and a DC voltage are enough to make three-phase AC. This lesson shows what the bridge can produce before any modulation is added.
 
@@ -158,7 +158,7 @@ The script prints the state table and the six-step figures above as JSON and nee
 4. Why is there no third harmonic in the phase voltage of six-step operation, although the pole voltage is a square wave?
 5. A 400 V (line-to-line RMS) motor is fed in six-step operation. What DC-link voltage is needed?
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. Those with $$s_a = 1$$ and $$s_b = 0$$: V1 (1, 0, 0) and V6 (1, 0, 1).
 2. No. $$v_{aO}$$ is fixed at +$$V_{dc}/2$$, but $$v_{an}$$ depends on all three legs: it is $$2V_{dc}/3$$, $$V_{dc}/3$$ or 0.

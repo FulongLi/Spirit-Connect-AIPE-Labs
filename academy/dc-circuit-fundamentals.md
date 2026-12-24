@@ -566,7 +566,7 @@ help.
    $$V_{\text{th}}$$ and $$R_{\text{th}}$$, then the output with a 6 kΩ load
    by both the Thevenin and the parallel-combination route.
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. No; current in equals current out. Energy is converted: electrical potential
    energy carried by the charge becomes heat in the resistor.

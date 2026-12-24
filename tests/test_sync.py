@@ -205,6 +205,26 @@ class SyncV2Tests(unittest.TestCase):
         self.assertIn('<source media="(max-width: 600px)" srcset="/assets/academy/figs/a.narrow.svg"><img src="/assets/academy/figs/a.svg" alt="Curve &quot;a&quot; &amp; b"',page)
         self.assertIn('<picture><img src="/assets/academy/figs/b.svg" alt="Wide only"',page)
 
+    def test_folded_answers_and_formulas_are_made_renderable(self):
+        """kramdown does not parse inside an HTML block and reads a bare bar in a formula as a table mark. The
+        sync marks <details> for Markdown and writes the bar as \\vert, and leaves the source untouched."""
+        body=self.en_body+"\n1. Sum: $$\\hat U = |E + j\\omega L|$$ and a norm $$\\|x\\|$$.\n\n<details><summary>Answers</summary>\n\n1. $$s_a = 1$$\n\n</details>\n"
+        (self.academy/"curriculum/dc.md").write_text(body,encoding="utf-8")
+        self.en["sha256"]=hashlib.sha256(body.encode()).hexdigest()
+        self.save()
+        page=self.plan()["academy/dc.md"].decode()
+        self.assertIn('<details markdown="1"><summary>Answers</summary>',page)
+        self.assertIn("$$\\hat U = \\vert E + j\\omega L\\vert $$",page)
+        self.assertIn("$$\\|x\\|$$",page)
+        self.assertEqual((self.academy/"curriculum/dc.md").read_text(encoding="utf-8"),body)
+
+    def test_picture_first_lesson_keeps_only_its_position_line(self):
+        for language,line,expected in (("en","> Module: `pe.inverters` · Three-phase inverter and modulation, lesson 2 of 5 · Level: undergraduate · Suggested time: 40 minutes · Lab: `labs/x.py`",
+                                        '<p class="academy-lesson-position">Lesson 2 of 5 · Three-phase inverter and modulation</p>'),
+                                       ("zh","> 模块：`pe.inverters` · 三相逆变器与调制，第 2 课（共 5 课）· 难度：本科 · 建议用时：40 分钟",
+                                        '<p class="academy-lesson-position">第 2 课（共 5 课）· 三相逆变器与调制</p>')):
+            self.assertEqual(sync.LESSON_HEADER.sub(sync.lesson_position,line+"\n\nText.",count=1),expected+"\n\nText.",language)
+
     def test_unknown_overlay_topic_rejected(self):
         (self.site/"_data/knowledge_graph_resources.yml").write_text("pe.unicorn:\n- url: /hub/\n  label: {en: x, zh: x}\n",encoding="utf-8")
         with self.assertRaisesRegex(ValueError,"unknown topic"):

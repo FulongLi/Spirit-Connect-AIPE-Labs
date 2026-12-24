@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/sine-triangle-pwm-zh/
 ---
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 2 课（共 5 课）· 难度：本科 · 建议用时：40 分钟 · 实验：`labs/power-electronics/inverter_spwm.py`
+<p class="academy-lesson-position">第 2 课（共 5 课）· 三相逆变器与调制</p>
 
 逆变桥只能在两个电平之间切换，负载却需要正弦波。把正弦波和三角波作比较，是最简单的办法。
 
@@ -112,7 +112,7 @@ $$
 1. 电源相电压峰值：$$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V。
 2. 相电流峰值，由 $$P = \tfrac32 E\,\hat I\cos\varphi$$ 得 $$\hat I$$ = 22.68 A（有效值 16.04 A）。
 3. 电感：$$\omega L$$ = 0.785 Ω，其电压峰值 17.8 V，超前电流 90°。
-4. 桥侧电压（相量相加）：$$\hat U = |E + j\omega L\,\hat I\,e^{-j\varphi}|$$ = 334.7 V，超前电源电压 2.75°。
+4. 桥侧电压（相量相加）：$$\hat U = \vert E + j\omega L\,\hat I\,e^{-j\varphi}\vert $$ = 334.7 V，超前电源电压 2.75°。
 5. 调制比：$$M$$ = 334.7/400 = 0.837。若忽略电感压降则为 0.816。
 6. 裕量：在该母线电压下，$$M = 1$$ 时基波线电压有效值最大为 489.9 V。
 
@@ -140,7 +140,7 @@ python labs/power-electronics/inverter_spwm.py --pulses 99
 4. 恰好位于开关频率的那个谐波，为什么不出现在相电流里？
 5. 其他条件不变，开关频率加倍。基波和纹波电流各有什么变化？
 
-<details><summary>答案</summary>
+<details markdown="1"><summary>答案</summary>
 
 1. 0.6124 × 0.9 × 600 = 331 V。
 2. $$d$$ = (1 + 0.5)/2 = 0.75；平均值 0.5 × 400 = +200 V。

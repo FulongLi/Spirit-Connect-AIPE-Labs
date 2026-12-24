@@ -40,7 +40,7 @@ translations:
 zh_url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 ---
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 3 课（共 5 课）· 难度：本科 · 建议用时：40 分钟 · 实验：`labs/power-electronics/inverter_zero_sequence.py`
+<p class="academy-lesson-position">第 3 课（共 5 课）· 三相逆变器与调制</p>
 
 正弦三角波 PWM（即 SPWM） 的直流电压利用率只有六拍基波的 78.5 %。加上一个负载根本看不到的信号，就能把剩下的一半以上拿回来。
 
@@ -143,7 +143,7 @@ python labs/power-electronics/inverter_zero_sequence.py --sag-v-dc 570
 4. 什么情况下会有？
 5. $$M$$ = 1，$$\gamma$$ = 30°，求 $$d_1$$、$$d_2$$ 和 $$d_0$$。
 
-<details><summary>答案</summary>
+<details markdown="1"><summary>答案</summary>
 
 1. 需要压低的峰每隔 60° 出现一次，正负交替（a+、c−、b+、a−、c+、b−）。信号在每个正峰处要为负、在每个负峰处要为正，所以它每 120° 重复一次：3、9、15…… 次。
 2. 不注入：0.612 × 700 = 429 V。注入：700/√2 = 495 V。

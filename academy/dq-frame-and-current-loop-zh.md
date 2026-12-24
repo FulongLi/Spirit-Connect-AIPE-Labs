@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/dq-frame-and-current-loop-zh/
 ---
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 5 课（共 5 课）· 难度：本科 · 建议用时：50 分钟 · 实验：`labs/power-electronics/inverter_dq_current_loop.py`
+<p class="academy-lesson-position">第 5 课（共 5 课）· 三相逆变器与调制</p>
 
 到目前为止，桥侧电压都是人为给定的。实际的逆变器要调节自己的电流，而且是在两个恒定量上调节，而不是三个正弦量。
 
@@ -158,7 +158,7 @@ python labs/power-electronics/inverter_dq_current_loop.py --trace
 4. $$L$$ = 1 mH，$$R$$ = 10 mΩ，$$f_{sw}$$ = 20 kHz，穿越频率取 $$f_{sw}/20$$。求 $$K_p$$、$$K_i$$ 和相位裕度的估算值。
 5. 有人把 $$K_p$$ 加倍，想让环路更快。相位裕度会怎样？
 
-<details><summary>答案</summary>
+<details markdown="1"><summary>答案</summary>
 
 1. 幅值不变：相电压峰值，√2 × 400/√3 = 326.6 V。功率不变：√(3/2) × 326.6 = 400 V。
 2. $$P$$ = 1.5 × 326.6 × 10 = 4.90 kW。$$Q$$ = −1.5 × 326.6 × 5 = −2.45 kvar。$$i_q$$ 为正表示电流超前。

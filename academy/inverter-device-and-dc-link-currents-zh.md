@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 ---
 
-> 模块：`pe.inverters` · 三相逆变器与调制，第 4 课（共 5 课）· 难度：本科 · 建议用时：45 分钟 · 实验：`labs/power-electronics/inverter_currents.py`
+<p class="academy-lesson-position">第 4 课（共 5 课）· 三相逆变器与调制</p>
 
 选器件看的不是输出电流，而是输出电流中由这个器件自己导通的那一份。本课把这一份算出来：开关、它的二极管，以及直流母线电容。
 
@@ -153,7 +153,7 @@ python labs/power-electronics/inverter_currents.py --no-ngspice --scheme svm
 4. 一位同事把电网侧功率因数直接代入公式。什么时候这是好的近似，什么时候不是？
 5. 开关频率加倍，电容电流有效值怎么变？
 
-<details><summary>答案</summary>
+<details markdown="1"><summary>答案</summary>
 
 1. 上二极管 D1：电流从相端流入正母线。
 2. $$I_{S,avg}$$ = 30 × (0.159 + 0.0625) = 6.65 A。$$I_{S,rms}$$ = 30 × √(0.125 + 0.0531) = 12.7 A。
