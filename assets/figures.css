@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AIPE figure style — one system for project pages and Academy lessons.
+   Self-contained: copy this file to use the style elsewhere. Light theme only.
+   Four forms: number tile, curve, comparison bars, block diagram.
+   Reference sheet: /style/figures/
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --af-paper: #fdfcf9; --af-card: #fff; --af-ink: #241c10; --af-ink2: #6b6355;
+  --af-hair: rgba(36,28,16,.09); --af-zero: rgba(36,28,16,.30); --af-soft: #faf8f3;
+  --af-accent: #f5d54a; --af-accent-soft: #fdf3cd;
+  --af-s1: #1f6f9c; --af-s2: #c8641e; --af-s3: #2e9463; --af-s4: #8a5fb5;   /* fixed order, never cycled */
+  --af-ok: #1f6b33; --af-ok-bg: #e4f2e6; --af-warn: #7a5a00;
+}
+.afig { margin: 0; padding: 20px 22px 16px; border: 1px solid var(--af-hair); border-radius: 14px; background: var(--af-card); color: var(--af-ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: 0; color: var(--af-ink); }
+.afig .afig-sub, .section .afig p.afig-sub { margin: 0 0 12px; font-size: 12.5px; line-height: 1.45; color: var(--af-ink2); }
+.afig figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--af-hair); font-size: 12px; line-height: 1.5; color: var(--af-ink2); }
+.afig figcaption code, .afig-sub code { font-size: .95em; }
+.afig svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.afig svg.afig-narrow { display: none; }
+/* curve and bar marks */
+.afig-grid { stroke: var(--af-hair); stroke-width: 1; }
+.afig-zero { stroke: var(--af-zero); stroke-width: 1; }
+.afig-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.afig-area { stroke: none; fill-opacity: .1; }
+.afig-ref { fill: none; stroke: var(--af-ink2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.afig-dot { stroke: #fff; stroke-width: 2; }
+.afig-mark { fill: var(--af-accent); stroke: var(--af-ink); stroke-width: 1.5; }
+.afig-band { fill: var(--af-accent-soft); }
+.afig-s1 { stroke: var(--af-s1); } .afig-s2 { stroke: var(--af-s2); } .afig-s3 { stroke: var(--af-s3); } .afig-s4 { stroke: var(--af-s4); }
+.afig-f1 { fill: var(--af-s1); } .afig-f2 { fill: var(--af-s2); } .afig-f3 { fill: var(--af-s3); } .afig-f4 { fill: var(--af-s4); }
+.afig-tk { font-size: 11px; fill: var(--af-ink2); font-variant-numeric: tabular-nums; }
+.afig-dl { font-size: 12.5px; font-weight: 600; fill: var(--af-ink); font-style: italic; }
+.afig-subscript { font-size: 9px; font-style: normal; }
+.afig-rl { font-size: 12.5px; fill: var(--af-ink); }
+.afig-vl { font-size: 12.5px; font-weight: 600; fill: var(--af-ink); font-variant-numeric: tabular-nums; }
+/* number tiles */
+.afig-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.afig-tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.afig-tile { padding: 14px 16px; border: 1px solid var(--af-hair); border-radius: 14px; background: var(--af-card); }
+.afig-tile-v { display: block; font: 600 28px/1.1 "Bricolage Grotesque", Inter, sans-serif; letter-spacing: -.01em; color: var(--af-ink); font-variant-numeric: tabular-nums; }
+.afig-tile-v small { margin-left: 3px; font: 600 14px/1 Inter, sans-serif; color: var(--af-ink2); letter-spacing: 0; }
+.afig-tile-l { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--af-ink2); }
+/* block diagram: HTML grid, reflows to a stack on a phone */
+.afig-flow { display: grid; grid-template-columns: 1fr 28px 1.15fr 28px 1fr; align-items: stretch; }
+.afig-col { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.afig-blk { padding: 9px 12px; border: 1px solid var(--af-hair); border-radius: 10px; background: var(--af-soft); }
+.afig-blk b { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--af-ink); }
+.afig-blk span { display: block; font-size: 12px; line-height: 1.35; color: var(--af-ink2); }
+.afig-core { display: flex; flex-direction: column; justify-content: center; padding: 16px 14px; border: 1.5px solid var(--af-accent); border-radius: 12px; background: var(--af-accent-soft); text-align: center; }
+.afig-core b { font-size: 15px; font-weight: 600; color: var(--af-ink); }
+.afig-core span { margin-top: 3px; font-size: 12px; color: var(--af-ink2); }
+.afig-arr { display: grid; place-items: center; }
+.afig-arr svg { width: 22px; height: 12px; fill: none; stroke: var(--af-ink2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.afig-cap { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--af-ink2); }
+.afig-label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--af-ink2); }
+/* state: a dot and a word, never colour alone */
+.afig-st { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.afig-st i { width: 7px; height: 7px; border-radius: 50%; }
+.afig-st-ok { background: var(--af-ok-bg); color: var(--af-ok); } .afig-st-ok i { background: var(--af-ok); }
+.afig-st-warn { background: var(--af-accent-soft); color: var(--af-warn); } .afig-st-warn i { background: var(--af-warn); }
+.afig-st-none { background: var(--af-soft); color: var(--af-ink2); } .afig-st-none i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--af-ink2); }
+.afig-swatch { display: inline-flex; align-items: center; gap: 8px; margin-right: 18px; font-size: 12.5px; color: var(--af-ink); }
+.afig-swatch i { width: 22px; height: 3px; border-radius: 2px; }
+@media (max-width: 560px) {
+  .afig svg.afig-wide { display: none; } .afig svg.afig-narrow { display: block; }
+  .afig-tiles, .afig-tiles-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .afig { padding: 16px 14px 12px; }
+  .afig-flow { grid-template-columns: 1fr; gap: 6px; }
+  .afig-arr { padding: 4px 0; } .afig-arr svg { transform: rotate(90deg); }
+}
+.afig-sheet > .afig-label { margin-top: 34px; }
+.afig-sheet > .afig-label:first-child { margin-top: 0; }

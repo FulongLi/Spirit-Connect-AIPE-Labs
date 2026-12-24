@@ -1,0 +1,62 @@
+"""Drawing helpers for the AIPE figure style (assets/figures.css; reference sheet at /style/figures/).
+
+A curve is emitted twice, wide (720 x 300) and narrow (360 x 250), and CSS shows one, so text keeps its size
+on a phone. Lines are named at their right ends; there is no legend box and no rotated axis title.
+"""
+
+GEOM = {"wide": dict(w=720, h=300, left=40, right=46, top=14, bottom=26),
+        "narrow": dict(w=360, h=250, left=40, right=34, top=14, bottom=26)}
+
+
+def fmt(v):
+    return f"{v:g}".replace("-", "\u2212")
+
+
+def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, aria, refs=(), bands=(),
+          marks=(), xunit="", right=None):
+    """series: (ys, colour index 1-4, end label html or "", dashed?). refs: (y, label). bands: (x0, x1).
+    marks: (x, y, label, anchor). Returns the two <svg> elements."""
+    out = []
+    for kind, g in GEOM.items():
+        g = dict(g)
+        if right:
+            g["right"] = right[0] if kind == "wide" else right[1]
+        x0, x1, y0, y1 = g["left"], g["w"] - g["right"], g["top"], g["h"] - g["bottom"]
+        fx = lambda v: x0 + (x1 - x0) * (v - xmin) / (xmax - xmin)
+        fy = lambda v: y1 - (y1 - y0) * (v - ymin) / (ymax - ymin)
+        p = [f'<svg class="afig-{kind}" viewBox="0 0 {g["w"]} {g["h"]}" role="img" aria-label="{aria}">']
+        for a, b in bands:
+            p.append(f'<rect class="afig-band" x="{fx(a):.1f}" y="{y0}" width="{fx(b)-fx(a):.1f}" height="{y1-y0}"/>')
+        for t in yticks:
+            p.append(f'<line class="{"afig-zero" if t == 0 else "afig-grid"}" x1="{x0}" y1="{fy(t):.1f}" x2="{x1}" y2="{fy(t):.1f}"/>')
+            p.append(f'<text class="afig-tk" x="{x0-8}" y="{fy(t)+4:.1f}" text-anchor="end">{fmt(t)}</text>')
+        ticks = xticks if kind == "wide" else xticks_narrow
+        for i, t in enumerate(ticks):
+            label = fmt(t) + (xunit if i == len(ticks) - 1 else "")
+            p.append(f'<text class="afig-tk" x="{fx(t):.1f}" y="{g["h"]-8}" text-anchor="middle">{label}</text>')
+        for y, label in refs:
+            p.append(f'<line class="afig-ref" x1="{x0}" y1="{fy(y):.1f}" x2="{x1}" y2="{fy(y):.1f}"/>')
+            p.append(f'<text class="afig-rl" x="{x0+8}" y="{fy(y)-7:.1f}">{label}</text>')
+        for ys, colour, label, dashed in series:
+            d = "M" + " L".join(f"{fx(x):.1f},{fy(y):.1f}" for x, y in zip(xs, ys))
+            dash = ' stroke-dasharray="2 5"' if dashed else ""
+            p.append(f'<path class="afig-line afig-s{colour}"{dash} d="{d}"/>')
+        for ys, colour, label, dashed in series:
+            if label:
+                p.append(f'<circle class="afig-dot afig-f{colour}" cx="{fx(xs[-1]):.1f}" cy="{fy(ys[-1]):.1f}" r="4"/>')
+        ends = sorted(((fy(ys[-1]), label) for ys, _, label, _ in series if label), key=lambda e: e[0])
+        last = -99
+        for y, label in ends:                     # keep end labels at least 15 px apart
+            y = max(y, last + 15); last = y
+            p.append(f'<text class="afig-dl" x="{x1+9}" y="{y+4:.1f}">{label}</text>')
+        for x, y, label, anchor in marks:
+            p.append(f'<circle class="afig-mark" cx="{fx(x):.1f}" cy="{fy(y):.1f}" r="5"/>')
+            dx = 10 if anchor == "start" else -10
+            p.append(f'<text class="afig-rl" x="{fx(x)+dx:.1f}" y="{fy(y)+16:.1f}" text-anchor="{anchor}">{label}</text>')
+        p.append("</svg>")
+        out.append("".join(p))
+    return "\n  ".join(out)
+
+
+def symbol(name, sub):
+    return f'{name}<tspan class="afig-subscript" dy="3">{sub}</tspan>'
