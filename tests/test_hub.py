@@ -249,7 +249,8 @@ class HubDataTests(unittest.TestCase):
         include=(ROOT/"_includes/academy-curriculum.html").read_text(encoding="utf-8")
         self.assertLess(include.index("{%- if m.deferred -%}{%- continue -%}"),include.index("cm_empty | push: m"))
         layout=(ROOT/"_layouts/academy-subject.html").read_text(encoding="utf-8")
-        self.assertIn("{%- unless cm_subject.plan == 'deferred' %}",layout)
+        self.assertEqual(layout.count("{%- unless cm_subject.plan == 'deferred' %}"),2)   # the map, and the two sections
+        self.assertLess(layout.index("unless cm_subject.plan == 'deferred'"),layout.index('id="lessons"'))
 
     def test_curriculum_map_shows_what_exists_and_links_only_that(self):
         """Every lesson and article the map links is a page of this site; planned lessons carry no address; the
