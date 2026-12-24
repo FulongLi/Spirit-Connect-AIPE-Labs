@@ -71,3 +71,6 @@ figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit;
 }
 .afig-sheet > .afig-label { margin-top: 34px; }
 .afig-sheet > .afig-label:first-child { margin-top: 0; }
+/* A figure narrower than 600 px shows its narrow drawing, wherever it sits (a phone, or half a column). */
+.afig { container-type: inline-size; }
+@container (max-width: 600px) { .afig svg.afig-wide { display: none; } .afig svg.afig-narrow { display: block; } }

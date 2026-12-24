@@ -191,6 +191,19 @@ pfig-dab-window-field:
   source: examples/dab-10kw/results-linux/tasks/fem-transformer-window/fem/leakage_level1/B_leakage.png
   file: assets/project-figures/dab/window-field.png
   sha256: 88ff792c6e10549370b5103ecc3ac589c521b169028d7feac05d0b18bea27adc
+pfig-electrical-dab-current:
+  capability: aipe.electrical-design
+  release: v0.6.0
+  commit: 31d76ee037376651ac481f7f40103d3864a9b8f2
+  kind: computed
+  script: tools/figures/electrical_design.py
+  command: aipe-electrical dab-sps waveform --input examples/dab-10kw-sps.json
+  values:
+    power_W: 10000.0
+    phase_shift_deg: 22.5
+    series_current_rms_A: 13.6775
+    series_current_peak_A: 14.2857
+    max_power_W: 22857.1
 pfig-electrical-dab-waveform:
   capability: aipe.electrical-design
   release: v0.6.0

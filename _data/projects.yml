@@ -13,30 +13,28 @@ electrical-design:
     - {figure: pfig-electrical-facts, key: crosscheck_max_difference_percent, unit: "%", label: {en: "largest difference between model and ngspice at the 10 kW point, as the release states", zh: "10 kW 工作点上模型与 ngspice 的最大差异（该版本自述）"}}
     - {figure: pfig-electrical-facts, key: ccm_sizing_stages, label: {en: "basic DC-DC stages with sizing formulas", zh: "种带设计公式的基本 DC-DC 电路"}}
   io:
+    core: {en: "analytical model, ngspice check", zh: "解析模型，ngspice 核对"}
     inputs:
-      - {en: "Port voltages", zh: "两端口电压"}
-      - {en: "Turns ratio", zh: "匝比"}
-      - {en: "Switching frequency", zh: "开关频率"}
-      - {en: "Series inductance", zh: "串联电感"}
-      - {en: "Power or phase shift", zh: "功率或移相角"}
+      - {title: {en: "Port voltages", zh: "端口电压"}, line: {en: "both DC sides", zh: "两侧直流电压"}}
+      - {title: {en: "Circuit values", zh: "电路参数"}, line: {en: "turns ratio, inductance, frequency", zh: "匝比、电感、开关频率"}}
+      - {title: {en: "Power or phase shift", zh: "功率或移相角"}, line: {en: "one of the two", zh: "二者给其一"}}
     outputs:
-      - {en: "Operating point: power, RMS and peak currents", zh: "工作点：功率、电流有效值与峰值"}
-      - {en: "Waveforms over one period", zh: "一个周期的波形"}
-      - {en: "Component Stress for device, magnetics and thermal design", zh: "供器件、磁件和热设计使用的 Component Stress"}
-      - {en: "ngspice run with a difference report", zh: "ngspice 运行结果与差异报告"}
+      - {title: {en: "Operating point", zh: "工作点"}, line: {en: "power, RMS and peak currents", zh: "功率、电流有效值与峰值"}}
+      - {title: {en: "Waveforms", zh: "波形"}, line: {en: "one switching period", zh: "一个开关周期"}}
+      - {title: {en: "Component Stress", zh: "Component Stress"}, line: {en: "for the next design step", zh: "交给下一步设计"}}
     sample: pfig-electrical-sample.html
     sample_note: {en: "Part of the real answer to the first command below.", zh: "下面“第一条命令”真实输出的一部分。"}
   can:
-    - {icon: wave, title: {en: "Analytical model", zh: "解析模型"}, text: {en: "Exact currents, power and switching instants of the single-phase-shift dual active bridge.", zh: "单移相双有源桥的精确电流、功率和开关时刻。"}}
-    - {icon: sim, title: {en: "Switching simulation", zh: "开关仿真"}, text: {en: "Generates the ngspice circuit, ideal or behavioural, and runs it.", zh: "生成理想或行为级的 ngspice 电路并运行。"}}
-    - {icon: check, title: {en: "Cross-check", zh: "交叉校核"}, text: {en: "Compares model and simulation quantity by quantity and reports every difference.", zh: "逐项比较模型与仿真，并报告每一处差异。"}}
-    - {icon: loop, title: {en: "Control baseline", zh: "控制基线"}, text: {en: "Designs the digital loops on the averaged plant and reports their margins.", zh: "在平均模型上设计数字控制环并给出裕度。"}}
-    - {icon: handoff, title: {en: "Hand-over", zh: "数据交接"}, text: {en: "Writes the stress on each switch, magnetic and capacitor for the next design step.", zh: "写出每个开关、磁件和电容承受的应力，交给下一步设计。"}}
-    - {icon: three, title: {en: "Three-phase inverter", zh: "三相逆变器"}, text: {en: "Two-level inverter with sine-triangle PWM, at 100 kW and 10 kW.", zh: "正弦三角 PWM 的两电平逆变器，100 kW 和 10 kW 两个算例。"}}
+    - {title: {en: "Analytical model", zh: "解析模型"}, text: {en: "Exact currents, power and switching instants of the single-phase-shift dual active bridge.", zh: "单移相双有源桥的精确电流、功率和开关时刻。"}}
+    - {title: {en: "Switching simulation", zh: "开关仿真"}, text: {en: "Generates the ngspice circuit, ideal or behavioural, and runs it.", zh: "生成理想或行为级的 ngspice 电路并运行。"}}
+    - {title: {en: "Cross-check", zh: "交叉校核"}, text: {en: "Compares model and simulation quantity by quantity and reports every difference.", zh: "逐项比较模型与仿真，并报告每一处差异。"}}
+    - {title: {en: "Control baseline", zh: "控制基线"}, text: {en: "Designs the digital loops on the averaged plant and reports their margins.", zh: "在平均模型上设计数字控制环并给出裕度。"}}
+    - {title: {en: "Hand-over", zh: "数据交接"}, text: {en: "Writes the stress on each switch, magnetic and capacitor for the next design step.", zh: "写出每个开关、磁件和电容承受的应力，交给下一步设计。"}}
+    - {title: {en: "Three-phase inverter", zh: "三相逆变器"}, text: {en: "Two-level inverter with sine-triangle PWM, at 100 kW and 10 kW.", zh: "正弦三角 PWM 的两电平逆变器，100 kW 和 10 kW 两个算例。"}}
   case:
     title: {en: "Shown on its own example", zh: "用它自带的算例展示"}
     lead: {en: "The 10 kW dual active bridge that the release ships as its example.", zh: "该版本自带的 10 kW 双有源桥算例。"}
-    figure: pfig-electrical-dab-waveform.html
+    figures: [pfig-electrical-dab-waveform.html, pfig-electrical-dab-current.html]
     side_figure: pfig-electrical-power-phase.html
     numbers:
       - {figure: pfig-electrical-dab-waveform, key: power_W, divide: 1000, unit: "kW", label: {en: "transferred power", zh: "传输功率"}}
@@ -65,10 +63,10 @@ dab-workflow:
     - {figure: pfig-dab-headline, key: junction_temperature_C, round: 1, unit: "°C", label: {en: "junction temperature, best cooling option", zh: "最优散热方案下的结温"}}
   gates: true
   can:
-    - {icon: graph, title: {en: "Runs the steps in order", zh: "按顺序执行各步骤"}, text: {en: "One task graph; each task is computed by a specialist tool at a tagged release.", zh: "一张任务图；每个任务由一个专业工具的已发布版本计算。"}}
-    - {icon: handoff, title: {en: "Keeps the evidence", zh: "保留证据"}, text: {en: "Every result enters the Engineering State with tool versions and file hashes.", zh: "每个结果都带着工具版本和文件哈希写入工程状态。"}}
-    - {icon: check, title: {en: "Says what did not run", zh: "说明哪些没有运行"}, text: {en: "Executed, blocked and failed are reported separately. Nothing is filled in.", zh: "已执行、被阻塞和失败分开报告，不会用别的结果填补。"}}
-    - {icon: loop, title: {en: "Repeats and compares", zh: "可重复、可比较"}, text: {en: "Continuous integration repeats the run on every push and compares each value.", zh: "每次推送，持续集成都会重复运行并逐值比较。"}}
+    - {title: {en: "Runs the steps in order", zh: "按顺序执行各步骤"}, text: {en: "One task graph; each task is computed by a specialist tool at a tagged release.", zh: "一张任务图；每个任务由一个专业工具的已发布版本计算。"}}
+    - {title: {en: "Keeps the evidence", zh: "保留证据"}, text: {en: "Every result enters the Engineering State with tool versions and file hashes.", zh: "每个结果都带着工具版本和文件哈希写入工程状态。"}}
+    - {title: {en: "Says what did not run", zh: "说明哪些没有运行"}, text: {en: "Executed, blocked and failed are reported separately. Nothing is filled in.", zh: "已执行、被阻塞和失败分开报告，不会用别的结果填补。"}}
+    - {title: {en: "Repeats and compares", zh: "可重复、可比较"}, text: {en: "Continuous integration repeats the run on every push and compares each value.", zh: "每次推送，持续集成都会重复运行并逐值比较。"}}
   gallery:
     title: {en: "What the run produced", zh: "这次运行产出了什么"}
     lead: {en: "Four figures taken unchanged from the released reference run.", zh: "以下四幅图原样取自已发布的参考运行。"}

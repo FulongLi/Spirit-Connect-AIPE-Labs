@@ -39,7 +39,7 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
             p.append(f'<text class="afig-rl" x="{x0+8}" y="{fy(y)-7:.1f}">{label}</text>')
         for ys, colour, label, dashed in series:
             d = "M" + " L".join(f"{fx(x):.1f},{fy(y):.1f}" for x, y in zip(xs, ys))
-            dash = ' stroke-dasharray="2 5"' if dashed else ""
+            dash = ' stroke-dasharray="7 5"' if dashed else ""
             p.append(f'<path class="afig-line afig-s{colour}"{dash} d="{d}"/>')
         for ys, colour, label, dashed in series:
             if label:

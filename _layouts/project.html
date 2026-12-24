@@ -27,7 +27,7 @@ layout: default
 
 <section class="section pj-section pj-numbers-section">
   <div class="container">
-    <div class="pj-numbers">
+    <div class="afig-tiles{% if pj.numbers.size == 3 %} afig-tiles-3{% endif %}">
       {%- for n in pj.numbers %}
       {% include pj-number.html n=n lang=lang %}
       {%- endfor %}
@@ -38,24 +38,24 @@ layout: default
 {%- if pj.io %}
 <section class="section pj-section">
   <div class="container">
-    <h2>{% if zh %}给它什么，得到什么{% else %}What goes in, what comes out{% endif %}</h2>
-    <div class="pj-io">
-      <div class="pj-io-col">
-        <span class="pj-io-label">{% if zh %}你给出{% else %}You give{% endif %}</span>
-        <ul>{% for x in pj.io.inputs %}<li>{{ x[lang] }}</li>{% endfor %}</ul>
+    <p class="afig-label">{% if zh %}给它什么，得到什么{% else %}What goes in, what comes out{% endif %}</p>
+    <figure class="afig">
+      <div class="afig-flow">
+        <div class="afig-col"><span class="afig-cap">{% if zh %}你给出{% else %}You give{% endif %}</span>
+          {%- for x in pj.io.inputs %}<div class="afig-blk"><b>{{ x.title[lang] }}</b><span>{{ x.line[lang] }}</span></div>{% endfor %}
+        </div>
+        <div class="afig-arr"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h17"/><path d="M14 2l5 4-5 4"/></svg></div>
+        <div class="afig-core"><b>{{ cap.name | remove: 'AIPE ' }}</b><span>{{ pj.io.core[lang] }}</span></div>
+        <div class="afig-arr"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h17"/><path d="M14 2l5 4-5 4"/></svg></div>
+        <div class="afig-col"><span class="afig-cap">{% if zh %}你得到{% else %}You get{% endif %}</span>
+          {%- for x in pj.io.outputs %}<div class="afig-blk"><b>{{ x.title[lang] }}</b><span>{{ x.line[lang] }}</span></div>{% endfor %}
+        </div>
       </div>
-      <div class="pj-io-tool" aria-hidden="true"><span>{{ cap.name | remove: 'AIPE ' }}</span></div>
-      <div class="pj-io-col pj-io-out">
-        <span class="pj-io-label">{% if zh %}它返回{% else %}It returns{% endif %}</span>
-        <ul>{% for x in pj.io.outputs %}<li>{{ x[lang] }}</li>{% endfor %}</ul>
-      </div>
-    </div>
-    {%- if pj.io.sample %}
-    <div class="pj-sample-wrap">
+      {%- if pj.io.sample %}
       {% include {{ pj.io.sample }} %}
-      <p class="pj-caption">{{ pj.io.sample_note[lang] }}</p>
-    </div>
-    {%- endif %}
+      <figcaption>{{ pj.io.sample_note[lang] }}</figcaption>
+      {%- endif %}
+    </figure>
   </div>
 </section>
 {%- endif %}
@@ -63,7 +63,7 @@ layout: default
 {%- if pj.gates %}
 <section class="section pj-section">
   <div class="container">
-    <h2>{% if zh %}十八个任务，八个检查门{% else %}Eighteen tasks, eight gates{% endif %}</h2>
+    <p class="afig-label">{% if zh %}任务与检查门{% else %}Tasks and gates{% endif %}</p>
     {% include pj-gates.html lang=lang %}
   </div>
 </section>
@@ -71,15 +71,11 @@ layout: default
 
 <section class="section section-alt pj-section">
   <div class="container">
-    <h2>{% if zh %}它能做什么{% else %}What it can do{% endif %}</h2>
+    <p class="afig-label">{% if zh %}它能做什么{% else %}What it can do{% endif %}</p>
     {%- assign can_mod = pj.can.size | modulo: 3 %}
-    <div class="pj-tiles{% if can_mod == 0 %} pj-tiles-3{% endif %}">
+    <div class="pj-can{% if can_mod != 0 %} pj-can-2{% endif %}">
       {%- for c in pj.can %}
-      <div class="pj-tile">
-        {% include pj-icon.html name=c.icon %}
-        <h3>{{ c.title[lang] }}</h3>
-        <p>{{ c.text[lang] }}</p>
-      </div>
+      <div class="afig-tile pj-can-tile"><b>{{ c.title[lang] }}</b><span>{{ c.text[lang] }}</span></div>
       {%- endfor %}
     </div>
   </div>
@@ -88,14 +84,15 @@ layout: default
 {%- if pj.case %}
 <section class="section pj-section">
   <div class="container">
-    <h2>{{ pj.case.title[lang] }}</h2>
-    <p class="lead section-lead-spaced">{{ pj.case.lead[lang] }}</p>
-    <div class="db-figure-wide pj-case-wide">
-      {% include {{ pj.case.figure }} lang=lang %}
+    <p class="afig-label">{{ pj.case.title[lang] }}</p>
+    <div class="pj-pair">
+      {%- for f in pj.case.figures %}
+      {% include {{ f }} lang=lang %}
+      {%- endfor %}
     </div>
-    <div class="pj-case-row">
-      {%- if pj.case.side_figure %}{% include {{ pj.case.side_figure }} lang=lang %}{% endif %}
-      <div class="pj-numbers pj-numbers-case">
+    <div class="pj-pair">
+      {% include {{ pj.case.side_figure }} lang=lang %}
+      <div class="afig-tiles pj-case-tiles">
         {%- for n in pj.case.numbers %}
         {% include pj-number.html n=n lang=lang %}
         {%- endfor %}
@@ -108,15 +105,15 @@ layout: default
 {%- if pj.gallery %}
 <section class="section pj-section">
   <div class="container">
-    <h2>{{ pj.gallery.title[lang] }}</h2>
-    <p class="lead section-lead-spaced">{{ pj.gallery.lead[lang] }}</p>
-    <div class="pj-gallery">
+    <p class="afig-label">{{ pj.gallery.title[lang] }}</p>
+    <div class="pj-pair">
       {%- for g in pj.gallery.items %}
       {%- assign rec = site.data.project_figures[g.figure] %}
-      <figure class="db-figure pj-shot">
-        <span class="db-figure-title">{{ g.title[lang] }}</span>
+      <figure class="afig pj-shot">
+        <h3>{{ g.title[lang] }}</h3>
+        <p class="afig-sub">{{ g.text[lang] }}</p>
         <a href="{{ rec.file | prepend: '/' | relative_url }}"><img src="{{ rec.file | prepend: '/' | relative_url }}" alt="{{ g.alt[lang] }}" loading="lazy"></a>
-        <figcaption>{{ g.text[lang] }} {% if zh %}模型结果，取自 AIPE-Workflows {{ rec.release }} 的参考运行。{% else %}A model result, from the reference run of AIPE-Workflows {{ rec.release }}.{% endif %}</figcaption>
+        <figcaption>{% if zh %}模型结果，不是实测。原样取自 AIPE-Workflows {{ rec.release }} 的参考运行。{% else %}Model result, not a measurement. Unchanged from the reference run of AIPE-Workflows {{ rec.release }}.{% endif %}</figcaption>
       </figure>
       {%- endfor %}
     </div>
@@ -127,7 +124,7 @@ layout: default
 {%- if pj.boards %}
 <section class="section section-alt pj-section">
   <div class="container">
-    <h2>{% if zh %}三块电路板：已布线，未通过检查{% else %}The three boards: routed, not clean{% endif %}</h2>
+    <p class="afig-label">{% if zh %}三块电路板{% else %}The three boards{% endif %}</p>
     {% include pj-boards.html lang=lang %}
   </div>
 </section>
@@ -135,9 +132,9 @@ layout: default
 
 <section class="section pj-section">
   <div class="container">
-    <h2>{% if zh %}它在设计流程中的位置{% else %}Where it sits{% endif %}</h2>
+    <p class="afig-label">{% if zh %}它在设计流程中的位置{% else %}Where it sits{% endif %}</p>
     {%- assign pin = site.data.registry_pin.registry %}
-    <figure class="db-figure pj-flow">
+    <figure class="afig pj-flow">
       <div class="pj-flow-frame">
         <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" loading="lazy" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
         <span class="pj-flow-mark pj-flow-mark-{{ pj.flow.step }}" aria-hidden="true"></span>
@@ -156,7 +153,7 @@ layout: default
 
 <section class="section section-alt pj-section">
   <div class="container">
-    <h2>{% if zh %}它还做不到的{% else %}What it does not do yet{% endif %}</h2>
+    <p class="afig-label">{% if zh %}它还做不到的{% else %}What it does not do yet{% endif %}</p>
     <ul class="pj-limits">
       {%- for l in pj.limits %}
       <li>{{ l[lang] }}</li>
@@ -167,7 +164,7 @@ layout: default
 
 <section class="section pj-section" id="start">
   <div class="container">
-    <h2>{% if zh %}开始使用{% else %}Start{% endif %}</h2>
+    <p class="afig-label">{% if zh %}开始使用{% else %}Start{% endif %}</p>
     <div class="pj-start">
       {% include registry-quickstart.html id=pj.registry lang=lang %}
     </div>

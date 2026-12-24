@@ -1,9 +1,11 @@
 {%- comment -%}
   Comparison bars in the AIPE figure style: one quantity, one colour, value at the tip, wide and narrow.
-  Params: rows (a list), name (key of the label), value (key of the number), aria.
+  Params: rows (a list), name (key of the label), value (key of the number), aria; labels (optional, a
+  '|'-separated list that replaces the names in order, for translated labels); label_width (optional).
 {%- endcomment -%}
 {%- assign ab_max = 0 -%}{%- for r in include.rows -%}{%- if r[include.value] > ab_max -%}{%- assign ab_max = r[include.value] -%}{%- endif -%}{%- endfor -%}
 {%- assign ab_h = include.rows.size | times: 30 | plus: 4 -%}
+{%- assign ab_labels = include.labels | split: "|" -%}
 {%- assign ab_kinds = "wide,narrow" | split: "," -%}
 {%- for kind in ab_kinds -%}
 {%- if kind == 'wide' -%}{%- assign ab_w = 720 -%}{%- assign ab_x = 150 -%}{%- assign ab_span = 510 -%}{%- else -%}{%- assign ab_w = 360 -%}{%- assign ab_x = 130 -%}{%- assign ab_span = 180 -%}{%- endif %}
@@ -13,7 +15,7 @@
   {%- assign ab_y = forloop.index0 | times: 30 | plus: 9 -%}
   {%- assign ab_len = r[include.value] | times: ab_span | divided_by: ab_max -%}{%- if ab_len < 6 -%}{%- assign ab_len = 6 -%}{%- endif -%}
   {%- assign ab_end = ab_x | plus: ab_len -%}
-  <text class="afig-rl" x="{{ ab_x | minus: 10 }}" y="{{ ab_y | plus: 12 }}" text-anchor="end">{{ r[include.name] }}</text>
+  <text class="afig-rl" x="{{ ab_x | minus: 10 }}" y="{{ ab_y | plus: 12 }}" text-anchor="end">{% if ab_labels.size > 0 %}{{ ab_labels[forloop.index0] }}{% else %}{{ r[include.name] }}{% endif %}</text>
   <path class="afig-f1" d="M{{ ab_x }},{{ ab_y }} H{{ ab_end | minus: 4 }} a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 H{{ ab_x }} Z"/>
   <text class="afig-vl" x="{{ ab_end | plus: 8 }}" y="{{ ab_y | plus: 12 }}">{{ r[include.value] }}</text>
   {%- endfor %}

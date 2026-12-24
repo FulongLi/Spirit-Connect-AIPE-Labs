@@ -1,4 +1,4 @@
-{%- comment -%}One number of a project page, read from a figure record. Params: n (figure, key, of, divide, round, unit), lang.{%- endcomment -%}
+{%- comment -%}One number tile of a project page, read from a figure record. Params: n (figure, key, of, divide, round, unit), lang.{%- endcomment -%}
 {%- assign pn_rec = site.data.project_figures[include.n.figure].values -%}
 {%- assign pn_v = pn_rec[include.n.key] -%}
 {%- if include.n.divide -%}{%- assign pn_v = pn_v | divided_by: include.n.divide -%}{%- endif -%}
@@ -8,7 +8,7 @@
 {%- if pn_parts.size == 2 and pn_parts[1] == '0' -%}{%- assign pn_s = pn_parts[0] -%}{%- endif -%}
 {%- assign pn_int = pn_s | split: '.' | first -%}
 {%- if pn_int.size > 4 -%}{%- assign pn_cut = pn_int.size | minus: 3 -%}{%- assign pn_head = pn_int | slice: 0, pn_cut -%}{%- assign pn_tail = pn_int | slice: pn_cut, 3 -%}{%- assign pn_s = pn_s | replace_first: pn_int, '' | prepend: pn_tail | prepend: '&#8239;' | prepend: pn_head -%}{%- endif -%}
-<div class="pj-number">
-  <span class="pj-number-value">{{ pn_s }}{% if include.n.of %}<small> / {{ pn_rec[include.n.of] }}</small>{% endif %}{% if include.n.unit %}<small>{{ include.n.unit }}</small>{% endif %}</span>
-  <span class="pj-number-label">{{ include.n.label[include.lang] }}</span>
+<div class="afig-tile">
+  <span class="afig-tile-v">{{ pn_s }}{% if include.n.of %}<small>/ {{ pn_rec[include.n.of] }}</small>{% endif %}{% if include.n.unit %}<small>{{ include.n.unit }}</small>{% endif %}</span>
+  <span class="afig-tile-l">{{ include.n.label[include.lang] }}</span>
 </div>
