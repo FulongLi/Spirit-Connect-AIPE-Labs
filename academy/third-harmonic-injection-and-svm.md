@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 2c792f08afc58480bc5a6657c91598ccf3dcf19c117dac8340763e432ff15c78
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: 7f28a6602f43c0ad21b704beb97ffcbbb9ee1144cbf143d30ad91b8300f3530a
 title: 'More from the same DC bus: third-harmonic injection and space-vector modulation'
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -40,7 +40,7 @@ translations:
 zh_url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 ---
 
-<p class="academy-lesson-position">Lesson 3 of 5 · Three-phase inverter and modulation</p>
+<p class="academy-lesson-position">Lesson 3 of 4 · Three-phase inverter and modulation</p>
 
 Sine-triangle PWM stops at 78.5 % of the six-step fundamental. A signal that the load never sees recovers more than half of the rest.
 
@@ -112,17 +112,14 @@ The remaining time $$d_0$$ goes to the zero vectors. Splitting it equally betwee
 
 ## Worked example
 
-The 10 kW point of lesson 2 needs a bridge phase voltage of 334.7 V peak.
+The operating point of lesson 2 needs a bridge phase voltage of 334.7 V peak.
 
 1. With $$V_{dc}$$ = 800 V, $$M$$ = 0.837 for every scheme. With injection the reference peak is only 0.866 × 0.837 = 0.725.
-2. Smallest DC link for this point: 2 × 334.7 = 669.5 V with sine-triangle PWM, and $$\sqrt 3$$ × 334.7 = 579.8 V with injection.
-3. Suppose the DC link sags to 620 V. Then $$M$$ = 334.7/310 = 1.080. Sine-triangle PWM is out of its linear range. With injection the reference peak is 0.935 and the point is still reached.
-4. Line-voltage limit at 800 V: 489.9 V without and 565.7 V with injection.
-5. Dwell times at 800 V and $$\gamma$$ = 20°: $$d_1$$ = 0.466, $$d_2$$ = 0.248, $$d_0$$ = 0.286. The carrier comparison gives the same three values.
+2. Smallest DC link for this point: twice the phase-voltage peak, 669.5 V, with sine-triangle PWM, and $$\sqrt 3$$ times that peak, 579.8 V, with injection. Both are taken from the unrounded peak.
+3. Suppose the DC link sags to 620 V. Then $$M$$ = 1.080 and sine-triangle PWM is out of its linear range. With injection the reference peak is 0.935 and the point is still reached.
+4. Dwell times at 800 V and $$\gamma$$ = 20°: $$d_1$$ = 0.466, $$d_2$$ = 0.248, $$d_0$$ = 0.286. The carrier comparison gives the same three values.
 
-The lab also solves the switched circuit for the three schemes. The line-voltage fundamental is the same, 410.0 V.
-
-The pole voltage carries a third harmonic of 55.8 V peak (injection) or 69.2 V peak (min-max) that is absent from the line voltage. At this operating point the current ripple falls from 0.74 A RMS to 0.66 A and 0.65 A.
+The lab also solves the switched circuit for the three schemes. The line-voltage fundamental is the same for all three, and the third harmonic of the pole voltage is absent from the line voltage.
 
 Model results with ideal switches, not measurements.
 

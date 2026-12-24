@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/components/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 1aa3c29c907ad9e23aba43e67889136fc7723859cd15f62034eb338d98502d4c
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: b190336c4452017c775711c34dbfefb0bf1afaed39677b8ccd06733116d18062
 title: 理想开关与逼近它的实际器件
 track: devices-and-components
 translation_status: machine-translation
@@ -122,13 +122,14 @@ MOSFET 还能通过沟道反向导通，电阻不变。IGBT 做不到，反向�
 
 ## 算例
 
-10 kW 逆变器的一个开关位置：相电流峰值 $$\hat I$$ = 22.68 A，直流母线 800 V。两种器件都是代表性器件，参数为**假设值**：MOSFET 在 25 °C 时为 40 mΩ、150 °C 时为 56 mΩ；IGBT 为 1.0 V + 30 mΩ，其二极管为 1.2 V + 25 mΩ。
+半桥桥臂的一个开关位置：它阻断 800 V 的直流母线电压，承载峰值 22.68 A 的正弦负载电流，电流有正有负。两种器件都是代表性器件，参数为**假设值**：MOSFET 在 150 °C 时为 56 mΩ；IGBT 为 1.0 V + 30 mΩ。
 
 1. 象限：电流有正有负，阻断的电压只有一种极性。需要晶体管加反并联二极管。
-2. 电压：800 V 占 1200 V 的 67 %。第 3 课得到的关断峰值 855 V 低于 80 % 对应的 960 V。
-3. 电流峰值处的压降：MOSFET 冷态 0.91 V、热态 1.27 V；IGBT 为 1.68 V。
-4. 交点电流：冷态 1.0/(0.040 − 0.030) = 100.0 A，热态 1.0/(0.056 − 0.030) = 38.5 A。逆变器的电流低于这两个值。
-5. 平均导通损耗。该位置的电流有效值为 11.34 A；MOSFET 在两个电流方向上都由栅极开通，热态损耗为 0.056 × 11.34² = 7.20 W。IGBT 的电流平均值 5.69 A、有效值 10.22 A，其二极管为 1.53 A 和 4.92 A，这些数值来自逆变器模块。按 $$P = V_0 I_{avg} + r I_{rms}^2$$ 计算，分别为 8.83 W 和 2.44 W，合计 11.26 W。
+2. 电压：在 1200 V 器件上加 800 V。关断时的电压尖峰必须低于 960 V，即额定值的 80 %。
+3. 热态下电流峰值处的压降：MOSFET 为 1.27 V，IGBT 为 1.68 V。
+4. 热态的交点电流：1.0 V/(56 − 30) mΩ = 38.5 A。这个桥臂的电流始终低于它，所以 MOSFET 的压降一直更小。
+5. 热态的平均导通损耗，MOSFET 在两个电流方向上都由栅极开通。这时该位置的电流有效值为 $$\hat I/2$$ = 11.34 A（逆变器模块中推导），损耗为 56 mΩ × 11.34² = 7.20 W。
+6. IGBT 与其二极管按电流方向分担同样的电流，分担比例要到逆变器模块才推导；按那里的比例，实验脚本得到两者合计 11.26 W。
 
 以上是模型计算结果，不是测量值；所用器件不对应任何产品。
 
@@ -176,4 +177,4 @@ python labs/power-electronics/device_quadrants.py --current 60
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-例子中的逆变器在[三相逆变器与调制](/academy/power-electronics/two-level-inverter-switching-states-zh/)中推导。下一课：[读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/)。
+这个开关位置所在的逆变器，在后面的[三相逆变器与调制](/academy/power-electronics/two-level-inverter-switching-states-zh/)模块中搭建。下一课：[读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/)。

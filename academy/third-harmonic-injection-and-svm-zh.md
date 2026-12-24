@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 93f9b53de35267c90df421e601ff0bf055f97088f42b47c6f12f8ac48d40653d
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: dffa7952ab8620be0e7cf926a05da8729ac8fa88630ba758caab97001c4777f9
 title: 向同一条直流母线多要一点：三次谐波注入与空间矢量调制
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -40,7 +40,7 @@ translations:
 zh_url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 ---
 
-<p class="academy-lesson-position">第 3 课（共 5 课）· 三相逆变器与调制</p>
+<p class="academy-lesson-position">第 3 课（共 4 课）· 三相逆变器与调制</p>
 
 正弦三角波 PWM（即 SPWM） 的直流电压利用率只有六拍基波的 78.5 %。加上一个负载根本看不到的信号，就能把剩下的一半以上拿回来。
 
@@ -112,17 +112,14 @@ $$
 
 ## 算例
 
-第 2 课的 10 kW 工作点需要桥侧相电压峰值 334.7 V。
+第 2 课的工作点需要桥侧相电压峰值 334.7 V。
 
 1. $$V_{dc}$$ = 800 V 时，各种调制方式都是 $$M$$ = 0.837。注入后调制波峰值只有 0.866 × 0.837 = 0.725。
-2. 这个工作点所需的最低母线电压：SPWM 为 2 × 334.7 = 669.5 V，注入后为 $$\sqrt 3$$ × 334.7 = 579.8 V。
-3. 假设母线跌到 620 V，则 $$M$$ = 334.7/310 = 1.080。SPWM 已超出线性范围；注入后调制波峰值为 0.935，该工作点仍可实现。
-4. 800 V 母线的线电压上限：不注入 489.9 V，注入后 565.7 V。
-5. 母线 800 V、$$\gamma$$ = 20° 时的作用时间占比：$$d_1$$ = 0.466，$$d_2$$ = 0.248，$$d_0$$ = 0.286。载波比较法得到同样的三个数。
+2. 这个工作点所需的最低母线电压：SPWM 为相电压峰值的两倍，即 669.5 V；注入后为该峰值的 $$\sqrt 3$$ 倍，即 579.8 V。两者都按未舍入的峰值计算。
+3. 假设母线跌到 620 V，则 $$M$$ = 1.080，SPWM 已超出线性范围。注入后调制波峰值为 0.935，该工作点仍可实现。
+4. 母线 800 V、$$\gamma$$ = 20° 时的作用时间占比：$$d_1$$ = 0.466，$$d_2$$ = 0.248，$$d_0$$ = 0.286。载波比较法得到同样的三个数。
 
-实验脚本还对三种调制方式分别求解了开关电路。线电压基波相同，均为 410.0 V。
-
-桥臂电压中有峰值 55.8 V（三次谐波注入）或 69.2 V（min-max）的三次谐波，线电压中没有。在这个工作点上，电流纹波有效值从 0.74 A 降到 0.66 A 和 0.65 A。
+实验脚本还对三种调制方式分别求解了开关电路。三者的线电压基波相同，桥臂电压中的三次谐波在线电压中不出现。
 
 以上为理想开关模型的计算结果，不是测量值。
 

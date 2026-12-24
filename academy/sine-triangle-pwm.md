@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 6405bb724f3503f245bd9948d06be0c40df8cb14dff54a2332af5488c0931831
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: 5d9e22880ab56a6abea0a0ae923d32e9e0151f2816a61df7e0b3b585b99fe4d8
 title: Sine-triangle PWM
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/sine-triangle-pwm-zh/
 ---
 
-<p class="academy-lesson-position">Lesson 2 of 5 · Three-phase inverter and modulation</p>
+<p class="academy-lesson-position">Lesson 2 of 4 · Three-phase inverter and modulation</p>
 
 The bridge can only switch between two levels, yet the load should see a sine wave. Comparing a sine with a triangle is the simplest way to get there.
 
@@ -107,16 +107,16 @@ The ripple current is therefore small and falls with $$1/(L\,f_{sw})$$. This is 
 
 ## Worked example
 
-A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 400 V, 50 Hz three-phase source through 2.5 mH per phase. Switching frequency 10.05 kHz, which is 201 carrier periods per fundamental period. The current is counted out of the bridge and lags the source voltage.
+A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 400 V, 50 Hz three-phase source through 2.5 mH per phase, switching at 10.05 kHz. The current is counted out of the bridge and lags the source voltage.
 
 1. Source phase voltage, peak: $$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V.
-2. Phase current, peak, from $$P = \tfrac32 E\,\hat I\cos\varphi$$: $$\hat I$$ = 22.68 A (16.04 A RMS).
-3. Inductor: $$\omega L$$ = 0.785 Ω, so its voltage is 17.8 V peak, 90° ahead of the current.
-4. Bridge voltage, as a phasor sum: $$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V, leading the source by 2.75°.
-5. Modulation index: $$M$$ = 334.7/400 = 0.837. Neglecting the inductor would give 0.816.
+2. Phase current, peak, from $$P = \tfrac32 E\,\hat I\cos\varphi$$: $$\hat I$$ = 22.68 A.
+3. Inductor: its voltage $$\omega L\,\hat I$$ is 17.8 V peak, a quarter of the fundamental period ahead of the current.
+4. Bridge voltage, as a phasor sum: $$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V.
+5. Modulation index: $$M = \hat U/(V_{dc}/2)$$ = 334.7/400 = 0.837.
 6. Margin: at $$M = 1$$ this DC link reaches a fundamental of 489.9 V line-to-line RMS.
 
-The lab generates the switching instants and reads back a phase fundamental of 334.7 V peak. The largest line-voltage harmonics are 144.3 V RMS at orders 401 and 403 and 116.4 V RMS at 199 and 203. The current ripple is 0.74 A RMS, 4.6 % of the fundamental.
+The lab generates the switching instants and reads back the same phase fundamental. It also prints the harmonic groups around the carrier frequency and its multiples, and the current ripple, 0.74 A RMS.
 
 Model results with ideal switches and no dead time, not measurements.
 

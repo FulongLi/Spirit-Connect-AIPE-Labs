@@ -235,6 +235,22 @@ class HubDataTests(unittest.TestCase):
             self.assertTrue((ROOT / "academy-subjects" / f"{stage['key']}.md").is_file(), stage["key"])
             self.assertTrue((ROOT / "zh/academy" / f"{stage['key']}.md").is_file(), stage["key"])
 
+    def test_deferred_subjects_and_modules_are_one_line_not_a_list(self):
+        """A subject the Academy marks deferred shows one sentence and no module list; the deferred modules of
+        a partly deferred subject are counted in one line and never listed."""
+        import json
+        subjects={s["domain"]:s for s in json.loads((ROOT/"_data/curriculum_map.json").read_text(encoding="utf-8"))["subjects"]}
+        self.assertEqual({d:s["plan"] for d,s in subjects.items()},
+                         {"foundations":"active","power-electronics":"active","power-systems":"partly-deferred",
+                          "machines-and-drives":"deferred","renewable-energy":"partly-deferred"})
+        for s in subjects.values():
+            self.assertEqual(s["modules_deferred"],sum(m["deferred"] for m in s["modules"]))
+            if s["plan"]=="deferred": self.assertTrue(all(m["deferred"] for m in s["modules"]))
+        include=(ROOT/"_includes/academy-curriculum.html").read_text(encoding="utf-8")
+        self.assertLess(include.index("{%- if m.deferred -%}{%- continue -%}"),include.index("cm_empty | push: m"))
+        layout=(ROOT/"_layouts/academy-subject.html").read_text(encoding="utf-8")
+        self.assertIn("{%- unless cm_subject.plan == 'deferred' %}",layout)
+
     def test_curriculum_map_shows_what_exists_and_links_only_that(self):
         """Every lesson and article the map links is a page of this site; planned lessons carry no address; the
         state line's numbers add up; every article is one of the site's own posts."""

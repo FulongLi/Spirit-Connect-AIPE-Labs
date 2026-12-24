@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/components/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: ae2b2fe1f166aa09d8e007ada906e5302d1c0d43af6450c825d13dba5ed11dad
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: a5e0c1056f13fabdc9d1a163613461ebff7b79558ff47cf10bbe120f8133bcc6
 title: The ideal switch and the devices that approximate it
 track: devices-and-components
 translation_status: original
@@ -122,13 +122,14 @@ The example inverter, with 1200 V devices at 10 kHz, lies where IGBTs and silico
 
 ## Worked example
 
-One position of the 10 kW inverter: peak phase current $$\hat I$$ = 22.68 A, DC link 800 V. Both devices are representative, with **assumed** figures: a MOSFET with 40 mΩ at 25 °C and 56 mΩ at 150 °C, and an IGBT with 1.0 V + 30 mΩ and a diode with 1.2 V + 25 mΩ.
+One switch position of a half-bridge leg. It blocks a DC link of 800 V and carries a sinusoidal load current of 22.68 A peak, in both directions. Both devices are representative, with **assumed** figures: a MOSFET with 56 mΩ at 150 °C, and an IGBT with 1.0 V + 30 mΩ.
 
 1. Quadrants: the current has both signs, the blocked voltage one polarity. A transistor with an anti-parallel diode is needed.
-2. Voltage: 800 V of 1200 V is 67 %. The turn-off peak of 855 V found in lesson 3 stays below 80 %, which is 960 V.
-3. Drop at the current peak: MOSFET 0.91 V cold and 1.27 V hot; IGBT 1.68 V.
-4. Crossover: 1.0/(0.040 − 0.030) = 100.0 A cold and 1.0/(0.056 − 0.030) = 38.5 A hot. The inverter stays below both.
-5. Average conduction loss. The position carries 11.34 A RMS; the MOSFET is gated on for both current directions and loses 0.056 × 11.34² = 7.20 W when hot. The IGBT carries 5.69 A average and 10.22 A RMS, its diode 1.53 A and 4.92 A, as the inverter module finds. With $$P = V_0 I_{avg} + r I_{rms}^2$$ that is 8.83 W and 2.44 W, together 11.26 W.
+2. Voltage: 800 V on a 1200 V device. The peak at turn-off has to stay below 960 V, which is 80 % of the rating.
+3. Drop at the current peak, hot: MOSFET 1.27 V, IGBT 1.68 V.
+4. Crossover, hot: 1.0 V/(56 − 30) mΩ = 38.5 A. The current of this leg stays below it, so the MOSFET drops less all the time.
+5. Average conduction loss, hot, with the MOSFET gated on for both current directions. The position then carries an RMS current of $$\hat I/2$$ = 11.34 A, which the inverter module derives, and loses 56 mΩ × 11.34² = 7.20 W.
+6. The IGBT and its diode share that current by direction, in a split the inverter module works out; with it the lab finds 11.26 W for the two.
 
 These are model results for devices that describe no product, not measurements.
 
@@ -176,4 +177,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-The example inverter is derived in [Three-phase inverter and modulation](/academy/power-electronics/two-level-inverter-switching-states/). Next: [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/).
+The inverter this switch position belongs to is built in a later module, [Three-phase inverter and modulation](/academy/power-electronics/two-level-inverter-switching-states/). Next: [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/).

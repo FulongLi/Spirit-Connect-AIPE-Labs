@@ -22,16 +22,16 @@ level: undergraduate
 math: true
 module: pe.inverters
 next_links:
-- title: The dq frame and the current loop
-  url: /academy/power-electronics/dq-frame-and-current-loop/
+- title: Estimating conduction and switching loss
+  url: /academy/power-electronics/conduction-and-switching-loss-estimation/
 permalink: /academy/power-electronics/inverter-device-and-dc-link-currents/
 prerequisite_links:
 - title: 'More from the same DC bus: third-harmonic injection and space-vector modulation'
   url: /academy/power-electronics/third-harmonic-injection-and-svm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: e2049029f46f96a3e08babec150b0a9f5ef4a0edd6f2547e00f2ec6826c0d0fd
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: dd6ca84e880cec13f4ec0a838ca6aa6fce91e79abb91b461ea9f54b3a3e09e6a
 title: What the switches and the DC link carry
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 ---
 
-<p class="academy-lesson-position">Lesson 4 of 5 · Three-phase inverter and modulation</p>
+<p class="academy-lesson-position">Lesson 4 of 4 · Three-phase inverter and modulation</p>
 
 A device is not chosen on the output current but on the share of it that the device itself conducts. This lesson finds that share, for the switches, their diodes and the DC-link capacitor.
 
@@ -116,24 +116,22 @@ With the ripple of the phase currents neglected it does not depend on the switch
 
 ## Worked example
 
-The 10 kW point: $$\hat I$$ = 22.68 A, $$M$$ = 0.837, power factor 0.9 at the source.
+The operating point of the lessons before: $$\hat I$$ = 22.68 A and $$M$$ = 0.837.
 
-1. At the bridge the displacement factor is 0.878, because the bridge voltage leads the source by 2.75°. So $$M\cos\varphi$$ = 0.735.
-2. Switch: $$I_{S,avg}$$ = 22.68 × (0.159 + 0.092) = 5.69 A and $$I_{S,rms}$$ = 10.22 A.
+1. At the bridge the displacement factor is the source power factor times $$E/\hat U$$, 0.878: the inductor takes no active power, so both ends carry the same power at the same current. It is a little below the value at the source. With the angle at the bridge, $$M\cos\varphi$$ = 0.735.
+2. Switch: $$I_{S,avg}$$ = 5.69 A and $$I_{S,rms}$$ = 10.22 A.
 3. Diode: $$I_{D,avg}$$ = 1.53 A and $$I_{D,rms}$$ = 4.92 A.
-4. DC link: $$I_{dc}$$ = 10 000/800 = 12.5 A; capacitor $$I_{C,rms}$$ = 9.28 A, which is 0.58 of the phase RMS current.
+4. DC link: $$I_{dc} = P/V_{dc}$$ = 12.5 A; capacitor $$I_{C,rms}$$ = 9.28 A.
 
-The switched model, which includes the ripple, gives 5.69 A, 10.23 A, 1.53 A, 4.92 A and 9.30 A. The closed forms are within about 0.2 %.
-
-An executed ngspice run of the same circuit gives a capacitor current of 9.30 A. It agrees within 0.2 % on every compared quantity: phase, position and DC-link currents.
+The switched model, which includes the ripple, agrees with these closed forms to a fraction of a percent; the lab prints both. Where ngspice is installed, the lab also runs the same circuit there; that run confirms the switched model on every quantity it compares: phase, position and DC-link currents.
 
 What the device is chosen on:
 
-- Voltage: each position blocks the full $$V_{dc}$$ = 800 V, plus switching overshoot. This is why 1200 V devices are usual on an 800 V link.
+- Voltage: each position blocks the full DC-link voltage plus switching overshoot. This is why 1200 V devices are usual on this link.
 - Peak current: 23.8 A with ripple.
-- Conduction loss, with **assumed** parameters for illustration. A MOSFET position with 40 mΩ, gated on for both current directions, carries the position RMS current of 11.35 A with ripple: 0.040 × 11.35² = 5.2 W. An IGBT with diode, assuming 1.0 V + 30 mΩ and 1.2 V + 25 mΩ: 8.83 W + 2.44 W = 11.3 W.
+- Conduction loss, with the MOSFET gated on for both current directions and an **assumed** on-resistance of 0.040 Ω, the cold value of the device lessons. The position RMS current with ripple is 11.35 A, so 0.040 × 11.35² = 5.2 W.
 
-Switching loss comes on top and is not covered here. These are model results, not measurements, and the device parameters describe no product.
+Switching loss comes on top and is not covered here. These are model results, not measurements, and the device parameter describes no product.
 
 ## Try it
 
@@ -179,4 +177,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Third-harmonic injection and space-vector modulation](/academy/power-electronics/third-harmonic-injection-and-svm/). Next: [The dq frame and the current loop](/academy/power-electronics/dq-frame-and-current-loop/).
+Previous: [Third-harmonic injection and space-vector modulation](/academy/power-electronics/third-harmonic-injection-and-svm/). Next module: [Estimating conduction and switching loss](/academy/power-electronics/conduction-and-switching-loss-estimation/).

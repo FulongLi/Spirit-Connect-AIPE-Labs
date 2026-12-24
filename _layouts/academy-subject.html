@@ -86,8 +86,10 @@ layout: default
       <p>{{ t.academy_lessons_intro }}</p>
     </div>
     {%- assign cm_subject = site.data.curriculum_map.subjects | where: "domain", stage.key | first %}
-    <p class="academy-map-summary">{% if lang == 'zh' %}本学科：已写 {{ cm_subject.written }} 节课（含草稿），收入 {{ cm_subject.article_count }} 篇技术文章；另有 {{ cm_subject.planned_count }} 节课在计划中，尚不存在。{% else %}In this subject: {{ cm_subject.written }} {% if cm_subject.written == 1 %}lesson{% else %}lessons{% endif %} written (drafts included) and {{ cm_subject.article_count }} technical {% if cm_subject.article_count == 1 %}article{% else %}articles{% endif %} placed; {{ cm_subject.planned_count }} more lessons are planned and do not exist yet.{% endif %}</p>
+    <p class="academy-map-summary">{% include academy-subject-state.html subject=cm_subject lang=lang %}</p>
+    {%- unless cm_subject.plan == 'deferred' %}
     {% include academy-curriculum.html subject=stage.key lang=lang %}
+    {%- endunless %}
   </div>
 </section>
 

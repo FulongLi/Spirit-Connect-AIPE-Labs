@@ -75,7 +75,7 @@ layout: default
         <p>{{ stage.summary[lang] }}</p>
         {%- assign cm_subject = site.data.curriculum_map.subjects | where: "domain", stage.key | first %}
         {%- if cm_subject %}
-        <p class="academy-subject-counts">{% if lang == 'zh' %}已写 {{ cm_subject.written }} 节课 · {{ cm_subject.article_count }} 篇文章 · 计划中 {{ cm_subject.planned_count }} 节{% else %}{{ cm_subject.written }} {% if cm_subject.written == 1 %}lesson{% else %}lessons{% endif %} written · {{ cm_subject.article_count }} {% if cm_subject.article_count == 1 %}article{% else %}articles{% endif %} · {{ cm_subject.planned_count }} planned{% endif %}</p>
+        <p class="academy-subject-counts">{% include academy-subject-state.html subject=cm_subject lang=lang %}</p>
         {%- endif %}
         <span class="academy-subject-foot">
           {%- if stage_has %}<span class="academy-subject-state">{{ t.academy_subject_has_lessons }}</span>{% else %}{% include status-badge.html status='planned' lang=lang %}{% endif %}

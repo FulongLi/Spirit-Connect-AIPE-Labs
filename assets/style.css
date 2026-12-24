@@ -2438,3 +2438,4 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 760px) { .pj-case-tiles.pj-case-tiles-3 { grid-template-columns: 1fr; } }
 .hub-project-thumb:has(+ .hub-project-thumb-note) { margin-bottom: 0; }
 .hub-project-card.hub-project-card-picture p.hub-project-thumb-note { margin: .5rem 0 .35rem; min-height: 2.8em; font-size: .74rem; line-height: 1.4; color: var(--fg-dim); flex: none; }
+.academy-modules-deferred { grid-column: 1 / -1; padding: 12px 18px; border: 1px dashed var(--border-hover); border-radius: 14px; }

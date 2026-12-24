@@ -20,15 +20,17 @@ lesson_type: lesson
 level: undergraduate
 math: true
 module: pe.thermal
-next_links: []
+next_links:
+- title: The dq frame and the current loop
+  url: /academy/power-electronics/dq-frame-and-current-loop/
 permalink: /academy/power-electronics/electro-thermal-iteration/
 prerequisite_links:
 - title: Transient thermal design
   url: /academy/power-electronics/transient-thermal-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 7578602495a6cbf5a4e88d3e39505fa776e8ab80f47d00cd93d21eb8b7bb4813
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: 388f737cd79fcb40f551cf12558305a29cf81d214e1aaf20a899a9f43660d285
 title: Electro-thermal iteration
 track: losses-and-thermal
 translation_status: original
@@ -118,16 +120,16 @@ With the loop closed, each load has its own junction temperature, and the curve 
 
 ## Worked example
 
-Six of the representative devices on the cooling path of the two lessons before: 1.2 K/W shared, 40 °C ambient. Device and cooling figures are **assumed**.
+Six of the representative devices on the cooling path and in the ambient of the two lessons before. Device and cooling figures are **assumed**.
 
-1. Rise of the junction per watt in one device: 0.5 + 0.25 + 6 × 1.2 = 7.95 K/W.
-2. Starting from 40 °C, the passes give 104.8 °C, 111.9 °C, 113.0 °C and 113.2 °C. The third is within one kelvin of the end.
-3. Operating point: 113.2 °C and 9.21 W per device. The loss rises by 0.021 W/K there, so the loop gain is 0.021 × 7.95 = 0.17.
-4. The loss at 150 °C, 10.105 W, gives 120.3 °C: 7.1 K too high, with the loss overstated by 9.7 %. The loss at 25 °C gives 104.1 °C: 9.2 K too low.
-5. With the loop closed, the junction reaches 150 °C at 120 % load and 175 °C at 129 %.
-6. A device whose on-resistance doubles by 150 °C, on the same cooling path: 140.1 °C at rated load, with a loop gain of 0.46. It reaches 150 °C at 103 % load and 175 °C at 108 %, and has no operating point beyond 113 %.
+1. Rise of the junction per watt in each device, all six losing the same: 7.95 K/W, the chain seen from one device.
+2. Starting from the ambient temperature, the first pass gives 104.8 °C and the fourth 113.2 °C. The third is already within one kelvin of the end.
+3. Operating point: 113.2 °C and 9.21 W per device. The loop gain there is 0.17.
+4. The loss at 150 °C, 10.105 W, gives 120.3 °C: 7.1 K too high. The loss at 25 °C errs to the other side, by about 9 K.
+5. With the loop closed, the junction reaches 150 °C at 120 % load.
+6. A device whose on-resistance doubles by 150 °C, on the same cooling path: 140.1 °C at rated load, with a loop gain of 0.46. It has no operating point beyond 113 % load.
 
-Model results with assumed figures, not measurements. Above 125 % load or 175 °C the loss model was not checked against the circuit model, so the runaway figures show the mechanism and are not a rating.
+Model results with assumed figures, not measurements. Beyond the loads and temperatures at which the loss model was checked against the circuit model, the runaway figures show the mechanism and are not a rating.
 
 ## Try it
 
@@ -173,4 +175,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Transient thermal design](/academy/power-electronics/transient-thermal-design/).
+Previous: [Transient thermal design](/academy/power-electronics/transient-thermal-design/). Next written lesson: [The dq frame and the current loop](/academy/power-electronics/dq-frame-and-current-loop/).

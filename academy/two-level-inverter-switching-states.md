@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 4c62718a80212d8f58cdc0da50d68643e09b077109afc8eaea6b69d8badd38b2
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: d02d1096de5bf2761bb9e5fe9767d6834a9d092c03ff3c644de028f91a75a7c2
 title: 'From DC to three-phase AC: the two-level bridge'
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -44,7 +44,7 @@ translations:
 zh_url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 ---
 
-<p class="academy-lesson-position">Lesson 1 of 5 · Three-phase inverter and modulation</p>
+<p class="academy-lesson-position">Lesson 1 of 4 · Three-phase inverter and modulation</p>
 
 Six switches and a DC voltage are enough to make three-phase AC. This lesson shows what the bridge can produce before any modulation is added.
 
@@ -183,4 +183,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Next: [Sine-triangle PWM](/academy/power-electronics/sine-triangle-pwm/).
+Previous written lesson: [Dead time, Miller turn-on and protection](/academy/power-electronics/dead-time-miller-turn-on-and-protection/). Next: [Sine-triangle PWM](/academy/power-electronics/sine-triangle-pwm/).

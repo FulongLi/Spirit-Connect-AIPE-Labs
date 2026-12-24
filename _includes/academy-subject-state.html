@@ -1,0 +1,18 @@
+{%- comment -%}
+  One line on the state of an Academy subject, from the curriculum map: what is written, placed and planned,
+  with zero parts left out; a deferred subject gets one sentence and no counts. Params: subject (map entry), lang.
+{%- endcomment -%}
+{%- assign ss = include.subject -%}
+{%- if include.lang == 'zh' -%}
+  {%- if ss.plan == 'deferred' -%}留待以后；目前先把电力电子课程写完。
+  {%- else -%}
+    {%- capture ss_line %}{% if ss.written > 0 %}已写 {{ ss.written }} 节课|{% endif %}{% if ss.article_count > 0 %}{{ ss.article_count }} 篇文章|{% endif %}{% if ss.planned_count > 0 %}计划中 {{ ss.planned_count }} 节|{% endif %}{% if ss.plan == 'partly-deferred' %}其余留待以后|{% endif %}{% endcapture -%}
+    {{- ss_line | split: '|' | join: ' · ' -}}
+  {%- endif -%}
+{%- else -%}
+  {%- if ss.plan == 'deferred' -%}Planned for later; the course is being completed in power electronics first.
+  {%- else -%}
+    {%- capture ss_line %}{% if ss.written > 0 %}{{ ss.written }} {% if ss.written == 1 %}lesson{% else %}lessons{% endif %} written|{% endif %}{% if ss.article_count > 0 %}{{ ss.article_count }} {% if ss.article_count == 1 %}article{% else %}articles{% endif %}|{% endif %}{% if ss.planned_count > 0 %}{{ ss.planned_count }} planned|{% endif %}{% if ss.plan == 'partly-deferred' %}the rest planned for later|{% endif %}{% endcapture -%}
+    {{- ss_line | split: '|' | join: ' · ' -}}
+  {%- endif -%}
+{%- endif -%}

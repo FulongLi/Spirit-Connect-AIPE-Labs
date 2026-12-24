@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/dynamics-and-control/
 render_with_liquid: false
 source_path: curriculum/05-practical-design/README.md
-source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
-source_sha256: 8195423937dd858df65190c6c055eef95d1a832e9ec61fe5575b48be5a1366a3
+source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_sha256: bc92a913564ace3bb65b7b7724e1c586d30a2e122d893c27328691d678e538ca
 title: Magnetics and practical design
 track: practical-design
 translation_status: original
@@ -40,6 +40,14 @@ translations:
   zh: null
 zh_url: /zh/academy/
 ---
+
+## Modules of this stage
+
+In the teaching order of the [curriculum map](https://github.com/FulongLi/AIPE-Academy/blob/main/generated/curriculum-map.md), which is the one order of the course:
+
+1. Practical design (`pe.practical`)
+
+Magnetics, gate driving, layout, EMI and thermal design, which the topic list below also names, are taught in stage 03; this stage keeps bring-up, measurement, protection and safety. The sections below were written for the first edition of the path and describe the subject as a whole; where they and the map differ, the map decides.
 
 ## Purpose
 
