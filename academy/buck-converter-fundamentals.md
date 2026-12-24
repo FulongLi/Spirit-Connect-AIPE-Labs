@@ -40,7 +40,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md
-source_revision: f4d8d4d4b35fc6de376c58afd127c43ba0fec20a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: 283bd287b7f5e6140e0f51cc6dd54aeee621948f9a6e39d205525a173960b438
 title: 'Buck converter fundamentals: from switch states to ripple and conduction modes'
 track: dc-dc-conversion
@@ -337,7 +337,7 @@ Give these prompts to an AI tutor; they make the tutor ask before it tells.
 
 Questions 1, 3 and 5 must be solved independently, without the tutor showing the method, before `pe.buck` is recorded as `demonstrated`; assisted answers count as `learning`, not as demonstrated.
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. $$D = 12/48 = 0.25$$; $$\Delta i = (48 - 12) \times 0.25 / (47 \times 10^{-6} \times 2 \times 10^5) = 9/9.4 = 0.957$$ A; the boundary load current is $$\Delta i/2 = 0.479$$ A, about 5.7 W at 12 V.
 2. In CCM the inductor sees $$V_g - V$$ and $$-V$$ for fixed fractions of the period, so volt-second balance fixes $$V/V_g = D$$ however much current flows. In DCM the inductor voltage is zero while the diode blocks, and the fraction $$D_2$$ spent at $$-V$$ depends on the load current, so $$V$$ depends on $$R$$.

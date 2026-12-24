@@ -1,0 +1,2215 @@
+{
+  "article_source": {
+    "note": "Titles, addresses and Chinese counterparts were read from _posts/ and _posts/zh/ at this revision. Learning objectives and prerequisites are AIPE Academy's placement of each article, not text of the article.",
+    "read_on": "2026-12-24",
+    "repository": "FulongLi/Spirit-Connect-AIPE-Labs",
+    "revision": "b44cac45a62e90f2740e1227cc5888975ff368f3"
+  },
+  "counts": {
+    "available": 6,
+    "draft": 23,
+    "external": 34,
+    "outline": 8,
+    "planned": 102
+  },
+  "schema_version": "0.1.0",
+  "subjects": [
+    {
+      "article_count": 1,
+      "counts": {
+        "available": 2,
+        "external": 1,
+        "outline": 3,
+        "planned": 16
+      },
+      "domain": "foundations",
+      "modules": [
+        {
+          "article_count": 1,
+          "articles": {
+            "en": [
+              {
+                "title": "One link to bring power electronics into your AI agent",
+                "url": "/resources/blog/one-link-for-your-ai-agent/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "用一条链接把电力电子资源接入你的 AI Agent",
+                "url": "/zh/resources/blog/one-link-for-your-ai-agent/"
+              }
+            ]
+          },
+          "id": "f.learning-with-ai",
+          "lessons": {
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Orientation and learning methods",
+                "url": "/academy/foundations/orientation/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Learning with AI",
+            "zh": "与 AI 一起学习"
+          },
+          "total": 0,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.quantities",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Quantities, units and engineering estimation"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Quantities, units and algebra",
+            "zh": "数量、单位与代数"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.dc-circuits",
+          "lessons": {
+            "en": [
+              {
+                "availability": "available",
+                "kind": "lesson",
+                "title": "DC circuit fundamentals: voltage, current, power and the circuit laws",
+                "url": "/academy/foundations/dc-circuit-fundamentals/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "available",
+                "kind": "lesson",
+                "title": "一个简单电路用了多少电？",
+                "url": "/academy/foundations/first-circuit-zh/"
+              }
+            ]
+          },
+          "planned": [
+            "Node, mesh and equivalent-circuit methods"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "DC circuits",
+            "zh": "直流电路"
+          },
+          "total": 3,
+          "written": 2
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.calculus",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Rates, areas and first-order differential equations"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Calculus and differential equations",
+            "zh": "微积分与微分方程"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.dynamics",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Capacitors, inductors and RC/RL transients",
+            "RLC circuits and resonance"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Energy storage dynamics",
+            "zh": "储能元件动态"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.ac",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Periodic waveforms: average, RMS and harmonics",
+            "Phasors, impedance and AC power"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Waveforms and AC",
+            "zh": "周期波形与交流"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.computation",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Python for engineering calculations",
+            "Numerical integration of circuit equations"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Computation and numerics",
+            "zh": "计算与数值方法"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.electromagnetism",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Electric and magnetic fields, flux and induction"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Electricity and magnetism",
+            "zh": "电磁学"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.electronics",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Diodes and transistors as switches"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Basic electronic devices",
+            "zh": "基础电子器件"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.magnetism",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Magnetic circuits, inductance and saturation",
+            "Measuring voltage, current and power"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Magnetism and measurement",
+            "zh": "磁学与工程测量"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.linear-algebra",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Vectors, matrices and state space"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Linear algebra and state space",
+            "zh": "线性代数与状态空间"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "f.signals",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Transfer functions and Bode plots",
+            "Feedback, loop gain and stability margins"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Signals and feedback",
+            "zh": "信号、系统与反馈"
+          },
+          "total": 2,
+          "written": 0
+        }
+      ],
+      "order": 1,
+      "planned_count": 16,
+      "title": {
+        "en": "Foundations",
+        "zh": "基础"
+      },
+      "written": 2
+    },
+    {
+      "article_count": 29,
+      "counts": {
+        "available": 2,
+        "draft": 23,
+        "external": 29,
+        "outline": 5,
+        "planned": 32
+      },
+      "domain": "power-electronics",
+      "modules": [
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.devices",
+          "lessons": {
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Devices and switching models",
+                "url": "/academy/power-electronics/components/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The ideal switch and the devices that approximate it",
+                "url": "/academy/power-electronics/the-ideal-switch-and-real-devices/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Reading a power-device datasheet",
+                "url": "/academy/power-electronics/reading-a-power-device-datasheet/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Conduction and switching behaviour of MOSFETs and IGBTs",
+                "url": "/academy/power-electronics/conduction-and-switching-behaviour/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "理想开关与逼近它的实际器件",
+                "url": "/academy/power-electronics/the-ideal-switch-and-real-devices-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "读懂功率器件的数据手册",
+                "url": "/academy/power-electronics/reading-a-power-device-datasheet-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "MOSFET 与 IGBT 的导通和开关行为",
+                "url": "/academy/power-electronics/conduction-and-switching-behaviour-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Power semiconductor devices",
+            "zh": "功率半导体器件"
+          },
+          "total": 3,
+          "written": 3
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.passives",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Capacitors in power converters",
+            "Inductors and transformers as components"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Passive and magnetic components",
+            "zh": "无源与磁性元件"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.topologies",
+          "lessons": {
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Steady-state converters",
+                "url": "/academy/power-electronics/converters/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [
+            "Switching cells, volt-second and charge balance"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Converter fundamentals and topologies",
+            "zh": "变换器基础与拓扑"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 1,
+          "articles": {
+            "en": [
+              {
+                "title": "Buck Converter: From Zero to Everything",
+                "url": "/resources/blog/buck-converter-from-zero-to-everything/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "Buck 降压变换器：从零开始的完整指南",
+                "url": "/zh/resources/blog/buck-converter-from-zero-to-everything/"
+              }
+            ]
+          },
+          "id": "pe.buck",
+          "lessons": {
+            "en": [
+              {
+                "availability": "available",
+                "kind": "lesson",
+                "title": "Buck converter fundamentals: from switch states to ripple and conduction modes",
+                "url": "/academy/power-electronics/buck-converter-fundamentals/"
+              },
+              {
+                "availability": "available",
+                "kind": "lab",
+                "title": "Predict and check an ideal buck converter",
+                "url": "/academy/power-electronics/buck-open-lab/"
+              },
+              {
+                "availability": "draft",
+                "kind": "tutorial",
+                "title": "Buck converter: from principles to design",
+                "url": "/academy/power-electronics/buck-converter/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [
+            "Buck converter in discontinuous conduction"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Buck converter",
+            "zh": "Buck 变换器"
+          },
+          "total": 4,
+          "written": 3
+        },
+        {
+          "article_count": 3,
+          "articles": {
+            "en": [
+              {
+                "title": "Boost Converter: From Zero to Everything",
+                "url": "/resources/blog/boost-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "Buck–Boost Converter: From Zero to Everything",
+                "url": "/resources/blog/buck-boost-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "Ćuk, SEPIC and Zeta: The Fourth-Order Family",
+                "url": "/resources/blog/cuk-sepic-zeta-converters/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "Boost 升压变换器：从零开始的完整指南",
+                "url": "/zh/resources/blog/boost-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "Buck–Boost 变换器：从零开始的完整指南",
+                "url": "/zh/resources/blog/buck-boost-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "Ćuk、SEPIC 与 Zeta：四阶升降压拓扑家族",
+                "url": "/zh/resources/blog/cuk-sepic-zeta-converters/"
+              }
+            ]
+          },
+          "id": "pe.boost",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Boost converter switching lab"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Boost and buck-boost converters",
+            "zh": "Boost 与 Buck-Boost 变换器"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.losses",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Conduction and switching loss estimation",
+            "Loss breakdown and efficiency curves"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Switching losses and efficiency",
+            "zh": "开关损耗与效率"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.simulation",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Switching simulation with ngspice",
+            "Averaged versus switched models"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Simulation",
+            "zh": "仿真"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.gate-driving",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "What a gate driver must do",
+                "url": "/academy/power-electronics/gate-drive-requirements/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "High-side driving, bootstrap and isolation",
+                "url": "/academy/power-electronics/high-side-driving-and-isolation/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Dead time, Miller turn-on and protection",
+                "url": "/academy/power-electronics/dead-time-miller-turn-on-and-protection/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "栅极驱动必须做到什么",
+                "url": "/academy/power-electronics/gate-drive-requirements-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "上管驱动、自举与隔离",
+                "url": "/academy/power-electronics/high-side-driving-and-isolation-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "死区、米勒误导通与保护",
+                "url": "/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Gate driving and protection",
+            "zh": "栅极驱动与保护"
+          },
+          "total": 3,
+          "written": 3
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.magnetics",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Inductor design step by step",
+            "Core loss and winding loss",
+            "Transformer design for converters"
+          ],
+          "planned_count": 3,
+          "title": {
+            "en": "Magnetics design",
+            "zh": "磁性元件设计"
+          },
+          "total": 3,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.thermal",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Thermal networks and heatsink selection",
+            "Transient thermal design",
+            "Electro-thermal iteration"
+          ],
+          "planned_count": 3,
+          "title": {
+            "en": "Thermal management",
+            "zh": "热管理"
+          },
+          "total": 3,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.rectifiers",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Diode rectifiers, single- and three-phase",
+            "Power factor correction with a boost rectifier"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "AC/DC rectifiers",
+            "zh": "AC/DC 整流器"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 2,
+          "articles": {
+            "en": [
+              {
+                "title": "Three-Phase dq Modelling: Coordinates, Power and Synchronisation",
+                "url": "/resources/blog/three-phase-dq-modelling/"
+              },
+              {
+                "title": "The DC–AC Output Stage of an SST: From Voltage Synthesis to Closed-Loop Control",
+                "url": "/resources/blog/sst-dc-ac-output-stage/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "三相 dq 建模：坐标、功率与同步",
+                "url": "/zh/resources/blog/three-phase-dq-modelling/"
+              },
+              {
+                "title": "固态变压器的 DC–AC 输出级：从电压合成到闭环控制",
+                "url": "/zh/resources/blog/sst-dc-ac-output-stage/"
+              }
+            ]
+          },
+          "id": "pe.inverters",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "From DC to three-phase AC: the two-level bridge",
+                "url": "/academy/power-electronics/two-level-inverter-switching-states/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Sine-triangle PWM",
+                "url": "/academy/power-electronics/sine-triangle-pwm/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "More from the same DC bus: third-harmonic injection and space-vector modulation",
+                "url": "/academy/power-electronics/third-harmonic-injection-and-svm/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "What the switches and the DC link carry",
+                "url": "/academy/power-electronics/inverter-device-and-dc-link-currents/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The dq frame and the current loop",
+                "url": "/academy/power-electronics/dq-frame-and-current-loop/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "从直流到三相交流：两电平逆变桥",
+                "url": "/academy/power-electronics/two-level-inverter-switching-states-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "正弦脉宽调制（SPWM）",
+                "url": "/academy/power-electronics/sine-triangle-pwm-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "向同一条直流母线多要一点：三次谐波注入与空间矢量调制",
+                "url": "/academy/power-electronics/third-harmonic-injection-and-svm-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "开关和直流母线承受什么",
+                "url": "/academy/power-electronics/inverter-device-and-dc-link-currents-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "dq 坐标系与电流环",
+                "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
+              }
+            ]
+          },
+          "planned": [
+            "Single-phase half- and full-bridge inverter",
+            "Dead time and output-voltage distortion",
+            "Output filters: L, LC and LCL",
+            "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge"
+          ],
+          "planned_count": 4,
+          "title": {
+            "en": "DC/AC inverters",
+            "zh": "DC/AC 逆变器"
+          },
+          "total": 9,
+          "written": 5
+        },
+        {
+          "article_count": 1,
+          "articles": {
+            "en": [
+              {
+                "title": "Small-Signal Modelling from First Principles: A Boost Converter Walkthrough",
+                "url": "/resources/blog/small-signal-modelling-boost-converter/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "从第一性原理建立小信号模型：Boost 变换器推导",
+                "url": "/zh/resources/blog/small-signal-modelling-boost-converter/"
+              }
+            ]
+          },
+          "id": "pe.modelling",
+          "lessons": {
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Dynamics, transfer functions and control",
+                "url": "/academy/power-electronics/dynamics-and-control/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [
+            "Averaging and the small-signal model of the buck converter"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Converter modelling",
+            "zh": "变换器建模"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.control",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Voltage-mode control and compensator design",
+            "Current-mode control",
+            "Digital control: sampling, delay and discrete compensators"
+          ],
+          "planned_count": 3,
+          "title": {
+            "en": "Feedback and digital control",
+            "zh": "反馈与数字控制"
+          },
+          "total": 3,
+          "written": 0
+        },
+        {
+          "article_count": 6,
+          "articles": {
+            "en": [
+              {
+                "title": "Flyback Converter: From Zero to Everything",
+                "url": "/resources/blog/flyback-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "Forward Converter: From Zero to Everything",
+                "url": "/resources/blog/forward-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "Push–Pull, Half-Bridge and Full-Bridge Converters",
+                "url": "/resources/blog/push-pull-half-bridge-full-bridge/"
+              },
+              {
+                "title": "The DAB Isolation Stage: From Switching Waveforms to Closed-Loop Control",
+                "url": "/resources/blog/dab-converter-from-principles-to-control/"
+              },
+              {
+                "title": "DAB Power Transfer and Small-Signal Modelling: A Step-by-Step Derivation",
+                "url": "/resources/blog/dab-power-transfer-and-small-signal-model/"
+              },
+              {
+                "title": "The SST High-Frequency Transformer: From Volt-Seconds to a Testable Design",
+                "url": "/resources/blog/sst-high-frequency-transformer-design/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "反激变换器：从零开始的完整指南",
+                "url": "/zh/resources/blog/flyback-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "正激变换器：从零开始的完整指南",
+                "url": "/zh/resources/blog/forward-converter-from-zero-to-everything/"
+              },
+              {
+                "title": "推挽、半桥与全桥隔离变换器",
+                "url": "/zh/resources/blog/push-pull-half-bridge-full-bridge/"
+              },
+              {
+                "title": "DAB 隔离级：从开关波形到闭环控制",
+                "url": "/zh/resources/blog/dab-converter-from-principles-to-control/"
+              },
+              {
+                "title": "DAB 功率传输与小信号建模：逐步推导",
+                "url": "/zh/resources/blog/dab-power-transfer-and-small-signal-model/"
+              },
+              {
+                "title": "固态变压器高频变压器设计：从伏秒到可测试方案",
+                "url": "/zh/resources/blog/sst-high-frequency-transformer-design/"
+              }
+            ]
+          },
+          "id": "pe.isolated",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Dual-active-bridge analysis lab"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Isolated converters",
+            "zh": "隔离型变换器"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 1,
+          "articles": {
+            "en": [
+              {
+                "title": "LLC Resonant Converter: From Zero to Everything",
+                "url": "/resources/blog/llc-resonant-converter/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "LLC 谐振变换器：从增益曲线到软开关",
+                "url": "/zh/resources/blog/llc-resonant-converter/"
+              }
+            ]
+          },
+          "id": "pe.resonant",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Soft switching: ZVS and ZCS"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Resonant and soft-switched converters",
+            "zh": "谐振与软开关变换器"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 3,
+          "articles": {
+            "en": [
+              {
+                "title": "Wireless Charging for Phones: Coupling, Compensation and the kQ Limit",
+                "url": "/resources/blog/wireless-charging-phones-inductive-basics/"
+              },
+              {
+                "title": "Wireless Charging for Electric Vehicles: Kilowatts Across a 150 mm Gap",
+                "url": "/resources/blog/wireless-charging-electric-vehicles/"
+              },
+              {
+                "title": "Underwater Wireless Power Transfer: Charging Through a Conducting Medium",
+                "url": "/resources/blog/underwater-wireless-power-transfer/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "手机无线充电：耦合、补偿与 kQ 极限",
+                "url": "/zh/resources/blog/wireless-charging-phones-inductive-basics/"
+              },
+              {
+                "title": "电动汽车无线充电：跨越 150 mm 气隙传输千瓦级功率",
+                "url": "/zh/resources/blog/wireless-charging-electric-vehicles/"
+              },
+              {
+                "title": "水下无线电能传输：穿过导电介质充电",
+                "url": "/zh/resources/blog/underwater-wireless-power-transfer/"
+              }
+            ]
+          },
+          "id": "pe.wireless-power",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Wireless power transfer",
+            "zh": "无线电能传输"
+          },
+          "total": 0,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.practical",
+          "lessons": {
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Magnetics and practical design",
+                "url": "/academy/power-electronics/practical-design/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [
+            "From schematic to prototype: a bring-up plan"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Practical design",
+            "zh": "工程实践设计"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.emi-pcb",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Switching loops and PCB layout",
+            "Conducted EMI and input-filter design",
+            "Grounding, shielding and measurement practice"
+          ],
+          "planned_count": 3,
+          "title": {
+            "en": "EMI and PCB design",
+            "zh": "EMI 与 PCB 设计"
+          },
+          "total": 3,
+          "written": 0
+        },
+        {
+          "article_count": 7,
+          "articles": {
+            "en": [
+              {
+                "title": "Power Semiconductor Characterisation: Electrical, Thermal and Reliability Testing",
+                "url": "/resources/blog/power-semiconductor-characterisation-guide/"
+              },
+              {
+                "title": "Static Electrical Characterisation: From Terminal Measurements to a Device Model",
+                "url": "/resources/blog/static-electrical-characterisation/"
+              },
+              {
+                "title": "Gate Charge, Nonlinear Capacitance and Dynamic On-Resistance",
+                "url": "/resources/blog/gate-charge-capacitance-dynamic-resistance/"
+              },
+              {
+                "title": "Double-Pulse Testing: Switching Physics, Measurement and Loss Extraction",
+                "url": "/resources/blog/double-pulse-testing/"
+              },
+              {
+                "title": "Measuring Junction Temperature: Calibration, TSEPs and Measurement Delay",
+                "url": "/resources/blog/junction-temperature-measurement/"
+              },
+              {
+                "title": "Thermal Resistance Measurements: Define the Heat Path Before Dividing Temperature by Power",
+                "url": "/resources/blog/steady-state-thermal-resistance/"
+              },
+              {
+                "title": "Transient Thermal Impedance: From Heating Curves to Validated RC Models",
+                "url": "/resources/blog/transient-thermal-impedance/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "功率半导体表征：电气、热与可靠性测试指南",
+                "url": "/zh/resources/blog/power-semiconductor-characterisation-guide/"
+              },
+              {
+                "title": "静态电气表征：从端口测量到器件模型",
+                "url": "/zh/resources/blog/static-electrical-characterisation/"
+              },
+              {
+                "title": "栅极电荷、非线性电容与动态导通电阻",
+                "url": "/zh/resources/blog/gate-charge-capacitance-dynamic-resistance/"
+              },
+              {
+                "title": "双脉冲测试：开关物理、测量与损耗提取",
+                "url": "/zh/resources/blog/double-pulse-testing/"
+              },
+              {
+                "title": "结温测量：校准、电敏参数与测量延时",
+                "url": "/zh/resources/blog/junction-temperature-measurement/"
+              },
+              {
+                "title": "稳态热阻测量：相除之前先定义热流路径",
+                "url": "/zh/resources/blog/steady-state-thermal-resistance/"
+              },
+              {
+                "title": "瞬态热阻抗：从温升曲线到验证过的 RC 模型",
+                "url": "/zh/resources/blog/transient-thermal-impedance/"
+              }
+            ]
+          },
+          "id": "pe.device-characterisation",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Device characterisation",
+            "zh": "器件表征"
+          },
+          "total": 0,
+          "written": 0
+        },
+        {
+          "article_count": 5,
+          "articles": {
+            "en": [
+              {
+                "title": "Power Semiconductor Robustness: SOA, Avalanche and Short-Circuit Testing",
+                "url": "/resources/blog/semiconductor-robustness-testing/"
+              },
+              {
+                "title": "Bias and Humidity Reliability Tests: HTRB, HTGB and Moisture Stress",
+                "url": "/resources/blog/bias-humidity-reliability-testing/"
+              },
+              {
+                "title": "Power Cycling Reliability: Controlled Self-Heating and Degradation Evidence",
+                "url": "/resources/blog/power-cycling-reliability/"
+              },
+              {
+                "title": "Temperature Cycling Reliability: Package Strain, Dwell and Failure Analysis",
+                "url": "/resources/blog/temperature-cycling-reliability/"
+              },
+              {
+                "title": "From Mission Profile to Lifetime: Damage Models, Weibull Statistics and Uncertainty",
+                "url": "/resources/blog/mission-profile-lifetime-estimation/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "功率半导体鲁棒性：SOA、雪崩与短路测试",
+                "url": "/zh/resources/blog/semiconductor-robustness-testing/"
+              },
+              {
+                "title": "偏压与湿热可靠性测试：HTRB、HTGB 和湿气应力",
+                "url": "/zh/resources/blog/bias-humidity-reliability-testing/"
+              },
+              {
+                "title": "功率循环可靠性：受控自热与退化证据",
+                "url": "/zh/resources/blog/power-cycling-reliability/"
+              },
+              {
+                "title": "温度循环可靠性：封装应变、停留与失效分析",
+                "url": "/zh/resources/blog/temperature-cycling-reliability/"
+              },
+              {
+                "title": "从任务剖面到寿命：损伤模型、Weibull 统计与不确定度",
+                "url": "/zh/resources/blog/mission-profile-lifetime-estimation/"
+              }
+            ]
+          },
+          "id": "pe.reliability",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Reliability and lifetime",
+            "zh": "可靠性与寿命"
+          },
+          "total": 0,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.applications",
+          "lessons": {
+            "en": [
+              {
+                "availability": "outline",
+                "kind": "stage",
+                "title": "Systems and applications",
+                "url": "/academy/power-electronics/systems-applications/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [
+            "From specification to design review"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Systems and applications",
+            "zh": "系统与应用"
+          },
+          "total": 1,
+          "written": 0
+        }
+      ],
+      "order": 2,
+      "planned_count": 32,
+      "title": {
+        "en": "Power Electronics",
+        "zh": "电力电子"
+      },
+      "written": 14
+    },
+    {
+      "article_count": 4,
+      "counts": {
+        "available": 1,
+        "external": 4,
+        "planned": 22
+      },
+      "domain": "power-systems",
+      "modules": [
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.three-phase",
+          "lessons": {
+            "en": [
+              {
+                "availability": "available",
+                "kind": "lesson",
+                "title": "Three-phase system fundamentals: balanced operation, power and the per-unit system",
+                "url": "/academy/power-systems/three-phase-fundamentals/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Three-phase systems",
+            "zh": "三相系统"
+          },
+          "total": 1,
+          "written": 1
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.per-unit",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "The per-unit system"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Per-unit system",
+            "zh": "标幺值系统"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.components",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Transmission lines and cables",
+            "Loads and generators as network elements"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Power system components, transmission and distribution",
+            "zh": "电力系统元件、输电与配电"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.transformers",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Three-phase transformer connections and vector groups"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Transformers in power networks",
+            "zh": "电力网络中的变压器"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.machines",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "The synchronous generator in the network"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Machines in power systems",
+            "zh": "电力系统中的电机"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.power-flow",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "The power-flow problem and the bus admittance matrix",
+            "Newton-Raphson power flow",
+            "DC power flow and sensitivities"
+          ],
+          "planned_count": 3,
+          "title": {
+            "en": "Power flow",
+            "zh": "潮流计算"
+          },
+          "total": 3,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.faults",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Symmetrical faults and short-circuit level",
+            "Symmetrical components",
+            "Unbalanced faults"
+          ],
+          "planned_count": 3,
+          "title": {
+            "en": "Fault analysis and symmetrical components",
+            "zh": "故障分析与对称分量"
+          },
+          "total": 3,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.protection",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Overcurrent protection and coordination"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Protection and relaying",
+            "zh": "保护与继电"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.stability",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "The swing equation and the equal-area criterion",
+            "Voltage stability and small-signal stability"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Power system stability and dynamics",
+            "zh": "电力系统稳定性与动态"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.grid-control",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Frequency control and droop"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Grid operation and control",
+            "zh": "电网运行与控制"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 1,
+          "articles": {
+            "en": [
+              {
+                "title": "The AC–DC Front End of an SST: Circuit, Modelling and Control",
+                "url": "/resources/blog/sst-ac-dc-front-end/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "固态变压器的 AC–DC 前端：电路、建模与控制",
+                "url": "/zh/resources/blog/sst-ac-dc-front-end/"
+              }
+            ]
+          },
+          "id": "ps.grid-converters",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "The grid-following converter and its PLL",
+            "Grid codes, reactive support and fault ride-through",
+            "Weak grids and short-circuit ratio",
+            "Grid-forming converters"
+          ],
+          "planned_count": 4,
+          "title": {
+            "en": "Grid-connected converters",
+            "zh": "并网变换器"
+          },
+          "total": 4,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.converter-dominated",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Low-inertia power systems"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Converter-dominated power systems",
+            "zh": "变换器主导的电力系统"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.dc-grids",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "HVDC and DC distribution"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "AC and DC power networks",
+            "zh": "交流与直流电力网络"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "ps.microgrids",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Microgrid structure and droop control"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Microgrids",
+            "zh": "微电网"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 3,
+          "articles": {
+            "en": [
+              {
+                "title": "Solid-State Transformers: Principles, Applications and Design Choices",
+                "url": "/resources/blog/introducing-the-basics-of-solid-state-transformer/"
+              },
+              {
+                "title": "Three-Stage Solid-State Transformers: From Principles to a Complete System",
+                "url": "/resources/blog/three-stage-solid-state-transformer/"
+              },
+              {
+                "title": "Building a Modular SST: Energy, Sharing and System Integration",
+                "url": "/resources/blog/modular-sst-system-integration/"
+              }
+            ],
+            "zh": [
+              {
+                "title": "固态变压器：原理、应用与架构选择",
+                "url": "/zh/resources/blog/introducing-the-basics-of-solid-state-transformer/"
+              },
+              {
+                "title": "三级固态变压器：从基本原理到完整系统",
+                "url": "/zh/resources/blog/three-stage-solid-state-transformer/"
+              },
+              {
+                "title": "构建模块化 SST：能量、均流与系统集成",
+                "url": "/zh/resources/blog/modular-sst-system-integration/"
+              }
+            ]
+          },
+          "id": "ps.sst",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Solid-state transformers",
+            "zh": "固态变压器"
+          },
+          "total": 0,
+          "written": 0
+        }
+      ],
+      "order": 3,
+      "planned_count": 22,
+      "title": {
+        "en": "Power Systems",
+        "zh": "电力系统"
+      },
+      "written": 1
+    },
+    {
+      "article_count": 0,
+      "counts": {
+        "planned": 19
+      },
+      "domain": "machines-and-drives",
+      "modules": [
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.electromechanics",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Force, torque and back-EMF",
+            "Losses, efficiency and ratings of machines"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Electromechanical energy conversion",
+            "zh": "机电能量转换"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.transformers",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "The ideal and the real transformer",
+            "Transformer tests, losses and regulation"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Transformer principles",
+            "zh": "变压器原理"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.rotating-fields",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Windings, MMF and the rotating field"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Windings and rotating fields",
+            "zh": "绕组与旋转磁场"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.dc-machines",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "DC machine: model and torque-speed curve",
+            "DC machine simulation lab"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "DC machines",
+            "zh": "直流电机"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.drive-systems",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Mechanical load, inertia and four-quadrant operation",
+            "The DC drive with cascaded current and speed control"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Drive systems",
+            "zh": "驱动系统"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.induction-machines",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Induction machine: slip and the equivalent circuit",
+            "Torque-speed curve, starting and parameter tests"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Induction machines",
+            "zh": "感应电机"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.scalar-control",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Volts-per-hertz control"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Scalar control of induction machines",
+            "zh": "感应电机标量控制"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.synchronous-machines",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Synchronous machine: phasor diagram and power angle"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Synchronous machines",
+            "zh": "同步电机"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.pmsm",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "PMSM: construction, flux linkage and back-EMF",
+            "PMSM operating limits and field weakening"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Permanent-magnet synchronous machines",
+            "zh": "永磁同步电机"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.machine-dq-models",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Space vectors and the dq equations of AC machines"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "dq models of AC machines",
+            "zh": "交流电机的 dq 模型"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "md.foc",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Field-oriented control of a PMSM",
+            "Field-oriented control of induction machines",
+            "MTPA, field weakening and position estimation"
+          ],
+          "planned_count": 3,
+          "title": {
+            "en": "Field-oriented control",
+            "zh": "磁场定向控制"
+          },
+          "total": 3,
+          "written": 0
+        }
+      ],
+      "order": 4,
+      "planned_count": 19,
+      "title": {
+        "en": "Electric Machines and Drives",
+        "zh": "电机与驱动"
+      },
+      "written": 0
+    },
+    {
+      "article_count": 0,
+      "counts": {
+        "available": 1,
+        "planned": 13
+      },
+      "domain": "renewable-energy",
+      "modules": [
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.conversion",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Energy, power and conversion efficiency"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Energy conversion fundamentals",
+            "zh": "能量转换基础"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.pv",
+          "lessons": {
+            "en": [
+              {
+                "availability": "available",
+                "kind": "lesson",
+                "title": "Solar PV fundamentals: from photons to the maximum power point",
+                "url": "/academy/renewable-energy/solar-pv-fundamentals/"
+              }
+            ],
+            "zh": []
+          },
+          "planned": [
+            "PV modules, strings and partial shading"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Solar PV fundamentals",
+            "zh": "光伏基础"
+          },
+          "total": 2,
+          "written": 1
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.mppt",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Maximum power point tracking"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Maximum power point tracking",
+            "zh": "最大功率点跟踪"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.storage",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Storage technologies and sizing"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Energy storage",
+            "zh": "储能"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.batteries",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Battery models and state of charge",
+            "Battery management and charging"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Battery technologies and management",
+            "zh": "电池技术与管理"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.wind",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Wind turbine power curve and control regions",
+            "Wind generator and converter concepts"
+          ],
+          "planned_count": 2,
+          "title": {
+            "en": "Wind energy",
+            "zh": "风力发电"
+          },
+          "total": 2,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.pv-systems",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "PV inverter architectures"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "PV systems, inverters and grid interfaces",
+            "zh": "光伏系统、逆变器与并网接口"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.integration",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Hosting capacity and voltage rise"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Grid integration and stability",
+            "zh": "并网集成与稳定性"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.hybrid-systems",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "A PV-storage hybrid system"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Microgrids and hybrid energy systems",
+            "zh": "微电网与混合能源系统"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.energy-management",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "Rule-based and optimal dispatch"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Energy management",
+            "zh": "能量管理"
+          },
+          "total": 1,
+          "written": 0
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "re.system-design",
+          "lessons": {
+            "en": [],
+            "zh": []
+          },
+          "planned": [
+            "A renewable system design study"
+          ],
+          "planned_count": 1,
+          "title": {
+            "en": "Renewable energy system design",
+            "zh": "可再生能源系统设计"
+          },
+          "total": 1,
+          "written": 0
+        }
+      ],
+      "order": 5,
+      "planned_count": 13,
+      "title": {
+        "en": "Renewable Energy",
+        "zh": "可再生能源"
+      },
+      "written": 1
+    }
+  ]
+}

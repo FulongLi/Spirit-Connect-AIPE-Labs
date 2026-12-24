@@ -133,7 +133,7 @@ en:
     lab: "Lab"
   # academy subjects and knowledge graph
   academy_explore_map: "Explore the knowledge graph"
-  academy_subjects_kicker: "Four subjects"
+  academy_subjects_kicker: "Five subjects"
   academy_subjects_title: "Choose where to start."
   academy_subjects_intro: "Each subject has its own knowledge map, lessons and practical resources. Foundations supports everything that follows."
   academy_subject_open: "Explore"
@@ -384,7 +384,7 @@ zh:
     lab: "实验"
   # academy subjects and knowledge graph
   academy_explore_map: "探索知识图谱"
-  academy_subjects_kicker: "四个学科"
+  academy_subjects_kicker: "五个学科"
   academy_subjects_title: "选择你的起点。"
   academy_subjects_intro: "每个学科都有自己的知识地图、课程与实践资源。基础是后续所有学科的支撑。"
   academy_subject_open: "进入"

@@ -15,6 +15,8 @@ Managed outputs:
                                      _data/knowledge_graph_resources.yml
   _data/academic_references.json     verbatim copy of the Academy reference projection
   _data/academy_graph.json           verbatim copy of the Academy knowledge graph
+  _data/curriculum_map.json          the Academy curriculum map arranged for the site: per module what is
+                                     written, which website articles are placed in it, and what is planned
   aipe.json, aipe.md                 Registry endpoints
   llms.txt, capabilities/<id>.md,    Registry task-first index and capability cards, served unchanged so
   graduation.json                    that the relative links inside llms.txt resolve on the site
@@ -30,6 +32,8 @@ one line, check out the tag and run the sync again.
 """
 from __future__ import annotations
 
+import html
+import os
 import argparse
 import hashlib
 import json
@@ -45,6 +49,8 @@ LOCK = "_data/ecosystem-lock.json"
 GRAPH_OUT = "_data/knowledge_graph.yml"
 REFERENCES_OUT = "_data/academic_references.json"
 ACADEMY_GRAPH_OUT = "_data/academy_graph.json"
+CURRICULUM_OUT = "_data/curriculum_map.json"
+SITE_ORIGIN = "https://aipel.co.uk"
 RESOURCES_OVERLAY = "_data/knowledge_graph_resources.yml"
 PIN = "_data/registry_pin.yml"
 LLMS_OUT = "llms.txt"
@@ -253,6 +259,65 @@ def render_knowledge_graph(graph, lessons_by_slug, overlay):
     return (header + body).encode("utf-8")
 
 
+# The header line of a picture-first lesson ("> Module: `id` · <module title>, lesson 2 of 5 · Level ... · Lab ...").
+# The page shows type, status, time and the lab elsewhere, so only the position in the module is kept.
+LESSON_HEADER = re.compile(r"^> (?:Module: `[^`]+` · (?P<en>[^·\n]+?), lesson (?P<n>\d+) of (?P<of>\d+)|模块：`[^`]+` · (?P<zh>[^·\n，]+)，第 (?P<zn>\d+) 课（共 (?P<zof>\d+) 课）)\s*·[^\n]*$", re.M)
+
+
+def lesson_position(match):
+    if match["en"]:
+        return f'<p class="academy-lesson-position">Lesson {match["n"]} of {match["of"]} · {html.escape(match["en"])}</p>'
+    return f'<p class="academy-lesson-position">第 {match["zn"]} 课（共 {match["zof"]} 课）· {html.escape(match["zh"])}</p>'
+
+
+def lesson_figure(alt, src, plan):
+    """An SVG figure standing alone on a line becomes a figure card. Where the narrow edition was copied, a
+    screen under 600 px wide gets it; otherwise every screen gets the one file."""
+    narrow = src[:-4]+".narrow.svg"
+    source_tag = f'<source media="(max-width: 600px)" srcset="{narrow}">' if narrow.lstrip("/") in plan else ""
+    return (f'<figure class="afig academy-figure"><picture>{source_tag}'
+            f'<img src="{src}" alt="{html.escape(alt, quote=True)}" loading="lazy"></picture></figure>')
+
+
+def curriculum_for_site(source_map):
+    """The Academy curriculum map arranged for rendering: per module the state line's numbers as the Academy
+    counts them, the lessons that exist per site language, the website articles placed in the module (their
+    addresses made site-relative) and the titles of what is planned. Nothing is added to the map."""
+    subjects = []
+    for subject in source_map["subjects"]:
+        modules = []
+        for module in subject["modules"]:
+            rows = module["lessons"]
+            ready = [l for l in rows if l["availability"] in ("available", "draft")]
+            planned = [l for l in rows if l["availability"] == "planned"]
+            external = [l for l in rows if l["availability"] == "external"]
+            written = len({min([l["slug"], *(l.get("translations") or {}).values()]) for l in ready})
+            lessons = {"en": [], "zh": []}
+            for l in rows:
+                if l["availability"] in ("available", "draft", "outline"):
+                    lang = SITE_LANGUAGE.get(l["language"], "zh" if l["language"].startswith("zh") else "en")
+                    lessons[lang].append({"title": l["title"], "url": l["url"], "kind": l["kind"], "availability": l["availability"]})
+            articles = {"en": [], "zh": []}
+            for l in external:
+                if not l["url"].startswith(SITE_ORIGIN + "/"):
+                    raise ValueError(f"Curriculum map article is not on this site: {l['url']}")
+                articles["en"].append({"title": l["title"], "url": l["url"].removeprefix(SITE_ORIGIN)})
+                twin = (l.get("translations") or {}).get("zh-CN")
+                if twin:
+                    if not twin["url"].startswith(SITE_ORIGIN + "/"):
+                        raise ValueError(f"Curriculum map article is not on this site: {twin['url']}")
+                    articles["zh"].append({"title": twin["title"], "url": twin["url"].removeprefix(SITE_ORIGIN)})
+            modules.append({"id": module["id"], "title": module["title"], "written": written, "total": written + len(planned),
+                            "planned_count": len(planned), "article_count": len(external), "lessons": lessons,
+                            "articles": articles, "planned": [l["title"] for l in planned]})
+        subjects.append({"domain": subject["domain"], "order": subject["order"], "title": subject["title"],
+                         "counts": subject["counts"], "written": sum(m["written"] for m in modules),
+                         "article_count": sum(m["article_count"] for m in modules),
+                         "planned_count": sum(m["planned_count"] for m in modules), "modules": modules})
+    return {"schema_version": source_map["schema_version"], "counts": source_map["counts"],
+            "article_source": source_map["article_source"], "subjects": subjects}
+
+
 def make_plan(registry, academy, site=ROOT, tag=None):
     registry, academy = registry.resolve(), academy.resolve()
     index_bytes = source_bytes(registry / "generated/aipe.json")
@@ -358,6 +423,12 @@ def make_plan(registry, academy, site=ROOT, tag=None):
             dest = "assets/academy/"+rel.removeprefix("assets/")
             plan[dest] = asset
             source_hashes[rel] = digest(plan[dest])
+            # A figure may have a narrow edition beside it (<name>.narrow.svg, same drawing, larger text) for
+            # phones. It is optional: copy it with the same checks when it exists.
+            if resolved.suffix.lower() == ".svg" and not resolved.name.endswith(".narrow.svg"):
+                twin = resolved.with_name(resolved.name[:-4]+".narrow.svg")
+                if twin.is_file():
+                    link_target(os.path.relpath(twin, source.parent), source)
             return "/"+dest+suffix
         # Supporting reviews, prompts, labs and code remain linked to their canonical repository.
         return github_blob(rel)+suffix
@@ -371,6 +442,15 @@ def make_plan(registry, academy, site=ROOT, tag=None):
             raise ValueError("Academy uses sidecar metadata; source front matter needs explicit conversion")
         body = re.sub(r"^# [^\n]+\n+", "", body, count=1)
         body = re.sub(r"(!?\[[^\]]*\]\()([^\s)]+)(\))", lambda m: m[1]+link_target(m[2],source)+m[3], body)
+        body = re.sub(r"^!\[([^\]]*)\]\((/assets/academy/[^\s)]+\.svg)\)[ \t]*$", lambda m: lesson_figure(m[1], m[2], plan), body, flags=re.M)
+        # A bare "|" inside $$...$$ makes kramdown read the line as a table row and the formula reaches the page
+        # as raw text. \\vert draws the same bar and is not a table mark; "\\|" (a norm) is left alone.
+        body = re.sub(r"\$\$(.+?)\$\$", lambda m: "$$"+re.sub(r"(?<!\\)\|", r"\\vert ", m[1])+"$$", body)
+        # kramdown leaves the inside of an HTML block alone, so answers folded in <details> would reach the page
+        # as raw text with their $$ marks. markdown="1" makes it render them; the Academy source stays as it is.
+        body = re.sub(r"<details(?![^>]*\bmarkdown=)([^>]*)>", r'<details markdown="1"\1>', body)
+        if lesson.get("format") == "aipe-lesson-v3":
+            body = LESSON_HEADER.sub(lesson_position, body, count=1)
         lang = SITE_LANGUAGE.get(lesson["language"], "zh" if lesson["language"].startswith("zh") else "en")
         translations = {}
         for language, slug in (lesson.get("translations") or {}).items():
@@ -398,7 +478,7 @@ def make_plan(registry, academy, site=ROOT, tag=None):
             })
         plan[f"academy/{lesson['slug']}.md"] = page(meta, body)
         source_hashes[lesson["source"]] = lesson["sha256"]
-    rows = ["AIPE means **AI for Power Engineering**. Power electronics is the primary v0.1 curriculum.",
+    rows = ["AIPE means **AI for Power Engineering**. The lessons below are generated from AIPE Academy; the page shows them by subject.",
             "", "Start with orientation and the foundation bridge. Outlines describe planned coverage; available lessons and labs provide actual study activities.", "",
             "| Lesson | Type | Status | Suggested minutes |", "| --- | --- | --- | --- |"]
     for lesson in sorted(lessons,key=lambda x:x["source"]):
@@ -415,6 +495,11 @@ def make_plan(registry, academy, site=ROOT, tag=None):
         plan[GRAPH_OUT] = render_knowledge_graph(graph, by_slug, load_overlay(site))
         academy_lock["graph_sha256"] = digest(graph_bytes)
         academy_lock["references_sha256"] = digest(references_bytes)
+    curriculum = academy / "generated/curriculum-map.json"
+    if curriculum.is_file():
+        curriculum_bytes = source_bytes(curriculum)
+        plan[CURRICULUM_OUT] = encode_json(curriculum_for_site(json.loads(curriculum_bytes)))
+        academy_lock["curriculum_map_sha256"] = digest(curriculum_bytes)
     academy_lock["files"] = dict(sorted(source_hashes.items()))
     lock = {"schema_version":"0.1.0", "sources":{
         "registry":{"repository":"AIPE-Labs/AIPE-Registry", **provenance(registry), **({"tag":tag} if tag else {}), "aipe_json_sha256":digest(index_bytes)},
@@ -425,7 +510,7 @@ def make_plan(registry, academy, site=ROOT, tag=None):
 
 
 def allowed_output(relative):
-    return (relative in {"aipe.json", "aipe.md", LLMS_OUT, FLOW_OUT, "graduation.json", START_OUT, LOCK, GRAPH_OUT, REFERENCES_OUT, ACADEMY_GRAPH_OUT}
+    return (relative in {"aipe.json", "aipe.md", LLMS_OUT, FLOW_OUT, "graduation.json", START_OUT, LOCK, GRAPH_OUT, REFERENCES_OUT, ACADEMY_GRAPH_OUT, CURRICULUM_OUT}
             or relative.startswith(("academy/", "assets/academy/")) or bool(CARD.fullmatch(relative)))
 
 

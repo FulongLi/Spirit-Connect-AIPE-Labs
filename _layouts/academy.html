@@ -12,7 +12,7 @@ layout: default
 
   Lessons are filtered by their `lang`; a stage without a lesson in the page
   language shows a planned state rather than a lesson in the other language.
-  The entry point shows the four subjects (each with its own page, rendered by
+  The entry point shows the five subjects (each with its own page, rendered by
   _layouts/academy-subject.html) and the engineering knowledge graph; the
   generated bilingual table in academy/index.md is kept unchanged but not
   displayed.
@@ -73,6 +73,10 @@ layout: default
         <span class="academy-subject-number">{{ stage.number }}</span>
         <h3>{{ stage.title[lang] }}</h3>
         <p>{{ stage.summary[lang] }}</p>
+        {%- assign cm_subject = site.data.curriculum_map.subjects | where: "domain", stage.key | first %}
+        {%- if cm_subject %}
+        <p class="academy-subject-counts">{% if lang == 'zh' %}已写 {{ cm_subject.written }} 节课 · {{ cm_subject.article_count }} 篇文章 · 计划中 {{ cm_subject.planned_count }} 节{% else %}{{ cm_subject.written }} {% if cm_subject.written == 1 %}lesson{% else %}lessons{% endif %} written · {{ cm_subject.article_count }} {% if cm_subject.article_count == 1 %}article{% else %}articles{% endif %} · {{ cm_subject.planned_count }} planned{% endif %}</p>
+        {%- endif %}
         <span class="academy-subject-foot">
           {%- if stage_has %}<span class="academy-subject-state">{{ t.academy_subject_has_lessons }}</span>{% else %}{% include status-badge.html status='planned' lang=lang %}{% endif %}
           <span>{{ t.academy_subject_open }} →</span>
@@ -146,6 +150,8 @@ layout: default
     <div class="post-article-column">
       <article class="post-article blog-post-article">
         {% if page.lesson_status == 'outline' %}<p><strong>{{ t.academy_outline_notice }}</strong></p>{% endif %}
+        {% if page.lesson_status == 'draft' %}<p class="academy-notice">{% if lang == 'zh' %}<strong>草稿。</strong>内容已足够用来学习，但请带着审慎去读；作者尚未通读定稿。{% else %}<strong>Draft.</strong> Complete enough to study with care; not yet read through and released by the author.{% endif %}</p>{% endif %}
+        {% if page.translation_status == 'machine-translation' %}<p class="academy-notice">{% if lang == 'zh' %}<strong>机器翻译，尚未经人阅读。</strong>如有出入，以<a href="{{ page.en_url | relative_url }}">英文版</a>为准。{% else %}<strong>Machine translation, not yet read by a person.</strong>{% endif %}</p>{% endif %}
         {% if prerequisites.size > 0 %}
         <p>{{ t.academy_prerequisites }} {% for item in prerequisites %}<a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
         {% endif %}

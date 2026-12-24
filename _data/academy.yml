@@ -25,8 +25,8 @@
 # entry point in its own language, and tests/test_hub.py reports it.
 
 intro:
-  en: "Learn power engineering from first principles to AI-assisted engineering: foundations, power electronics, power systems and renewable energy."
-  zh: "从基本原理到 AI 辅助工程，系统学习电力工程：基础、电力电子、电力系统与可再生能源。"
+  en: "Learn power engineering from first principles to AI-assisted engineering: foundations, power electronics, power systems, electric machines and drives, and renewable energy."
+  zh: "从基本原理到 AI 辅助工程，系统学习电力工程：基础、电力电子、电力系统、电机与驱动、可再生能源。"
 
 stages:
   - number: "01"
@@ -63,12 +63,34 @@ stages:
       zh: [器件, 变换器, 磁性元件, 控制, 仿真, 热设计, PCB / CAD]
     lessons:
       - /academy/power-electronics/components/
+      - /academy/power-electronics/the-ideal-switch-and-real-devices/
+      - /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
+      - /academy/power-electronics/reading-a-power-device-datasheet/
+      - /academy/power-electronics/reading-a-power-device-datasheet-zh/
+      - /academy/power-electronics/conduction-and-switching-behaviour/
+      - /academy/power-electronics/conduction-and-switching-behaviour-zh/
+      - /academy/power-electronics/gate-drive-requirements/
+      - /academy/power-electronics/gate-drive-requirements-zh/
+      - /academy/power-electronics/high-side-driving-and-isolation/
+      - /academy/power-electronics/high-side-driving-and-isolation-zh/
+      - /academy/power-electronics/dead-time-miller-turn-on-and-protection/
+      - /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
       - /academy/power-electronics/converters/
       - /academy/power-electronics/buck-converter-fundamentals/
       - /academy/power-electronics/buck-converter/
       - /academy/power-electronics/dynamics-and-control/
       - /academy/power-electronics/practical-design/
       - /academy/power-electronics/systems-applications/
+      - /academy/power-electronics/two-level-inverter-switching-states/
+      - /academy/power-electronics/two-level-inverter-switching-states-zh/
+      - /academy/power-electronics/sine-triangle-pwm/
+      - /academy/power-electronics/sine-triangle-pwm-zh/
+      - /academy/power-electronics/third-harmonic-injection-and-svm/
+      - /academy/power-electronics/third-harmonic-injection-and-svm-zh/
+      - /academy/power-electronics/inverter-device-and-dc-link-currents/
+      - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
+      - /academy/power-electronics/dq-frame-and-current-loop/
+      - /academy/power-electronics/dq-frame-and-current-loop-zh/
     hub: [devices, converters, magnetics, control]
     examples: [site.converter-netlists, site.ccm-analysis-scripts, site.llc-fha-gain]
     planned_labs: true
@@ -88,7 +110,22 @@ stages:
     lessons:
       - /academy/power-systems/three-phase-fundamentals/
     hub: [microgrids, systems]
+  # Electric Machines and Drives is a subject of the Academy curriculum since the curriculum map; all of its
+  # lessons are planned, so both entry points show a planned state. Its colour is the orange of the figure style.
   - number: "04"
+    key: machines-and-drives
+    url: /academy/machines-and-drives/
+    color: "#c8641e"
+    title: {en: "Electric Machines and Drives", zh: "电机与驱动"}
+    summary:
+      en: "From electromechanical energy conversion to the machines and the drives that control them. Every lesson is still planned."
+      zh: "从机电能量转换，到各类电机及其驱动控制。目前所有课程都还在计划中。"
+    topics:
+      en: [Energy Conversion, DC Machines, Induction Machines, Synchronous Machines, Drives]
+      zh: [机电能量转换, 直流电机, 感应电机, 同步电机, 驱动]
+    lessons: []
+    hub: []
+  - number: "05"
     key: renewable-energy
     url: /academy/renewable-energy/
     color: "#3fb58e"

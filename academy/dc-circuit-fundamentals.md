@@ -38,7 +38,7 @@ prerequisite_links:
   url: /academy/foundations/orientation/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/dc-circuit-fundamentals.md
-source_revision: f4d8d4d4b35fc6de376c58afd127c43ba0fec20a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: 6970689aac954c724454f17df7d7ef81f08a65b2fc8d83435194653e7965170c
 title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
 track: circuits
@@ -566,7 +566,7 @@ help.
    $$V_{\text{th}}$$ and $$R_{\text{th}}$$, then the output with a 6 kΩ load
    by both the Thevenin and the parallel-combination route.
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. No; current in equals current out. Energy is converted: electrical potential
    energy carried by the charge becomes heat in the resistor.

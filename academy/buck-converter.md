@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/03-converters/buck-converter.md
-source_revision: f4d8d4d4b35fc6de376c58afd127c43ba0fec20a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: 5d30e67000ff970c9e22dcb2ab5681e5cfc9361b420939605cf8d853594edfec
 title: 'Buck converter: from principles to design'
 track: dc-dc-conversion
@@ -62,7 +62,7 @@ This article is the step-down companion to [Boost Converter: From Zero to Everyt
 
 A buck converter is a switching DC–DC converter that lowers an input voltage to a lower output voltage. The basic circuit uses a controlled switch, a diode (or a second switch), an inductor and an output capacitor. It is non-isolated: input and output share a ground connection. In this topology, there is no transformer.
 
-![Buck converter power schematic](/assets/academy/migrated/buck/circuit-buck.svg)
+<figure class="afig academy-figure"><picture><img src="/assets/academy/migrated/buck/circuit-buck.svg" alt="Buck converter power schematic" loading="lazy"></picture></figure>
 
 *Q1 is the high-side switch; D1 freewheels from the common return to the switch node. L1 feeds C2 and R1 in both intervals. C1 is the local input capacitor.*
 
@@ -107,7 +107,7 @@ Notice that in **both** intervals the inductor stays connected to the output, so
 
 An inductor obeys $$v_L=L\,di_L/dt$$, so its current cannot change instantaneously under a finite voltage. This continuity is what lets it keep delivering current when the switch opens. Its stored energy is $$E_L=Li_L^2/2$$.
 
-![Gate, inductor voltage and current, and capacitor current over two cycles](/assets/academy/migrated/buck/buck-waveforms.svg)
+<figure class="afig academy-figure"><picture><img src="/assets/academy/migrated/buck/buck-waveforms.svg" alt="Gate, inductor voltage and current, and capacitor current over two cycles" loading="lazy"></picture></figure>
 
 *Read down one dashed switching boundary: the gate changes the inductor voltage, which changes the current slope. The current itself stays continuous. The plotted values use the nominal example.*
 
@@ -343,7 +343,7 @@ For this example, $$f_0\approx1.30\ \mathrm{kHz}$$ and $$Q\approx3.92$$. Frequen
 
 The line-to-output response $$G_{vg}=D/(LCs^2+(L/R)s+1)$$ and the output impedance $$Z_o=Ls/(LCs^2+(L/R)s+1)$$ share the same denominator. The general method for introducing perturbations and discarding the right terms is worked step by step in [Small-Signal Modelling from First Principles: A Boost Converter Walkthrough](https://aipel.co.uk/resources/blog/small-signal-modelling-boost-converter/); the algebra transfers directly, and the buck is the easier case because the numerator collapses to a constant.
 
-![Negative feedback from measured output through controller and PWM](/assets/academy/migrated/buck/feedback-loop.svg)
+<figure class="afig academy-figure"><picture><img src="/assets/academy/migrated/buck/feedback-loop.svg" alt="Negative feedback from measured output through controller and PWM" loading="lazy"></picture></figure>
 
 *Start with the sign of the error: a low measured output should command the correction required by this plant. Include sensor and PWM gains before calculating the loop gain.*
 
