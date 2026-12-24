@@ -458,6 +458,48 @@ class PinnedRegistry(unittest.TestCase):
             self.assertRegex(page,"no consent was obtained|没有取得同意")
             self.assertRegex(page,"No person has reviewed any record|没有任何一条记录经过人工审核")
 
+    def test_project_page_figures_follow_the_pinned_releases(self):
+        """Every data figure of a project page records the capability and release it was made from. A pin move
+        that leaves a figure behind fails here until tools/figures/<script>.py is run again at the new tag. A
+        figure copied from a release's example output must still be the recorded file, byte for byte; a number
+        on a project page must name a value that a record holds."""
+        import hashlib,yaml
+        stages=json.loads((ROOT/"graduation.json").read_text(encoding="utf-8"))["capabilities"]
+        figures=yaml.safe_load((ROOT/"_data/project_figures.yml").read_text(encoding="utf-8"))
+        self.assertGreater(len(figures),8)
+        for name,rec in figures.items():
+            self.assertEqual(rec["release"],stages[rec["capability"]]["release"],f"{name} was made from {rec['release']}")
+            self.assertIn(rec["kind"],{"computed","released_output"},name)
+            self.assertTrue((ROOT/rec["script"]).is_file(),name)
+            self.assertRegex(rec["commit"],r"^[0-9a-f]{40}$",name)
+            if "file" in rec:
+                self.assertEqual(hashlib.sha256((ROOT/rec["file"]).read_bytes()).hexdigest(),rec["sha256"],name)
+            elif name.startswith(("pfig-electrical-dab","pfig-electrical-power","pfig-electrical-sample","pthumb-")):
+                include=(ROOT/"_includes"/f"{name}.html").read_text(encoding="utf-8")
+                self.assertIn(rec["release"],include,name)
+        projects=yaml.safe_load((ROOT/"_data/projects.yml").read_text(encoding="utf-8"))
+        for key,project in projects.items():
+            self.assertIn(project["registry"],stages,key)
+            self.assertLessEqual(len(project["limits"]),4,key)
+            self.assertGreaterEqual(len(project["limits"]),1,key)
+            numbers=list(project["numbers"])+list(project.get("case",{}).get("numbers",[]))
+            for n in numbers:
+                values=figures[n["figure"]]["values"]
+                self.assertIn(n["key"],values,f"{key}: {n}")
+                self.assertNotIn("value",n,f"{key}: a number is typed in instead of read from a record")
+                if "of" in n:
+                    self.assertIn(n["of"],values,key)
+            for g in project.get("gallery",{}).get("items",[]):
+                self.assertIn("file",figures[g["figure"]],key)
+                self.assertGreater(len(g["alt"]["en"]),60,key)
+            for lang in ("en","zh"):
+                self.assertTrue(project["what"][lang],key)
+        gates=figures["pfig-dab-gates"]["values"]
+        self.assertEqual(gates["total"],len(gates["tasks"]))
+        self.assertEqual(gates["executed"],sum(t["status"]=="completed" for t in gates["tasks"]))
+        for board in figures["pfig-dab-boards"]["values"]["boards"]:
+            self.assertGreater(board["open"],0,"the page says no board is clean")
+
     def test_no_served_registry_file_has_front_matter(self):
         for path in [ROOT/"llms.txt",*sorted((ROOT/"capabilities").glob("*.md"))]:
             self.assertFalse(path.read_text(encoding="utf-8").startswith("---"),path.name)

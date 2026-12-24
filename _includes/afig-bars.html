@@ -1,0 +1,25 @@
+{%- comment -%}
+  Comparison bars in the AIPE figure style: one quantity, one colour, value at the tip, at four widths.
+  Params: rows (a list), name (key of the label), value (key of the number), aria; labels (optional, a
+  '|'-separated list that replaces the names in order, for translated labels); label_width (optional).
+{%- endcomment -%}
+{%- assign ab_max = 0 -%}{%- for r in include.rows -%}{%- if r[include.value] > ab_max -%}{%- assign ab_max = r[include.value] -%}{%- endif -%}{%- endfor -%}
+{%- assign ab_h = include.rows.size | times: 30 | plus: 4 -%}
+{%- assign ab_labels = include.labels | split: "|" -%}
+{%- assign ab_kinds = "300,540,720,1040" | split: "," -%}
+{%- for kind_w in ab_kinds -%}
+{%- assign ab_w = kind_w | plus: 0 -%}{%- assign kind = 'w' | append: kind_w -%}
+{%- if ab_w == 300 -%}{%- assign ab_w = 280 -%}{%- assign ab_x = 140 -%}{%- else -%}{%- assign ab_x = 150 -%}{%- endif -%}
+{%- assign ab_span = ab_w | minus: ab_x | minus: 44 %}
+<svg class="afig-{{ kind }}" viewBox="0 0 {{ ab_w }} {{ ab_h }}" role="img" aria-label="{{ include.aria }}">
+  <line class="afig-zero" x1="{{ ab_x }}" y1="0" x2="{{ ab_x }}" y2="{{ ab_h }}"/>
+  {%- for r in include.rows -%}
+  {%- assign ab_y = forloop.index0 | times: 30 | plus: 9 -%}
+  {%- assign ab_len = r[include.value] | times: ab_span | divided_by: ab_max -%}{%- if ab_len < 6 -%}{%- assign ab_len = 6 -%}{%- endif -%}
+  {%- assign ab_end = ab_x | plus: ab_len -%}
+  <text class="afig-rl" x="{{ ab_x | minus: 10 }}" y="{{ ab_y | plus: 12 }}" text-anchor="end">{% if ab_labels.size > 0 %}{{ ab_labels[forloop.index0] }}{% else %}{{ r[include.name] }}{% endif %}</text>
+  <path class="afig-f1" d="M{{ ab_x }},{{ ab_y }} H{{ ab_end | minus: 4 }} a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 H{{ ab_x }} Z"/>
+  <text class="afig-vl" x="{{ ab_end | plus: 8 }}" y="{{ ab_y | plus: 12 }}">{{ r[include.value] }}</text>
+  {%- endfor %}
+</svg>
+{%- endfor -%}

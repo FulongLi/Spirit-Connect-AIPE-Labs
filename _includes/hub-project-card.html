@@ -30,6 +30,24 @@
   {%- assign pc_link = pc_item.links | first -%}
   {%- if pc_link.localised -%}{%- assign pc_page = pc_lp | append: pc_link.url -%}{%- else -%}{%- assign pc_page = pc_link.url -%}{%- endif -%}
 {%- endif -%}
+{%- if pc_item.card.line -%}
+{%- comment -%}Picture-first card (pilot): a thumbnail, one line, status and version.{%- endcomment -%}
+<article class="hub-project-card hub-project-card-picture">
+  <a class="hub-project-thumb" href="{{ pc_page | relative_url }}" tabindex="-1" aria-hidden="true">{% include {{ pc_item.card.thumb }} %}</a>
+  <div class="hub-project-head">
+    <h3><a href="{{ pc_page | relative_url }}">{{ pc_name }}</a></h3>
+    <span class="hub-project-state">
+      {%- if pc_release %}<code class="hub-project-release">{{ pc_release }}</code>{% endif -%}
+      {%- if pc_status %}{% include status-badge.html status=pc_status lang=pc_lang %}{% endif -%}
+    </span>
+  </div>
+  <p>{{ pc_item.card.line[pc_lang] }}</p>
+  <div class="hub-project-links">
+    <a href="{{ pc_page | relative_url }}">{% if pc_lang == 'zh' %}查看项目{% else %}View project{% endif %} →</a>
+    <a href="{{ pc_repo }}" rel="noopener">GitHub ↗</a>
+  </div>
+</article>
+{%- else -%}
 <article class="hub-project-card">
   <div class="hub-project-head">
     <h3><a href="{% if pc_page %}{{ pc_page | relative_url }}{% else %}{{ pc_repo }}{% endif %}"{% unless pc_page %} rel="noopener"{% endunless %}>{{ pc_name }}</a></h3>
@@ -50,3 +68,4 @@
     {%- endif %}
   </div>
 </article>
+{%- endif -%}

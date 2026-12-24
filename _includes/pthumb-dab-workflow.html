@@ -1,0 +1,7 @@
+{%- comment -%}Card thumbnail of the DAB workflow: one dot per task, by gate, from the record pfig-dab-gates.{%- endcomment -%}
+{%- assign pt = site.data.project_figures['pfig-dab-gates'].values -%}
+<div class="pj-thumb pj-thumb-gates" aria-hidden="true">
+  {%- for gate in pt.gates %}
+  <span class="pj-thumb-row">{% for task in pt.tasks %}{% if task.gate == gate.id %}<i class="pj-dot pj-dot-{{ task.status }}"></i>{% endif %}{% endfor %}{% assign n = pt.tasks | where: "gate", gate.id | size %}{% if n == 0 %}<i class="pj-dot pj-dot-none"></i>{% endif %}</span>
+  {%- endfor %}
+</div>

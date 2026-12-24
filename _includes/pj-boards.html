@@ -1,0 +1,20 @@
+{%- comment -%}The three routed boards: open connections as comparison bars, from the release's changelog (record pfig-dab-boards). Param: lang.{%- endcomment -%}
+{%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- assign pb = site.data.project_figures['pfig-dab-boards'] -%}
+{%- assign b1 = pb.values.boards[0] -%}{%- assign b2 = pb.values.boards[1] -%}{%- assign b3 = pb.values.boards[2] -%}
+<figure class="afig">
+  <h3>{% if zh %}三块板都还有未连接项，所以没有一块通过检查{% else %}Every board still has open connections, so none is clean{% endif %}</h3>
+  <p class="afig-sub">{% if zh %}布线后仍未连接的连接数；三块板的连接总数分别为 {{ b1.connections }}、{{ b2.connections }}、{{ b3.connections }}{% else %}Connections still open after routing, of {{ b1.connections }}, {{ b2.connections }} and {{ b3.connections }} in all{% endif %}</p>
+  {%- if zh %}
+  {% include afig-bars.html rows=pb.values.boards name='board' value='open' labels='原边功率板|副边功率板|控制板' aria='三块电路板布线后仍未连接的连接数的横向条形图。' %}
+  {%- else %}
+  {% include afig-bars.html rows=pb.values.boards name='board' value='open' labels='Primary power|Secondary power|Control' aria='Horizontal bars of the connections still open on each of the three boards after routing.' %}
+  {%- endif %}
+  <div class="pj-board-facts">
+    <span class="afig-st afig-st-ok"><i></i>{% if zh %}ERC 错误 {{ b1.erc_errors }} / {{ b2.erc_errors }} / {{ b3.erc_errors }}{% else %}ERC errors {{ b1.erc_errors }} / {{ b2.erc_errors }} / {{ b3.erc_errors }}{% endif %}</span>
+    <span class="afig-st afig-st-ok"><i></i>{% if zh %}DRC 错误 {{ b1.drc_errors }} / {{ b2.drc_errors }} / {{ b3.drc_errors }}{% else %}DRC errors {{ b1.drc_errors }} / {{ b2.drc_errors }} / {{ b3.drc_errors }}{% endif %}</span>
+    <span class="afig-st afig-st-warn"><i></i>{% if zh %}悬空走线警告 {{ b1.drc_warnings }} / {{ b2.drc_warnings }} / {{ b3.drc_warnings }}{% else %}dangling-track warnings {{ b1.drc_warnings }} / {{ b2.drc_warnings }} / {{ b3.drc_warnings }}{% endif %}</span>
+    <span class="afig-st afig-st-warn"><i></i>{% if zh %}结果：未通过{% else %}outcome: not clean{% endif %}</span>
+  </div>
+  <figcaption>{% if zh %}CAD 检查结果，不是实物：没有制板，没有通电，也没有测量。控制板的布线器被时间上限停止，它的数字取决于机器速度。取自 AIPE-Workflows {{ pb.release }} 更新日志中 2026 年 12 月 15 日的持续集成构建。{% else %}A CAD check result, not hardware: nothing was fabricated, energised or measured. The control board's router was stopped by its time limit, so its count depends on machine speed. From the continuous-integration build of 15 December 2026 in the changelog of AIPE-Workflows {{ pb.release }}.{% endif %}</figcaption>
+</figure>

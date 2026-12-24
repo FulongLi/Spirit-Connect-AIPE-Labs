@@ -1,0 +1,191 @@
+---
+layout: default
+---
+{%- comment -%}
+  Picture-first project page. Front matter: project (a key of _data/projects.yml), lang.
+  Order: what it is, numbers, what goes in and comes out, the task board (workflows), what it can do,
+  a real case, where it sits, what it does not do yet, how to start, the full record (folded).
+  Status, release and the start commands come from the synced Registry data; numbers from figure records.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign zh = false -%}{%- if lang == 'zh' -%}{%- assign zh = true -%}{%- assign lp = '/zh' -%}{%- else -%}{%- assign lp = '' -%}{%- endif -%}
+{%- assign pj = site.data.projects[page.project] -%}
+{%- assign cap = site.data.registry.capabilities | where: "id", pj.registry | first -%}
+{%- assign start = site.data.registry_start.start | where: "capability", pj.registry | first -%}
+<header class="hero pj-hero">
+  <div class="container">
+    {% include hub-breadcrumb.html category=pj.category %}
+    <h1>{% if pj.title %}{{ pj.title[lang] }}{% else %}{{ cap.name }}{% endif %}</h1>
+    <p class="lead">{{ pj.what[lang] }}</p>
+    <p class="pj-state"><code class="hub-project-release">{% if pj.title %}{{ cap.name }} {% endif %}{{ start.release }}</code>{% include status-badge.html status=cap.maturity lang=lang %}</p>
+    <div class="hero-actions section-actions">
+      <a class="btn btn-primary" href="#start">{% if zh %}开始使用{% else %}Start{% endif %}</a>
+      <a class="btn btn-ghost" href="{{ cap.repository }}" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<section class="section pj-section pj-numbers-section">
+  <div class="container">
+    <div class="afig-tiles{% if pj.numbers.size == 3 %} afig-tiles-3{% endif %}">
+      {%- for n in pj.numbers %}
+      {% include pj-number.html n=n lang=lang %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if pj.io %}
+<section class="section pj-section">
+  <div class="container">
+    <p class="afig-label">{% if zh %}给它什么，得到什么{% else %}What goes in, what comes out{% endif %}</p>
+    <figure class="afig">
+      <div class="afig-flow">
+        <div class="afig-col"><span class="afig-cap">{% if zh %}你给出{% else %}You give{% endif %}</span>
+          {%- for x in pj.io.inputs %}<div class="afig-blk"><b>{{ x.title[lang] }}</b><span>{{ x.line[lang] }}</span></div>{% endfor %}
+        </div>
+        <div class="afig-arr"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h17"/><path d="M14 2l5 4-5 4"/></svg></div>
+        <div class="afig-core"><b>{{ cap.name | remove: 'AIPE ' }}</b><span>{{ pj.io.core[lang] }}</span></div>
+        <div class="afig-arr"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h17"/><path d="M14 2l5 4-5 4"/></svg></div>
+        <div class="afig-col"><span class="afig-cap">{% if zh %}你得到{% else %}You get{% endif %}</span>
+          {%- for x in pj.io.outputs %}<div class="afig-blk"><b>{{ x.title[lang] }}</b><span>{{ x.line[lang] }}</span></div>{% endfor %}
+        </div>
+      </div>
+      {%- if pj.io.sample %}
+      {% include {{ pj.io.sample }} %}
+      <figcaption>{{ pj.io.sample_note[lang] }}</figcaption>
+      {%- endif %}
+    </figure>
+  </div>
+</section>
+{%- endif %}
+
+{%- if pj.gates %}
+<section class="section pj-section">
+  <div class="container">
+    <p class="afig-label">{% if zh %}任务与检查门{% else %}Tasks and gates{% endif %}</p>
+    {% include pj-gates.html lang=lang %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section-alt pj-section">
+  <div class="container">
+    <p class="afig-label">{% if zh %}它能做什么{% else %}What it can do{% endif %}</p>
+    {%- assign can_mod = pj.can.size | modulo: 3 %}
+    <div class="pj-can{% if can_mod != 0 %} pj-can-2{% endif %}">
+      {%- for c in pj.can %}
+      <div class="afig-tile pj-can-tile"><b>{{ c.title[lang] }}</b><span>{{ c.text[lang] }}</span></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if pj.case %}
+<section class="section pj-section">
+  <div class="container">
+    <p class="afig-label">{{ pj.case.title[lang] }}</p>
+    {%- if pj.case.numbers %}
+    <div class="afig-tiles pj-case-tiles">
+      {%- for n in pj.case.numbers %}
+      {% include pj-number.html n=n lang=lang %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="pj-pair">
+      {%- for f in pj.case.figures %}
+      {% include {{ f }} lang=lang %}
+      {%- endfor %}
+    </div>
+    {%- if pj.case.side_figure %}
+    <div class="pj-single">
+      {% include {{ pj.case.side_figure }} lang=lang %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if pj.gallery %}
+<section class="section pj-section">
+  <div class="container">
+    <p class="afig-label">{{ pj.gallery.title[lang] }}</p>
+    {% include pj-shots.html items=pj.gallery.items lang=lang %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if pj.boards %}
+<section class="section section-alt pj-section">
+  <div class="container">
+    <p class="afig-label">{% if zh %}三块电路板{% else %}The three boards{% endif %}</p>
+    {% include pj-boards.html lang=lang %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="section pj-section">
+  <div class="container">
+    <p class="afig-label">{% if zh %}它在设计流程中的位置{% else %}Where it sits{% endif %}</p>
+    {%- assign pin = site.data.registry_pin.registry %}
+    <figure class="afig pj-flow">
+      {%- assign flow_ids = "aipe.electrical-design,aipe.magnetics-design,aipe.thermal-design,aipe.field-simulation,aipe.cad-agent,aipe.pcb-agent" | split: "," %}
+      <ol class="pj-flow-strip">
+        {%- for fid in flow_ids %}
+        {%- assign fcap = site.data.registry.capabilities | where: "id", fid | first %}
+        {%- assign fnext = pj.flow.step | plus: 1 %}
+        <li{% if pj.flow.step == forloop.index %} class="pj-flow-here"{% endif %}>{% if pj.flow.next and forloop.index == fnext %}<a href="{{ pj.flow.next.url | relative_url }}">{{ fcap.name | remove: 'AIPE ' }}</a>{% else %}{{ fcap.name | remove: 'AIPE ' }}{% endif %}</li>
+        {%- endfor %}
+      </ol>
+      <div class="pj-flow-frame">
+        <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
+        <span class="pj-flow-mark pj-flow-mark-{{ pj.flow.step }}" aria-hidden="true"></span>
+      </div>
+      <figcaption>
+        {%- if pj.flow.step == 'all' %}{% if zh %}这个工作流把六个步骤作为一张任务图依次执行。{% else %}This workflow runs the six steps as one task graph.{% endif %}
+        {%- else %}{% if zh %}第 {{ pj.flow.step }} 步，共六步。{% else %}Step {{ pj.flow.step }} of six.{% endif %}{% endif %}
+        {%- if pj.flow.prev %} {% if zh %}上一步：{% else %}Before it: {% endif %}<a href="{{ pj.flow.prev.url | relative_url }}">{{ pj.flow.prev.label[lang] }}</a>.{% endif %}
+        {%- if pj.flow.next %} {% if zh %}下一步：{% else %}After it: {% endif %}<a href="{{ pj.flow.next.url | relative_url }}">{{ pj.flow.next.label[lang] }}</a>{% if zh %}。{% else %}.{% endif %}{% endif %}
+        {% if zh %}图由 AIPE-Registry {{ pin.tag }} 生成，图中文字为英文。{% else %}The picture is generated by AIPE-Registry {{ pin.tag }}.{% endif %}
+        <a href="{{ lp | append: '/start/' | relative_url }}">{% if zh %}按任务找工具{% else %}Find a tool by task{% endif %} →</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-alt pj-section">
+  <div class="container">
+    <p class="afig-label">{% if zh %}它还做不到的{% else %}What it does not do yet{% endif %}</p>
+    <ul class="pj-limits">
+      {%- for l in pj.limits %}
+      <li>{{ l[lang] }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section pj-section" id="start">
+  <div class="container">
+    <p class="afig-label">{% if zh %}开始使用{% else %}Start{% endif %}</p>
+    <div class="pj-start">
+      {% include registry-quickstart.html id=pj.registry lang=lang %}
+    </div>
+    <p class="pj-caption">{% if zh %}命令取自 AIPE Registry 的声明。{% else %}Commands as declared in the AIPE Registry.{% endif %} <a href="{{ '/capabilities/' | append: pj.registry | append: '.md' | relative_url }}">{% if zh %}完整能力卡片（英文）{% else %}Full capability card{% endif %} →</a></p>
+  </div>
+</section>
+
+{%- if pj.record %}
+<section class="section section-alt pj-section">
+  <div class="container">
+    <details class="pj-record">
+      <summary>{% if zh %}完整记录：两份运行记录、全部数字和安装步骤{% else %}Full record: the two runs, every figure and the installation steps{% endif %}</summary>
+      <div class="pj-record-body">
+        {%- if pj.record_gallery %}{% include pj-shots.html items=pj.record_gallery lang=lang %}{% endif %}
+        {%- assign record_file = pj.record | append: '-' | append: lang | append: '.html' %}
+        {% include {{ record_file }} %}
+      </div>
+    </details>
+  </div>
+</section>
+{%- endif %}
+{{ content }}
