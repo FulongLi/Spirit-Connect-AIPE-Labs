@@ -13,9 +13,10 @@ def fmt(v):
 
 
 def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, aria, refs=(), bands=(),
-          marks=(), xunit="", right=None):
+          marks=(), notes=(), xunit="", right=None):
     """series: (ys, colour index 1-4, end label html or "", dashed?). refs: (y, label). bands: (x0, x1).
-    marks: (x, y, label, anchor). Returns the two <svg> elements."""
+    marks: (x, y, label, anchor). notes: (x, y, dy, colour index, label), a line named beside it when its
+    end is not a clear place for the name. Returns the two <svg> elements."""
     out = []
     for kind, g in GEOM.items():
         g = dict(g)
@@ -53,6 +54,9 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
             p.append(f'<circle class="afig-mark" cx="{fx(x):.1f}" cy="{fy(y):.1f}" r="5"/>')
             dx = 10 if anchor == "start" else -10
             p.append(f'<text class="afig-rl" x="{fx(x)+dx:.1f}" y="{fy(y)+16:.1f}" text-anchor="{anchor}">{label}</text>')
+        for x, y, dy, colour, label in notes:
+            p.append(f'<circle class="afig-f{colour}" cx="{fx(x):.1f}" cy="{fy(y)+dy-4:.1f}" r="3.5"/>')
+            p.append(f'<text class="afig-dl" x="{fx(x)+9:.1f}" y="{fy(y)+dy:.1f}">{label}</text>')
         p.append("</svg>")
         out.append("".join(p))
     return "\n  ".join(out)

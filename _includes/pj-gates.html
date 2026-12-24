@@ -1,38 +1,28 @@
 {%- comment -%}
-  The DAB task graph as at most six stage blocks: one per verification gate that has tasks, and one for the
-  three gates that need a person or a laboratory. Each block carries the gate state as a pill and its tasks in
-  a folded list. Drawn from the released reference run (record pfig-dab-gates). Param: lang.
+  The DAB task graph as eight compact rows, one per verification gate: the gate in words, its recorded state
+  as a pill, one mark per task (filled = executed, hollow = not started) and the count in words. Task
+  identifiers are in a folded list. Drawn from the released reference run (record pfig-dab-gates). Param: lang.
 {%- endcomment -%}
 {%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
 {%- assign pg = site.data.project_figures['pfig-dab-gates'] -%}
 <figure class="afig">
   <h3>{% if zh %}四个检查门通过，一个部分完成，三个需要人或实验室{% else %}Four gates pass, one is partial, three need a person or a laboratory{% endif %}</h3>
-  <p class="afig-sub">{% if zh %}十八个任务按检查门分组；普通运行执行其中 {{ pg.values.executed }} 个{% else %}The eighteen tasks grouped by verification gate; a normal run executes {{ pg.values.executed }} of them{% endif %}</p>
-  <div class="pj-stages">
+  <p class="afig-sub">{% if zh %}十八个任务按检查门分组；每个小方块是一个任务，实心表示已执行{% else %}The eighteen tasks by verification gate; one mark per task, filled when it was executed{% endif %}</p>
+  <div class="pj-gate-rows">
     {%- for gate in pg.values.gates %}
     {%- assign gate_tasks = pg.values.tasks | where: "gate", gate.id %}
-    {%- if gate_tasks.size > 0 %}
     {%- assign done = gate_tasks | where: "status", "completed" | size %}
-    <div class="afig-blk pj-stage">
-      <div class="pj-stage-head">
-        <b>{% if zh %}{% case gate.id %}{% when 'analytical' %}解析{% when 'software' %}软件{% when 'circuit_simulation' %}电路仿真{% when 'field_simulation' %}场仿真{% when 'cad_pcb' %}CAD 与 PCB{% endcase %}{% else %}{% case gate.id %}{% when 'analytical' %}Analytical{% when 'software' %}Software{% when 'circuit_simulation' %}Circuit simulation{% when 'field_simulation' %}Field simulation{% when 'cad_pcb' %}CAD and PCB{% endcase %}{% endif %}</b>
-        <span class="afig-st afig-st-{% if gate.status == 'pass' %}ok{% else %}warn{% endif %}"><i></i>{{ gate.status }}</span>
-      </div>
-      <span>{% if zh %}{{ gate_tasks.size }} 个任务中执行了 {{ done }} 个{% else %}{{ done }} of {{ gate_tasks.size }} tasks executed{% endif %}</span>
-      <details>
-        <summary>{% if zh %}任务{% else %}Tasks{% endif %}</summary>
-        <ul>{% for task in gate_tasks %}<li{% if task.status != 'completed' %} class="pj-task-open"{% endif %}><code>{{ task.id }}</code>{% if task.status != 'completed' %} · {% if zh %}未启动，长时间构建{% else %}not started, long-running{% endif %}{% endif %}</li>{% endfor %}</ul>
-      </details>
+    <div class="pj-gate-row">
+      <b>{% if zh %}{% case gate.id %}{% when 'analytical' %}解析{% when 'software' %}软件{% when 'circuit_simulation' %}电路仿真{% when 'field_simulation' %}场仿真{% when 'cad_pcb' %}CAD 与 PCB{% when 'engineering_review' %}工程评审{% when 'experimental' %}实验{% when 'hardware_qualification' %}硬件认证{% endcase %}{% else %}{% case gate.id %}{% when 'analytical' %}Analytical{% when 'software' %}Software{% when 'circuit_simulation' %}Circuit simulation{% when 'field_simulation' %}Field simulation{% when 'cad_pcb' %}CAD and PCB{% when 'engineering_review' %}Engineering review{% when 'experimental' %}Experiment{% when 'hardware_qualification' %}Hardware qualification{% endcase %}{% endif %}</b>
+      <span class="afig-st afig-st-{% if gate.status == 'pass' %}ok{% elsif gate.status == 'partial' %}warn{% else %}none{% endif %}"><i></i>{% if zh %}{% case gate.status %}{% when 'pass' %}通过{% when 'partial' %}部分{% else %}未运行{% endcase %}{% else %}{% case gate.status %}{% when 'pass' %}pass{% when 'partial' %}partial{% else %}not run{% endcase %}{% endif %}</span>
+      <span class="pj-gate-marks" aria-hidden="true">{% for task in gate_tasks %}<i{% if task.status != 'completed' %} class="pj-mark-open"{% endif %}></i>{% endfor %}</span>
+      <span class="pj-gate-count">{% if gate_tasks.size == 0 %}{% if zh %}需要人或实验室{% else %}needs a person or a laboratory{% endif %}{% elsif zh %}{{ gate_tasks.size }} 个任务中 {{ done }} 个{% else %}{{ done }} of {{ gate_tasks.size }} tasks{% endif %}</span>
     </div>
-    {%- endif %}
     {%- endfor %}
-    <div class="afig-blk pj-stage">
-      <div class="pj-stage-head">
-        <b>{% if zh %}评审、实验、硬件{% else %}Review, experiment, hardware{% endif %}</b>
-        <span class="afig-st afig-st-none"><i></i>not_run</span>
-      </div>
-      <span>{% if zh %}三个检查门，引擎从不替它们下结论{% else %}Three gates the engine never asserts{% endif %}</span>
-    </div>
   </div>
-  <figcaption>{% if zh %}取自 AIPE-Workflows {{ pg.release }} 的 Linux 参考运行。如果构建三块布线电路板，CAD 与 PCB 检查门为 fail，因为没有一块板通过检查。{% else %}From the Linux reference run of AIPE-Workflows {{ pg.release }}. With the three routed boards built, the CAD and PCB gate reads fail, because no board is clean.{% endif %}</figcaption>
+  <details class="pj-gate-list">
+    <summary>{% if zh %}任务名称{% else %}Task names{% endif %}</summary>
+    <ul>{% for task in pg.values.tasks %}<li><code>{{ task.id }}</code>{% if task.status != 'completed' %} · {% if zh %}未启动，长时间构建{% else %}not started, long-running build{% endif %}{% endif %}</li>{% endfor %}</ul>
+  </details>
+  <figcaption>{% if zh %}状态取自 AIPE-Workflows {{ pg.release }} 的 Linux 参考运行。这次运行没有构建三块布线电路板，所以 CAD 与 PCB 为“部分”；构建它们之后该检查门为“未通过”，因为没有一块板通过检查。{% else %}States as recorded by the Linux reference run of AIPE-Workflows {{ pg.release }}. That run did not build the three routed boards, so CAD and PCB reads partial; with them built it reads fail, because no board is clean.{% endif %}</figcaption>
 </figure>

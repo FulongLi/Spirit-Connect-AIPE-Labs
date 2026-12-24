@@ -85,19 +85,23 @@ layout: default
 <section class="section pj-section">
   <div class="container">
     <p class="afig-label">{{ pj.case.title[lang] }}</p>
+    {%- if pj.case.numbers %}
+    <div class="afig-tiles pj-case-tiles">
+      {%- for n in pj.case.numbers %}
+      {% include pj-number.html n=n lang=lang %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
     <div class="pj-pair">
       {%- for f in pj.case.figures %}
       {% include {{ f }} lang=lang %}
       {%- endfor %}
     </div>
-    <div class="pj-pair">
+    {%- if pj.case.side_figure %}
+    <div class="pj-single">
       {% include {{ pj.case.side_figure }} lang=lang %}
-      <div class="afig-tiles pj-case-tiles">
-        {%- for n in pj.case.numbers %}
-        {% include pj-number.html n=n lang=lang %}
-        {%- endfor %}
-      </div>
     </div>
+    {%- endif %}
   </div>
 </section>
 {%- endif %}
@@ -106,17 +110,7 @@ layout: default
 <section class="section pj-section">
   <div class="container">
     <p class="afig-label">{{ pj.gallery.title[lang] }}</p>
-    <div class="pj-pair">
-      {%- for g in pj.gallery.items %}
-      {%- assign rec = site.data.project_figures[g.figure] %}
-      <figure class="afig pj-shot">
-        <h3>{{ g.title[lang] }}</h3>
-        <p class="afig-sub">{{ g.text[lang] }}</p>
-        <a href="{{ rec.file | prepend: '/' | relative_url }}"><img src="{{ rec.file | prepend: '/' | relative_url }}" alt="{{ g.alt[lang] }}" loading="lazy"></a>
-        <figcaption>{% if zh %}模型结果，不是实测。原样取自 AIPE-Workflows {{ rec.release }} 的参考运行。{% else %}Model result, not a measurement. Unchanged from the reference run of AIPE-Workflows {{ rec.release }}.{% endif %}</figcaption>
-      </figure>
-      {%- endfor %}
-    </div>
+    {% include pj-shots.html items=pj.gallery.items lang=lang %}
   </div>
 </section>
 {%- endif %}
@@ -136,7 +130,7 @@ layout: default
     {%- assign pin = site.data.registry_pin.registry %}
     <figure class="afig pj-flow">
       <div class="pj-flow-frame">
-        <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" loading="lazy" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
+        <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
         <span class="pj-flow-mark pj-flow-mark-{{ pj.flow.step }}" aria-hidden="true"></span>
       </div>
       <figcaption>
@@ -178,6 +172,7 @@ layout: default
     <details class="pj-record">
       <summary>{% if zh %}完整记录：两份运行记录、全部数字和安装步骤{% else %}Full record: the two runs, every figure and the installation steps{% endif %}</summary>
       <div class="pj-record-body">
+        {%- if pj.record_gallery %}{% include pj-shots.html items=pj.record_gallery lang=lang %}{% endif %}
         {%- assign record_file = pj.record | append: '-' | append: lang | append: '.html' %}
         {% include {{ record_file }} %}
       </div>

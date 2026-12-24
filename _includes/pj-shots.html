@@ -1,0 +1,12 @@
+{%- comment -%}Figures a released run produced, shown unchanged in one frame and caption form; a click opens the full-size image. Params: items (figure, title, text, alt), lang.{%- endcomment -%}
+<div class="pj-pair">
+  {%- for g in include.items %}
+  {%- assign rec = site.data.project_figures[g.figure] %}
+  <figure class="afig pj-shot">
+    <h3>{{ g.title[include.lang] }}</h3>
+    <p class="afig-sub">{{ g.text[include.lang] }}</p>
+    <a href="{{ rec.file | prepend: '/' | relative_url }}"><img src="{{ rec.file | prepend: '/' | relative_url }}" alt="{{ g.alt[include.lang] }}" loading="lazy"></a>
+    <figcaption>{% if include.lang == 'zh' %}模型结果，不是实测。原样取自 AIPE-Workflows {{ rec.release }} 的参考运行；点击看原图。{% else %}Model result, not a measurement. Unchanged from the reference run of AIPE-Workflows {{ rec.release }}; click for full size.{% endif %}</figcaption>
+  </figure>
+  {%- endfor %}
+</div>

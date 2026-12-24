@@ -9,9 +9,9 @@ electrical-design:
     en: "Works out how a converter circuit behaves at an operating point, from an analytical model, and checks the result against an ngspice switching simulation."
     zh: "用解析模型算出变换器电路在一个工作点上的表现，并用 ngspice 开关仿真核对结果。"
   numbers:
-    - {figure: pfig-electrical-facts, key: topology_units, label: {en: "converter topologies modelled: dual active bridge, three-phase inverter", zh: "种已建模的拓扑：双有源桥、三相逆变器"}}
-    - {figure: pfig-electrical-facts, key: crosscheck_max_difference_percent, unit: "%", label: {en: "largest difference between model and ngspice at the 10 kW point, as the release states", zh: "10 kW 工作点上模型与 ngspice 的最大差异（该版本自述）"}}
-    - {figure: pfig-electrical-facts, key: ccm_sizing_stages, label: {en: "basic DC-DC stages with sizing formulas", zh: "种带设计公式的基本 DC-DC 电路"}}
+    - {figure: pfig-electrical-facts, key: topology_units, label: {en: "converter topologies", zh: "种变换器拓扑"}, note: {en: "Dual active bridge and three-phase two-level inverter.", zh: "双有源桥和三相两电平逆变器。"}}
+    - {figure: pfig-electrical-facts, key: crosscheck_max_difference_percent, unit: "%", label: {en: "model vs ngspice, 10 kW point", zh: "模型与 ngspice 之差，10 kW 点"}, note: {en: "Largest difference of any quantity, as the release states.", zh: "各量中的最大差异，为该版本自述。"}}
+    - {figure: pfig-electrical-facts, key: ccm_sizing_stages, label: {en: "DC-DC stages with sizing formulas", zh: "种带设计公式的 DC-DC 电路"}}
   io:
     core: {en: "analytical model, ngspice check", zh: "解析模型，ngspice 核对"}
     inputs:
@@ -57,24 +57,27 @@ dab-workflow:
     en: "One converter carried through the whole AIPE design flow: a 10 kW, 800 V to 400 V dual active bridge, from requirements to geometry and boards, with every result recorded as evidence."
     zh: "把一台变换器走完整个 AIPE 设计流程：10 kW、800 V 转 400 V 的双有源桥，从需求到几何和电路板，每个结果都作为证据记录下来。"
   numbers:
-    - {figure: pfig-dab-gates, key: executed, of: total, label: {en: "tasks executed in a normal run", zh: "个任务在普通运行中执行"}}
-    - {figure: pfig-dab-headline, key: level1_output_power_W, round: 0, unit: "W", label: {en: "simulated output power, ideal model", zh: "理想模型仿真的输出功率"}}
-    - {figure: pfig-dab-headline, key: transformer_total_loss_W, round: 1, unit: "W", label: {en: "loss of the selected transformer", zh: "所选变压器的损耗"}}
-    - {figure: pfig-dab-headline, key: junction_temperature_C, round: 1, unit: "°C", label: {en: "junction temperature, best cooling option", zh: "最优散热方案下的结温"}}
+    - {figure: pfig-dab-gates, key: executed, of: total, label: {en: "tasks run by default", zh: "个任务默认执行"}}
+    - {figure: pfig-dab-headline, key: level1_output_power_W, round: 0, unit: "W", label: {en: "simulated output power", zh: "仿真输出功率"}, note: {en: "Ideal (Level 1) ngspice model.", zh: "理想（一级）ngspice 模型。"}}
+    - {figure: pfig-dab-headline, key: transformer_total_loss_W, round: 1, unit: "W", label: {en: "transformer loss", zh: "变压器损耗"}}
+    - {figure: pfig-dab-headline, key: junction_temperature_C, round: 1, unit: "°C", label: {en: "junction, best cooling option", zh: "结温，最优散热方案"}}
   gates: true
   can:
     - {title: {en: "Runs the steps in order", zh: "按顺序执行各步骤"}, text: {en: "One task graph; each task is computed by a specialist tool at a tagged release.", zh: "一张任务图；每个任务由一个专业工具的已发布版本计算。"}}
     - {title: {en: "Keeps the evidence", zh: "保留证据"}, text: {en: "Every result enters the Engineering State with tool versions and file hashes.", zh: "每个结果都带着工具版本和文件哈希写入工程状态。"}}
     - {title: {en: "Says what did not run", zh: "说明哪些没有运行"}, text: {en: "Executed, blocked and failed are reported separately. Nothing is filled in.", zh: "已执行、被阻塞和失败分开报告，不会用别的结果填补。"}}
     - {title: {en: "Repeats and compares", zh: "可重复、可比较"}, text: {en: "Continuous integration repeats the run on every push and compares each value.", zh: "每次推送，持续集成都会重复运行并逐值比较。"}}
+  case:
+    title: {en: "Step 1 of the run, from the analytical model", zh: "这次运行的第 1 步：解析模型"}
+    figures: [pfig-electrical-dab-waveform.html, pfig-electrical-dab-current.html]
   gallery:
     title: {en: "What the run produced", zh: "这次运行产出了什么"}
-    lead: {en: "Four figures taken unchanged from the released reference run.", zh: "以下四幅图原样取自已发布的参考运行。"}
     items:
-      - {figure: pfig-dab-level2-waveforms, wide: true, title: {en: "Switching waveforms", zh: "开关波形"}, alt: {en: "Four stacked plots from the behavioural ngspice run over two switching periods: bridge voltages as square waves of about 800 V, series-path currents of about 14 A peak, DC port currents of about 12 A and 24.5 A, and port powers near 9.6 kW.", zh: "行为级 ngspice 运行两个开关周期的四幅曲线：约 800 V 的方波桥电压、峰值约 14 A 的串联电流、约 12 A 和 24.5 A 的直流端口电流，以及约 9.6 kW 的端口功率。"}, text: {en: "Behavioural ngspice model: bridge voltages, currents and port power.", zh: "行为级 ngspice 模型：桥电压、电流和端口功率。"}}
+      - {figure: pfig-dab-transformer-cad, title: {en: "Transformer geometry", zh: "变压器几何"}, alt: {en: "Four views of the transformer built in FreeCAD: an isometric view and top, front and side views of an E core with a wound bobbin on a base plate, about 100 millimetres wide.", zh: "FreeCAD 中建立的变压器的四个视图：等轴测图以及俯视、正视和侧视图，E 型磁芯和绕线骨架装在底板上，宽约 100 毫米。"}, text: {en: "AIPE-CAD-Agent in FreeCAD: the selected core and windings.", zh: "AIPE-CAD-Agent 在 FreeCAD 中建立的所选磁芯和绕组。"}}
       - {figure: pfig-dab-window-field, title: {en: "Leakage field", zh: "漏磁场"}, alt: {en: "Colour map of the magnetic flux density in the transformer window from the Elmer field simulation, highest between the windings at about 4.8 millitesla.", zh: "Elmer 场仿真得到的变压器窗口磁通密度分布图，绕组之间最高，约 4.8 毫特斯拉。"}, text: {en: "Gmsh and Elmer: flux density in the transformer window.", zh: "Gmsh 和 Elmer：变压器窗口内的磁通密度。"}}
+  record_gallery:
+      - {figure: pfig-dab-level2-waveforms, title: {en: "Switching waveforms", zh: "开关波形"}, alt: {en: "Four stacked plots from the behavioural ngspice run over two switching periods: bridge voltages as square waves of about 800 V, series-path currents of about 14 A peak, DC port currents of about 12 A and 24.5 A, and port powers near 9.6 kW.", zh: "行为级 ngspice 运行两个开关周期的四幅曲线：约 800 V 的方波桥电压、峰值约 14 A 的串联电流、约 12 A 和 24.5 A 的直流端口电流，以及约 9.6 kW 的端口功率。"}, text: {en: "Behavioural ngspice model: bridge voltages, currents and port power.", zh: "行为级 ngspice 模型：桥电压、电流和端口功率。"}}
       - {figure: pfig-dab-heatsink-temperature, title: {en: "Heat-sink temperature", zh: "散热器温度"}, alt: {en: "Colour map of the temperature on the heat-sink base from the Elmer field simulation, with two warm spots under the devices at about 332.7 kelvin.", zh: "Elmer 场仿真得到的散热器底面温度分布图，器件下方有两个热点，约 332.7 开尔文。"}, text: {en: "Elmer: temperature on the base of the selected heat sink.", zh: "Elmer：所选散热器底面的温度。"}}
-      - {figure: pfig-dab-transformer-cad, wide: true, title: {en: "Transformer geometry", zh: "变压器几何"}, alt: {en: "Four views of the transformer built in FreeCAD: an isometric view and top, front and side views of an E core with a wound bobbin on a base plate, about 100 millimetres wide.", zh: "FreeCAD 中建立的变压器的四个视图：等轴测图以及俯视、正视和侧视图，E 型磁芯和绕线骨架装在底板上，宽约 100 毫米。"}, text: {en: "AIPE-CAD-Agent in FreeCAD: the selected core and windings.", zh: "AIPE-CAD-Agent 在 FreeCAD 中建立的所选磁芯和绕组。"}}
   boards: true
   flow:
     step: all
