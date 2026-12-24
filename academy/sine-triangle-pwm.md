@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
-source_sha256: 186f234760d3bd9252d93df0b754013058174c6d67ea668b85c4051ee8a9fc79
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_sha256: 6405bb724f3503f245bd9948d06be0c40df8cb14dff54a2332af5488c0931831
 title: Sine-triangle PWM
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -112,7 +112,7 @@ A bridge with $$V_{dc}$$ = 800 V feeds 10 kW at power factor 0.9 lagging into a 
 1. Source phase voltage, peak: $$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V.
 2. Phase current, peak, from $$P = \tfrac32 E\,\hat I\cos\varphi$$: $$\hat I$$ = 22.68 A (16.04 A RMS).
 3. Inductor: $$\omega L$$ = 0.785 Ω, so its voltage is 17.8 V peak, 90° ahead of the current.
-4. Bridge voltage, as a phasor sum: $$\hat U = \vert E + j\omega L\,\hat I\,e^{-j\varphi}\vert $$ = 334.7 V, leading the source by 2.75°.
+4. Bridge voltage, as a phasor sum: $$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V, leading the source by 2.75°.
 5. Modulation index: $$M$$ = 334.7/400 = 0.837. Neglecting the inductor would give 0.816.
 6. Margin: at $$M = 1$$ this DC link reaches a fundamental of 489.9 V line-to-line RMS.
 

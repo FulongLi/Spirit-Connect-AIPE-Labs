@@ -40,7 +40,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: 283bd287b7f5e6140e0f51cc6dd54aeee621948f9a6e39d205525a173960b438
 title: 'Buck converter fundamentals: from switch states to ripple and conduction modes'
 track: dc-dc-conversion

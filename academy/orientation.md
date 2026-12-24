@@ -24,7 +24,7 @@ permalink: /academy/foundations/orientation/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/00-orientation/README.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: b3336c884facec23e40ec5a860fcfe0b59fc75047c36fbd48a2d72db1086054a
 title: Orientation and learning methods
 track: learning-methods

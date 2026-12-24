@@ -38,7 +38,7 @@ prerequisite_links:
   url: /academy/foundations/orientation/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/dc-circuit-fundamentals.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: 6970689aac954c724454f17df7d7ef81f08a65b2fc8d83435194653e7965170c
 title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
 track: circuits

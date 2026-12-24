@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/inverter-device-and-dc-link-currents/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: ee6dafe3b840bd9a11caeee50318ff5c4acdda476ecba55ea1f56371650a841e
 title: The dq frame and the current loop
 track: ac-dc-and-dc-ac

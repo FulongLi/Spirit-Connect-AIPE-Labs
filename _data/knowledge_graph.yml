@@ -190,13 +190,19 @@ nodes:
   summary:
     en: Diodes, MOSFETs, IGBTs, SiC and GaN as switches; datasheets, parasitics and conduction loss.
     zh: 作为开关的二极管、MOSFET、IGBT、SiC 与 GaN 器件；数据手册、寄生参数与导通损耗。
-  status: outline
+  status: draft
   requires:
   - f.electronics
   related:
   - pe.losses
   lessons:
   - /academy/power-electronics/components/
+  - /academy/power-electronics/conduction-and-switching-behaviour/
+  - /academy/power-electronics/conduction-and-switching-behaviour-zh/
+  - /academy/power-electronics/reading-a-power-device-datasheet/
+  - /academy/power-electronics/reading-a-power-device-datasheet-zh/
+  - /academy/power-electronics/the-ideal-switch-and-real-devices/
+  - /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
   resources:
   - url: /database/transistors/
     localised: true
@@ -384,6 +390,8 @@ nodes:
   - pe.devices
   - pe.topologies
   lessons:
+  - /academy/power-electronics/conduction-and-switching-behaviour/
+  - /academy/power-electronics/conduction-and-switching-behaviour-zh/
   - /academy/power-electronics/converters/
   - /academy/power-electronics/inverter-device-and-dc-link-currents/
   - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
@@ -396,13 +404,15 @@ nodes:
   summary:
     en: Thermal resistance, junction temperature, heatsinks and cooling.
     zh: 热阻、结温、散热器与冷却。
-  status: outline
+  status: draft
   requires:
   - pe.losses
   related:
   - pe.practical
   lessons:
   - /academy/power-electronics/practical-design/
+  - /academy/power-electronics/reading-a-power-device-datasheet/
+  - /academy/power-electronics/reading-a-power-device-datasheet-zh/
 - id: pe.modelling
   subject: power-electronics
   track: modelling-and-control
@@ -511,10 +521,16 @@ nodes:
   summary:
     en: Gate drivers, dead time, bootstrap supplies, isolation, overcurrent and overvoltage protection.
     zh: 栅极驱动器、死区、自举电源、隔离、过流与过压保护。
-  status: outline
+  status: draft
   requires:
   - pe.devices
   lessons:
+  - /academy/power-electronics/dead-time-miller-turn-on-and-protection/
+  - /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
+  - /academy/power-electronics/gate-drive-requirements/
+  - /academy/power-electronics/gate-drive-requirements-zh/
+  - /academy/power-electronics/high-side-driving-and-isolation/
+  - /academy/power-electronics/high-side-driving-and-isolation-zh/
   - /academy/power-electronics/practical-design/
 - id: pe.emi-pcb
   subject: power-electronics

@@ -63,6 +63,18 @@ stages:
       zh: [器件, 变换器, 磁性元件, 控制, 仿真, 热设计, PCB / CAD]
     lessons:
       - /academy/power-electronics/components/
+      - /academy/power-electronics/the-ideal-switch-and-real-devices/
+      - /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
+      - /academy/power-electronics/reading-a-power-device-datasheet/
+      - /academy/power-electronics/reading-a-power-device-datasheet-zh/
+      - /academy/power-electronics/conduction-and-switching-behaviour/
+      - /academy/power-electronics/conduction-and-switching-behaviour-zh/
+      - /academy/power-electronics/gate-drive-requirements/
+      - /academy/power-electronics/gate-drive-requirements-zh/
+      - /academy/power-electronics/high-side-driving-and-isolation/
+      - /academy/power-electronics/high-side-driving-and-isolation-zh/
+      - /academy/power-electronics/dead-time-miller-turn-on-and-protection/
+      - /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
       - /academy/power-electronics/converters/
       - /academy/power-electronics/buck-converter-fundamentals/
       - /academy/power-electronics/buck-converter/

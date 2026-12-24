@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
-source_sha256: cc14b15cc3fd10ba29ee625531616dcd6e7116af0557bf7b508bce6833170251
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_sha256: b632680fe0ee9b274623b13d99e38188fdd6480140a1de51e3494188a7320857
 title: 正弦脉宽调制（SPWM）
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -112,7 +112,7 @@ $$
 1. 电源相电压峰值：$$E = \sqrt 2 \times 400/\sqrt 3$$ = 326.6 V。
 2. 相电流峰值，由 $$P = \tfrac32 E\,\hat I\cos\varphi$$ 得 $$\hat I$$ = 22.68 A（有效值 16.04 A）。
 3. 电感：$$\omega L$$ = 0.785 Ω，其电压峰值 17.8 V，超前电流 90°。
-4. 桥侧电压（相量相加）：$$\hat U = \vert E + j\omega L\,\hat I\,e^{-j\varphi}\vert $$ = 334.7 V，超前电源电压 2.75°。
+4. 桥侧电压（相量相加）：$$\hat U = \lvert E + j\omega L\,\hat I\,e^{-j\varphi}\rvert$$ = 334.7 V，超前电源电压 2.75°。
 5. 调制比：$$M$$ = 334.7/400 = 0.837。若忽略电感压降则为 0.816。
 6. 裕量：在该母线电压下，$$M = 1$$ 时基波线电压有效值最大为 489.9 V。
 

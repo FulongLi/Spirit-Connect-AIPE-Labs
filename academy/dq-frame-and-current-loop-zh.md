@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: 797b0aaf5dfb63c1086f436e60e51dba97ff4fa5b4eb8f2cdebaf9a5f88402ce
 title: dq 坐标系与电流环
 track: ac-dc-and-dc-ac

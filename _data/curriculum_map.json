@@ -7,10 +7,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 11,
+    "draft": 23,
     "external": 34,
     "outline": 8,
-    "planned": 108
+    "planned": 102
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -335,10 +335,10 @@
       "article_count": 29,
       "counts": {
         "available": 2,
-        "draft": 11,
+        "draft": 23,
         "external": 29,
         "outline": 5,
-        "planned": 38
+        "planned": 32
       },
       "domain": "power-electronics",
       "modules": [
@@ -356,22 +356,55 @@
                 "kind": "stage",
                 "title": "Devices and switching models",
                 "url": "/academy/power-electronics/components/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The ideal switch and the devices that approximate it",
+                "url": "/academy/power-electronics/the-ideal-switch-and-real-devices/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Reading a power-device datasheet",
+                "url": "/academy/power-electronics/reading-a-power-device-datasheet/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Conduction and switching behaviour of MOSFETs and IGBTs",
+                "url": "/academy/power-electronics/conduction-and-switching-behaviour/"
               }
             ],
-            "zh": []
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "理想开关与逼近它的实际器件",
+                "url": "/academy/power-electronics/the-ideal-switch-and-real-devices-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "读懂功率器件的数据手册",
+                "url": "/academy/power-electronics/reading-a-power-device-datasheet-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "MOSFET 与 IGBT 的导通和开关行为",
+                "url": "/academy/power-electronics/conduction-and-switching-behaviour-zh/"
+              }
+            ]
           },
-          "planned": [
-            "The ideal switch and the devices that approximate it",
-            "Reading a power-device datasheet",
-            "Conduction and switching behaviour of MOSFETs and IGBTs"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Power semiconductor devices",
             "zh": "功率半导体器件"
           },
           "total": 3,
-          "written": 0
+          "written": 3
         },
         {
           "article_count": 0,
@@ -578,21 +611,55 @@
           },
           "id": "pe.gate-driving",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "What a gate driver must do",
+                "url": "/academy/power-electronics/gate-drive-requirements/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "High-side driving, bootstrap and isolation",
+                "url": "/academy/power-electronics/high-side-driving-and-isolation/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Dead time, Miller turn-on and protection",
+                "url": "/academy/power-electronics/dead-time-miller-turn-on-and-protection/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "栅极驱动必须做到什么",
+                "url": "/academy/power-electronics/gate-drive-requirements-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "上管驱动、自举与隔离",
+                "url": "/academy/power-electronics/high-side-driving-and-isolation-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "死区、米勒误导通与保护",
+                "url": "/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/"
+              }
+            ]
           },
-          "planned": [
-            "What a gate driver must do",
-            "High-side driving, bootstrap and isolation",
-            "Dead time, Miller turn-on and protection"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Gate driving and protection",
             "zh": "栅极驱动与保护"
           },
           "total": 3,
-          "written": 0
+          "written": 3
         },
         {
           "article_count": 0,
@@ -1207,12 +1274,12 @@
         }
       ],
       "order": 2,
-      "planned_count": 38,
+      "planned_count": 32,
       "title": {
         "en": "Power Electronics",
         "zh": "电力电子"
       },
-      "written": 8
+      "written": 14
     },
     {
       "article_count": 4,

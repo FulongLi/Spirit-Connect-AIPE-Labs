@@ -37,6 +37,18 @@ Start with orientation and the foundation bridge. Outlines describe planned cove
 | [From DC to three-phase AC: the two-level bridge](/academy/power-electronics/two-level-inverter-switching-states/) | lesson | draft | 35 |
 | [从直流到三相交流：两电平逆变桥](/academy/power-electronics/two-level-inverter-switching-states-zh/) | lesson | draft | 35 |
 | [Buck converter fundamentals: from switch states to ripple and conduction modes](/academy/power-electronics/buck-converter-fundamentals/) | lesson | available | 120 |
+| [Conduction and switching behaviour of MOSFETs and IGBTs](/academy/power-electronics/conduction-and-switching-behaviour/) | lesson | draft | 50 |
+| [MOSFET 与 IGBT 的导通和开关行为](/academy/power-electronics/conduction-and-switching-behaviour-zh/) | lesson | draft | 50 |
+| [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/) | lesson | draft | 45 |
+| [读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/) | lesson | draft | 45 |
+| [The ideal switch and the devices that approximate it](/academy/power-electronics/the-ideal-switch-and-real-devices/) | lesson | draft | 40 |
+| [理想开关与逼近它的实际器件](/academy/power-electronics/the-ideal-switch-and-real-devices-zh/) | lesson | draft | 40 |
+| [Dead time, Miller turn-on and protection](/academy/power-electronics/dead-time-miller-turn-on-and-protection/) | lesson | draft | 50 |
+| [死区、米勒误导通与保护](/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/) | lesson | draft | 50 |
+| [What a gate driver must do](/academy/power-electronics/gate-drive-requirements/) | lesson | draft | 45 |
+| [栅极驱动必须做到什么](/academy/power-electronics/gate-drive-requirements-zh/) | lesson | draft | 45 |
+| [High-side driving, bootstrap and isolation](/academy/power-electronics/high-side-driving-and-isolation/) | lesson | draft | 45 |
+| [上管驱动、自举与隔离](/academy/power-electronics/high-side-driving-and-isolation-zh/) | lesson | draft | 45 |
 | [Three-phase system fundamentals: balanced operation, power and the per-unit system](/academy/power-systems/three-phase-fundamentals/) | lesson | available | 120 |
 | [Solar PV fundamentals: from photons to the maximum power point](/academy/renewable-energy/solar-pv-fundamentals/) | lesson | available | 120 |
 

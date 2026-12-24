@@ -26,7 +26,7 @@ prerequisite_links:
   url: /academy/foundations/orientation/
 render_with_liquid: false
 source_path: curriculum/01-foundations/prerequisite-path.zh-CN.md
-source_revision: 216c6d1fc4fb38b69d86b52b63d26b828fe3f57a
+source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
 source_sha256: 5fafaae38dc7777970dae69aadb942ad9da2f16872d8429a2a9de7c4ddaf85a7
 title: 电力电子之前：先修课程路线
 track: learning-methods
