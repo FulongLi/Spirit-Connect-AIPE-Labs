@@ -55,11 +55,13 @@ def main():
         bars(rows, both("各厂商数据手册记录数的横向条形图。", "Horizontal bars of the number of datasheet records per manufacturer."), 160),
         both(f"这里只统计记录的数量，不展示任何器件数值：数据的权利属于各厂商（见下方“数据权利”）。{SOURCE}，<code>aipe-devices devices --collection datasheet</code>。",
              f"Only the number of records is counted here; no device value is shown, because the manufacturers keep their rights in the data (see the rights block below). {SOURCE}, <code>aipe-devices devices --collection datasheet</code>.")))
+    register = json.loads((Path(args.checkout) / "data/manufacturers.json").read_text(encoding="utf-8"))["manufacturers"]
+    placeholders = sum(m["status"] == "placeholder" for m in register)
     kinds = Counter((r["technology"], r["integration"]) for r in datasheet)
     write_record("pfig-semidb-makers", **rec, command="aipe-devices self-test; aipe-devices devices --collection <canonical|candidate|datasheet> --limit 100000", values={
         "model_records": len(canonical), "model_discrete": sum(r["integration"] == "discrete" for r in canonical),
         "model_modules": sum(r["integration"] == "module" for r in canonical), "model_makers": sorted({r["manufacturer"] for r in canonical}),
-        "candidate_records": len(candidates), "datasheet_records": len(datasheet), "datasheet_makers": len(makers),
+        "candidate_records": len(candidates), "register_makers": len(register), "placeholder_makers": placeholders, "datasheet_records": len(datasheet), "datasheet_makers": len(makers),
         "laboratory_measurements": len(measured), "reviewed_by_person": 0, "machine_transcribed": statuses["machine_transcribed"], "sample_checked": statuses["sample_checked"],
         "makers": [{"name": m, "records": n} for m, n in makers],
         "datasheet_by_kind": {f"{t} {i}": n for (t, i), n in kinds.most_common()}})

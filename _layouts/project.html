@@ -103,7 +103,7 @@ layout: default
   <div class="container">
     <p class="afig-label">{{ pj.case.title[lang] }}</p>
     {%- if pj.case.numbers %}
-    <div class="afig-tiles pj-case-tiles">
+    <div class="afig-tiles pj-case-tiles{% if pj.case.numbers.size == 3 %} pj-case-tiles-3{% endif %}">
       {%- for n in pj.case.numbers %}
       {% include pj-number.html n=n lang=lang %}
       {%- endfor %}
@@ -188,6 +188,7 @@ layout: default
   <div class="container">
     <p class="afig-label">{% if zh %}数据权利{% else %}Data rights{% endif %}</p>
     <ul class="pj-limits pj-rights">
+      {%- if pj.rights.lead %}<li>{{ rights_data.registry_limitations[0] }}</li>{% endif %}
       {%- for line in rights_data.data_rights %}
       <li>{{ line }}</li>
       {%- endfor %}

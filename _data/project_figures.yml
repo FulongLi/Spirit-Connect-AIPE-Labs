@@ -626,6 +626,8 @@ pfig-semidb-makers:
     model_makers:
     - Wolfspeed
     candidate_records: 19
+    register_makers: 43
+    placeholder_makers: 27
     datasheet_records: 998
     datasheet_makers: 8
     laboratory_measurements: 0

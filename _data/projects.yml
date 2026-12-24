@@ -520,10 +520,15 @@ semiconductor-database:
     - {title: {en: "Screen devices", zh: "筛选器件"}, text: {en: "Ranks candidate devices for a switch class, searching the number in parallel.", zh: "为一类开关对候选器件排序，并搜索并联数量。"}}
     - {title: {en: "List what to measure", zh: "列出待测项"}, text: {en: "Prioritised laboratory requests from the gaps in loss coverage.", zh: "根据损耗数据的空缺给出按优先级排列的实验室测量需求。"}}
   case:
-    title: {en: "Counted here from the release", zh: "在本站从发布版本中统计"}
+    title: {en: "Three tiers, kept apart", zh: "三个层级，分开列出"}
+    numbers:
+      - {figure: pfig-semidb-makers, key: model_records, label: {en: "tier 1: model records, from simulation model files", zh: "第一层：模型记录，来自仿真模型文件"}}
+      - {figure: pfig-semidb-makers, key: datasheet_records, label: {en: "tier 2: datasheet records, read by machine", zh: "第二层：数据手册记录，由机器读取"}}
+      - {figure: pfig-semidb-makers, key: placeholder_makers, of: register_makers, label: {en: "tier 3: makers in the register with nothing collected", zh: "第三层：已登记但尚未收录任何数据的厂商"}}
     figures: [pfig-semidb-makers.html]
   rights:
     data: semiconductor_database
+    lead: true   # first, the rights sentence of the release, word for word
     note: {en: "Sentences of the Registry capability card, word for word. The code is MIT; the data are not openly licensed.", zh: "以上为 Registry 能力卡片的原文（英文）。代码采用 MIT 许可证；数据并非开放许可。"}
   flow:
     step: data-3

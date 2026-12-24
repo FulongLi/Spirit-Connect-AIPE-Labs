@@ -472,6 +472,7 @@ class PinnedRegistry(unittest.TestCase):
                           ("sample_checked",semi["sample_checked"]),("reviewed_by_person",semi["reviewed_by_person"])):
             self.assertEqual(db["datasheet"][key],value,key)
         self.assertEqual(db["datasheet"]["makers"],semi["makers"])
+        self.assertEqual((db["register"]["makers"],db["register"]["placeholders"]),(semi["register_makers"],semi["placeholder_makers"]))
         self.assertEqual(semi["reviewed_by_person"],0)
         self.assertEqual(semi["laboratory_measurements"],0)
         mag=figures["pfig-magdb-licences"]["values"]
