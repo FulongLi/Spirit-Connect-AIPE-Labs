@@ -1,5 +1,6 @@
 ---
-layout: agent
+layout: project
+project: pcb-agent
 title: "AIPE PCB Agent: From Requirements to a Rule-Checked KiCad Design"
 permalink: /resources/ai-agent-team/aipe-pcb-agent/
 description: "Use AIPE PCB Agent with Codex or Claude Code for AI-assisted power-electronics PCB design in KiCad, with native ERC/DRC checks and a recorded engineering review. An engineering prototype that requires human review."

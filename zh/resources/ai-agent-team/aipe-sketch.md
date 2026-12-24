@@ -1,5 +1,6 @@
 ---
-layout: agent
+layout: project
+project: sketcher
 title: "AIPE Sketcher — AI 驱动的电气原理图生成"
 lang: zh
 permalink: /zh/resources/ai-agent-team/aipe-sketch/

@@ -468,7 +468,12 @@ class PinnedRegistry(unittest.TestCase):
         figures=yaml.safe_load((ROOT/"_data/project_figures.yml").read_text(encoding="utf-8"))
         self.assertGreater(len(figures),8)
         for name,rec in figures.items():
-            self.assertEqual(rec["release"],stages[rec["capability"]]["release"],f"{name} was made from {rec['release']}")
+            stage=stages[rec["capability"]]
+            if "release" in stage:
+                self.assertEqual(rec["release"],stage["release"],f"{name} was made from {rec['release']}")
+            else:   # no pinned release: the figure must come from the commit the Registry records
+                self.assertIsNone(rec["release"],name)
+                self.assertEqual(rec["commit"],stage["commit"],name)
             self.assertIn(rec["kind"],{"computed","released_output"},name)
             self.assertTrue((ROOT/rec["script"]).is_file(),name)
             self.assertRegex(rec["commit"],r"^[0-9a-f]{40}$",name)
@@ -476,7 +481,7 @@ class PinnedRegistry(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((ROOT/rec["file"]).read_bytes()).hexdigest(),rec["sha256"],name)
             elif (ROOT/"_includes"/f"{name}.html").is_file():
                 include=(ROOT/"_includes"/f"{name}.html").read_text(encoding="utf-8")
-                self.assertIn(rec["release"],include,name)
+                self.assertIn(rec["release"] or rec["commit"][:7],include,name)
         projects=yaml.safe_load((ROOT/"_data/projects.yml").read_text(encoding="utf-8"))
         for key,project in projects.items():
             self.assertIn(project["registry"],stages,key)
