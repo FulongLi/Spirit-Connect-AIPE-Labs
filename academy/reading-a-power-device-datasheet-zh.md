@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.zh-CN.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
 source_sha256: 765d8b1175f38a36643ef4753c77d6818cc1d5958cf5d8fd6e80524d938646a1
 title: 读懂功率器件的数据手册
 track: devices-and-components

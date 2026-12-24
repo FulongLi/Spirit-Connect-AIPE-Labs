@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/components/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
 source_sha256: ae2b2fe1f166aa09d8e007ada906e5302d1c0d43af6450c825d13dba5ed11dad
 title: The ideal switch and the devices that approximate it
 track: devices-and-components

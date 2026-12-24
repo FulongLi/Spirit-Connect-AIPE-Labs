@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/gate-drive-requirements/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/high-side-driving-and-isolation.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
-source_sha256: bc1113794ecad6e645e1b24e4e964aa8382117807e7d2063df373b58be198a84
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
+source_sha256: 8f3f5ec3b28761147f9da944734c4558161856866442f04234e8e0d58f36c9d5
 title: High-side driving, bootstrap and isolation
 track: practical-design
 translation_status: original
@@ -122,13 +122,13 @@ This current flows into the control side and can corrupt the gate signal. Isolat
 
 The upper switch of one leg of the 10 kW inverter, with the representative MOSFET. All supply, driver and barrier figures are **assumed**, of usual size.
 
-1. Switch node: 800 V. With the gate resistances sized in the lesson before, 17.3 Ω and 17.7 Ω, the edges average 20 V/ns by design, up to 21.5 V/ns when hot. The steepest part of an edge reaches 40.2 V/ns in the circuit model.
+1. Switch node: 800 V. With the gate resistances sized in the lesson before, 17.3 Ω and 17.7 Ω, the turn-on edge averages between 20.0 V/ns and 27.1 V/ns, depending on current and temperature. The steepest part of an edge reaches 40.2 V/ns in the circuit model.
 2. Bootstrap voltage: an 18 V supply less 0.8 V of diode drop gives 17.2 V. The gate charge from 0 V to 17.2 V is 68.0 nC.
 3. Ordinary PWM: over one period of 99.5 μs the driver draws 1 mA, so the capacitor loses 68.0 nC + 99.5 nC = 167.5 nC. For 0.5 V this needs 0.335 μF; twice that, rounded up to a standard value, is 0.68 μF.
 4. Recharge through 5 Ω takes 3 × 5 Ω × 0.68 μF = 10.2 μs. The upper switch can be on for at most 89.7 % of the period.
 5. With a 60° clamp at 50 Hz the upper switch stays on for 3.33 ms. The charge is then 3.40 μC and the smallest capacitance 6.80 μF, twenty times more.
 6. Isolated supply: 17.2 mW of drive power plus 5 mA × 22 V of quiescent power is 0.127 W.
-7. Barrier: at 40.2 V/ns, 2 pF passes 0.080 A and 10 pF passes 0.402 A. With a factor of two, the isolation needs an immunity of 80.5 V/ns.
+7. Barrier: at 40.2 V/ns, 2 pF passes 0.080 A and 10 pF passes 0.402 A. With a factor of two, the isolation needs an immunity of about 80 V/ns.
 
 This device needs −4 V when off, so one bootstrap capacitor is not enough: the design takes an isolated supply and an isolated driver. Model results and assumed component values, not measurements.
 

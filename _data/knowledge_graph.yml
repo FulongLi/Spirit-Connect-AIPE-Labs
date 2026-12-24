@@ -392,9 +392,13 @@ nodes:
   lessons:
   - /academy/power-electronics/conduction-and-switching-behaviour/
   - /academy/power-electronics/conduction-and-switching-behaviour-zh/
+  - /academy/power-electronics/conduction-and-switching-loss-estimation/
+  - /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
   - /academy/power-electronics/converters/
   - /academy/power-electronics/inverter-device-and-dc-link-currents/
   - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
+  - /academy/power-electronics/loss-breakdown-and-efficiency-curves/
+  - /academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/
 - id: pe.thermal
   subject: power-electronics
   track: losses-and-thermal
@@ -410,9 +414,15 @@ nodes:
   related:
   - pe.practical
   lessons:
+  - /academy/power-electronics/electro-thermal-iteration/
+  - /academy/power-electronics/electro-thermal-iteration-zh/
   - /academy/power-electronics/practical-design/
   - /academy/power-electronics/reading-a-power-device-datasheet/
   - /academy/power-electronics/reading-a-power-device-datasheet-zh/
+  - /academy/power-electronics/thermal-networks-and-heatsink-selection/
+  - /academy/power-electronics/thermal-networks-and-heatsink-selection-zh/
+  - /academy/power-electronics/transient-thermal-design/
+  - /academy/power-electronics/transient-thermal-design-zh/
 - id: pe.modelling
   subject: power-electronics
   track: modelling-and-control

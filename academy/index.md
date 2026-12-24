@@ -43,6 +43,16 @@ Start with orientation and the foundation bridge. Outlines describe planned cove
 | [读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/) | lesson | draft | 45 |
 | [The ideal switch and the devices that approximate it](/academy/power-electronics/the-ideal-switch-and-real-devices/) | lesson | draft | 40 |
 | [理想开关与逼近它的实际器件](/academy/power-electronics/the-ideal-switch-and-real-devices-zh/) | lesson | draft | 40 |
+| [Estimating conduction and switching loss](/academy/power-electronics/conduction-and-switching-loss-estimation/) | lesson | draft | 45 |
+| [导通损耗与开关损耗的估算](/academy/power-electronics/conduction-and-switching-loss-estimation-zh/) | lesson | draft | 45 |
+| [Electro-thermal iteration](/academy/power-electronics/electro-thermal-iteration/) | lesson | draft | 45 |
+| [电热迭代](/academy/power-electronics/electro-thermal-iteration-zh/) | lesson | draft | 45 |
+| [Loss budget and the efficiency curve](/academy/power-electronics/loss-breakdown-and-efficiency-curves/) | lesson | draft | 45 |
+| [损耗预算与效率曲线](/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/) | lesson | draft | 45 |
+| [Thermal networks and heat-sink selection](/academy/power-electronics/thermal-networks-and-heatsink-selection/) | lesson | draft | 45 |
+| [热网络与散热器选型](/academy/power-electronics/thermal-networks-and-heatsink-selection-zh/) | lesson | draft | 45 |
+| [Transient thermal design](/academy/power-electronics/transient-thermal-design/) | lesson | draft | 45 |
+| [瞬态热设计](/academy/power-electronics/transient-thermal-design-zh/) | lesson | draft | 45 |
 | [Dead time, Miller turn-on and protection](/academy/power-electronics/dead-time-miller-turn-on-and-protection/) | lesson | draft | 50 |
 | [死区、米勒误导通与保护](/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/) | lesson | draft | 50 |
 | [What a gate driver must do](/academy/power-electronics/gate-drive-requirements/) | lesson | draft | 45 |
