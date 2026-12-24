@@ -162,6 +162,7 @@ artifacts:
       # Counts read from the repository at tag v3.6.0 (2026-12-23); the same numbers are in
       # _data/semiconductor_database.yml, and a test keeps the two equal.
       thumb: pthumb-semiconductor-database.html
+      thumb_note: {en: "Datasheet records of its five largest makers.", zh: "记录数最多的五家厂商的数据手册记录数。"}
       line:
         en: "Power semiconductor device records with source and rights status: model data and machine-read datasheet values, none measured."
         zh: "带来源和权利状态的功率半导体器件记录：模型数据和机器读取的数据手册数值，没有实测。"
@@ -181,6 +182,7 @@ artifacts:
       # Counts read at tag v0.5.0 (2026-12-09; unchanged since v0.4.0). Values are as published by their
       # sources and are not verified by AIPE.
       thumb: pthumb-magnetics-database.html
+      thumb_note: {en: "Measured core loss of N87 at 100 kHz, one of its tables.", zh: "N87 在 100 kHz 下的实测磁芯损耗，取自它的一张数据表。"}
       line:
         en: "Open soft-magnetic data: material properties, core dimensions and measured loss tables, each value with its source and licence."
         zh: "软磁材料开放数据：材料属性、磁芯尺寸和实测损耗数据表，每个数值都带来源和许可证。"
@@ -263,6 +265,7 @@ artifacts:
     featured: 3
     card:
       thumb: pthumb-sketcher.html
+      thumb_note: {en: "A buck converter schematic it drew.", zh: "它画出的 Buck 变换器原理图。"}
       line:
         en: "Turns a circuit description into a clean SVG schematic and checks that the drawing matches it."
         zh: "把电路描述画成整洁的 SVG 原理图，并检查图与描述一致。"
@@ -279,6 +282,7 @@ artifacts:
     domains: [converters]
     card:
       thumb: pthumb-pcb-agent.html
+      thumb_note: {en: "The primary power board of its example, a CAD render.", zh: "它的算例中的原边功率板，CAD 渲染图。"}
       line:
         en: "Generates KiCad boards from requirement files, runs KiCad's own checks and reports every open connection."
         zh: "根据需求文件生成 KiCad 电路板，运行 KiCad 自带的检查，并报告每一条未布通的连接。"
@@ -313,6 +317,7 @@ artifacts:
   - registry: aipe.simulation-skills
     card:
       thumb: pthumb-simulation-skills.html
+      thumb_note: {en: "Its skills by how their software is obtained.", zh: "按软件获取方式统计的技能数。"}
       line:
         en: "Written procedures that tell a coding agent how to use a simulation tool, with an open-source route where one exists."
         zh: "告诉编码智能体如何使用仿真工具的书面流程，有开源途径时一并给出。"
@@ -335,6 +340,7 @@ artifacts:
     card:
       # Pilot of the picture-first card: a thumbnail drawn from the release's own output and one line.
       thumb: pthumb-electrical-design.html
+      thumb_note: {en: "Bridge voltage and series current over one period, from its example.", zh: "一个开关周期内的桥电压和串联电流，取自它的算例。"}
       line:
         en: "Works out how a converter circuit behaves, from an analytical model checked against an ngspice switching simulation."
         zh: "用解析模型算出变换器电路的表现，并用 ngspice 开关仿真核对。"
@@ -348,6 +354,7 @@ artifacts:
   - registry: aipe.magnetics-design
     card:
       thumb: pthumb-magnetics-design.html
+      thumb_note: {en: "Core loss of N87 against flux density, as the tool estimates it.", zh: "工具估算的 N87 磁芯损耗随磁通密度的变化。"}
       line:
         en: "Designs inductors and transformers and estimates core loss, stating for every result how far it has been verified."
         zh: "设计电感和变压器并估算磁芯损耗，每个结果都说明被验证到了哪一级。"
@@ -367,6 +374,7 @@ artifacts:
     domains: [converters]
     card:
       thumb: pthumb-thermal-design.html
+      thumb_note: {en: "Thermal resistance against mass of its optimal heat sinks.", zh: "最优散热器的热阻随质量的变化。"}
       line:
         en: "Works out junction and heat-sink temperatures, compares cooling concepts and sizes heat sinks, from analytical models."
         zh: "用解析模型算出结温和散热器温度，比较散热方案并设计散热器。"
@@ -392,6 +400,7 @@ artifacts:
     domains: [magnetics, converters]
     card:
       thumb: pthumb-field-simulation.html
+      thumb_note: {en: "Leakage field in a transformer window, from its recorded results.", zh: "变压器窗口内的漏磁场，取自它记录的结果。"}
       line:
         en: "Finite-element simulation of transformer windows and heat sinks with Gmsh and Elmer, checked against formulas."
         zh: "用 Gmsh 和 Elmer 对变压器窗口和散热器做有限元仿真，并与公式核对。"
@@ -408,6 +417,7 @@ artifacts:
     domains: [converters]
     card:
       thumb: pthumb-cad-agent.html
+      thumb_note: {en: "The transformer model of its example.", zh: "它的算例中的变压器模型。"}
       line:
         en: "Builds FreeCAD geometry of transformers, heat sinks, cold plates and the assembly from a file of numbers."
         zh: "根据一份参数文件在 FreeCAD 中建立变压器、散热器、冷板和整机装配的几何。"
@@ -427,6 +437,7 @@ artifacts:
     card:
       # Pilot of the picture-first card. The thumbnail is the task board of the released reference run.
       thumb: pthumb-dab-workflow.html
+      thumb_note: {en: "One mark per task of its reference run, a row per gate.", zh: "参考运行的每个任务一个标记，每个检查门一行。"}
       line:
         en: "Carries one 10 kW converter through the whole design flow, from requirements to geometry and boards, with evidence."
         zh: "把一台 10 kW 变换器走完整个设计流程，从需求到几何和电路板，全程留有证据。"
@@ -452,6 +463,7 @@ artifacts:
       # Thumbnail and numbers from the example's own router and DRC records at the pinned PCB Agent release
       # (record pthumb-pcb-design-workflow): two boards, no connection open, no DRC finding.
       thumb: pthumb-pcb-design-workflow.html
+      thumb_note: {en: "Tracks routed on the two boards of its example.", zh: "它的示例中两块板的走线段数。"}
       line:
         en: "From requirement files to KiCad boards checked by KiCad itself. Its 5 kW SiC buck example has two boards with no connection left open; it has not been built or tested."
         zh: "从需求文件到由 KiCad 自身检查的电路板。5 kW SiC Buck 示例的两块板没有未布通的连接；尚未制板或测试。"
@@ -475,6 +487,7 @@ artifacts:
     card:
       status: in-development
       thumb: pthumb-magnetics-design-workflow.html
+      thumb_note: {en: "Estimated loss of three candidate cores.", zh: "三个候选磁芯的损耗估算。"}
       line:
         en: "Compares candidate cores for a transformer or inductor and estimates the losses of each. The results are model estimates, not yet verified against measurements."
         zh: "为变压器或电感比较候选磁芯，并估算各自的损耗。结果是模型估算，尚未经过测量验证。"

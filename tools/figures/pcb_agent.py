@@ -84,6 +84,18 @@ def main():
         drc = next(x for x in reversed(runs) if x["source_sha256"] == r["board_sha256"])       # the DRC run of this very board file
         boards[board] = {"tracks": r["tracks"], "vias": r["vias"], "open_connections": r["unresolved_count"],
                          "drc_findings": drc["finding_count"], "source": rel, "source_sha256": hashlib.sha256((co / rel).read_bytes()).hexdigest()}
+    names = {"power": ("功率板", "Power board"), "control": ("控制板", "Control board")}
+    b_zh = [(names[k][0], v["tracks"], str(v["tracks"])) for k, v in boards.items()]
+    b_en = [(names[k][1], v["tracks"], str(v["tracks"])) for k, v in boards.items()]
+    if any(v["open_connections"] or v["drc_findings"] for v in boards.values()):
+        sys.exit("the SiC buck example no longer has 0 open connections and 0 DRC findings; rewrite its figure")
+    write("pfig-pcb-buck", figure(
+        SCRIPT, SOURCE,
+        both("较早的 5 kW SiC Buck 示例：两块板都没有未布通的连接", "The older 5 kW SiC buck example: both boards have no connection left open"),
+        both("每块板上布线的走线段数；两块板的 DRC 均为 0 项、未连接 0 项", "Tracks routed on each board; DRC reports 0 findings and 0 unconnected items on both"),
+        both(bars(b_zh, "5 kW SiC Buck 示例两块电路板走线段数的横向条形图。"), bars(b_en, "Horizontal bars of the number of tracks on the two boards of the 5 kW SiC buck example.")),
+        both(f"CAD 检查结果，不是实物：没有制板，也没有测试。该版本没有附带这两块板的渲染图，所以这里没有图片。取自 {SOURCE} 中该示例的布线和 DRC 记录，本站未运行 KiCad。",
+             f"CAD check results, not hardware: not built and not tested. The release ships no render of these two boards, so there is no picture here. From the router and DRC records of that example in {SOURCE}; KiCad was not run here.")))
     write("pthumb-pcb-design-workflow", thumb_bars(SCRIPT, SOURCE, [b["tracks"] for b in boards.values()]))
     write_record("pthumb-pcb-design-workflow", **rec, kind="released_output", source=f"{buck}/routing_progress_<board>.json, {buck}/drc/*/run.json", values={
         "boards": len(boards), "open_connections_total": sum(b["open_connections"] for b in boards.values()),

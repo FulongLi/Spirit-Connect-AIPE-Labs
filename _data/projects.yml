@@ -340,8 +340,9 @@ pcb-agent:
     - {title: {en: "Device check", zh: "器件检查"}, text: {en: "Refuses a device whose voltage rating is below the bus voltage.", zh: "拒绝额定电压低于母线电压的器件。"}}
     - {title: {en: "Spacing lookup", zh: "间距查询"}, text: {en: "Looks up the clearance and creepage the board rules use for a working voltage.", zh: "查询电路板规则在某一工作电压下使用的电气间隙和爬电距离。"}}
   case:
-    title: {en: "Its example: the three boards of the 10 kW dual active bridge", zh: "它的算例：10 kW 双有源桥的三块电路板"}
-    figures: [pfig-pcb-open.html]
+    title: {en: "Its two examples", zh: "它的两个算例"}
+    top: true
+    figures: [pfig-pcb-open.html, pfig-pcb-buck.html]
   gallery:
     title: {en: "The three boards as rendered by KiCad", zh: "KiCad 渲染的三块电路板"}
     items:

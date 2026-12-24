@@ -34,6 +34,7 @@
 {%- comment -%}Picture-first card (pilot): a thumbnail, one line, status and version.{%- endcomment -%}
 <article class="hub-project-card hub-project-card-picture">
   <a class="hub-project-thumb" href="{{ pc_page | relative_url }}" tabindex="-1" aria-hidden="true">{% include {{ pc_item.card.thumb }} lang=pc_lang %}</a>
+  {%- if pc_item.card.thumb_note %}<p class="hub-project-thumb-note">{{ pc_item.card.thumb_note[pc_lang] }}</p>{% endif %}
   <div class="hub-project-head">
     <h3><a href="{{ pc_page | relative_url }}">{{ pc_name }}</a></h3>
     <span class="hub-project-state">
