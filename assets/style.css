@@ -2294,3 +2294,28 @@ img { max-width: 100%; height: auto; }
 .registry-limitations li { margin: .4rem 0; }
 .agent-hero-solo { grid-template-columns: 1fr; }
 .agent-hero-solo h1 { max-width: 22ch; }
+
+/* ── Academy curriculum map and lesson notices ── */
+.academy-subject-counts { margin: .2rem 0 0; font-size: .8rem; font-weight: 600; color: var(--fg-dim); }
+.academy-map-summary { margin: 0 0 1.4rem; color: var(--fg-dim); font-size: .95rem; }
+.academy-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.academy-module { padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-white); }
+.academy-module h3 { margin: 0; font: 700 1.05rem/1.3 var(--font-display); }
+.academy-module-state { margin: 4px 0 10px; font-size: .8rem; font-weight: 600; color: var(--fg-dim); }
+.academy-module-list { margin: 0; padding: 0; list-style: none; }
+.academy-module-list li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--border); font-size: .92rem; line-height: 1.4; }
+.section .academy-module-list a { font-weight: 600; }
+.academy-module-kind { flex: none; font-size: .74rem; color: var(--fg-dim); white-space: nowrap; }
+.academy-module-note { margin: 0; font-size: .84rem; color: var(--fg-dim); }
+.academy-module-planned { margin-top: 10px; font-size: .84rem; color: var(--fg-dim); }
+.academy-module-planned summary { cursor: pointer; font-weight: 600; }
+.academy-module-planned ul { margin: 8px 0 0; padding-left: 1.1rem; }
+.academy-module-planned li { padding: 2px 0; }
+.academy-modules-empty { grid-column: 1 / -1; padding: 14px 18px; border: 1px dashed var(--border-hover); border-radius: 14px; }
+.academy-notice { padding: 10px 14px; border: 1px solid var(--border); border-left: 4px solid #7a5a00; border-radius: 4px 10px 10px 4px; background: var(--accent-soft); font-size: .92rem; }
+@media (max-width: 760px) { .academy-map { grid-template-columns: 1fr; } .academy-module-list li { flex-direction: column; gap: 2px; } }
+/* Lesson figures: the card of the figure style (white, hairline, radius 14). To be folded into
+   assets/figures.css once that file is on main. The narrow edition is chosen by <picture>. */
+.academy-figure { margin: 1.4rem 0 .6rem; padding: 20px 22px 16px; border: 1px solid rgba(36,28,16,.09); border-radius: 14px; background: #fff; }
+.academy-figure img { display: block; width: 100%; height: auto; color-scheme: light; }
+@media (max-width: 560px) { .academy-figure { padding: 12px 8px 10px; } }

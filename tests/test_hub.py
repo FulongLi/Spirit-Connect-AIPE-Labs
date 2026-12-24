@@ -220,8 +220,53 @@ class HubDataTests(unittest.TestCase):
         self.edit_yaml("_data/knowledge_graph.yml", change)
         self.assertIn("knowledge graph: prerequisite cycle", self.errors())
 
+    def test_academy_has_the_five_subjects_of_the_curriculum(self):
+        """The Academy stages are the subjects of its knowledge graph, in its order, each with a page in both
+        languages; the curriculum map the pages render covers the same subjects."""
+        stages = yaml.safe_load((ROOT / "_data/academy.yml").read_text(encoding="utf-8"))["stages"]
+        graph = json.loads((ROOT / "_data/academy_graph.json").read_text(encoding="utf-8"))
+        domains = [d["id"] for d in sorted(graph["domains"], key=lambda d: d["order"])]
+        self.assertEqual([s["key"] for s in stages], domains)
+        self.assertEqual(len(stages), 5)
+        self.assertEqual([s["number"] for s in stages], ["01", "02", "03", "04", "05"])
+        curriculum = json.loads((ROOT / "_data/curriculum_map.json").read_text(encoding="utf-8"))
+        self.assertEqual([s["domain"] for s in curriculum["subjects"]], domains)
+        for stage in stages:
+            self.assertTrue((ROOT / "academy-subjects" / f"{stage['key']}.md").is_file(), stage["key"])
+            self.assertTrue((ROOT / "zh/academy" / f"{stage['key']}.md").is_file(), stage["key"])
+
+    def test_curriculum_map_shows_what_exists_and_links_only_that(self):
+        """Every lesson and article the map links is a page of this site; planned lessons carry no address; the
+        state line's numbers add up; every article is one of the site's own posts."""
+        import re
+        curriculum = json.loads((ROOT / "_data/curriculum_map.json").read_text(encoding="utf-8"))
+        lesson_urls = set()
+        for path in (ROOT / "academy").glob("*.md"):
+            match = re.search(r"^permalink: (\S+)$", path.read_text(encoding="utf-8"), flags=re.M)
+            lesson_urls.add(match[1])
+        posts = {"en": {p.name[11:-3] for p in (ROOT / "_posts").glob("*.md")},
+                 "zh": {p.name[11:-3] for p in (ROOT / "_posts/zh").glob("*.md")}}
+        articles = planned = 0
+        for subject in curriculum["subjects"]:
+            for module in subject["modules"]:
+                self.assertEqual(module["total"], module["written"] + module["planned_count"], module["id"])
+                self.assertEqual(module["planned_count"], len(module["planned"]), module["id"])
+                planned += module["planned_count"]
+                articles += len(module["articles"]["en"])
+                for lang in ("en", "zh"):
+                    for lesson in module["lessons"][lang]:
+                        self.assertIn(lesson["url"], lesson_urls, module["id"])
+                    for article in module["articles"][lang]:
+                        prefix = "/resources/blog/" if lang == "en" else "/zh/resources/blog/"
+                        self.assertTrue(article["url"].startswith(prefix), article["url"])
+                        self.assertIn(article["url"].removeprefix(prefix).strip("/"), posts[lang], article["url"])
+                for title in module["planned"]:
+                    self.assertIsInstance(title, str)
+        self.assertEqual(articles, curriculum["counts"]["external"])
+        self.assertEqual(planned, curriculum["counts"]["planned"])
+
     def test_academy_subject_needs_its_page(self):
-        self.edit_yaml("_data/academy.yml", lambda d: d["stages"][3].update(url="/academy/renewables/"))
+        self.edit_yaml("_data/academy.yml", lambda d: next(s for s in d["stages"] if s["key"] == "renewable-energy").update(url="/academy/renewables/"))
         self.assertIn("academy stage renewable-energy: url must be /academy/renewable-energy/", self.errors())
 
     def test_knowledge_graph_resource_overlay_must_name_known_topics(self):

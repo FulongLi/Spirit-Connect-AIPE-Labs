@@ -312,7 +312,7 @@ nodes:
   summary:
     en: Half- and full-bridge inverters, pulse-width modulation, harmonics and output filters.
     zh: 半桥与全桥逆变器、脉宽调制、谐波与输出滤波器。
-  status: outline
+  status: draft
   requires:
   - pe.topologies
   - f.ac
@@ -321,6 +321,16 @@ nodes:
   - re.pv-systems
   lessons:
   - /academy/power-electronics/converters/
+  - /academy/power-electronics/dq-frame-and-current-loop/
+  - /academy/power-electronics/dq-frame-and-current-loop-zh/
+  - /academy/power-electronics/inverter-device-and-dc-link-currents/
+  - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
+  - /academy/power-electronics/sine-triangle-pwm/
+  - /academy/power-electronics/sine-triangle-pwm-zh/
+  - /academy/power-electronics/third-harmonic-injection-and-svm/
+  - /academy/power-electronics/third-harmonic-injection-and-svm-zh/
+  - /academy/power-electronics/two-level-inverter-switching-states/
+  - /academy/power-electronics/two-level-inverter-switching-states-zh/
 - id: pe.isolated
   subject: power-electronics
   track: isolated-and-resonant
@@ -369,12 +379,14 @@ nodes:
   summary:
     en: Conduction, switching, gate and magnetic losses; efficiency budgets and their measurement.
     zh: 导通、开关、驱动与磁性损耗；效率预算及其测量。
-  status: outline
+  status: draft
   requires:
   - pe.devices
   - pe.topologies
   lessons:
   - /academy/power-electronics/converters/
+  - /academy/power-electronics/inverter-device-and-dc-link-currents/
+  - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 - id: pe.thermal
   subject: power-electronics
   track: losses-and-thermal
@@ -421,6 +433,8 @@ nodes:
   - pe.modelling
   lessons:
   - /academy/power-electronics/buck-converter/
+  - /academy/power-electronics/dq-frame-and-current-loop/
+  - /academy/power-electronics/dq-frame-and-current-loop-zh/
   - /academy/power-electronics/dynamics-and-control/
 - id: pe.simulation
   subject: power-electronics
@@ -592,30 +606,32 @@ nodes:
   subject: power-systems
   track: machines-and-transformers
   title:
-    en: Transformers
-    zh: 变压器
+    en: Transformers in power networks
+    zh: 电力网络中的变压器
   summary:
-    en: Ideal and real transformer models, equivalent circuits, three-phase connections.
-    zh: 理想与实际变压器模型、等效电路、三相接法。
+    en: 'Power transformers as network components: three-phase connections and vector groups, per-unit equivalent circuits, tap changers.'
+    zh: 作为网络元件的电力变压器：三相接法与联结组别、标幺值等效电路、分接开关。
   status: planned
   requires:
   - ps.three-phase
   - f.magnetism
+  - md.transformers
   related:
   - ps.per-unit
 - id: ps.machines
   subject: power-systems
   track: machines-and-transformers
   title:
-    en: Electric machines
-    zh: 电机
+    en: Machines in power systems
+    zh: 电力系统中的电机
   summary:
-    en: Electromechanical energy conversion, synchronous and induction machines, machine models for system studies.
-    zh: 机电能量转换、同步电机与感应电机、用于系统研究的电机模型。
+    en: 'Synchronous generators and induction machines as seen by the network: machine models for power-flow, fault and stability studies.'
+    zh: 从电网角度看同步发电机与感应电机：用于潮流、故障与稳定性研究的电机模型。
   status: planned
   requires:
   - ps.transformers
   - f.magnetism
+  - md.synchronous-machines
   related:
   - re.wind
 - id: ps.power-flow
@@ -698,12 +714,15 @@ nodes:
   summary:
     en: 'Converters that exchange power with the grid: synchronisation, current control and grid-support functions.'
     zh: 与电网交换功率的变换器：同步、电流控制与电网支撑功能。
-  status: planned
+  status: draft
   requires:
   - pe.control
   - ps.three-phase
   related:
   - pe.inverters
+  lessons:
+  - /academy/power-electronics/dq-frame-and-current-loop/
+  - /academy/power-electronics/dq-frame-and-current-loop-zh/
 - id: ps.converter-dominated
   subject: power-systems
   track: modern-grids
@@ -946,3 +965,196 @@ nodes:
   - re.pv-systems
   - re.storage
   - re.integration
+- id: pe.wireless-power
+  subject: power-electronics
+  track: isolated-and-resonant
+  title:
+    en: Wireless power transfer
+    zh: 无线电能传输
+  summary:
+    en: Loosely coupled coils, compensation networks, the kQ efficiency limit and application constraints from phones to vehicles.
+    zh: 松耦合线圈、补偿网络、kQ 效率上限，以及从手机到电动汽车的应用约束。
+  status: planned
+  requires:
+  - pe.resonant
+  - pe.magnetics
+- id: pe.device-characterisation
+  subject: power-electronics
+  track: characterisation-and-reliability
+  title:
+    en: Device characterisation
+    zh: 器件表征
+  summary:
+    en: 'Static, dynamic and thermal measurements that turn a power device into a usable model: on-state and blocking curves, charge and capacitance, double-pulse switching energy, junction temperature and thermal impedance.'
+    zh: 把功率器件变成可用模型的静态、动态与热学测量：导通与阻断特性、电荷与电容、双脉冲开关能量、结温与热阻抗。
+  status: planned
+  requires:
+  - pe.devices
+  - pe.losses
+  related:
+  - pe.thermal
+  - pe.gate-driving
+- id: pe.reliability
+  subject: power-electronics
+  track: characterisation-and-reliability
+  title:
+    en: Reliability and lifetime
+    zh: 可靠性与寿命
+  summary:
+    en: Failure mechanisms, bias, humidity, power- and temperature-cycling tests, robustness limits and mission-profile lifetime estimation.
+    zh: 失效机理、偏置与湿度试验、功率循环与温度循环、鲁棒性边界，以及基于任务剖面的寿命估计。
+  status: planned
+  requires:
+  - pe.device-characterisation
+  - pe.thermal
+- id: md.electromechanics
+  subject: machines-and-drives
+  track: machine-fundamentals
+  title:
+    en: Electromechanical energy conversion
+    zh: 机电能量转换
+  summary:
+    en: Force and torque from magnetic fields, back-EMF, energy and co-energy, losses and efficiency of an electromechanical converter.
+    zh: 磁场产生的力与转矩、反电动势、能量与磁共能，机电变换的损耗与效率。
+  status: planned
+  requires:
+  - f.magnetism
+  related:
+  - f.electromagnetism
+- id: md.transformers
+  subject: machines-and-drives
+  track: machine-fundamentals
+  title:
+    en: Transformer principles
+    zh: 变压器原理
+  summary:
+    en: Ideal transformer, magnetising and leakage inductance, equivalent circuit, open- and short-circuit tests, losses and regulation.
+    zh: 理想变压器、励磁电感与漏感、等效电路、空载与短路试验、损耗与电压调整率。
+  status: planned
+  requires:
+  - f.magnetism
+  - f.ac
+  related:
+  - ps.transformers
+  - pe.magnetics
+- id: md.rotating-fields
+  subject: machines-and-drives
+  track: machine-fundamentals
+  title:
+    en: Windings and rotating fields
+    zh: 绕组与旋转磁场
+  summary:
+    en: Distributed windings, MMF waves, the rotating field of a three-phase winding, pole pairs and synchronous speed.
+    zh: 分布绕组、磁动势波、三相绕组的旋转磁场、极对数与同步转速。
+  status: planned
+  requires:
+  - md.electromechanics
+  - ps.three-phase
+- id: md.dc-machines
+  subject: machines-and-drives
+  track: dc-and-ac-machines
+  title:
+    en: DC machines
+    zh: 直流电机
+  summary:
+    en: Commutator machine, torque and back-EMF constants, separately excited and series behaviour, torque-speed curves.
+    zh: 换向器电机、转矩常数与反电动势常数、他励与串励特性、转矩-转速曲线。
+  status: planned
+  requires:
+  - md.electromechanics
+- id: md.induction-machines
+  subject: machines-and-drives
+  track: dc-and-ac-machines
+  title:
+    en: Induction machines
+    zh: 感应电机
+  summary:
+    en: Slip, the per-phase equivalent circuit, torque-speed curve, starting, efficiency and parameter tests.
+    zh: 转差率、单相等效电路、转矩-转速曲线、起动、效率与参数试验。
+  status: planned
+  requires:
+  - md.rotating-fields
+  - md.transformers
+- id: md.synchronous-machines
+  subject: machines-and-drives
+  track: dc-and-ac-machines
+  title:
+    en: Synchronous machines
+    zh: 同步电机
+  summary:
+    en: Round-rotor and salient-pole machines, the phasor diagram, power angle, excitation and reactive power.
+    zh: 隐极与凸极电机、相量图、功角、励磁与无功功率。
+  status: planned
+  requires:
+  - md.rotating-fields
+  related:
+  - ps.machines
+- id: md.pmsm
+  subject: machines-and-drives
+  track: dc-and-ac-machines
+  title:
+    en: Permanent-magnet synchronous machines
+    zh: 永磁同步电机
+  summary:
+    en: Surface and interior magnet rotors, flux linkage and back-EMF, torque production, voltage and current limits, field weakening.
+    zh: 表贴式与内置式转子、磁链与反电动势、转矩的产生、电压与电流极限、弱磁。
+  status: planned
+  requires:
+  - md.synchronous-machines
+- id: md.drive-systems
+  subject: machines-and-drives
+  track: drives-and-control
+  title:
+    en: Drive systems
+    zh: 驱动系统
+  summary:
+    en: Load torque and inertia, four-quadrant operation, the converter-fed DC drive with cascaded current and speed loops.
+    zh: 负载转矩与转动惯量、四象限运行、带电流环与转速环级联控制的变换器供电直流驱动。
+  status: planned
+  requires:
+  - md.dc-machines
+  - pe.buck
+  related:
+  - pe.control
+- id: md.scalar-control
+  subject: machines-and-drives
+  track: drives-and-control
+  title:
+    en: Scalar control of induction machines
+    zh: 感应电机标量控制
+  summary:
+    en: Constant volts-per-hertz operation, slip compensation, limits of open-loop control.
+    zh: 恒压频比运行、转差补偿、开环控制的局限。
+  status: planned
+  requires:
+  - md.induction-machines
+  - pe.inverters
+- id: md.machine-dq-models
+  subject: machines-and-drives
+  track: drives-and-control
+  title:
+    en: dq models of AC machines
+    zh: 交流电机的 dq 模型
+  summary:
+    en: Space vectors, Clarke and Park transforms applied to machines, the dq voltage and torque equations of PMSM and induction machines.
+    zh: 空间矢量、应用于电机的 Clarke 与 Park 变换、永磁同步电机与感应电机的 dq 电压方程与转矩方程。
+  status: planned
+  requires:
+  - md.pmsm
+  - md.induction-machines
+  - pe.inverters
+- id: md.foc
+  subject: machines-and-drives
+  track: drives-and-control
+  title:
+    en: Field-oriented control
+    zh: 磁场定向控制
+  summary:
+    en: Rotor-flux orientation, decoupled current control, speed loop, MTPA and field weakening, position sensing and estimation.
+    zh: 转子磁场定向、解耦电流控制、转速环、MTPA 与弱磁、位置检测与估计。
+  status: planned
+  requires:
+  - md.machine-dq-models
+  - pe.control
+  related:
+  - md.scalar-control

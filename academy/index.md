@@ -8,7 +8,7 @@ title: AIPE Academy
 zh_url: /zh/academy/
 ---
 
-AIPE means **AI for Power Engineering**. Power electronics is the primary v0.1 curriculum.
+AIPE means **AI for Power Engineering**. The lessons below are generated from AIPE Academy; the page shows them by subject.
 
 Start with orientation and the foundation bridge. Outlines describe planned coverage; available lessons and labs provide actual study activities.
 
@@ -26,6 +26,16 @@ Start with orientation and the foundation bridge. Outlines describe planned cove
 | [Magnetics and practical design](/academy/power-electronics/practical-design/) | stage | outline | 30 |
 | [Systems and applications](/academy/power-electronics/systems-applications/) | stage | outline | 30 |
 | [DC circuit fundamentals: voltage, current, power and the circuit laws](/academy/foundations/dc-circuit-fundamentals/) | lesson | available | 90 |
+| [The dq frame and the current loop](/academy/power-electronics/dq-frame-and-current-loop/) | lesson | draft | 50 |
+| [dq 坐标系与电流环](/academy/power-electronics/dq-frame-and-current-loop-zh/) | lesson | draft | 50 |
+| [What the switches and the DC link carry](/academy/power-electronics/inverter-device-and-dc-link-currents/) | lesson | draft | 45 |
+| [开关和直流母线承受什么](/academy/power-electronics/inverter-device-and-dc-link-currents-zh/) | lesson | draft | 45 |
+| [Sine-triangle PWM](/academy/power-electronics/sine-triangle-pwm/) | lesson | draft | 40 |
+| [正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/) | lesson | draft | 40 |
+| [More from the same DC bus: third-harmonic injection and space-vector modulation](/academy/power-electronics/third-harmonic-injection-and-svm/) | lesson | draft | 40 |
+| [向同一条直流母线多要一点：三次谐波注入与空间矢量调制](/academy/power-electronics/third-harmonic-injection-and-svm-zh/) | lesson | draft | 40 |
+| [From DC to three-phase AC: the two-level bridge](/academy/power-electronics/two-level-inverter-switching-states/) | lesson | draft | 35 |
+| [从直流到三相交流：两电平逆变桥](/academy/power-electronics/two-level-inverter-switching-states-zh/) | lesson | draft | 35 |
 | [Buck converter fundamentals: from switch states to ripple and conduction modes](/academy/power-electronics/buck-converter-fundamentals/) | lesson | available | 120 |
 | [Three-phase system fundamentals: balanced operation, power and the per-unit system](/academy/power-systems/three-phase-fundamentals/) | lesson | available | 120 |
 | [Solar PV fundamentals: from photons to the maximum power point](/academy/renewable-energy/solar-pv-fundamentals/) | lesson | available | 120 |

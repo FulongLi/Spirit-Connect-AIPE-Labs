@@ -1,5 +1,5 @@
 """Verify that Jekyll publishes raw Registry endpoints, every stable lesson URL, every Frontiers topic,
-the four Academy subject pages, the Academy legacy redirects, the lesson-page academic references,
+the five Academy subject pages, the Academy legacy redirects, the lesson-page academic references,
 the Academia landing pages and main menu, the About partner logos, the Support AIPE pages (or their absence while hidden) and the newsletter subscription pages."""
 import hashlib
 import json

@@ -188,6 +188,23 @@ class SyncV2Tests(unittest.TestCase):
         sync.write_plan(plan,self.site)
         self.assertEqual(sync.verify(self.site),len(plan)-1)
 
+    def test_lesson_figure_gets_its_narrow_edition_when_one_exists(self):
+        """A figure on a line of its own becomes a figure card. Its narrow edition is copied and offered to
+        screens under 600 px when the file exists, and left out when it does not."""
+        figures=self.academy/"assets/figs"; figures.mkdir(parents=True)
+        for name in ("a.svg","a.narrow.svg","b.svg"):
+            (figures/name).write_text("<svg xmlns='http://www.w3.org/2000/svg'><title>t</title></svg>",encoding="utf-8")
+        body=self.en_body+"\n![Curve \"a\" & b](../assets/figs/a.svg)\n\n![Wide only](../assets/figs/b.svg)\n"
+        (self.academy/"curriculum/dc.md").write_text(body,encoding="utf-8")
+        self.en["sha256"]=hashlib.sha256(body.encode()).hexdigest()
+        self.save()
+        plan=self.plan()
+        page=plan["academy/dc.md"].decode()
+        self.assertIn("assets/academy/figs/a.narrow.svg",plan)
+        self.assertNotIn("assets/academy/figs/b.narrow.svg",plan)
+        self.assertIn('<source media="(max-width: 600px)" srcset="/assets/academy/figs/a.narrow.svg"><img src="/assets/academy/figs/a.svg" alt="Curve &quot;a&quot; &amp; b"',page)
+        self.assertIn('<picture><img src="/assets/academy/figs/b.svg" alt="Wide only"',page)
+
     def test_unknown_overlay_topic_rejected(self):
         (self.site/"_data/knowledge_graph_resources.yml").write_text("pe.unicorn:\n- url: /hub/\n  label: {en: x, zh: x}\n",encoding="utf-8")
         with self.assertRaisesRegex(ValueError,"unknown topic"):
