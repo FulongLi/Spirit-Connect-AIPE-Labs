@@ -54,10 +54,11 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
         for y, label in ends:                     # keep end labels at least 15 px apart
             y = max(y, last + 15); last = y
             p.append(f'<text class="afig-dl" x="{x1+9}" y="{y+4:.1f}">{label}</text>')
-        for x, y, label, anchor in marks:
+        for x, y, label, anchor, *rest in marks:          # an optional fifth value moves the label (dy, default below)
+            dy = rest[0] if rest else 16
             p.append(f'<circle class="afig-mark" cx="{fx(x):.1f}" cy="{fy(y):.1f}" r="5"/>')
             dx = 10 if anchor == "start" else -10
-            p.append(f'<text class="afig-rl" x="{fx(x)+dx:.1f}" y="{fy(y)+16:.1f}" text-anchor="{anchor}">{label}</text>')
+            p.append(f'<text class="afig-rl" x="{fx(x)+dx:.1f}" y="{fy(y)+dy:.1f}" text-anchor="{anchor}">{label}</text>')
         for x, y, dy, colour, label in notes:
             p.append(f'<circle class="afig-f{colour}" cx="{fx(x):.1f}" cy="{fy(y)+dy-4:.1f}" r="3.5"/>')
             p.append(f'<text class="afig-dl" x="{fx(x)+9:.1f}" y="{fy(y)+dy:.1f}">{label}</text>')
@@ -68,3 +69,25 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
 
 def symbol(name, sub):
     return f'{name}<tspan class="afig-subscript" dy="3">{sub}</tspan>'
+
+
+def bars(rows, aria, label_width=150):
+    """Comparison bars, one quantity and one colour, value at the tip. rows: (label html, value, value text).
+    The same drawing as _includes/afig-bars.html, for figures whose labels are written by a script."""
+    top = max(v for _, v, _ in rows)
+    h = len(rows) * 30 + 4
+    out = []
+    for kind, w in (("w300", 280), ("w540", 540), ("w720", 720), ("w1040", 1040)):
+        x = min(label_width, 140) if kind == "w300" else label_width
+        span = w - x - 76
+        p = [f'<svg class="afig-{kind}" viewBox="0 0 {w} {h}" role="img" aria-label="{aria}">',
+             f'<line class="afig-zero" x1="{x}" y1="0" x2="{x}" y2="{h}"/>']
+        for i, (label, value, text) in enumerate(rows):
+            y = i * 30 + 9
+            end = x + max(6, value * span / top)
+            p.append(f'<text class="afig-rl" x="{x-10}" y="{y+12}" text-anchor="end">{label}</text>')
+            p.append(f'<path class="afig-f1" d="M{x},{y} H{end-4:.1f} a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 H{x} Z"/>')
+            p.append(f'<text class="afig-vl" x="{end+8:.1f}" y="{y+12}">{text}</text>')
+        p.append("</svg>")
+        out.append("".join(p))
+    return "\n  ".join(out)

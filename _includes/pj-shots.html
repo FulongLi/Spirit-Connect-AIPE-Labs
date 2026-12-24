@@ -6,7 +6,7 @@
     <h3>{{ g.title[include.lang] }}</h3>
     <p class="afig-sub">{{ g.text[include.lang] }}</p>
     <a href="{{ rec.file | prepend: '/' | relative_url }}"><img src="{{ rec.file | prepend: '/' | relative_url }}" alt="{{ g.alt[include.lang] }}" loading="lazy"></a>
-    <figcaption>{% if include.lang == 'zh' %}模型结果，不是实测。原样取自 AIPE-Workflows {{ rec.release }} 的参考运行；点击看原图。{% else %}Model result, not a measurement. Unchanged from the reference run of AIPE-Workflows {{ rec.release }}; click for full size.{% endif %}</figcaption>
+    <figcaption>{% if rec.origin %}{{ rec.origin[include.lang] }}{% else %}{% if include.lang == 'zh' %}模型结果，不是实测。原样取自 AIPE-Workflows {{ rec.release }} 的参考运行；点击看原图。{% else %}Model result, not a measurement. Unchanged from the reference run of AIPE-Workflows {{ rec.release }}; click for full size.{% endif %}{% endif %}</figcaption>
   </figure>
   {%- endfor %}
 </div>

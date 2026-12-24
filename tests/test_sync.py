@@ -474,7 +474,7 @@ class PinnedRegistry(unittest.TestCase):
             self.assertRegex(rec["commit"],r"^[0-9a-f]{40}$",name)
             if "file" in rec:
                 self.assertEqual(hashlib.sha256((ROOT/rec["file"]).read_bytes()).hexdigest(),rec["sha256"],name)
-            elif name.startswith(("pfig-electrical-dab","pfig-electrical-power","pfig-electrical-sample","pthumb-")):
+            elif (ROOT/"_includes"/f"{name}.html").is_file():
                 include=(ROOT/"_includes"/f"{name}.html").read_text(encoding="utf-8")
                 self.assertIn(rec["release"],include,name)
         projects=yaml.safe_load((ROOT/"_data/projects.yml").read_text(encoding="utf-8"))
