@@ -1,5 +1,6 @@
 ---
-layout: default
+layout: project
+project: semiconductor-database
 title: 晶体管数据库
 lang: zh
 permalink: /zh/database/transistors/
@@ -7,20 +8,6 @@ description: AIPE 半导体数据库 —— 由厂商仿真模型重建的 Wolfs
 ---
 {%- assign db = site.data.semiconductor_database -%}
 {%- assign ds = db.datasheet -%}
-
-<header class="hero">
-  <div class="container">
-    {% include hub-breadcrumb.html category='data' %}
-    <h1>晶体管数据库</h1>
-    <p class="lead">带单位、工况、来源与权利状态的功率半导体器件记录。目前收录 Wolfspeed SiC 的模型数据，以及由机器从 {{ ds.makers.size }} 家厂商数据手册转录的数值。数据手册数值没有经过人工审核，也还没有实验室测量数据。</p>
-    <div class="hero-actions section-actions">
-      <a class="btn btn-primary" href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">打开器件页面 ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/CONTRIBUTING.md" rel="noopener">贡献数据 ↗</a>
-    </div>
-    <p class="small db-figure-note">AIPE Semiconductor Database {{ db.release }}，{{ db.released | date: "%Y 年 %-m 月 %-d 日" }}发布。本页数字均取自该版本。</p>
-  </div>
-</header>
 
 <section class="section">
   <div class="container">
@@ -137,7 +124,7 @@ description: AIPE 半导体数据库 —— 由厂商仿真模型重建的 Wolfs
 
 <section class="section">
   <div class="container">
-    <h2 id="rights">权利与局限</h2>
+    <h2 id="rights-full">权利与局限</h2>
     <div class="grid">
       <div class="card">
         <h3>不是实测值，也未经人工审核</h3>

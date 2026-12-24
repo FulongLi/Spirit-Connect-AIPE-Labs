@@ -161,6 +161,10 @@ artifacts:
     card:
       # Counts read from the repository at tag v3.6.0 (2026-12-23); the same numbers are in
       # _data/semiconductor_database.yml, and a test keeps the two equal.
+      thumb: pthumb-semiconductor-database.html
+      line:
+        en: "Power semiconductor device records with source and rights status: model data and machine-read datasheet values, none measured."
+        zh: "带来源和权利状态的功率半导体器件记录：模型数据和机器读取的数据手册数值，没有实测。"
       summary:
         en: "163 model records, all Wolfspeed SiC (119 discrete, 44 module models), rebuilt from the manufacturer's simulation model files: model values, not measurements. 998 datasheet records of 8 manufacturers (SiC MOSFETs and IGBTs, discretes and modules), transcribed by machine; for 139 a second machine reading found no difference, and no person has reviewed any; values printed only as curves are not included. Rights in the datasheet values are not established: where the makers' published terms were read, they restrict reuse and no consent was obtained. No laboratory measurement yet."
         zh: "163 条模型记录，全部为 Wolfspeed SiC（119 个分立器件、44 个模块模型），由厂商的仿真模型文件重建：是模型值，不是实测值。另有 8 家厂商的 998 条数据手册记录（SiC MOSFET 和 IGBT，分立器件与模块），由机器转录；其中 139 条经第二次机器读取没有发现差异，没有任何一条经过人工审核；只以曲线形式给出的数值没有收录。数据手册数值的权利尚未确定：对于已读过其公开条款的厂商，这些条款限制再利用，并且没有取得同意。目前还没有实验室测量数据。"
@@ -176,6 +180,10 @@ artifacts:
     card:
       # Counts read at tag v0.5.0 (2026-12-09; unchanged since v0.4.0). Values are as published by their
       # sources and are not verified by AIPE.
+      thumb: pthumb-magnetics-database.html
+      line:
+        en: "Open soft-magnetic data: material properties, core dimensions and measured loss tables, each value with its source and licence."
+        zh: "软磁材料开放数据：材料属性、磁芯尺寸和实测损耗数据表，每个数值都带来源和许可证。"
       summary:
         en: "1,164 materials, 21,237 core shapes and parts, and 1,764 measurement tables, each value with its source and licence. Data only; values are not verified by AIPE."
         zh: "1,164 种材料、21,237 个磁芯形状与料号、1,764 张测量数据表，每个数值都带来源与许可证。只提供数据，数值未经 AIPE 验证。"

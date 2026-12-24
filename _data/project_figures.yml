@@ -431,6 +431,49 @@ pfig-ieee-start:
   source: AGENTS.md, core/workflows/idea-to-paper.md
   values:
     prompt_targets_exist: true
+pfig-magdb-licences:
+  capability: aipe.magnetics-database
+  release: v0.5.0
+  commit: 59bd6138d39edfb177f406f95c3886b46704bd47
+  kind: computed
+  script: tools/figures/magnetics_database.py
+  command: aipe-magnetics-db info; aipe-magnetics-db sources
+  values:
+    materials: 1164
+    cores: 21237
+    measurement_tables: 1764
+    table_rows: 2348037
+    experimental_rows: 621066
+    integrated_sources: 11
+    by_licence:
+      NOASSERTION: 1
+      Apache-2.0: 1
+      MIT: 4
+      GPL-3.0-only: 1
+      CC-BY-4.0: 4
+pfig-magdb-n87-loss:
+  capability: aipe.magnetics-database
+  release: v0.5.0
+  commit: 59bd6138d39edfb177f406f95c3886b46704bd47
+  kind: computed
+  script: tools/figures/magnetics_database.py
+  command: aipe-magnetics-db measurements table measurement.princeton-magnet-n87-core-loss --waveform sinusoidal --temperature "25 degC" --limit 200000 --json
+  values:
+    table: measurement.princeton-magnet-n87-core-loss
+    licence: MIT
+    measured_by: Princeton Power Electronics Research Lab (MagNet)
+    rows_in_table: 142871
+    rows_selected: 787
+    points_50kHz: 11
+    points_100kHz: 20
+    points_200kHz: 19
+pfig-magdb-sample:
+  capability: aipe.magnetics-database
+  release: v0.5.0
+  commit: 59bd6138d39edfb177f406f95c3886b46704bd47
+  kind: computed
+  script: tools/figures/magnetics_database.py
+  command: aipe-magnetics-db measurements find --material "TDK N87" --quantity core_loss -f "100 kHz" -t "90 degC"
 pfig-magnetics-candidates:
   capability: aipe.magnetics-design
   release: v0.8.0
@@ -569,6 +612,58 @@ pfig-pcb-secondary-power:
   origin:
     en: 'A CAD render, not hardware: nothing was fabricated, energised or measured. Unchanged from the example of AIPE-PCB-Agent v0.4.1; click for full size.'
     zh: CAD 渲染图，不是实物：没有制板，没有通电，也没有测量。原样取自 AIPE-PCB-Agent v0.4.1 的算例；点击看原图。
+pfig-semidb-makers:
+  capability: aipe.semiconductor-database
+  release: v3.6.0
+  commit: 1976a274344c327bd32c5ab85df8054ec7dc388b
+  kind: computed
+  script: tools/figures/semiconductor_database.py
+  command: aipe-devices self-test; aipe-devices devices --collection <canonical|candidate|datasheet> --limit 100000
+  values:
+    model_records: 163
+    model_discrete: 119
+    model_modules: 44
+    model_makers:
+    - Wolfspeed
+    candidate_records: 19
+    datasheet_records: 998
+    datasheet_makers: 8
+    laboratory_measurements: 0
+    reviewed_by_person: 0
+    machine_transcribed: 859
+    sample_checked: 139
+    makers:
+    - name: Infineon
+      records: 520
+    - name: Wolfspeed
+      records: 165
+    - name: onsemi
+      records: 149
+    - name: ROHM
+      records: 102
+    - name: Mitsubishi Electric
+      records: 48
+    - name: Vishay
+      records: 12
+    - name: Renesas
+      records: 1
+    - name: Texas Instruments
+      records: 1
+    datasheet_by_kind:
+      SiC_MOSFET discrete: 483
+      IGBT discrete: 198
+      SiC_MOSFET module: 186
+      IGBT module: 121
+      Si_MOSFET discrete: 4
+      diode discrete: 3
+      GaN discrete: 3
+pfig-semidb-sample:
+  capability: aipe.semiconductor-database
+  release: v3.6.0
+  commit: 1976a274344c327bd32c5ab85df8054ec7dc388b
+  kind: computed
+  script: tools/figures/semiconductor_database.py
+  command: aipe-devices devices --query C3M0040120K
 pfig-sketcher-buck:
   capability: aipe.sketch
   release: null
@@ -776,6 +871,13 @@ pthumb-ieee-paper-agent:
   kind: computed
   script: tools/figures/ieee_paper_agent.py
   command: python scripts/create-manuscript.py --list-venues
+pthumb-magnetics-database:
+  capability: aipe.magnetics-database
+  release: v0.5.0
+  commit: 59bd6138d39edfb177f406f95c3886b46704bd47
+  kind: computed
+  script: tools/figures/magnetics_database.py
+  command: aipe-magnetics-db measurements table measurement.princeton-magnet-n87-core-loss
 pthumb-magnetics-design:
   capability: aipe.magnetics-design
   release: v0.8.0
@@ -790,6 +892,13 @@ pthumb-pcb-agent:
   script: tools/figures/pcb_agent.py
   kind: released_output
   source: examples/dab-10kw/manufacturing/primary-power/review/pcb_3d.png
+pthumb-semiconductor-database:
+  capability: aipe.semiconductor-database
+  release: v3.6.0
+  commit: 1976a274344c327bd32c5ab85df8054ec7dc388b
+  kind: computed
+  script: tools/figures/semiconductor_database.py
+  command: aipe-devices devices --collection datasheet --limit 100000
 pthumb-simulation-skills:
   capability: aipe.simulation-skills
   release: v0.3.1

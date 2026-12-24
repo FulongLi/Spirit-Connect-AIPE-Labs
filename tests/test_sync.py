@@ -458,6 +458,30 @@ class PinnedRegistry(unittest.TestCase):
             self.assertRegex(page,"no consent was obtained|没有取得同意")
             self.assertRegex(page,"No person has reviewed any record|没有任何一条记录经过人工审核")
 
+    def test_database_counts_on_the_site_equal_the_counted_records(self):
+        """The counts of the two databases are written in several places (the data file of the device page, the
+        hub cards, the folded record of the magnetics page). Each must equal what the figure scripts counted from
+        the pinned releases, so a pin move that changes a count fails here until every place is updated."""
+        import yaml
+        figures=yaml.safe_load((ROOT/"_data/project_figures.yml").read_text(encoding="utf-8"))
+        semi=figures["pfig-semidb-makers"]["values"]
+        db=yaml.safe_load((ROOT/"_data/semiconductor_database.yml").read_text(encoding="utf-8"))
+        self.assertEqual(db["canonical"],{"total":semi["model_records"],"discrete":semi["model_discrete"],"modules":semi["model_modules"]})
+        self.assertEqual(db["candidates"],semi["candidate_records"])
+        for key,value in (("total",semi["datasheet_records"]),("machine_transcribed",semi["machine_transcribed"]),
+                          ("sample_checked",semi["sample_checked"]),("reviewed_by_person",semi["reviewed_by_person"])):
+            self.assertEqual(db["datasheet"][key],value,key)
+        self.assertEqual(db["datasheet"]["makers"],semi["makers"])
+        self.assertEqual(semi["reviewed_by_person"],0)
+        self.assertEqual(semi["laboratory_measurements"],0)
+        mag=figures["pfig-magdb-licences"]["values"]
+        hub=(ROOT/"_data/hub.yml").read_text(encoding="utf-8")
+        for name in ("database/magnetics/index.md","zh/database/magnetics/index.md"):
+            page=(ROOT/name).read_text(encoding="utf-8")
+            for key in ("materials","cores","measurement_tables"):
+                self.assertIn(f"{mag[key]:,}",page,f"{name}: {key}")
+                self.assertIn(f"{mag[key]:,}",hub,f"hub card: {key}")
+
     def test_project_page_figures_follow_the_pinned_releases(self):
         """Every data figure of a project page records the capability and release it was made from. A pin move
         that leaves a figure behind fails here until tools/figures/<script>.py is run again at the new tag. A
