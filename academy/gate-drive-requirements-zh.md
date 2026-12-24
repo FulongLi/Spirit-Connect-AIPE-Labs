@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/gate-drive-requirements.zh-CN.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
-source_sha256: ed4ca2748b1134b4bbb70b3238efc1eaf227b6cceb79ef61270353f24a244955
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
+source_sha256: 1dfac8fac83967de8db11c705884552467b65150e5740b8147c1dee2002d5eb4
 title: 栅极驱动必须做到什么
 track: practical-design
 translation_status: machine-translation
@@ -96,6 +96,8 @@ $$
 
 初值可以由 $$t_{fv} \approx Q_{GD}/I_G$$ 得到。最终值要在实际电路上确定，本课则在电路模型上确定，而且它只对某一个电流和某一个温度成立。
 
+约 9 Ω 以下，图 4 中开通曲线的读数偏低。电流上升得很快，使电压在真正下降之前就先跌过了 90 % 电平，测得的时间因此变长。
+
 ## 速度与损耗的取舍
 
 <figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d4-energy-vs-rg.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d4-energy-vs-rg.zh-CN.svg" alt="开通能量、关断能量及其总和随外部栅极电阻的变化；总和从 2 Ω 的 0.24 mJ 上升到 47 Ω 的 2.1 mJ" loading="lazy"></picture></figure>
@@ -124,7 +126,7 @@ $$
 2. 外部 10 Ω、内部 2 Ω 时的峰值电流：22/12 = 1.83 A。平台电压 8.12 V 时，估算的平台电流开通为 0.82 A，关断为 1.01 A。
 3. 10 Ω 时，电路模型给出开通 29.1 V/ns、关断 30.4 V/ns：太快。模型中电压下降期间的栅极电流为 0.74 A，低于估算值，因为沟道还要承担对面输出电容的充电电流，平台因此更高。
 4. 20 V/ns 的初值：800 V 在 40 ns 内完成，需要 29.8 nC/40 ns = 0.74 A，于是 (18 − 8.12)/0.74 = 13.3 Ω 总电阻，外部 11.3 Ω。
-5. 电路模型需要更大的电阻：开通 17.3 Ω，关断 17.7 Ω。电流为十分之一时开通边沿更陡，为 25.6 V/ns；150 °C 时为 21.6 V/ns。
+5. 电路模型需要更大的电阻：开通 17.3 Ω，关断 17.7 Ω。电流为十分之一时开通边沿更陡，为 25.6 V/ns；150 °C 时为 21.5 V/ns。
 6. 代价：负载电流峰值下每周期的能量从 0.570 mJ 增加到 0.878 mJ，为 1.54 倍。按正弦电流取平均，一个开关位置的开关损耗从 1.92 W 增加到 2.85 W。
 7. 选定电阻后的过冲：峰值 842 V，距 960 V 的上限还有 118 V。
 

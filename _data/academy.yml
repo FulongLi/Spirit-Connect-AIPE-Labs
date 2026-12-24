@@ -91,6 +91,16 @@ stages:
       - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
       - /academy/power-electronics/dq-frame-and-current-loop/
       - /academy/power-electronics/dq-frame-and-current-loop-zh/
+      - /academy/power-electronics/conduction-and-switching-loss-estimation/
+      - /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
+      - /academy/power-electronics/loss-breakdown-and-efficiency-curves/
+      - /academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/
+      - /academy/power-electronics/thermal-networks-and-heatsink-selection/
+      - /academy/power-electronics/thermal-networks-and-heatsink-selection-zh/
+      - /academy/power-electronics/transient-thermal-design/
+      - /academy/power-electronics/transient-thermal-design-zh/
+      - /academy/power-electronics/electro-thermal-iteration/
+      - /academy/power-electronics/electro-thermal-iteration-zh/
     hub: [devices, converters, magnetics, control]
     examples: [site.converter-netlists, site.ccm-analysis-scripts, site.llc-fha-gain]
     planned_labs: true

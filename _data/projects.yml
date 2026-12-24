@@ -4,6 +4,7 @@
 # start commands come from the synced Registry data.
 electrical-design:
   registry: aipe.electrical-design
+  page: /hub/tools/electrical-design/
   category: tools
   what:
     en: "Works out how a converter circuit behaves at an operating point, from an analytical model, and checks the result against an ngspice switching simulation."
@@ -43,7 +44,6 @@ electrical-design:
       - {figure: pfig-electrical-dab-waveform, key: series_current_peak_A, round: 2, unit: "A", label: {en: "series current, peak", zh: "串联电流峰值"}}
   flow:
     step: 1
-    next: {label: {en: "Magnetics Design", zh: "磁件设计"}, url: /capabilities/aipe.magnetics-design.md}
   limits:
     - {en: "Two topologies, one modulation scheme each.", zh: "只有两种拓扑，每种只有一种调制方式。"}
     - {en: "The analytical model is lossless: no dead time, no losses.", zh: "解析模型是无损的：没有死区，也不计损耗。"}
@@ -87,3 +87,186 @@ dab-workflow:
     - {en: "No CFD and no manufacturer SPICE model.", zh: "没有 CFD，也没有运行厂商 SPICE 模型。"}
     - {en: "Three gates need a person or a laboratory. They read not_run.", zh: "有三个检查门需要人或实验室参与，状态为 not_run。"}
   record: project-record-dab
+magnetics-design:
+  registry: aipe.magnetics-design
+  page: /hub/tools/magnetics-design/
+  category: tools
+  what:
+    en: "Designs inductors and transformers and estimates their core loss from catalogue data, and says for every result how far it has been verified."
+    zh: "根据目录数据设计电感和变压器并估算磁芯损耗，并为每个结果说明它被验证到了哪一级。"
+  numbers:
+    - {figure: pfig-magnetics-facts, key: materials, label: {en: "magnetic materials in the catalogue", zh: "种磁性材料在目录中"}}
+    - {figure: pfig-magnetics-facts, key: cores, label: {en: "core shapes in the catalogue", zh: "种磁芯在目录中"}}
+    - {figure: pfig-magnetics-facts, key: evidence_records, label: {en: "verification records", zh: "条验证记录"}, note: {en: "Across 27 capabilities, as the release's info command reports.", zh: "覆盖 27 项能力，为该版本 info 命令的输出。"}}
+  io:
+    core: {en: "loss models, design calculations", zh: "损耗模型，设计计算"}
+    inputs:
+      - {title: {en: "Material and core", zh: "材料和磁芯"}, line: {en: "from the magnetics database", zh: "来自磁性元件数据库"}}
+      - {title: {en: "Excitation", zh: "励磁条件"}, line: {en: "frequency, flux, temperature", zh: "频率、磁通密度、温度"}}
+      - {title: {en: "Winding waveforms", zh: "绕组波形"}, line: {en: "voltages and RMS currents", zh: "电压和电流有效值"}}
+    outputs:
+      - {title: {en: "Loss estimate", zh: "损耗估算"}, line: {en: "core and copper", zh: "磁芯损耗和铜损"}}
+      - {title: {en: "Design", zh: "设计结果"}, line: {en: "core, turns, flux density", zh: "磁芯、匝数、磁通密度"}}
+      - {title: {en: "Verification level", zh: "验证等级"}, line: {en: "stated with every value", zh: "每个数值都带有"}}
+    sample: pfig-magnetics-sample.html
+    sample_note: {en: "Part of the real answer to a core-loss estimate for N87 at 100 kHz and 100 mT.", zh: "对 N87 在 100 kHz、100 mT 下做磁芯损耗估算时真实输出的一部分。"}
+  can:
+    - {title: {en: "Core-loss estimate", zh: "磁芯损耗估算"}, text: {en: "Steinmetz, iGSE and Bertotti models for sinusoidal, triangular and trapezoidal flux.", zh: "Steinmetz、iGSE 和 Bertotti 模型，支持正弦、三角和梯形磁通波形。"}}
+    - {title: {en: "Transformer design", zh: "变压器设计"}, text: {en: "Compares candidate cores: turns, flux density, saturation margin, core and copper loss.", zh: "比较候选磁芯：匝数、磁通密度、饱和裕度、磁芯损耗和铜损。"}}
+    - {title: {en: "Inductor design", zh: "电感设计"}, text: {en: "Sizes an inductor for a magnetic slot of a Component Stress record.", zh: "按 Component Stress 记录中的磁件位置设计电感。"}}
+    - {title: {en: "Hysteresis loops", zh: "磁滞回线"}, text: {en: "Evaluates Jiles-Atherton loops.", zh: "计算 Jiles-Atherton 磁滞回线。"}}
+    - {title: {en: "Measurement requests", zh: "测量需求清单"}, text: {en: "Lists what a material still needs measured before a design on it can be trusted.", zh: "列出一种材料在设计可信之前还需要补测什么。"}}
+    - {title: {en: "Refuses out of range", zh: "超出范围即拒绝"}, text: {en: "A model asked for a point outside its declared range returns an error, not a number.", zh: "工作点超出模型声明的适用范围时返回错误，而不是给出数字。"}}
+  case:
+    title: {en: "Shown on its own demonstration", zh: "用它自带的演示展示"}
+    numbers:
+      - {figure: pfig-magnetics-candidates, key: turns_primary, of: turns_secondary, label: {en: "primary / secondary turns", zh: "原边 / 副边匝数"}}
+      - {figure: pfig-magnetics-candidates, key: flux_density_peak_mT, round: 0, unit: "mT", label: {en: "peak flux density", zh: "峰值磁通密度"}}
+      - {figure: pfig-magnetics-candidates, key: saturation_margin_percent, round: 0, unit: "%", label: {en: "margin to saturation", zh: "距饱和的裕度"}}
+      - {figure: pfig-magnetics-candidates, key: total_loss_W, round: 1, unit: "W", label: {en: "estimated total loss", zh: "总损耗估算"}}
+    figures: [pfig-magnetics-candidates.html, pfig-magnetics-loss-flux.html]
+    top: true   # a short bar card beside a curve: each card keeps its own height
+  flow:
+    step: 2
+  limits:
+    - {en: "No experimental validation is bundled: models are checked against analytical, numerical and published references only.", zh: "没有附带实验验证：模型只与解析解、数值解和已发表的参考结果核对过。"}
+    - {en: "Material and core values are transcribed from datasheets and have not yet been reviewed by an owner.", zh: "材料和磁芯参数抄录自数据手册，尚未经负责人复核。"}
+    - {en: "Verification is recorded per capability and operating range. There is no overall “validated” flag.", zh: "验证按每项能力和工作范围分别记录，没有整体的“已验证”标记。"}
+    - {en: "Inductor figures have no independent reference.", zh: "电感设计的数值没有独立的参考结果。"}
+thermal-design:
+  registry: aipe.thermal-design
+  page: /hub/tools/thermal-design/
+  category: tools
+  what:
+    en: "Works out junction, case and heat-sink temperatures for given losses and cooling, compares cooling concepts and sizes plate-fin heat sinks, all from analytical models."
+    zh: "根据给定的损耗和散热条件算出结温、壳温和散热器温度，比较散热方案并设计板翅散热器，全部使用解析模型。"
+  numbers:
+    - {figure: pfig-thermal-cooling, key: cooling_concepts, label: {en: "cooling concepts compared", zh: "种散热方案对比"}, note: {en: "Natural convection, forced air and a liquid cold plate.", zh: "自然对流、强迫风冷和液冷板。"}}
+    - {figure: pfig-thermal-front, key: points, label: {en: "optimal heat sinks on one front", zh: "个最优散热器构成一条前沿"}}
+    - {figure: pfig-thermal-front, key: evaluations, label: {en: "designs evaluated to find them", zh: "个设计被评估"}}
+  io:
+    core: {en: "analytical thermal models", zh: "解析热模型"}
+    inputs:
+      - {title: {en: "Device losses", zh: "器件损耗"}, line: {en: "fixed, or as a function of Tj", zh: "固定值，或随结温变化"}}
+      - {title: {en: "Thermal resistances", zh: "热阻"}, line: {en: "junction to case, case to sink", zh: "结到壳、壳到散热器"}}
+      - {title: {en: "Cooling", zh: "散热条件"}, line: {en: "natural, forced air or liquid", zh: "自然对流、风冷或液冷"}}
+    outputs:
+      - {title: {en: "Temperatures", zh: "温度"}, line: {en: "junction, case and sink", zh: "结温、壳温、散热器温度"}}
+      - {title: {en: "Heat-sink geometry", zh: "散热器几何"}, line: {en: "candidates with mass", zh: "带质量的候选方案"}}
+      - {title: {en: "Review items", zh: "待评审项"}, line: {en: "what a person must check", zh: "需要人来确认的事项"}}
+    sample: pfig-thermal-sample.html
+    sample_note: {en: "Part of the real answer of the dual-active-bridge case: the forced-air option.", zh: "双有源桥算例真实输出的一部分：强迫风冷方案。"}
+  can:
+    - {title: {en: "Temperatures", zh: "温度计算"}, text: {en: "Junction, case and sink temperatures of devices sharing a heat sink or cold plate.", zh: "共用散热器或冷板的各器件的结温、壳温和散热器温度。"}}
+    - {title: {en: "Electrothermal loop", zh: "电热迭代"}, text: {en: "Iterates when the loss depends on the junction temperature.", zh: "当损耗随结温变化时迭代求解。"}}
+    - {title: {en: "Temperature ripple", zh: "结温波动"}, text: {en: "Junction-temperature ripple from a loss profile and a Foster or Cauer impedance.", zh: "由损耗曲线和 Foster 或 Cauer 热阻抗算出结温波动。"}}
+    - {title: {en: "Cooling comparison", zh: "散热方案比较"}, text: {en: "Natural convection, forced air and a liquid cold plate for the same devices.", zh: "对同一组器件比较自然对流、强迫风冷和液冷板。"}}
+    - {title: {en: "Heat-sink sizing", zh: "散热器设计"}, text: {en: "Screens plate-fin geometries against a loss budget and a junction limit.", zh: "按损耗预算和结温限值筛选板翅散热器几何。"}}
+    - {title: {en: "Pareto front", zh: "Pareto 前沿"}, text: {en: "Trades thermal resistance against mass, volume or fan power with a seeded optimiser.", zh: "用固定种子的优化器在热阻与质量、体积或风扇功率之间取舍。"}}
+  case:
+    title: {en: "Shown on its own cases", zh: "用它自带的算例展示"}
+    numbers:
+      - {figure: pfig-thermal-cooling, key: converter_device_loss_W, round: 0, unit: "W", label: {en: "device loss, both bridges", zh: "两个桥的器件损耗"}}
+      - {figure: pfig-thermal-cooling, key: tj_forced_C, unit: "°C", label: {en: "junction, forced air", zh: "结温，强迫风冷"}}
+      - {figure: pfig-thermal-cooling, key: forced_sink_mass_kg, round: 2, unit: "kg", label: {en: "forced-air sink mass", zh: "风冷散热器质量"}}
+      - {figure: pfig-thermal-cooling, key: natural_sink_mass_kg, round: 2, unit: "kg", label: {en: "natural-convection sink mass", zh: "自然对流散热器质量"}}
+    figures: [pfig-thermal-cooling.html, pfig-thermal-front.html]
+    top: true   # a short bar card beside a curve: each card keeps its own height
+  flow:
+    step: 3
+  limits:
+    - {en: "No CFD, no FEM and no measured validation of any heat sink, cold plate or device temperature.", zh: "没有 CFD，没有 FEM，任何散热器、冷板或器件温度都没有实测验证。"}
+    - {en: "The dual-active-bridge case uses stated placeholder device data; real losses should come from the semiconductor database.", zh: "双有源桥算例使用了已注明的占位器件数据；真实损耗应来自半导体数据库。"}
+    - {en: "The 100 kW inverter case uses placeholder device and cold-plate data. It is not a design result.", zh: "100 kW 逆变器算例使用占位的器件和冷板数据，不是设计结果。"}
+    - {en: "Cost is not modelled, and parallel devices are assumed to share equally.", zh: "不计成本，并假设并联器件均分损耗。"}
+field-simulation:
+  registry: aipe.field-simulation
+  page: /hub/tools/field-simulation/
+  category: tools
+  what:
+    en: "Runs finite-element field simulations with Gmsh and Elmer: the magnetic field in a transformer window and heat conduction in a heat sink, each checked against a formula and by refining the mesh."
+    zh: "用 Gmsh 和 Elmer 做有限元场仿真：变压器窗口内的磁场和散热器内的导热，每一项都与公式核对并通过加密网格检验。"
+  numbers:
+    - {figure: pfig-fieldsim-facts, key: analytic_benchmarks, label: {en: "benchmarks with a closed-form answer", zh: "个有解析解的基准算例"}}
+    - {figure: pfig-fieldsim-facts, key: recorded_runs, label: {en: "recorded runs shipped with the release", zh: "份随版本发布的运行记录"}}
+    - {figure: pfig-fieldsim-facts, key: self_test_checks_passed, label: {en: "self-test checks passed here", zh: "项自检在本站通过"}, note: {en: "The self-test compares formulas with the recorded results; it does not run the solver.", zh: "自检把公式与记录的结果比较，并不运行求解器。"}}
+  io:
+    core: {en: "Gmsh mesh, Elmer solve", zh: "Gmsh 网格，Elmer 求解"}
+    inputs:
+      - {title: {en: "Geometry", zh: "几何"}, line: {en: "parameters or a STEP file", zh: "参数或 STEP 文件"}}
+      - {title: {en: "Excitation", zh: "激励"}, line: {en: "currents or device losses", zh: "电流或器件损耗"}}
+      - {title: {en: "Film coefficient", zh: "换热系数"}, line: {en: "supplied, not computed", zh: "给定值，不是算出的"}}
+    outputs:
+      - {title: {en: "Inductances", zh: "电感"}, line: {en: "leakage and magnetising", zh: "漏感和励磁电感"}}
+      - {title: {en: "Temperatures", zh: "温度"}, line: {en: "hot spot, thermal resistance", zh: "热点温度、热阻"}}
+      - {title: {en: "Case files", zh: "工况文件"}, line: {en: "tool versions and hashes", zh: "含工具版本和哈希"}}
+  can:
+    - {title: {en: "Transformer window", zh: "变压器窗口"}, text: {en: "2-D magnetostatics: leakage and magnetising inductance of an E-core transformer.", zh: "二维静磁场：E 型磁芯变压器的漏感和励磁电感。"}}
+    - {title: {en: "Heat sink", zh: "散热器"}, text: {en: "3-D conduction in a plate-fin sink with two devices: hot spot and thermal resistance.", zh: "带两个器件的板翅散热器三维导热：热点温度和热阻。"}}
+    - {title: {en: "Mesh convergence", zh: "网格收敛"}, text: {en: "Every model is solved at several mesh levels and the change is reported.", zh: "每个模型都在多级网格上求解，并报告结果的变化。"}}
+    - {title: {en: "Installation check", zh: "安装检查"}, text: {en: "Qualifies a Gmsh and Elmer installation on small cases with known answers.", zh: "用几个已知答案的小算例检验 Gmsh 和 Elmer 的安装。"}}
+  case:
+    title: {en: "Shown on its recorded results", zh: "用它记录的结果展示"}
+    numbers:
+      - {figure: pfig-fieldsim-junction-h, key: design_tj_C, unit: "°C", label: {en: "junction at the design point", zh: "设计点结温"}}
+      - {figure: pfig-fieldsim-junction-h, key: sweep_points, label: {en: "film coefficients solved", zh: "个换热系数被求解"}}
+      - {figure: pfig-fieldsim-leakage, key: leakage_fem_uH, round: 2, unit: "µH", label: {en: "leakage inductance, FEM", zh: "漏感，有限元"}}
+      - {figure: pfig-fieldsim-leakage, key: largest_difference_percent, unit: "%", label: {en: "largest gap to the 1-D estimate", zh: "与一维估算的最大差距"}}
+    figures: [pfig-fieldsim-junction-h.html, pfig-fieldsim-leakage.html]
+    top: true   # a short bar card beside a curve: each card keeps its own height
+  gallery:
+    title: {en: "Two of its result pictures", zh: "它的两张结果图"}
+    items:
+      - {figure: pfig-fieldsim-temperature, title: {en: "Heat-sink temperature", zh: "散热器温度"}, text: {en: "Surface temperature on the finest mesh, device side and fin side.", zh: "最细网格上的表面温度，器件面和翅片面。"}, alt: {en: "Two 3-D views of a plate-fin heat sink coloured by surface temperature, about 55 to 62 °C: the device side with two warm rectangles under the devices and the fin side. Maximum 61.8 °C.", zh: "板翅散热器按表面温度着色的两个三维视图，约 55 到 62 °C：器件面上两个器件下方有两块较热的矩形区域，另一幅为翅片面。最高 61.8 °C。"}}
+      - {figure: pfig-fieldsim-leakage-field, title: {en: "Leakage field", zh: "漏磁场"}, text: {en: "Flux density in the two windows of an E-core transformer.", zh: "E 型磁芯变压器两个窗口内的磁通密度。"}, alt: {en: "Colour map of the leakage flux density in the cross-section of an E-core transformer: two rectangular windows, the field highest in a vertical band between the windings at about 14 millitesla.", zh: "E 型磁芯变压器截面内漏磁通密度的分布图：两个矩形窗口，绕组之间的竖直带内磁场最强，约 14 毫特斯拉。"}}
+  flow:
+    step: 4
+  limits:
+    - {en: "No measured validation of any transformer or heat-sink result.", zh: "任何变压器或散热器结果都没有实测验证。"}
+    - {en: "Each model is checked against one analytical limit and by mesh refinement; the magnetising inductance and the winding-loss factors have no reference.", zh: "每个模型只与一个解析极限核对并做网格加密检验；励磁电感和绕组损耗系数没有参考结果。"}
+    - {en: "No CFD: the film coefficient on the fins is a supplied value.", zh: "没有 CFD：翅片表面的换热系数是给定值。"}
+    - {en: "Only E-type cores with concentric windings and extruded plate-fin sinks. No 3-D transformer model.", zh: "只支持同心绕组的 E 型磁芯和挤压板翅散热器，没有三维变压器模型。"}
+cad-agent:
+  registry: aipe.cad-agent
+  page: /hub/tools/cad-agent/
+  category: tools
+  what:
+    en: "Builds FreeCAD geometry of converter parts from a file of numbers: transformers, heat sinks, cold plates and the whole assembly, then checks it for collisions and clearance."
+    zh: "根据一份参数文件在 FreeCAD 中建立变换器部件的几何：变压器、散热器、冷板和整机装配，并检查干涉和电气间隙。"
+  numbers:
+    - {figure: pfig-cad-facts, key: component_kinds, label: {en: "kinds of part it builds", zh: "类可建立的部件"}, note: {en: "Transformer, heat sink, cold plate and assembly.", zh: "变压器、散热器、冷板和整机装配。"}}
+    - {figure: pfig-cad-facts, key: materials, label: {en: "materials in its table", zh: "种材料在材料表中"}}
+    - {figure: pfig-cad-facts, key: self_test_passed, of: self_test_total, label: {en: "self-test checks passed here", zh: "项自检在本站通过"}, note: {en: "Without FreeCAD: the self-test checks the package and the closed-form volumes and masses, and builds no geometry.", zh: "未安装 FreeCAD：自检只检查软件包以及解析的体积和质量，不建立几何。"}}
+  io:
+    core: {en: "parametric FreeCAD models", zh: "参数化 FreeCAD 模型"}
+    inputs:
+      - {title: {en: "Parameter file", zh: "参数文件"}, line: {en: "JSON, SI units", zh: "JSON，SI 单位"}}
+      - {title: {en: "Materials", zh: "材料"}, line: {en: "from its table", zh: "取自材料表"}}
+      - {title: {en: "Clearance limits", zh: "间隙要求"}, line: {en: "given by the caller", zh: "由调用者给出"}}
+    outputs:
+      - {title: {en: "Geometry", zh: "几何文件"}, line: {en: "STEP and FreeCAD files", zh: "STEP 和 FreeCAD 文件"}}
+      - {title: {en: "Mass and volume", zh: "质量和体积"}, line: {en: "per part", zh: "逐个部件"}}
+      - {title: {en: "Check report", zh: "检查报告"}, line: {en: "interference, fit, clearance", zh: "干涉、配合、间隙"}}
+    sample: pfig-cad-sample.html
+    sample_note: {en: "Part of the real derived geometry of its transformer template, computed without FreeCAD.", zh: "它的变压器模板的真实派生几何的一部分，无需 FreeCAD 即可算出。"}
+  can:
+    - {title: {en: "Transformer", zh: "变压器"}, text: {en: "E-core pair, bobbin and windings from SI-unit parameters.", zh: "由 SI 单位参数生成 E 型磁芯对、骨架和绕组。"}}
+    - {title: {en: "Heat sink", zh: "散热器"}, text: {en: "Plate-fin sink with mounted TO-247 devices.", zh: "装有 TO-247 器件的板翅散热器。"}}
+    - {title: {en: "Cold plate", zh: "液冷板"}, text: {en: "Serpentine cold plate with its coolant volume.", zh: "蛇形流道液冷板及其冷却液体积。"}}
+    - {title: {en: "Assembly", zh: "整机装配"}, text: {en: "Places cooling, transformer, boards and connectors on a chassis; reports mass and envelope.", zh: "把散热、变压器、电路板和连接器放到底板上，给出质量和外形尺寸。"}}
+    - {title: {en: "Checks", zh: "检查"}, text: {en: "Interference between parts and air clearance between electrical nets.", zh: "部件之间的干涉，以及电气网络之间的空气间隙。"}}
+    - {title: {en: "Mesh hints", zh: "网格提示"}, text: {en: "Writes metadata that the field simulation reads with the STEP file.", zh: "写出元数据，供场仿真连同 STEP 文件一起读取。"}}
+  gallery:
+    title: {en: "The four parts of its example", zh: "它的算例中的四个部件"}
+    items:
+      - {figure: pfig-cad-transformer, title: {en: "Transformer", zh: "变压器"}, text: {en: "E 65/32/27 core pair with bobbin windings on a base plate.", zh: "E 65/32/27 磁芯对和骨架绕组，装在底板上。"}, alt: {en: "Four views of the transformer model: an isometric view and top, front and side views of an E core with a wound bobbin on a base plate, about 65 millimetres wide.", zh: "变压器模型的四个视图：等轴测图以及俯视、正视和侧视图，E 型磁芯和绕线骨架装在底板上，宽约 65 毫米。"}}
+      - {figure: pfig-cad-heatsink, title: {en: "Heat sink", zh: "散热器"}, text: {en: "Plate-fin sink with two TO-247 devices.", zh: "带两个 TO-247 器件的板翅散热器。"}, alt: {en: "Four views of a plate-fin heat sink about 80 millimetres square with two TO-247 devices mounted on its flat side.", zh: "板翅散热器的四个视图，约 80 毫米见方，平面一侧装有两个 TO-247 器件。"}}
+      - {figure: pfig-cad-coldplate, title: {en: "Cold plate", zh: "液冷板"}, text: {en: "Liquid cold plate carrying eight devices.", zh: "装有八个器件的液冷板。"}, alt: {en: "Four views of a liquid cold plate about 250 millimetres long with eight devices in two rows and two coolant ports at one end.", zh: "液冷板的四个视图，长约 250 毫米，八个器件排成两排，一端有两个冷却液接口。"}}
+      - {figure: pfig-cad-assembly, title: {en: "Assembly", zh: "整机装配"}, text: {en: "Chassis with two power boards, the transformer and the control board.", zh: "底板上的两块功率板、变压器和控制板。"}, alt: {en: "Four views of the converter assembly on a chassis about 440 millimetres long: two power boards with heat sinks below them, the transformer in the middle and a smaller control board.", zh: "变换器整机装配的四个视图，底板长约 440 毫米：两块功率板及其下方的散热器，中间是变压器，还有一块较小的控制板。"}}
+  flow:
+    step: 5
+  limits:
+    - {en: "Illustrative models for layout, mass and clearance studies. Not manufacturable designs.", zh: "用于布局、质量和间隙研究的示意模型，不是可制造的设计。"}
+    - {en: "Windings are solid ring bodies: single turns, lead-outs and bends are not modelled.", zh: "绕组是实心环形体：不建立单匝导线、引出线和弯折。"}
+    - {en: "Clearance is measured through air only. Creepage along surfaces is not traced, and no standard is claimed.", zh: "只测量空气中的间隙，不追踪沿面爬电距离，也不声称符合任何标准。"}
+    - {en: "E-core transformers, plate-fin sinks, serpentine cold plates and TO-247 devices only.", zh: "只支持 E 型磁芯变压器、板翅散热器、蛇形流道冷板和 TO-247 器件。"}

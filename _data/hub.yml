@@ -316,20 +316,36 @@ artifacts:
         label: {en: "AIPE Electrical Design in pictures", zh: "图解 AIPE Electrical Design"}
   - registry: aipe.magnetics-design
     card:
+      thumb: pthumb-magnetics-design.html
+      line:
+        en: "Designs inductors and transformers and estimates core loss, stating for every result how far it has been verified."
+        zh: "设计电感和变压器并估算磁芯损耗，每个结果都说明被验证到了哪一级。"
       summary:
         en: "Evidence-first magnetic component design on data from AIPE Magnetics Database: loss and hysteresis models with per-capability verification evidence, inductor and transformer design calculations, a local MCP server and Codex / Claude Code plugins."
         zh: "以证据为先的磁性元件设计，数据来自 AIPE Magnetics Database：带逐项验证证据的损耗与磁滞模型、电感与变压器设计计算、本地 MCP 服务，以及 Codex / Claude Code 插件。"
     zh_summary: "以证据为先的磁性元件设计：读取 AIPE-Magnetics-Database（数据标准 v0.2）的数据，提供带逐项验证证据的损耗与磁滞模型、电感与变压器设计计算、本地 MCP 服务，以及独立的 Codex / Claude Code 插件。"
     category: tools
     domains: [magnetics]
+    links:
+      - url: /hub/tools/magnetics-design/
+        localised: true
+        label: {en: "AIPE Magnetics Design in pictures", zh: "图解 AIPE Magnetics Design"}
   - registry: aipe.thermal-design
     zh_summary: "热设计解析库 aipe_thermal（原 HeatSinkOptimisation）：板翅散热器关联模型（自然/强迫对流、压降与风扇工作点、扩散热阻、Pareto 优化）、共用散热器热网络与 Foster/Cauer 瞬态阻抗、电热迭代、自然/风冷/液冷方案比较与 Stage A 散热器筛选；无 CFD、FEM 或测量值。"
     category: tools
     domains: [converters]
     card:
+      thumb: pthumb-thermal-design.html
+      line:
+        en: "Works out junction and heat-sink temperatures, compares cooling concepts and sizes heat sinks, from analytical models."
+        zh: "用解析模型算出结温和散热器温度，比较散热方案并设计散热器。"
       summary:
         en: "Analytical thermal design library (aipe_thermal, formerly HeatSinkOptimisation): plate-fin heat-sink correlation model (natural and forced convection, pressure drop and fan operating point, spreading, Pareto optimisation), shared-sink thermal networks with Foster/Cauer transients, electrothermal iteration, natural / forced-air / liquid cooling comparison and Stage A heat-sink screening. No CFD, FEM or measured values."
         zh: "热设计解析库 aipe_thermal（原 HeatSinkOptimisation）：板翅散热器关联模型、共用散热器热网络与 Foster/Cauer 瞬态阻抗、电热迭代、自然/风冷/液冷方案比较与 Stage A 散热器筛选；无 CFD、FEM 或测量值。"
+    links:
+      - url: /hub/tools/thermal-design/
+        localised: true
+        label: {en: "AIPE Thermal Design in pictures", zh: "图解 AIPE Thermal Design"}
   - registry: aipe.open-source-catalogue
     zh_summary: "社区整理的外部工程工具目录，附有注明日期的维护状态、许可与自动化能力依据。"
     category: tools
@@ -344,17 +360,33 @@ artifacts:
     category: tools
     domains: [magnetics, converters]
     card:
+      thumb: pthumb-field-simulation.html
+      line:
+        en: "Finite-element simulation of transformer windows and heat sinks with Gmsh and Elmer, checked against formulas."
+        zh: "用 Gmsh 和 Elmer 对变压器窗口和散热器做有限元仿真，并与公式核对。"
       summary:
         en: "Executed Gmsh + Elmer field simulation: 2-D transformer-window magnetostatics (leakage and magnetising inductance) and 3-D heat-sink conduction, each with mesh-convergence levels, analytic benchmarks and provenance-carrying case files. Used by the DAB workflow on the selected core and heat-sink candidate."
         zh: "真实执行的 Gmsh + Elmer 场仿真：变压器窗口二维磁场（漏感与励磁电感）与散热器三维导热，均带网格收敛层级、解析基准与来源记录的工况文件；在 DAB 工作流中按所选磁芯与散热器候选执行。"
+    links:
+      - url: /hub/tools/field-simulation/
+        localised: true
+        label: {en: "AIPE Field Simulation in pictures", zh: "图解 AIPE Field Simulation"}
   - registry: aipe.cad-agent
     zh_summary: "由 SI 单位 JSON 参数驱动的 FreeCAD 参数化几何：E 型磁芯变压器、板翅散热器、液冷板与整机装配，输出 STEP/FCStd、网格提示元数据以及干涉、配合与电气间隙检查报告；在 10 kW DAB 工作流中由工程状态生成变压器与散热器模型。"
     category: tools
     domains: [converters]
     card:
+      thumb: pthumb-cad-agent.html
+      line:
+        en: "Builds FreeCAD geometry of transformers, heat sinks, cold plates and the assembly from a file of numbers."
+        zh: "根据一份参数文件在 FreeCAD 中建立变压器、散热器、冷板和整机装配的几何。"
       summary:
         en: "Parametric FreeCAD geometry from SI-unit JSON parameters: E-core transformers, plate-fin heat sinks, liquid cold plates and converter assemblies, with STEP/FCStd export, mesh-hint metadata and interference, fit and clearance check reports. The DAB workflow builds its transformer and heat sink from the Engineering State."
         zh: "由 SI 单位 JSON 参数驱动的 FreeCAD 参数化几何：E 型磁芯变压器、板翅散热器、液冷板与整机装配，输出 STEP/FCStd、网格提示元数据以及干涉、配合与电气间隙检查报告；DAB 工作流由工程状态生成变压器与散热器模型。"
+    links:
+      - url: /hub/tools/cad-agent/
+        localised: true
+        label: {en: "AIPE CAD Agent in pictures", zh: "图解 AIPE CAD Agent"}
   # ── Workflows ── Only processes backed by a published project are listed.
   - registry: aipe.workflows
     zh_summary: "系统级工程工作流引擎：在 AIPE 专项能力之上执行带类型、带检查点的任务图，具备本地工具检验、工程状态溯源、验证关卡与报告生成；首个基准是仿真驱动的 10 kW 双有源桥变换器。"

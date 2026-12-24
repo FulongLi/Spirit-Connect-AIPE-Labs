@@ -7,10 +7,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 23,
+    "draft": 33,
     "external": 34,
     "outline": 8,
-    "planned": 102
+    "planned": 99
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -335,10 +335,10 @@
       "article_count": 29,
       "counts": {
         "available": 2,
-        "draft": 23,
+        "draft": 33,
         "external": 29,
         "outline": 5,
-        "planned": 32
+        "planned": 29
       },
       "domain": "power-electronics",
       "modules": [
@@ -397,13 +397,16 @@
               }
             ]
           },
-          "planned": [],
-          "planned_count": 0,
+          "planned": [
+            "Inside a power MOSFET and an IGBT",
+            "Safe operating area"
+          ],
+          "planned_count": 2,
           "title": {
             "en": "Power semiconductor devices",
             "zh": "功率半导体器件"
           },
-          "total": 3,
+          "total": 5,
           "written": 3
         },
         {
@@ -563,29 +566,6 @@
             "en": [],
             "zh": []
           },
-          "id": "pe.losses",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [
-            "Conduction and switching loss estimation",
-            "Loss breakdown and efficiency curves"
-          ],
-          "planned_count": 2,
-          "title": {
-            "en": "Switching losses and efficiency",
-            "zh": "开关损耗与效率"
-          },
-          "total": 2,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
           "id": "pe.simulation",
           "lessons": {
             "en": [],
@@ -681,30 +661,6 @@
           "title": {
             "en": "Magnetics design",
             "zh": "磁性元件设计"
-          },
-          "total": 3,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "id": "pe.thermal",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [
-            "Thermal networks and heatsink selection",
-            "Transient thermal design",
-            "Electro-thermal iteration"
-          ],
-          "planned_count": 3,
-          "title": {
-            "en": "Thermal management",
-            "zh": "热管理"
           },
           "total": 3,
           "written": 0
@@ -836,6 +792,110 @@
           },
           "total": 9,
           "written": 5
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.losses",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Estimating conduction and switching loss",
+                "url": "/academy/power-electronics/conduction-and-switching-loss-estimation/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Loss budget and the efficiency curve",
+                "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "导通损耗与开关损耗的估算",
+                "url": "/academy/power-electronics/conduction-and-switching-loss-estimation-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "损耗预算与效率曲线",
+                "url": "/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Switching losses and efficiency",
+            "zh": "开关损耗与效率"
+          },
+          "total": 2,
+          "written": 2
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "id": "pe.thermal",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Thermal networks and heat-sink selection",
+                "url": "/academy/power-electronics/thermal-networks-and-heatsink-selection/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Transient thermal design",
+                "url": "/academy/power-electronics/transient-thermal-design/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Electro-thermal iteration",
+                "url": "/academy/power-electronics/electro-thermal-iteration/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "热网络与散热器选型",
+                "url": "/academy/power-electronics/thermal-networks-and-heatsink-selection-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "瞬态热设计",
+                "url": "/academy/power-electronics/transient-thermal-design-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电热迭代",
+                "url": "/academy/power-electronics/electro-thermal-iteration-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Thermal management",
+            "zh": "热管理"
+          },
+          "total": 3,
+          "written": 3
         },
         {
           "article_count": 1,
@@ -1274,12 +1334,12 @@
         }
       ],
       "order": 2,
-      "planned_count": 32,
+      "planned_count": 29,
       "title": {
         "en": "Power Electronics",
         "zh": "电力电子"
       },
-      "written": 14
+      "written": 19
     },
     {
       "article_count": 4,

@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
 source_sha256: 6405bb724f3503f245bd9948d06be0c40df8cb14dff54a2332af5488c0931831
 title: Sine-triangle PWM
 track: ac-dc-and-dc-ac

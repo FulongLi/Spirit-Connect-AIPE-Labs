@@ -28,7 +28,7 @@ permalink: /academy/foundations/first-circuit-zh/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/01-foundations/first-lesson.zh-CN.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
 source_sha256: 4d386288d6f351affa22386ec3dcd59a80544673116e8bffdedc0c550847dbef
 title: 一个简单电路用了多少电？
 track: circuits

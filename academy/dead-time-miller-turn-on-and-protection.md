@@ -20,14 +20,16 @@ lesson_type: lesson
 level: undergraduate
 math: true
 module: pe.gate-driving
-next_links: []
+next_links:
+- title: Estimating conduction and switching loss
+  url: /academy/power-electronics/conduction-and-switching-loss-estimation/
 permalink: /academy/power-electronics/dead-time-miller-turn-on-and-protection/
 prerequisite_links:
 - title: High-side driving, bootstrap and isolation
   url: /academy/power-electronics/high-side-driving-and-isolation/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
 source_sha256: aca463e3fe35650e4318b70a62fd3aca4b2039a3f6d1818bd8f2a7381254344f
 title: Dead time, Miller turn-on and protection
 track: practical-design

@@ -20,14 +20,16 @@ lesson_type: lesson
 level: undergraduate
 math: true
 module: pe.gate-driving
-next_links: []
+next_links:
+- title: 导通损耗与开关损耗的估算
+  url: /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
 permalink: /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
 prerequisite_links:
 - title: 上管驱动、自举与隔离
   url: /academy/power-electronics/high-side-driving-and-isolation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
 source_sha256: 29c154ef91cab09850760f9aacf8f5fb537ca513fa3218fdb89bd7f8b5cb5cb9
 title: 死区、米勒误导通与保护
 track: practical-design

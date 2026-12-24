@@ -1,5 +1,78 @@
 # Data figures of the project pages, written by the scripts in tools/figures/. Do not edit by hand.
 # tests/test_sync.py fails when a figure's release differs from the release the Registry pins.
+pfig-cad-assembly:
+  capability: aipe.cad-agent
+  release: v0.3.0
+  commit: fc5f8980e93d13b066be1aadcf3014843e2278fe
+  script: tools/figures/cad_agent.py
+  kind: released_output
+  source: examples/dab-10kw/renders/dab_10kw_assembly.png
+  file: assets/project-figures/cad-agent/dab_10kw_assembly.png
+  sha256: 2953c49a1a445e5c3d491a2f24f204bc09c65a25548a63eee038491f46e48671
+  origin:
+    en: 'A CAD model, not hardware: illustrative geometry, not a manufacturable design. Unchanged from the example of AIPE-CAD-Agent v0.3.0; click for full size.'
+    zh: CAD 模型，不是实物：示意性几何，不是可制造的设计。原样取自 AIPE-CAD-Agent v0.3.0 的算例；点击看原图。
+pfig-cad-coldplate:
+  capability: aipe.cad-agent
+  release: v0.3.0
+  commit: fc5f8980e93d13b066be1aadcf3014843e2278fe
+  script: tools/figures/cad_agent.py
+  kind: released_output
+  source: examples/dab-10kw/renders/dab_coldplate.png
+  file: assets/project-figures/cad-agent/dab_coldplate.png
+  sha256: 075094f8c7736288f65ca5ce667ac64323337e41b4dd586f6007517412cf4efa
+  origin:
+    en: 'A CAD model, not hardware: illustrative geometry, not a manufacturable design. Unchanged from the example of AIPE-CAD-Agent v0.3.0; click for full size.'
+    zh: CAD 模型，不是实物：示意性几何，不是可制造的设计。原样取自 AIPE-CAD-Agent v0.3.0 的算例；点击看原图。
+pfig-cad-facts:
+  capability: aipe.cad-agent
+  release: v0.3.0
+  commit: fc5f8980e93d13b066be1aadcf3014843e2278fe
+  script: tools/figures/cad_agent.py
+  kind: computed
+  command: aipe-cad self-test; aipe-cad template --help; aipe-cad materials
+  values:
+    self_test_passed: 15
+    self_test_total: 15
+    component_kinds: 4
+    kinds:
+    - transformer
+    - heatsink
+    - coldplate
+    - assembly
+    materials: 19
+    template_transformer_mass_kg: 0.709
+pfig-cad-heatsink:
+  capability: aipe.cad-agent
+  release: v0.3.0
+  commit: fc5f8980e93d13b066be1aadcf3014843e2278fe
+  script: tools/figures/cad_agent.py
+  kind: released_output
+  source: examples/dab-10kw/renders/dab_heatsink.png
+  file: assets/project-figures/cad-agent/dab_heatsink.png
+  sha256: 17a361291308ee0430d5b107ed2bb9b4d27e4c19dd64f88a2e2dd1abd717e086
+  origin:
+    en: 'A CAD model, not hardware: illustrative geometry, not a manufacturable design. Unchanged from the example of AIPE-CAD-Agent v0.3.0; click for full size.'
+    zh: CAD 模型，不是实物：示意性几何，不是可制造的设计。原样取自 AIPE-CAD-Agent v0.3.0 的算例；点击看原图。
+pfig-cad-sample:
+  capability: aipe.cad-agent
+  release: v0.3.0
+  commit: fc5f8980e93d13b066be1aadcf3014843e2278fe
+  script: tools/figures/cad_agent.py
+  kind: computed
+  command: aipe-cad template transformer > transformer.json; aipe-cad resolve transformer transformer.json
+pfig-cad-transformer:
+  capability: aipe.cad-agent
+  release: v0.3.0
+  commit: fc5f8980e93d13b066be1aadcf3014843e2278fe
+  script: tools/figures/cad_agent.py
+  kind: released_output
+  source: examples/dab-10kw/renders/dab_transformer.png
+  file: assets/project-figures/cad-agent/dab_transformer.png
+  sha256: 74b506b4e95fc7d46954f6060884f0cbe5e958577dfcf6fb5e3d707191d7615b
+  origin:
+    en: 'A CAD model, not hardware: illustrative geometry, not a manufacturable design. Unchanged from the example of AIPE-CAD-Agent v0.3.0; click for full size.'
+    zh: CAD 模型，不是实物：示意性几何，不是可制造的设计。原样取自 AIPE-CAD-Agent v0.3.0 的算例；点击看原图。
 pfig-dab-boards:
   capability: aipe.workflows
   release: v0.5.1
@@ -250,6 +323,173 @@ pfig-electrical-sample:
   kind: computed
   script: tools/figures/electrical_design.py
   command: aipe-electrical dab-sps analyse|waveform --input examples/dab-10kw-sps.json
+pfig-fieldsim-facts:
+  capability: aipe.field-simulation
+  release: v0.3.0
+  commit: 692243102100314014896636c638906107f0d75a
+  script: tools/figures/field_simulation.py
+  kind: computed
+  command: aipe-fieldsim self-test
+  source: results/index.json
+  values:
+    self_test_checks_passed: 37
+    recorded_runs: 8
+    analytic_benchmarks: 4
+    models: 4
+pfig-fieldsim-junction-h:
+  capability: aipe.field-simulation
+  release: v0.3.0
+  commit: 692243102100314014896636c638906107f0d75a
+  script: tools/figures/field_simulation.py
+  kind: released_output
+  source: examples/dab_10kw_heatsink/results/example_summary.json
+  source_sha256: 54e9881719a6ad78adeb21bcab334a83b05b7114c0fd9ccaa4c83e9739528238
+  values:
+    design_h_W_per_m2K: 34.394
+    design_tj_C: 78.1
+    tj_at_lowest_h_C: 123.4
+    tj_at_highest_h_C: 68.6
+    sweep_points: 5
+pfig-fieldsim-leakage:
+  capability: aipe.field-simulation
+  release: v0.3.0
+  commit: 692243102100314014896636c638906107f0d75a
+  script: tools/figures/field_simulation.py
+  kind: released_output
+  source: results/transformer/summary.json, results/transformer_interleaved/summary.json
+  values:
+    leakage_fem_uH: 9.615
+    largest_difference_percent: 7.4
+    layouts:
+      transformer:
+        fem_uH: 9.615
+        estimate_uH: 10.383
+        difference_percent: 7.4
+        source: results/transformer/summary.json
+        source_sha256: bde58411fee8f80150c2ec7c6a4e96eb55814bab25f2f813fed850cd1538ec92
+      transformer_interleaved:
+        fem_uH: 3.324
+        estimate_uH: 3.516
+        difference_percent: 5.5
+        source: results/transformer_interleaved/summary.json
+        source_sha256: 05ce6f59007caace72057f6ee441ecffdc82fd651fc743dd39e41c68b0a7dc0f
+pfig-fieldsim-leakage-field:
+  capability: aipe.field-simulation
+  release: v0.3.0
+  commit: 692243102100314014896636c638906107f0d75a
+  script: tools/figures/field_simulation.py
+  kind: released_output
+  source: results/transformer/leakage_level2_B_leakage.png
+  file: assets/project-figures/field-simulation/leakage_level2_B_leakage.png
+  sha256: 6e3ab9f777b497602be3a80fe3ef895c6b237a1085e592126f24cd05c6462cec
+  origin:
+    en: Model result, not a measurement. Unchanged from the results recorded in AIPE-Field-Simulation v0.3.0; click for full size.
+    zh: 模型结果，不是实测。原样取自 AIPE-Field-Simulation v0.3.0 中记录的结果；点击看原图。
+pfig-fieldsim-temperature:
+  capability: aipe.field-simulation
+  release: v0.3.0
+  commit: 692243102100314014896636c638906107f0d75a
+  script: tools/figures/field_simulation.py
+  kind: released_output
+  source: examples/dab_10kw_heatsink/results/figures/2_temperature_3d.png
+  file: assets/project-figures/field-simulation/2_temperature_3d.png
+  sha256: 8f8dee47ed871b4095c43ae736ba3b944637b4312f105363498e14b7cfe977f9
+  origin:
+    en: Model result, not a measurement. Unchanged from the results recorded in AIPE-Field-Simulation v0.3.0; click for full size.
+    zh: 模型结果，不是实测。原样取自 AIPE-Field-Simulation v0.3.0 中记录的结果；点击看原图。
+pfig-magnetics-candidates:
+  capability: aipe.magnetics-design
+  release: v0.8.0
+  commit: ee9d704fedd62c19c558dadad657d865688e4b20
+  kind: computed
+  script: tools/figures/magnetics_design.py
+  command: aipe-magnetics-design demo dab-10kw --json
+  values:
+    selected_core: E 65/32/27
+    feasible: 3
+    candidates: 5
+    turns_primary: 21
+    turns_secondary: 10
+    flux_density_peak_mT: 178.0
+    saturation_margin_percent: 54.4
+    core_loss_W: 21.54
+    copper_loss_W: 17.68
+    total_loss_W: 39.22
+pfig-magnetics-facts:
+  capability: aipe.magnetics-design
+  release: v0.8.0
+  commit: ee9d704fedd62c19c558dadad657d865688e4b20
+  kind: computed
+  script: tools/figures/magnetics_design.py
+  command: aipe-magnetics-design info
+  values:
+    materials: 11
+    cores: 6
+    manufacturers: 4
+    evidence_records: 60
+    evidence_capabilities: 27
+pfig-magnetics-loss-flux:
+  capability: aipe.magnetics-design
+  release: v0.8.0
+  commit: ee9d704fedd62c19c558dadad657d865688e4b20
+  kind: computed
+  script: tools/figures/magnetics_design.py
+  command: aipe-magnetics-design loss estimate N87 --frequency "100 kHz" --temperature "100 degC" --flux "<50..200 step 10> mT" --json
+  values:
+    loss_kW_per_m3_at_100mT: 94.82
+    loss_kW_per_m3_at_200mT: 363.01
+    model: Classical Steinmetz equation
+pfig-magnetics-sample:
+  capability: aipe.magnetics-design
+  release: v0.8.0
+  commit: ee9d704fedd62c19c558dadad657d865688e4b20
+  kind: computed
+  script: tools/figures/magnetics_design.py
+  command: aipe-magnetics-design loss estimate N87 --frequency "100 kHz" --temperature "100 degC" --flux "100 mT" --json
+pfig-thermal-cooling:
+  capability: aipe.thermal-design
+  release: v0.3.2
+  commit: 8d3d846d7bf93bd64e2a47a4c142864fa757efe1
+  kind: computed
+  script: tools/figures/thermal_design.py
+  command: aipe-thermal dab-case
+  values:
+    converter_device_loss_W: 163.8
+    cooling_concepts: 3
+    tj_liquid_C: 66.9
+    tj_forced_C: 69.5
+    tj_natural_C: 87.4
+    forced_sink_mass_kg: 0.578
+    natural_sink_mass_kg: 2.592
+pfig-thermal-front:
+  capability: aipe.thermal-design
+  release: v0.3.2
+  commit: 8d3d846d7bf93bd64e2a47a4c142864fa757efe1
+  kind: computed
+  script: tools/figures/thermal_design.py
+  command: aipe-thermal heatsink-front --no-plot --json front.json
+  values:
+    points: 16
+    evaluations: 70271
+    material: Al-6063-T5
+    lightest_g: 27.1
+    lightest_r_th_K_per_W: 10.32
+    heaviest_g: 440.1
+    lowest_r_th_K_per_W: 0.767
+pfig-thermal-sample:
+  capability: aipe.thermal-design
+  release: v0.3.2
+  commit: 8d3d846d7bf93bd64e2a47a4c142864fa757efe1
+  kind: computed
+  script: tools/figures/thermal_design.py
+  command: aipe-thermal dab-case
+pthumb-cad-agent:
+  capability: aipe.cad-agent
+  release: v0.3.0
+  commit: fc5f8980e93d13b066be1aadcf3014843e2278fe
+  script: tools/figures/cad_agent.py
+  kind: released_output
+  source: examples/dab-10kw/renders/dab_transformer.png
 pthumb-electrical-design:
   capability: aipe.electrical-design
   release: v0.6.0
@@ -257,3 +497,24 @@ pthumb-electrical-design:
   kind: computed
   script: tools/figures/electrical_design.py
   command: aipe-electrical dab-sps analyse|waveform --input examples/dab-10kw-sps.json
+pthumb-field-simulation:
+  capability: aipe.field-simulation
+  release: v0.3.0
+  commit: 692243102100314014896636c638906107f0d75a
+  script: tools/figures/field_simulation.py
+  kind: released_output
+  source: results/transformer/leakage_level2_B_leakage.png
+pthumb-magnetics-design:
+  capability: aipe.magnetics-design
+  release: v0.8.0
+  commit: ee9d704fedd62c19c558dadad657d865688e4b20
+  kind: computed
+  script: tools/figures/magnetics_design.py
+  command: aipe-magnetics-design loss estimate N87 --frequency "100 kHz" --temperature "100 degC" --flux "<50..200 step 10> mT" --json
+pthumb-thermal-design:
+  capability: aipe.thermal-design
+  release: v0.3.2
+  commit: 8d3d846d7bf93bd64e2a47a4c142864fa757efe1
+  kind: computed
+  script: tools/figures/thermal_design.py
+  command: aipe-thermal heatsink-front --no-plot --json front.json

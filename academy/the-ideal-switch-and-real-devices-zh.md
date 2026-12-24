@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/components/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md
-source_revision: 2ec7208c41b2ddd7561b45e7f4bb49e5806adccb
+source_revision: 6f250ec4d0ead18ebd58a3449f06976b7df90150
 source_sha256: 1aa3c29c907ad9e23aba43e67889136fc7723859cd15f62034eb338d98502d4c
 title: 理想开关与逼近它的实际器件
 track: devices-and-components
