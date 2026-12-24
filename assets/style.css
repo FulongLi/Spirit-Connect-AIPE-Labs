@@ -2325,6 +2325,9 @@ img { max-width: 100%; height: auto; }
 .pj-flow-mark { position: absolute; border: 2px solid var(--af-accent); border-radius: 10px; background: rgba(245,213,74,.16); pointer-events: none; top: 15.9%; height: 19.2%; width: 14.5%; }
 .pj-flow-mark-1 { left: 3%; } .pj-flow-mark-2 { left: 18.9%; } .pj-flow-mark-3 { left: 34.8%; }
 .pj-flow-mark-4 { left: 50.7%; } .pj-flow-mark-5 { left: 66.6%; } .pj-flow-mark-6 { left: 82.5%; }
+.pj-flow-mark-data-2 { left: 18.9%; top: 39%; height: 16%; border-radius: 18px; } .pj-flow-mark-data-3 { left: 34.8%; top: 39%; height: 16%; border-radius: 18px; }
+.pj-rights li { font-size: .92rem; }
+.pj-record-body > .section { padding: 1.5rem 0; background: none; } .pj-record-body > .section > .container { padding: 0; max-width: none; }
 .pj-flow-mark-shared { left: 67.6%; top: 79.2%; width: 29.4%; height: 12.6%; }
 .pj-video video { display: block; width: 100%; height: auto; border-radius: 8px; background: #000; }
 .pj-video { max-width: 860px; margin: 0 auto; }
@@ -2431,3 +2434,5 @@ img { max-width: 100%; height: auto; }
 .academy-lesson-article pre { max-width: 100%; }
 .academy-lesson-article :not(pre) > code, .academy-lesson-article a, .academy-lesson-article p, .academy-lesson-article li, .academy-lesson-article td { overflow-wrap: anywhere; }
 .pj-start .agent-prompt { margin: 6px 0 0; max-width: 100%; }
+.pj-case-tiles.pj-case-tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .pj-case-tiles.pj-case-tiles-3 { grid-template-columns: 1fr; } }

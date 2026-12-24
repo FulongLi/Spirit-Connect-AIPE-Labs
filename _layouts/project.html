@@ -20,6 +20,9 @@ layout: default
     <p class="pj-state">{% if start.release %}<code class="hub-project-release">{% if pj.title %}{{ cap.name }} {% endif %}{{ start.release }}</code>{% endif %}{% include status-badge.html status=cap.maturity lang=lang %}</p>
     <div class="hero-actions section-actions">
       <a class="btn btn-primary" href="#start">{% if zh %}开始使用{% else %}Start{% endif %}</a>
+      {%- if pj.explore %}
+      <a class="btn btn-ghost" href="{{ pj.explore.url }}" rel="noopener">{{ pj.explore.label[lang] }} ↗</a>
+      {%- endif %}
       <a class="btn btn-ghost" href="{{ cap.repository }}" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -100,7 +103,7 @@ layout: default
   <div class="container">
     <p class="afig-label">{{ pj.case.title[lang] }}</p>
     {%- if pj.case.numbers %}
-    <div class="afig-tiles pj-case-tiles">
+    <div class="afig-tiles pj-case-tiles{% if pj.case.numbers.size == 3 %} pj-case-tiles-3{% endif %}">
       {%- for n in pj.case.numbers %}
       {% include pj-number.html n=n lang=lang %}
       {%- endfor %}
@@ -146,7 +149,7 @@ layout: default
     <figure class="afig pj-flow">
       {%- assign flow_ids = "aipe.electrical-design,aipe.magnetics-design,aipe.thermal-design,aipe.field-simulation,aipe.cad-agent,aipe.pcb-agent" | split: "," %}
       {%- comment -%}Each step links to its picture page when one exists (a project entry with `page`), otherwise to its capability card.{%- endcomment -%}
-      {%- assign fprev_i = 0 %}{%- assign fnext_i = 0 %}{%- if pj.flow.step != 'all' and pj.flow.step != 'shared' %}{%- assign fprev_i = pj.flow.step | minus: 1 %}{%- assign fnext_i = pj.flow.step | plus: 1 %}{%- endif %}
+      {%- assign fprev_i = 0 %}{%- assign fnext_i = 0 %}{%- if pj.flow.step != 'all' and pj.flow.step != 'shared' and pj.flow.step != 'data-2' and pj.flow.step != 'data-3' %}{%- assign fprev_i = pj.flow.step | minus: 1 %}{%- assign fnext_i = pj.flow.step | plus: 1 %}{%- endif %}
       {%- assign fprev = nil %}{%- assign fnext = nil %}
       <ol class="pj-flow-strip">
         {%- for fid in flow_ids %}
@@ -160,11 +163,12 @@ layout: default
         {%- endfor %}
       </ol>
       <div class="pj-flow-frame">
-        <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% elsif pj.flow.step == 'shared' %}本工具在“每一步共用”一栏中。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% elsif pj.flow.step == 'shared' %}This tool is in the row shared by every step.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
+        <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% elsif pj.flow.step == 'shared' %}本工具在“每一步共用”一栏中。{% elsif pj.flow.data %}本数据库是其中一步所用的开放数据。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% elsif pj.flow.step == 'shared' %}This tool is in the row shared by every step.{% elsif pj.flow.data %}This database is the open data one of the steps draws on.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
         <span class="pj-flow-mark pj-flow-mark-{{ pj.flow.step }}" aria-hidden="true"></span>
       </div>
       <figcaption>
         {%- if pj.flow.step == 'all' %}{% if zh %}这个工作流把六个步骤作为一张任务图依次执行。{% else %}This workflow runs the six steps as one task graph.{% endif %}
+        {%- elsif pj.flow.data %}{% if zh %}不是六个步骤之一：它是“{{ pj.flow.data[lang] }}”这一步读取的开放数据。{% else %}Not one of the six steps: it is the open data that the {{ pj.flow.data[lang] }} step reads.{% endif %}
         {%- elsif pj.flow.step == 'shared' %}{% if zh %}不属于某一步：六个步骤都会用到它。{% else %}Not one of the six steps: every step draws on it.{% endif %}
         {%- else %}{% if zh %}第 {{ pj.flow.step }} 步，共六步。{% else %}Step {{ pj.flow.step }} of six.{% endif %}{% endif %}
         {%- if fprev %} {% if zh %}上一步：{% else %}Before it: {% endif %}<a href="{{ fprev | relative_url }}">{{ fprev_name }}</a>{% if zh %}。{% else %}.{% endif %}{% endif %}
@@ -176,6 +180,22 @@ layout: default
   </div>
 </section>
 
+{%- endif %}
+
+{%- if pj.rights %}
+{%- assign rights_data = site.data[pj.rights.data] %}
+<section class="section pj-section" id="rights">
+  <div class="container">
+    <p class="afig-label">{% if zh %}数据权利{% else %}Data rights{% endif %}</p>
+    <ul class="pj-limits pj-rights">
+      {%- if pj.rights.lead %}<li>{{ rights_data.registry_limitations[0] }}</li>{% endif %}
+      {%- for line in rights_data.data_rights %}
+      <li>{{ line }}</li>
+      {%- endfor %}
+    </ul>
+    <p class="pj-caption">{{ pj.rights.note[lang] }} <a href="{{ rights_data.data_rights_basis }}" rel="noopener">{% if zh %}依据（英文）{% else %}Basis{% endif %} ↗</a></p>
+  </div>
+</section>
 {%- endif %}
 
 <section class="section section-alt pj-section">
@@ -242,8 +262,8 @@ layout: default
 <section class="section section-alt pj-section" id="guide">
   <div class="container">
     <details class="pj-record">
-      <summary>{% if zh %}完整指南：安装、用法和细节{% else %}Full guide: installation, use and details{% endif %}</summary>
-      <div class="pj-record-body post-article">{{ content }}</div>
+      <summary>{% if pj.guide_label %}{{ pj.guide_label[lang] }}{% elsif zh %}完整指南：安装、用法和细节{% else %}Full guide: installation, use and details{% endif %}</summary>
+      <div class="pj-record-body{% unless pj.guide_plain %} post-article{% endunless %}">{{ content }}</div>
     </details>
   </div>
 </section>

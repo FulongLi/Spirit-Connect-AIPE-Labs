@@ -438,3 +438,103 @@ ieee-paper-agent:
     - {en: "The checks are static: they do not verify that a citation is true and do not compile a PDF.", zh: "检查是静态的：不核实引用是否属实，也不编译 PDF。"}
     - {en: "A new workspace is full of explicit TODOs. It is not a paper ready to submit.", zh: "新建的写作目录里满是 TODO 标记，不是可以投稿的论文。"}
     - {en: "The repository's licence is unresolved, and third-party templates keep their own rights.", zh: "仓库的许可证尚未确定，第三方模板保留各自的权利。"}
+magnetics-database:
+  registry: aipe.magnetics-database
+  page: /database/magnetics/
+  category: data
+  guide: true
+  guide_plain: true
+  guide_label: {en: "Full record: every count, what a record contains, where to use it and how to contribute", zh: "完整记录：全部数字、一条记录包含什么、在哪里使用以及如何贡献数据"}
+  title: {en: "Magnetic Database", zh: "磁性元件数据库"}
+  explore: {url: "https://aipe-labs.github.io/AIPE-Magnetics-Database/", label: {en: "Open the data explorer", zh: "打开数据浏览器"}}
+  what:
+    en: "Open data on soft-magnetic materials for power electronics: material properties, core dimensions and measured loss tables. Every value keeps its source and its licence."
+    zh: "面向电力电子的软磁材料开放数据：材料属性、磁芯尺寸和实测损耗数据表。每个数值都保留来源和许可证。"
+  numbers:
+    - {figure: pfig-magdb-licences, key: materials, label: {en: "materials", zh: "种材料"}}
+    - {figure: pfig-magdb-licences, key: measurement_tables, label: {en: "measurement tables", zh: "张测量数据表"}}
+    - {figure: pfig-magdb-licences, key: table_rows, label: {en: "rows in those tables", zh: "行数据"}}
+    - {figure: pfig-magdb-licences, key: integrated_sources, label: {en: "integrated sources", zh: "个已收录的数据来源"}}
+  io:
+    core: {en: "records with source and licence", zh: "带来源和许可证的记录"}
+    inputs:
+      - {title: {en: "A material or core", zh: "材料或磁芯"}, line: {en: "by name or part number", zh: "按名称或料号"}}
+      - {title: {en: "A quantity", zh: "一个物理量"}, line: {en: "core loss, permeability, B-H", zh: "磁芯损耗、磁导率、B-H"}}
+      - {title: {en: "Conditions", zh: "工作条件"}, line: {en: "frequency, temperature", zh: "频率、温度"}}
+    outputs:
+      - {title: {en: "Properties", zh: "属性"}, line: {en: "SI units, with status", zh: "SI 单位，带状态"}}
+      - {title: {en: "Measurement tables", zh: "测量数据表"}, line: {en: "rows as the source gave them", zh: "按来源原样给出的数据行"}}
+      - {title: {en: "Provenance", zh: "溯源信息"}, line: {en: "source, licence, hash", zh: "来源、许可证、哈希"}}
+    sample: pfig-magdb-sample.html
+    sample_note: {en: "The real answer to its first command: the five core-loss tables it holds for TDK N87.", zh: "它的第一条命令的真实输出：它收录的 TDK N87 的五张磁芯损耗数据表。"}
+  can:
+    - {title: {en: "Look up a material", zh: "查询材料"}, text: {en: "Properties of a material with units, status and source.", zh: "材料的各项属性，带单位、状态和来源。"}}
+    - {title: {en: "Find measurements", zh: "查找测量数据"}, text: {en: "Measurement tables by material, quantity, frequency and temperature.", zh: "按材料、物理量、频率和温度查找测量数据表。"}}
+    - {title: {en: "Show provenance", zh: "显示溯源"}, text: {en: "Evidence, licence and duplicate status of any record.", zh: "任何一条记录的证据、许可证和重复状态。"}}
+    - {title: {en: "Design view", zh: "设计视图"}, text: {en: "The quantities a design needs, each marked looked-up, derived or missing.", zh: "一个设计所需的各个量，逐项标明是查得、推导还是缺失。"}}
+    - {title: {en: "Export", zh: "导出"}, text: {en: "Records with their tables as JSONL; also a Hugging Face dataset.", zh: "把记录连同数据表导出为 JSONL；另有 Hugging Face 数据集。"}}
+    - {title: {en: "Serve an agent", zh: "供智能体使用"}, text: {en: "A local MCP server answers the same queries.", zh: "本地 MCP 服务回答同样的查询。"}}
+  case:
+    title: {en: "Read here from the release", zh: "在本站从发布版本中读出"}
+    top: true
+    figures: [pfig-magdb-n87-loss.html, pfig-magdb-licences.html]
+  flow:
+    step: data-2
+    data: {en: "Magnetics Design", zh: "磁件设计"}
+  limits:
+    - {en: "Values are as their sources published them. AIPE has not verified them.", zh: "数值按来源原样给出，未经 AIPE 核实。"}
+    - {en: "Each source keeps its own licence; nothing is relicensed, and some sources state no licence.", zh: "每个来源保留自己的许可证；不重新授权，有些来源没有声明许可证。"}
+    - {en: "Loss data exist for part of the materials only.", zh: "只有一部分材料有损耗数据。"}
+    - {en: "Data only: no design and no loss prediction.", zh: "只提供数据：不做设计，也不预测损耗。"}
+semiconductor-database:
+  registry: aipe.semiconductor-database
+  page: /database/transistors/
+  category: data
+  guide: true
+  guide_plain: true
+  guide_label: {en: "Full record: every count, what is left out, the record format, rights in full and how to contribute", zh: "完整记录：全部数字、未收录的部分、记录格式、完整的权利说明以及如何贡献数据"}
+  title: {en: "Transistor Database", zh: "晶体管数据库"}
+  explore: {url: "https://aipe-labs.github.io/AIPE-Semiconductor-Database/", label: {en: "Open the device page", zh: "打开器件页面"}}
+  what:
+    en: "Records of power semiconductor devices with units, operating conditions, source and rights status: model data rebuilt from one manufacturer's simulation models, and datasheet values read by machine."
+    zh: "功率半导体器件记录，带单位、工作条件、来源和权利状态：由一家厂商的仿真模型重建的模型数据，以及由机器读取的数据手册数值。"
+  numbers:
+    - {figure: pfig-semidb-makers, key: model_records, label: {en: "model records, all Wolfspeed SiC", zh: "条模型记录，全部为 Wolfspeed SiC"}, note: {en: "Model values, not measurements.", zh: "是模型值，不是实测值。"}}
+    - {figure: pfig-semidb-makers, key: datasheet_records, label: {en: "datasheet records, read by machine", zh: "条数据手册记录，由机器读取"}}
+    - {figure: pfig-semidb-makers, key: reviewed_by_person, label: {en: "records reviewed by a person", zh: "条记录经过人工复核"}}
+    - {figure: pfig-semidb-makers, key: laboratory_measurements, label: {en: "laboratory measurements", zh: "条实验室测量"}}
+  io:
+    core: {en: "records with rights status", zh: "带权利状态的记录"}
+    inputs:
+      - {title: {en: "A part number", zh: "器件型号"}, line: {en: "or a manufacturer", zh: "或厂商名称"}}
+      - {title: {en: "Or a switch stress", zh: "或开关应力"}, line: {en: "from the electrical design", zh: "来自电气设计"}}
+    outputs:
+      - {title: {en: "Device record", zh: "器件记录"}, line: {en: "values with conditions and source", zh: "带条件和来源的数值"}}
+      - {title: {en: "Loss estimate", zh: "损耗估算"}, line: {en: "per switch position", zh: "逐个开关位置"}}
+      - {title: {en: "Rights status", zh: "权利状态"}, line: {en: "stated on every record", zh: "每条记录都写明"}}
+    sample: pfig-semidb-sample.html
+    sample_note: {en: "The real listing entry of one device: identity, data class and rights status, no device values.", zh: "一个器件的真实列表条目：身份、数据类别和权利状态，不含器件数值。"}
+  can:
+    - {title: {en: "Find a device", zh: "查找器件"}, text: {en: "By part number, manufacturer, technology or package type.", zh: "按型号、厂商、技术或封装类型查找。"}}
+    - {title: {en: "Estimate losses", zh: "估算损耗"}, text: {en: "Loss of every switch position from a Component Stress file.", zh: "根据 Component Stress 文件估算每个开关位置的损耗。"}}
+    - {title: {en: "Screen devices", zh: "筛选器件"}, text: {en: "Ranks candidate devices for a switch class, searching the number in parallel.", zh: "为一类开关对候选器件排序，并搜索并联数量。"}}
+    - {title: {en: "List what to measure", zh: "列出待测项"}, text: {en: "Prioritised laboratory requests from the gaps in loss coverage.", zh: "根据损耗数据的空缺给出按优先级排列的实验室测量需求。"}}
+  case:
+    title: {en: "Three tiers, kept apart", zh: "三个层级，分开列出"}
+    numbers:
+      - {figure: pfig-semidb-makers, key: model_records, label: {en: "tier 1: model records, from simulation model files", zh: "第一层：模型记录，来自仿真模型文件"}}
+      - {figure: pfig-semidb-makers, key: datasheet_records, label: {en: "tier 2: datasheet records, read by machine", zh: "第二层：数据手册记录，由机器读取"}}
+      - {figure: pfig-semidb-makers, key: placeholder_makers, of: register_makers, label: {en: "tier 3: makers in the register with nothing collected", zh: "第三层：已登记但尚未收录任何数据的厂商"}}
+    figures: [pfig-semidb-makers.html]
+  rights:
+    data: semiconductor_database
+    lead: true   # first, the rights sentence of the release, word for word
+    note: {en: "Sentences of the Registry capability card, word for word. The code is MIT; the data are not openly licensed.", zh: "以上为 Registry 能力卡片的原文（英文）。代码采用 MIT 许可证；数据并非开放许可。"}
+  flow:
+    step: data-3
+    data: {en: "Thermal Design", zh: "热设计"}
+  limits:
+    - {en: "No laboratory measurement, and no record reviewed by a person.", zh: "没有实验室测量，也没有任何记录经过人工复核。"}
+    - {en: "Model records are model values from one manufacturer's simulation files, not measurements.", zh: "模型记录是来自一家厂商仿真文件的模型值，不是实测值。"}
+    - {en: "Datasheet values were read by machine; a fifth of each batch was read a second time by machine, none by a person.", zh: "数据手册数值由机器读取；每批有五分之一由机器再读一遍，没有一条由人核对。"}
+    - {en: "Values printed only as curves in a datasheet are not included.", zh: "数据手册中只以曲线给出的数值没有收录。"}

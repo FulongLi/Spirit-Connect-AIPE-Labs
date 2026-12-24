@@ -1,25 +1,12 @@
 ---
-layout: default
+layout: project
+project: semiconductor-database
 title: Transistor Database
 permalink: /database/transistors/
 description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuilt from the manufacturer's simulation models, and datasheet values of several manufacturers transcribed by machine and not reviewed by a person, with units, conditions, source and rights status. Rights in the datasheet values are not established. No laboratory measurement yet.
 ---
 {%- assign db = site.data.semiconductor_database -%}
 {%- assign ds = db.datasheet -%}
-
-<header class="hero">
-  <div class="container">
-    {% include hub-breadcrumb.html category='data' %}
-    <h1>Transistor Database</h1>
-    <p class="lead">Power semiconductor device records with units, operating conditions, source and rights status. It holds Wolfspeed SiC model data and datasheet values of {{ ds.makers.size }} manufacturers transcribed by machine. No person has reviewed the datasheet values, and there is no laboratory measurement yet.</p>
-    <div class="hero-actions section-actions">
-      <a class="btn btn-primary" href="https://aipe-labs.github.io/AIPE-Semiconductor-Database/" rel="noopener">Open the device page ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-ghost" href="https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/CONTRIBUTING.md" rel="noopener">Contribute data ↗</a>
-    </div>
-    <p class="small db-figure-note">AIPE Semiconductor Database {{ db.release }}, released {{ db.released | date: "%-d %B %Y" }}. All figures on this page are from that release.</p>
-  </div>
-</header>
 
 <section class="section">
   <div class="container">
@@ -136,7 +123,7 @@ description: AIPE Semiconductor Database — Wolfspeed SiC device records rebuil
 
 <section class="section">
   <div class="container">
-    <h2 id="rights">Rights and limits</h2>
+    <h2 id="rights-full">Rights and limits</h2>
     <div class="grid">
       <div class="card">
         <h3>Not measured, not reviewed</h3>
