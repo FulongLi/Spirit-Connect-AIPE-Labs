@@ -76,3 +76,8 @@ figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit;
 @container (max-width: 350px) { .afig svg.afig-w720 { display: none; } .afig svg.afig-w300 { display: block; } }
 @container (min-width: 350.01px) and (max-width: 640px) { .afig svg.afig-w720 { display: none; } .afig svg.afig-w540 { display: block; } }
 @container (min-width: 900.01px) { .afig svg.afig-w720 { display: none; } .afig svg.afig-w1040 { display: block; } }
+
+/* Lesson figures: the card of the figure style (white, hairline, radius 14). The narrow edition is chosen by <picture>. */
+.academy-figure { margin: 1.4rem 0 .6rem; padding: 20px 22px 16px; border: 1px solid rgba(36,28,16,.09); border-radius: 14px; background: #fff; }
+.academy-figure img { display: block; width: 100%; height: auto; color-scheme: light; }
+@media (max-width: 560px) { .academy-figure { padding: 12px 8px 10px; } }

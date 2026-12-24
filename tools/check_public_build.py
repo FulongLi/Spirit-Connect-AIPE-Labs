@@ -1,5 +1,5 @@
 """Verify that Jekyll publishes raw Registry endpoints, every stable lesson URL, every Frontiers topic,
-the four Academy subject pages, the Academy legacy redirects, the lesson-page academic references,
+the five Academy subject pages, the Academy legacy redirects, the lesson-page academic references,
 the Academia landing pages and main menu, the About partner logos, the Support AIPE pages (or their absence while hidden) and the newsletter subscription pages."""
 import hashlib
 import json
@@ -63,6 +63,18 @@ for source in sorted((root/"academy").glob("*.md")):
             for ident in cited:
                 if ident not in references:
                     raise SystemExit(f"Lesson cites unknown academic reference {ident}: {target}")
+# Folded answers must be rendered: no raw "$$" in the visible text of a lesson, and a list inside the answers.
+import html as _html
+for lesson_page in sorted((site/"academy").glob("*/*/index.html")):
+    rendered = lesson_page.read_text(encoding="utf-8")
+    body = re.sub(r"<(script|style)\b.*?</\1>", "", rendered, flags=re.S)
+    visible = _html.unescape(re.sub(r"<[^>]+>", " ", body))
+    if "$$" in visible:
+        raise SystemExit(f"Unrendered $$ in the text of {lesson_page.relative_to(site)}")
+    for block in re.findall(r"<details\b.*?</details>", rendered, flags=re.S):
+        if "<summary>Answers</summary>" in block or "<summary>答案</summary>" in block:
+            if "<li>" not in block:
+                raise SystemExit(f"Folded answers are not rendered as a list: {lesson_page.relative_to(site)}")
 legacy = site/"resources/blog/buck-converter-from-zero-to-everything/index.html"
 if not legacy.is_file():
     raise SystemExit("Migrated tutorial's legacy URL was lost")

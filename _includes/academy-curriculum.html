@@ -1,0 +1,58 @@
+{%- comment -%}
+  The Academy curriculum map of one subject (_data/curriculum_map.json, arranged by the sync from the Academy's
+  generated/curriculum-map.json). What exists comes first: a module with a written lesson, an outline or a
+  placed article is shown with its state line and its links; planned lessons are a folded list of titles
+  without links or dates; modules with nothing yet are one folded list at the end.
+  Lessons are listed in the page language only. Params: subject (domain key), lang.
+{%- endcomment -%}
+{%- assign zh = false -%}{%- if include.lang == 'zh' -%}{%- assign zh = true -%}{%- endif -%}
+{%- assign cm_subject = site.data.curriculum_map.subjects | where: "domain", include.subject | first -%}
+{%- assign cm_empty = "" | split: "" -%}
+<div class="academy-map">
+  {%- for m in cm_subject.modules %}
+  {%- assign cm_lessons = m.lessons[include.lang] -%}
+  {%- assign cm_articles = m.articles[include.lang] -%}
+  {%- assign cm_other = m.lessons.en.size | plus: m.lessons.zh.size -%}
+  {%- assign cm_has = cm_other | plus: m.article_count -%}
+  {%- if cm_has == 0 -%}{%- assign cm_empty = cm_empty | push: m -%}{%- continue -%}{%- endif %}
+  <section class="academy-module" id="{{ m.id | replace: '.', '-' }}">
+    <h3>{{ m.title[include.lang] }}</h3>
+    <p class="academy-module-state">
+      {%- if zh -%}
+        {%- if m.written > 0 %}{{ m.total }} 节课中已写 {{ m.written }} 节{% elsif m.planned_count > 0 %}计划 {{ m.planned_count }} 节课{% endif -%}
+        {%- if m.article_count > 0 %}{% if m.written > 0 or m.planned_count > 0 %} · {% endif %}{{ m.article_count }} 篇文章{% endif -%}
+        {%- if m.written > 0 and m.planned_count > 0 %} · {{ m.planned_count }} 节计划中{% endif -%}
+      {%- else -%}
+        {%- if m.written > 0 %}{{ m.written }} of {{ m.total }} lessons written{% elsif m.planned_count == 1 %}1 lesson planned{% elsif m.planned_count > 1 %}{{ m.planned_count }} lessons planned{% endif -%}
+        {%- if m.article_count > 0 %}{% if m.written > 0 or m.planned_count > 0 %} · {% endif %}{{ m.article_count }} {% if m.article_count == 1 %}article{% else %}articles{% endif %}{% endif -%}
+        {%- if m.written > 0 and m.planned_count > 0 %} · {{ m.planned_count }} planned{% endif -%}
+      {%- endif -%}
+    </p>
+    {%- if cm_lessons.size > 0 or cm_articles.size > 0 %}
+    <ul class="academy-module-list">
+      {%- for l in cm_lessons %}
+      <li><a href="{{ l.url | relative_url }}">{{ l.title | escape }}</a><span class="academy-module-kind">{% if zh %}{% case l.kind %}{% when 'stage' %}阶段概览{% when 'lab' %}实验{% when 'tutorial' %}教程{% else %}课程{% endcase %}{% case l.availability %}{% when 'draft' %} · 草稿{% when 'outline' %} · 大纲{% endcase %}{% else %}{{ l.kind }}{% case l.availability %}{% when 'draft' %} · draft{% when 'outline' %} · outline{% endcase %}{% endif %}</span></li>
+      {%- endfor %}
+      {%- for a in cm_articles %}
+      <li><a href="{{ a.url | relative_url }}">{{ a.title | escape }}</a><span class="academy-module-kind">{% if zh %}文章{% else %}article{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if cm_lessons.size == 0 and m.written > 0 %}
+    <p class="academy-module-note">{% if zh %}已写的课程目前只有英文版。{% else %}The written lessons exist in Chinese only so far.{% endif %}</p>
+    {%- endif %}
+    {%- if m.planned_count > 0 %}
+    <details class="academy-module-planned">
+      <summary>{% if zh %}计划中的 {{ m.planned_count }} 节课（尚不存在，标题为英文）{% else %}{{ m.planned_count }} planned {% if m.planned_count == 1 %}lesson{% else %}lessons{% endif %} (not written yet){% endif %}</summary>
+      <ul>{% for title in m.planned %}<li>{{ title | escape }}</li>{% endfor %}</ul>
+    </details>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+  {%- if cm_empty.size > 0 %}
+  <details class="academy-module-planned academy-modules-empty">
+    <summary>{% if zh %}还有 {{ cm_empty.size }} 个模块尚无任何内容{% else %}{{ cm_empty.size }} more {% if cm_empty.size == 1 %}module{% else %}modules{% endif %} with nothing written yet{% endif %}</summary>
+    <ul>{% for m in cm_empty %}<li>{{ m.title[include.lang] }}{% if zh %}：计划 {{ m.planned_count }} 节课{% else %}: {{ m.planned_count }} planned{% endif %}</li>{% endfor %}</ul>
+  </details>
+  {%- endif %}
+</div>
