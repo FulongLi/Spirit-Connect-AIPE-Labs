@@ -14,9 +14,9 @@
     {%- assign done = gate_tasks | where: "status", "completed" | size %}
     <div class="pj-gate-row">
       <b>{% if zh %}{% case gate.id %}{% when 'analytical' %}解析{% when 'software' %}软件{% when 'circuit_simulation' %}电路仿真{% when 'field_simulation' %}场仿真{% when 'cad_pcb' %}CAD 与 PCB{% when 'engineering_review' %}工程评审{% when 'experimental' %}实验{% when 'hardware_qualification' %}硬件认证{% endcase %}{% else %}{% case gate.id %}{% when 'analytical' %}Analytical{% when 'software' %}Software{% when 'circuit_simulation' %}Circuit simulation{% when 'field_simulation' %}Field simulation{% when 'cad_pcb' %}CAD and PCB{% when 'engineering_review' %}Engineering review{% when 'experimental' %}Experiment{% when 'hardware_qualification' %}Hardware qualification{% endcase %}{% endif %}</b>
-      <span class="afig-st afig-st-{% if gate.status == 'pass' %}ok{% elsif gate.status == 'partial' %}warn{% else %}none{% endif %}"><i></i>{% if zh %}{% case gate.status %}{% when 'pass' %}通过{% when 'partial' %}部分{% else %}未运行{% endcase %}{% else %}{% case gate.status %}{% when 'pass' %}pass{% when 'partial' %}partial{% else %}not run{% endcase %}{% endif %}</span>
+      <span class="afig-st afig-st-{% if gate.status == 'pass' %}ok{% elsif gate.status == 'partial' %}warn{% else %}none{% endif %}" title="{{ gate.status }}"><i></i>{% if zh %}{% case gate.status %}{% when 'pass' %}通过{% when 'partial' %}部分{% else %}需要人参与{% endcase %}{% else %}{% case gate.status %}{% when 'pass' %}pass{% when 'partial' %}partial{% else %}needs a person{% endcase %}{% endif %}</span>
       <span class="pj-gate-marks" aria-hidden="true">{% for task in gate_tasks %}<i{% if task.status != 'completed' %} class="pj-mark-open"{% endif %}></i>{% endfor %}</span>
-      <span class="pj-gate-count">{% if gate_tasks.size == 0 %}{% if zh %}需要人或实验室{% else %}needs a person or a laboratory{% endif %}{% elsif zh %}{{ gate_tasks.size }} 个任务中 {{ done }} 个{% else %}{{ done }} of {{ gate_tasks.size }} tasks{% endif %}</span>
+      <span class="pj-gate-count">{% if gate_tasks.size == 0 %}{% if zh %}引擎不替它下结论{% else %}the engine never asserts it{% endif %}{% elsif gate_tasks.size == 1 %}{% if zh %}1 个任务{% else %}1 task{% endif %}{% elsif zh %}{{ gate_tasks.size }} 个任务中 {{ done }} 个{% else %}{{ done }} of {{ gate_tasks.size }} tasks{% endif %}</span>
     </div>
     {%- endfor %}
   </div>

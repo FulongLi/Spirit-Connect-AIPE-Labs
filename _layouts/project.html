@@ -129,6 +129,14 @@ layout: default
     <p class="afig-label">{% if zh %}它在设计流程中的位置{% else %}Where it sits{% endif %}</p>
     {%- assign pin = site.data.registry_pin.registry %}
     <figure class="afig pj-flow">
+      {%- assign flow_ids = "aipe.electrical-design,aipe.magnetics-design,aipe.thermal-design,aipe.field-simulation,aipe.cad-agent,aipe.pcb-agent" | split: "," %}
+      <ol class="pj-flow-strip">
+        {%- for fid in flow_ids %}
+        {%- assign fcap = site.data.registry.capabilities | where: "id", fid | first %}
+        {%- assign fnext = pj.flow.step | plus: 1 %}
+        <li{% if pj.flow.step == forloop.index %} class="pj-flow-here"{% endif %}>{% if pj.flow.next and forloop.index == fnext %}<a href="{{ pj.flow.next.url | relative_url }}">{{ fcap.name | remove: 'AIPE ' }}</a>{% else %}{{ fcap.name | remove: 'AIPE ' }}{% endif %}</li>
+        {%- endfor %}
+      </ol>
       <div class="pj-flow-frame">
         <img src="{{ '/flow.svg' | relative_url }}" width="1040" height="416" alt="{% if zh %}AIPE 设计流程：AIPE Workflows 内从电气设计到 PCB 的六个步骤。{% if pj.flow.step == 'all' %}本页的工作流覆盖全部六个步骤。{% else %}本工具是第 {{ pj.flow.step }} 步。{% endif %}{% else %}The AIPE design flow: six steps inside AIPE Workflows from electrical design to PCB. {% if pj.flow.step == 'all' %}The workflow on this page runs all six.{% else %}This tool is step {{ pj.flow.step }}.{% endif %}{% endif %}">
         <span class="pj-flow-mark pj-flow-mark-{{ pj.flow.step }}" aria-hidden="true"></span>

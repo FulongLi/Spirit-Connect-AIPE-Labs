@@ -17,7 +17,7 @@ figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit;
 .afig figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--af-hair); font-size: 12px; line-height: 1.5; color: var(--af-ink2); }
 .afig figcaption code, .afig-sub code { font-size: .95em; }
 .afig svg { display: block; width: 100%; height: auto; font-family: inherit; }
-.afig svg.afig-narrow { display: none; }
+.afig svg.afig-w300, .afig svg.afig-w540, .afig svg.afig-w1040 { display: none; }
 /* curve and bar marks */
 .afig-grid { stroke: var(--af-hair); stroke-width: 1; }
 .afig-zero { stroke: var(--af-zero); stroke-width: 1; }
@@ -63,7 +63,6 @@ figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit;
 .afig-swatch { display: inline-flex; align-items: center; gap: 8px; margin-right: 18px; font-size: 12.5px; color: var(--af-ink); }
 .afig-swatch i { width: 22px; height: 3px; border-radius: 2px; }
 @media (max-width: 560px) {
-  .afig svg.afig-wide { display: none; } .afig svg.afig-narrow { display: block; }
   .afig-tiles, .afig-tiles-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .afig { padding: 16px 14px 12px; }
   .afig-flow { grid-template-columns: 1fr; gap: 6px; }
@@ -71,6 +70,9 @@ figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit;
 }
 .afig-sheet > .afig-label { margin-top: 34px; }
 .afig-sheet > .afig-label:first-child { margin-top: 0; }
-/* A figure narrower than 600 px shows its narrow drawing, wherever it sits (a phone, or half a column). */
+/* The drawing that fits the figure's own width is shown, so the rendered scale stays near 1 and text keeps
+   its size: 300 units under 350 px, 540 up to 640, 720 up to 900, 1040 above. */
 .afig { container-type: inline-size; }
-@container (max-width: 600px) { .afig svg.afig-wide { display: none; } .afig svg.afig-narrow { display: block; } }
+@container (max-width: 350px) { .afig svg.afig-w720 { display: none; } .afig svg.afig-w300 { display: block; } }
+@container (min-width: 350.01px) and (max-width: 640px) { .afig svg.afig-w720 { display: none; } .afig svg.afig-w540 { display: block; } }
+@container (min-width: 900.01px) { .afig svg.afig-w720 { display: none; } .afig svg.afig-w1040 { display: block; } }

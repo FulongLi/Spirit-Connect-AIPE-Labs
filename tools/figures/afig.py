@@ -1,11 +1,15 @@
 """Drawing helpers for the AIPE figure style (assets/figures.css; reference sheet at /style/figures/).
 
-A curve is emitted twice, wide (720 x 300) and narrow (360 x 250), and CSS shows one, so text keeps its size
-on a phone. Lines are named at their right ends; there is no legend box and no rotated axis title.
+A curve is emitted at four widths (300, 540, 720 and 1040 user units) and CSS shows the one that fits the
+figure, so text keeps its size from a phone to a full-width card. Lines are named at their right ends; there is no legend box and no rotated axis title.
 """
 
-GEOM = {"wide": dict(w=720, h=300, left=40, right=46, top=14, bottom=26),
-        "narrow": dict(w=360, h=250, left=40, right=34, top=14, bottom=26)}
+# One drawing per width, in user units; CSS picks by the figure's own width so the rendered scale stays near 1
+# and text keeps its size (assets/figures.css). Narrow ticks are used on the smallest only.
+GEOM = {"w300": dict(w=280, h=225, left=36, right=30, top=14, bottom=26),
+        "w540": dict(w=540, h=280, left=40, right=40, top=14, bottom=26),
+        "w720": dict(w=720, h=300, left=40, right=46, top=14, bottom=26),
+        "w1040": dict(w=1040, h=320, left=40, right=46, top=14, bottom=26)}
 
 
 def fmt(v):
@@ -21,7 +25,7 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
     for kind, g in GEOM.items():
         g = dict(g)
         if right:
-            g["right"] = right[0] if kind == "wide" else right[1]
+            g["right"] = right[1] if kind == "w300" else right[0]
         x0, x1, y0, y1 = g["left"], g["w"] - g["right"], g["top"], g["h"] - g["bottom"]
         fx = lambda v: x0 + (x1 - x0) * (v - xmin) / (xmax - xmin)
         fy = lambda v: y1 - (y1 - y0) * (v - ymin) / (ymax - ymin)
@@ -31,7 +35,7 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
         for t in yticks:
             p.append(f'<line class="{"afig-zero" if t == 0 else "afig-grid"}" x1="{x0}" y1="{fy(t):.1f}" x2="{x1}" y2="{fy(t):.1f}"/>')
             p.append(f'<text class="afig-tk" x="{x0-8}" y="{fy(t)+4:.1f}" text-anchor="end">{fmt(t)}</text>')
-        ticks = xticks if kind == "wide" else xticks_narrow
+        ticks = xticks_narrow if kind == "w300" else xticks
         for i, t in enumerate(ticks):
             label = fmt(t) + (xunit if i == len(ticks) - 1 else "")
             p.append(f'<text class="afig-tk" x="{fx(t):.1f}" y="{g["h"]-8}" text-anchor="middle">{label}</text>')

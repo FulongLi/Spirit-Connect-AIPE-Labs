@@ -1,14 +1,16 @@
 {%- comment -%}
-  Comparison bars in the AIPE figure style: one quantity, one colour, value at the tip, wide and narrow.
+  Comparison bars in the AIPE figure style: one quantity, one colour, value at the tip, at four widths.
   Params: rows (a list), name (key of the label), value (key of the number), aria; labels (optional, a
   '|'-separated list that replaces the names in order, for translated labels); label_width (optional).
 {%- endcomment -%}
 {%- assign ab_max = 0 -%}{%- for r in include.rows -%}{%- if r[include.value] > ab_max -%}{%- assign ab_max = r[include.value] -%}{%- endif -%}{%- endfor -%}
 {%- assign ab_h = include.rows.size | times: 30 | plus: 4 -%}
 {%- assign ab_labels = include.labels | split: "|" -%}
-{%- assign ab_kinds = "wide,narrow" | split: "," -%}
-{%- for kind in ab_kinds -%}
-{%- if kind == 'wide' -%}{%- assign ab_w = 720 -%}{%- assign ab_x = 150 -%}{%- assign ab_span = 510 -%}{%- else -%}{%- assign ab_w = 360 -%}{%- assign ab_x = 130 -%}{%- assign ab_span = 180 -%}{%- endif %}
+{%- assign ab_kinds = "300,540,720,1040" | split: "," -%}
+{%- for kind_w in ab_kinds -%}
+{%- assign ab_w = kind_w | plus: 0 -%}{%- assign kind = 'w' | append: kind_w -%}
+{%- if ab_w == 300 -%}{%- assign ab_w = 280 -%}{%- assign ab_x = 112 -%}{%- else -%}{%- assign ab_x = 150 -%}{%- endif -%}
+{%- assign ab_span = ab_w | minus: ab_x | minus: 50 %}
 <svg class="afig-{{ kind }}" viewBox="0 0 {{ ab_w }} {{ ab_h }}" role="img" aria-label="{{ include.aria }}">
   <line class="afig-zero" x1="{{ ab_x }}" y1="0" x2="{{ ab_x }}" y2="{{ ab_h }}"/>
   {%- for r in include.rows -%}

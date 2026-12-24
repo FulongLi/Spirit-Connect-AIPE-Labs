@@ -2384,3 +2384,8 @@ img { max-width: 100%; height: auto; }
   .pj-gate-marks { grid-column: 1; grid-row: 2; min-height: 2px; }
   .pj-gate-count { grid-column: 2; grid-row: 2; text-align: right; white-space: normal; }
 }
+.pj-flow-strip { display: none; counter-reset: step; margin: 0 0 4px; padding: 0; list-style: none; }
+.pj-flow-strip li { counter-increment: step; display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 9px 12px; border: 1px solid var(--af-hair); border-radius: 10px; background: var(--af-soft); font-size: 13px; font-weight: 600; color: var(--af-ink); }
+.pj-flow-strip li::before { content: counter(step); font-size: 11px; font-weight: 600; color: var(--af-ink2); font-variant-numeric: tabular-nums; }
+.pj-flow-strip li.pj-flow-here { background: var(--af-accent-soft); border: 1.5px solid var(--af-accent); }
+@media (max-width: 600px) { .pj-flow-strip { display: block; } .pj-flow-frame { display: none; } }
