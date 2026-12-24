@@ -4,6 +4,7 @@ title: Figure style
 permalink: /style/figures/
 description: Reference sheet of the AIPE figure style - number tiles, a curve, comparison bars and a block diagram.
 sitemap: false
+zh_url: /zh/
 robots: noindex
 ---
 {%- assign db = site.data.semiconductor_database -%}
