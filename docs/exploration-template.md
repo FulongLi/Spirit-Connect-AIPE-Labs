@@ -60,8 +60,8 @@ project, and the page must not word it as one.
 
 Evidence must be open to the reader and must not change under the page. The check
 requires every evidence link into GitHub to name a commit (40 characters), not a
-branch. It does not use the network; before opening a pull request that adds or
-changes evidence, run `python tools/check_evidence_urls.py` by hand: it requests
+branch. A separate step of the build job, `python tools/check_evidence_urls.py`
+(it needs the network; run it by hand too before opening a pull request), requests
 every external evidence link without credentials and fails on anything but success,
 so a link into a private repository is refused. Publish the files first, then record
 the evidence.
@@ -103,6 +103,8 @@ The front matter carries:
     measurement uncertainty is wider than the band. The page shows it directly after
     the number: it is what makes the row a test;
   - `build`: what must be built or measured;
+  - `measurement`: one sentence naming the method (for example two-winding B-H loop,
+    calorimetry, drain-voltage waveform at the switching instant);
   - `instrument`: `class` and `requirement` (the accuracy or bandwidth needed).
 
   The check refuses a row without a number, an instrument and a criterion. A topic
@@ -169,6 +171,7 @@ evidence: []
 #     operating_point: "10 kW, 800 V to 400 V, 100 kHz, 100 °C"
 #     predicted: {value: 21.5, low: 17.0, high: 26.0, unit: "W", dominated_by: "What dominates the band."}
 #     build: "What must be built or measured."
+#     measurement: "The method, in one sentence, for example calorimetry."
 #     instrument: {class: "Instrument class", requirement: "Accuracy or bandwidth needed."}
 #     criterion:
 #       confirmed: "Measured value inside 17.0 to 26.0 W."

@@ -107,7 +107,7 @@ class ContentDataTests(unittest.TestCase):
     # ── The second form of a topic: open-data comparison, hardware stage, software-stage line ──
     ROW = {"id": "H1", "prediction": "The transformer core loss is 21.5 W.", "quantity": "Core loss", "operating_point": "10 kW, 100 kHz",
            "predicted": {"value": 21.5, "low": 17.0, "high": 26.0, "unit": "W", "dominated_by": "The loss model's fit error."},
-           "build": "The transformer, and a calorimetric loss measurement.", "instrument": {"class": "Calorimeter", "requirement": "1 W uncertainty"},
+           "build": "The transformer on the selected core.", "measurement": "Calorimetry.", "instrument": {"class": "Calorimeter", "requirement": "1 W uncertainty"},
            "criterion": {"confirmed": "Inside 17 to 26 W.", "refuted": "Outside 17 to 26 W.", "inconclusive": "Uncertainty above 9 W."}}
     COMPARISON = {"kind": "open-data-comparison", "summary": "Model against measured loss", "date": TODAY, "link": "https://example.org/x",
                   "dataset": {"name": "MagNet", "source": "Princeton", "licence": "MIT"}}
@@ -152,6 +152,10 @@ class ContentDataTests(unittest.TestCase):
             self.second_form(rows=[row])
             self.assertIn(message, self.errors(), field)
             self.fresh()
+        row = copy.deepcopy(self.ROW); row.pop("measurement")
+        self.second_form(rows=[row])
+        self.assertIn("measurement is missing", self.errors())
+        self.fresh()
         row = copy.deepcopy(self.ROW); row["predicted"]["low"] = 30
         self.second_form(rows=[row])
         self.assertIn("low <= value <= high", self.errors())

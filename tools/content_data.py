@@ -9,8 +9,8 @@ Explorations (_explorations/*.md, _explorations/zh/*.md) must:
     (schema: 2, required once it records model, simulation, open-data or experiment evidence) also carries a
     finding, a short `done` and `limits`, and the hardware stage, whose rows each carry a number, an instrument
     and an acceptance criterion;
-  - pin every evidence link into a git host to a commit (tools/check_evidence_urls.py, run by hand before a pull
-    request, then checks that each link opens without credentials);
+  - pin every evidence link into a git host to a commit (tools/check_evidence_urls.py, a separate step of the build job
+    because it needs the network, then checks that each link opens without credentials);
   - link only Hub artifacts that exist and pages that resolve in their language;
   - keep the same status as their translation, when one exists.
 
@@ -95,7 +95,7 @@ def validate_hardware_stage(meta, where, errors):
         ids.append(row.get("id"))
         if not filled(row.get("id")) or not re.fullmatch(r"H[1-9][0-9]?", row["id"]):
             errors.append(f"{label}: id must be H1, H2, ...")
-        for field in ("prediction", "quantity", "operating_point", "build"):
+        for field in ("prediction", "quantity", "operating_point", "build", "measurement"):
             if not filled(row.get(field)):
                 errors.append(f"{label}: {field} is missing")
         predicted = row.get("predicted") if isinstance(row.get("predicted"), dict) else {}
