@@ -59,6 +59,9 @@ statuses:
     card_note:
       en: "Compared with measurements published by others; not validated on AIPE hardware"
       zh: "已与他人公开的测量数据对比；尚未在 AIPE 硬件上验证"
+    count_label:   # the same statement, shorter, for the counter on the Research page
+      en: "Compared with published measurements, not on AIPE hardware"
+      zh: "已与公开测量对比，未经 AIPE 硬件验证"
   - key: human-reviewed
     label: {en: "Human reviewed", zh: "已人工评审"}
     summary:
