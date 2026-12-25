@@ -4,7 +4,9 @@ layout: default
 {%- comment -%}
   One AIPE Frontiers topic (an entry of the explorations collection). Front
   matter is documented in docs/exploration-template.md and checked by tools/content_data.py: the status must be supported by the
-  evidence list, and the body must contain the eight required sections.
+  evidence list, and the body must contain the eight required sections. A topic of the second form (schema: 2)
+  is a short page: finding, status, figures, what was done, limits, hardware stage, evidence; the eight
+  sections are folded below as the full record.
   The page reuses the article shell (table of contents, MathJax) of blog posts.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: 'en' -%}
@@ -13,13 +15,20 @@ layout: default
 {%- assign ex = site.data.explorations -%}
 {%- assign status = ex.statuses | where: "key", page.status | first -%}
 {%- assign hub = site.data.hub -%}
+{%- assign second = false -%}{%- if page.schema == 2 -%}{%- assign second = true -%}{%- endif -%}
 <header class="hero hero-compact exploration-hero">
   <div class="container">
     <nav class="hub-breadcrumb" aria-label="{% if lang == 'zh' %}位置{% else %}Breadcrumb{% endif %}">
       <a href="{{ lp | append: '/academia/' | relative_url }}">{{ t.nav_academia }}</a><span aria-hidden="true">/</span><a href="{{ lp | append: '/frontiers/' | relative_url }}">{{ t.nav_research }}</a><span aria-hidden="true">/</span>{% include exploration-status.html status=page.status lang=lang %}
     </nav>
     <h1>{{ page.title }}</h1>
+    {%- if page.finding %}
+    <p class="exploration-finding">{{ page.finding }}</p>
+    {%- endif %}
     <p class="exploration-question">{{ page.question }}</p>
+    {%- if page.software_stage_complete %}
+    <p class="exploration-stage-line">{{ ex.software_stage.line[lang] }}</p>
+    {%- endif %}
     <dl class="exploration-facts">
       <div><dt>{{ t.explorations_domains }}</dt><dd>{%- for key in page.domains -%}{%- assign domain = hub.domains | where: "key", key | first -%}{%- if domain.url %}{% assign domain_href = domain.url %}{% else %}{% assign domain_href = '/engineering/#' | append: domain.key %}{% endif -%}<a href="{{ lp | append: domain_href | relative_url }}">{{ domain.title[lang] }}</a>{% unless forloop.last %} · {% endunless %}{%- endfor -%}</dd></div>
       <div><dt>{{ t.explorations_opened }}</dt><dd>{% if lang == 'zh' %}{{ page.opened | date: "%Y年%-m月%-d日" }}{% else %}{{ page.opened | date: "%-d %B %Y" }}{% endif %}</dd></div>
@@ -32,9 +41,18 @@ layout: default
   <div class="container post-content-shell">
     <aside class="post-page-nav" aria-label="{% if lang == 'zh' %}本页目录{% else %}On this page{% endif %}">
       <span>{% if lang == 'zh' %}本页目录{% else %}On this page{% endif %}</span>
+      {%- if second %}
+      <nav>
+        <a href="#summary">{{ ex.second_form.done[lang] }}</a>
+        <a href="#hardware-stage">{{ ex.hardware_section[lang] }}</a>
+        <a href="#evidence-record">{{ t.explorations_evidence }}</a>
+        <a href="#full-record">{{ ex.second_form.record[lang] }}</a>
+      </nav>
+      {%- else %}
       <nav data-post-toc>
         <a class="is-active" href="#article-overview" aria-current="location">{% if lang == 'zh' %}概览{% else %}Overview{% endif %}</a>
       </nav>
+      {%- endif %}
     </aside>
     <div class="post-article-column">
       <aside class="exploration-panel" aria-label="{{ t.explorations_status }}">
@@ -52,9 +70,30 @@ layout: default
         {%- endif %}
       </aside>
 
+      {%- assign figure_count = page.figures | size %}
+      {%- if figure_count > 0 %}
+      <div class="exploration-figures {% if figure_count == 1 %}pj-single{% else %}pj-pair pj-pair-top{% endif %}">
+        {%- for f in page.figures %}
+        {% include {{ f }} lang=lang %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      {%- if second %}
+      <section class="exploration-summary" id="summary">
+        <div><h2>{{ ex.second_form.done[lang] }}</h2><p>{{ page.done }}</p></div>
+        <div><h2>{{ ex.second_form.limits[lang] }}</h2><p>{{ page.limits }}</p></div>
+      </section>
+
+      <section class="exploration-record exploration-hardware-section" aria-labelledby="hardware-stage">
+        <h2 id="hardware-stage">{{ ex.hardware_section[lang] }}</h2>
+        {% include exploration-hardware.html %}
+      </section>
+      {%- else %}
       <article class="post-article blog-post-article exploration-article" id="article-overview">
         {{ content }}
       </article>
+      {%- endif %}
 
       <section class="exploration-record" aria-labelledby="evidence-record">
         <h2 id="evidence-record">{{ t.explorations_evidence }}</h2>
@@ -68,7 +107,7 @@ layout: default
               {%- assign kind = ex.evidence_kinds | where: "key", item.kind | first %}
               <tr>
                 <td>{{ kind.label[lang] }}</td>
-                <td>{{ item.summary }}{% if item.reviewer %}<br><span class="exploration-reviewer">{{ t.explorations_reviewer }}: {{ item.reviewer }}</span>{% endif %}{% if item.link %}<br><a href="{{ item.link | relative_url }}">{{ t.explorations_col_source }} →</a>{% endif %}</td>
+                <td>{{ item.summary }}{% if item.reviewer %}<br><span class="exploration-reviewer">{{ t.explorations_reviewer }}: {{ item.reviewer }}</span>{% endif %}{% if item.dataset %}<br><span class="exploration-reviewer">{% if lang == 'zh' %}数据集：{{ item.dataset.name }}；来源：{{ item.dataset.source }}；许可证：{{ item.dataset.licence }}{% else %}Data set: {{ item.dataset.name }}; source: {{ item.dataset.source }}; licence: {{ item.dataset.licence }}{% endif %}</span>{% endif %}{% if item.link %}<br><a href="{{ item.link | relative_url }}">{{ t.explorations_col_source }} →</a>{% endif %}</td>
                 <td>{{ item.date | date: "%Y-%m-%d" }}</td>
               </tr>
               {%- endfor %}
@@ -79,6 +118,15 @@ layout: default
         <p class="exploration-empty">{{ t.explorations_evidence_none }}</p>
         {%- endif %}
       </section>
+
+      {%- if second %}
+      <details class="exploration-full" id="full-record">
+        <summary>{{ ex.second_form.record[lang] }}<span>{{ ex.second_form.record_note[lang] }}</span></summary>
+        <article class="post-article exploration-article">
+          {{ content }}
+        </article>
+      </details>
+      {%- endif %}
 
       {%- assign uses_count = page.hub.uses | size %}
       {%- assign produces_count = page.hub.produces | size %}

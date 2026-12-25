@@ -16,7 +16,10 @@ layout: default
 {%- assign featured = entries | where: "featured", true -%}
 {%- assign validated = entries | where: "status", "experimentally-validated" -%}
 {%- assign refuted = entries | where: "status", "refuted" -%}
-{%- assign hypotheses = entries.size | minus: validated.size | minus: refuted.size -%}
+{%- assign compared = entries | where: "status", "compared-with-open-data" -%}
+{%- assign compared_status = ex.statuses | where: "key", "compared-with-open-data" | first -%}
+{%- assign inconclusive = entries | where: "status", "closed-inconclusive" -%}
+{%- assign hypotheses = entries.size | minus: validated.size | minus: refuted.size | minus: compared.size | minus: inconclusive.size -%}
 <header class="explorations-hero">
   <div class="container">
     <nav class="hub-breadcrumb" aria-label="{% if lang == 'zh' %}位置{% else %}Breadcrumb{% endif %}">
@@ -29,9 +32,12 @@ layout: default
       <a class="btn btn-primary" href="#topics">{{ t.explorations_topics }}</a>
       <a class="btn btn-ghost" href="#status">{{ t.explorations_status_kicker }}</a>
     </div>
-    <dl class="explorations-stats">
+    <dl class="explorations-stats{% if compared.size > 0 %} explorations-stats-4{% endif %}">
       <div><dt>{{ t.explorations_topics }}</dt><dd>{{ entries.size }}</dd></div>
       <div><dt>{{ t.explorations_hypotheses }}</dt><dd>{{ hypotheses }}</dd></div>
+      {%- if compared.size > 0 %}
+      <div><dt>{{ compared_status.count_label[lang] }}</dt><dd>{{ compared.size }}</dd></div>
+      {%- endif %}
       <div><dt>{{ t.explorations_validated }}</dt><dd>{{ validated.size }}</dd></div>
     </dl>
   </div>

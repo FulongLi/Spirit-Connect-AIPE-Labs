@@ -50,6 +50,18 @@ statuses:
       en: "A model has been simulated and the files are published. Results describe the model, not the physical system."
       zh: "模型已完成仿真且文件已公开。结果描述的是模型，而不是物理系统。"
     requires: [simulation]
+  - key: compared-with-open-data
+    label: {en: "Compared with open measurements", zh: "已与公开测量数据对比"}
+    summary:
+      en: "Model or simulation results have been compared with measurements that others published as open data. This project made no measurement; the comparison holds only for the conditions that data set covers."
+      zh: "模型或仿真结果已与他人公开发布的测量数据对比。本项目没有做任何测量；对比只在该数据集覆盖的条件下成立。"
+    requires: [open-data-comparison]
+    card_note:
+      en: "Compared with measurements published by others; not validated on AIPE hardware"
+      zh: "已与他人公开的测量数据对比；尚未在 AIPE 硬件上验证"
+    count_label:   # the same statement, shorter, for the counter on the Research page
+      en: "Compared with published measurements, not on AIPE hardware"
+      zh: "已与公开测量对比，未经 AIPE 硬件验证"
   - key: human-reviewed
     label: {en: "Human reviewed", zh: "已人工评审"}
     summary:
@@ -67,7 +79,13 @@ statuses:
     summary:
       en: "Recorded evidence contradicts the hypothesis. The work stays published so others need not repeat it."
       zh: "已记录的证据与假设相矛盾。相关工作继续公开，避免他人重复。"
-    requires_any: [ai-analysis, derivation, literature, model, simulation, human-review, experiment]
+    requires_any: [ai-analysis, derivation, literature, model, simulation, open-data-comparison, human-review, experiment]
+  - key: closed-inconclusive
+    label: {en: "Closed, inconclusive", zh: "已结束，无定论"}
+    summary:
+      en: "The work has stopped and the recorded evidence neither supports nor contradicts the hypothesis. The page stays published and says why."
+      zh: "工作已停止，已记录的证据既不支持也不否定该假设。页面继续公开，并说明原因。"
+    requires_any: [ai-analysis, derivation, literature, model, simulation, open-data-comparison, human-review, experiment]
 
 # Kinds of evidence an entry can record, in the order the evidence record shows
 # them. `link` marks kinds that must link to published files or data so the work
@@ -85,6 +103,12 @@ evidence_kinds:
   - key: simulation
     label: {en: "Simulation", zh: "仿真"}
     link: true
+  # Model or simulation results set against measurements someone else published as open data. `dataset` marks
+  # kinds that must name the data set, its source and its licence.
+  - key: open-data-comparison
+    label: {en: "Comparison with open measurements", zh: "与公开测量数据对比"}
+    link: true
+    dataset: true
   - key: human-review
     label: {en: "Human review", zh: "人工评审"}
     reviewer: true
@@ -112,6 +136,30 @@ sections:
     - "局限与未知"
     - "人工评审与验证"
     - "开放贡献"
+
+# Topics written to the second form of the template (front matter `schema: 2`) are short pages: the finding, the
+# figures, `done` and `limits` (two or three sentences each), then the hardware stage from the front-matter list
+# `hardware_stage`: what the software stage predicts and what a laboratory must measure to confirm or refute it.
+# The eight sections stay required and are shown folded as the full record. A topic that records model,
+# simulation, open-data or experiment evidence must use this form.
+hardware_section:
+  en: "Hardware stage (to be validated)"
+  zh: "硬件阶段（待验证）"
+second_form:
+  summary_limit: 400   # characters, for `done` and for `limits`
+  done: {en: "What was done", zh: "做了什么"}
+  limits: {en: "Limits", zh: "局限"}
+  record: {en: "Full record", zh: "完整记录"}
+  record_note:
+    en: "Research question, hypothesis, background, method, findings, limits, review and references"
+    zh: "研究问题、假设、背景、方法、发现、局限、评审与参考文献"
+# A page may say that its software stage is complete (front matter `software_stage_complete: true`) only when it
+# records one of these kinds of evidence and its hardware stage is filled in. It is a plain line, not a status.
+software_stage:
+  needs_any: [model, simulation, open-data-comparison]
+  line:
+    en: "Software stage complete; hardware validation open"
+    zh: "软件阶段已完成；硬件验证待进行"
 
 # What each kind of evidence can and cannot establish (landing page).
 principles:
@@ -147,6 +195,14 @@ principles:
     not:
       en: "Peer review or experimental validation. A reviewer can only check what was shown."
       zh: "不是同行评审，也不是实验验证。评审者只能检查已展示的内容。"
+  - key: open-data-comparison
+    title: {en: "Comparison with open measurements", zh: "与公开测量数据对比"}
+    is:
+      en: "A model or simulation set against measurements that another group published, with the data set, its source and its licence named and the script published."
+      zh: "把模型或仿真与另一团队公开发布的测量数据对比，写明数据集、来源和许可证，并公开脚本。"
+    not:
+      en: "An experiment of this project. Nobody here built or measured anything, and the data may not cover the case in question."
+      zh: "不是本项目的实验。这里没有人制作或测量任何东西，而且该数据未必覆盖所讨论的情形。"
   - key: experiment
     title: {en: "Experimental evidence", zh: "实验证据"}
     is:

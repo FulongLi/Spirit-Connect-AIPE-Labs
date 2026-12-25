@@ -45,12 +45,75 @@ sequence: an entry can go from Concept straight to Refuted.
 | `under-investigation` | at least one of `literature`, `ai-analysis`, `derivation` |
 | `modelled` | a `model` item |
 | `simulated` | a `simulation` item |
+| `compared-with-open-data` | an `open-data-comparison` item |
 | `human-reviewed` | a `human-review` item naming the `reviewer` |
 | `experimentally-validated` | an `experiment` item |
 | `refuted` | any evidence item |
+| `closed-inconclusive` | any evidence item |
 
-`model`, `simulation` and `experiment` items must `link` to their files or data.
+`model`, `simulation`, `open-data-comparison` and `experiment` items must `link` to
+their files or data. An `open-data-comparison` item sets model or simulation results
+against measurements that someone else published as open data; it must also name the
+`dataset` (`name`, `source`, `licence`) and link to the script and result files. Its
+status reads "Compared with open measurements": it is not an experiment of this
+project, and the page must not word it as one.
+
+Evidence must be open to the reader and must not change under the page. The check
+requires every evidence link into GitHub to name a commit (40 characters), not a
+branch. A separate step of the build job, `python tools/check_evidence_urls.py`
+(it needs the network; run it by hand too before opening a pull request), requests
+every external evidence link without credentials and fails on anything but success,
+so a link into a private repository is refused. Publish the files first, then record
+the evidence.
+
+A topic ends in one of three ways: `experimentally-validated`, `refuted` (the evidence
+contradicts the hypothesis) or `closed-inconclusive` (the work has stopped and the
+evidence decides neither way). All three keep the page published.
 Only entries with recorded evidence may set `featured: true`.
+
+## The second form: a short page with the hardware stage (`schema: 2`)
+
+A topic that records `model`, `simulation`, `open-data-comparison` or `experiment`
+evidence must set `schema: 2`. A concept with no result stays in the first form.
+
+The page of the second form is short by construction. It shows, in this order: the
+finding; the software-stage line and the status; the figures; "What was done" and
+"Limits"; the hardware stage; the evidence record. The eight sections stay required
+and checked, and are shown folded below as "Full record", with the references inside.
+The front matter carries:
+
+- **`finding`**: the result in one sentence, shown first on the page, above the
+  question.
+- **`done`** and **`limits`**: two or three sentences each (at most 400 characters).
+  What was computed or compared, and where the result stops holding.
+- **`figures`** (optional): include files (`_includes/<name>.html`) in the shared
+  figure style (`assets/figures.css`, reference sheet at `/style/figures/`). A figure
+  is drawn by a script from the topic's published result files, never typed in; say in
+  its caption what kind of result it is.
+- **`hardware_stage`**: the hand-over to a laboratory, shown by the page under the
+  heading "Hardware stage (to be validated)" (Chinese: 硬件阶段（待验证）); do not write
+  that section in the body. Each row is one prediction of the software stage that a
+  measurement can confirm or refute. A row has
+  - `id` (`H1`, `H2`, …) and `prediction`, one sentence;
+  - `quantity` and `operating_point`;
+  - `predicted`: `value`, `low`, `high` (numbers, `low <= value <= high`), `unit`, and
+    `dominated_by`, what dominates the width of the band;
+  - `criterion`: `confirmed`, `refuted` and `inconclusive`, written now, before any
+    measurement: confirmed inside the band, refuted outside it, inconclusive when the
+    measurement uncertainty is wider than the band. The page shows it directly after
+    the number: it is what makes the row a test;
+  - `build`: what must be built or measured;
+  - `measurement`: one sentence naming the method (for example two-winding B-H loop,
+    calorimetry, drain-voltage waveform at the switching instant);
+  - `instrument`: `class` and `requirement` (the accuracy or bandwidth needed).
+
+  The check refuses a row without a number, an instrument and a criterion. A topic
+  with nothing for hardware sets `hardware_stage: []` and says so in one sentence in
+  `hardware_stage_note`.
+- **`software_stage_complete: true`** (optional): allowed only when the topic records
+  `model`, `simulation` or `open-data-comparison` evidence and its hardware stage is
+  filled in. The page and the index then show the plain line "Software stage complete;
+  hardware validation open". It is not a status and does not replace one.
 
 ## Hub artifacts
 
@@ -76,6 +139,11 @@ domains: [converters]                     # keys from _data/hub.yml domains
 topics: [Power Electronics]               # optional card tags, in the entry's language
 opened: 2026-10-08
 updated: 2026-10-08
+# schema: 2                               # second form; required once model, simulation, open-data or experiment evidence is recorded
+# finding: "The result in one sentence."  # schema 2
+# done: "Two or three sentences: what was computed or compared."        # schema 2
+# limits: "Two or three sentences: where the result stops holding."     # schema 2
+# figures: [pfig-<topic>-<name>.html]     # drawn by a script from the result files
 featured: false
 math: true                                # only if the page uses equations
 ai_disclosure: "How AI was used to prepare this page, and what has (not) been reviewed."
@@ -89,6 +157,27 @@ evidence: []
 #     summary: "Checked the derivation in sections 2–3; open concerns recorded in issue #12."
 #     reviewer: "Name, affiliation"
 #     date: 2026-11-15
+#   - kind: open-data-comparison
+#     summary: "What was compared with what, over which conditions, and how large the difference is."
+#     date: 2026-12-01
+#     link: https://github.com/<owner>/<repo>/tree/<commit>/comparison
+#     dataset: {name: "Data set name", source: "Who measured and published it", licence: "CC-BY-4.0"}
+# hardware_stage: []                      # schema 2: rows as below, or [] with hardware_stage_note
+# hardware_stage_note: "Nothing in this topic needs hardware: the question is about a data format."
+# hardware_stage:
+#   - id: H1
+#     prediction: "One sentence a measurement can confirm or refute."
+#     quantity: "Core loss of the transformer"
+#     operating_point: "10 kW, 800 V to 400 V, 100 kHz, 100 °C"
+#     predicted: {value: 21.5, low: 17.0, high: 26.0, unit: "W", dominated_by: "What dominates the band."}
+#     build: "What must be built or measured."
+#     measurement: "The method, in one sentence, for example calorimetry."
+#     instrument: {class: "Instrument class", requirement: "Accuracy or bandwidth needed."}
+#     criterion:
+#       confirmed: "Measured value inside 17.0 to 26.0 W."
+#       refuted: "Measured value outside 17.0 to 26.0 W."
+#       inconclusive: "Measurement uncertainty wider than the band."
+# software_stage_complete: true           # only with model, simulation or open-data evidence and a filled hardware stage
 hub:
   uses: []                                # Hub artifact IDs this work could use
   produces: []                            # Hub artifact IDs this work produced
