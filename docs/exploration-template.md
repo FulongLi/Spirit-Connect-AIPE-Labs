@@ -96,7 +96,8 @@ The front matter carries:
   measurement can confirm or refute. A row has
   - `id` (`H1`, `H2`, …) and `prediction`, one sentence;
   - `quantity` and `operating_point`;
-  - `predicted`: `value`, `low`, `high` (numbers, `low <= value <= high`), `unit`, and
+  - `predicted`: `value`, `low`, `high` (numbers, `low <= value <= high`), `unit` (an
+    empty string for a ratio, which is then printed without a unit), and
     `dominated_by`, what dominates the width of the band;
   - `criterion`: `confirmed`, `refuted` and `inconclusive`, written now, before any
     measurement: confirmed inside the band, refuted outside it, inconclusive when the
@@ -107,7 +108,14 @@ The front matter carries:
     calorimetry, drain-voltage waveform at the switching instant);
   - `instrument`: `class` and `requirement` (the accuracy or bandwidth needed).
 
-  The check refuses a row without a number, an instrument and a criterion. A topic
+  The check refuses a row without a number, an instrument and a criterion. So that the
+  page cannot grow into a report, it also limits lengths in characters: `finding` 200;
+  `prediction` 160; `quantity`, `operating_point`, `predicted.dominated_by`, `build`
+  and `measurement` 140 each; `instrument.class` 120; `instrument.requirement` 160;
+  each criterion sentence 100; at most three rows. The rest belongs in the full
+  record or in the test plan: the optional top-level `hardware_stage_link`, a link
+  into GitHub at a full commit, is shown under the cards as "Full test plan"
+  (完整测试方案) and is checked like an evidence link. A topic
   with nothing for hardware sets `hardware_stage: []` and says so in one sentence in
   `hardware_stage_note`.
 - **`software_stage_complete: true`** (optional): allowed only when the topic records
@@ -177,6 +185,7 @@ evidence: []
 #       confirmed: "Measured value inside 17.0 to 26.0 W."
 #       refuted: "Measured value outside 17.0 to 26.0 W."
 #       inconclusive: "Measurement uncertainty wider than the band."
+# hardware_stage_link: https://github.com/<owner>/<repo>/blob/<commit>/topics/<n>/HARDWARE-STAGE.md   # optional: "Full test plan"
 # software_stage_complete: true           # only with model, simulation or open-data evidence and a filled hardware stage
 hub:
   uses: []                                # Hub artifact IDs this work could use
