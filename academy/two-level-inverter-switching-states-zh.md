@@ -28,7 +28,7 @@ permalink: /academy/power-electronics/two-level-inverter-switching-states-zh/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 9e988b2b58ff335780af831665175e0db0687dccf85bf073355bf14d811f688a
 title: 从直流到三相交流：两电平逆变桥
 track: ac-dc-and-dc-ac

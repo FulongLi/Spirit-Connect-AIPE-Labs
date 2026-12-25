@@ -39,7 +39,7 @@ prerequisite_links:
   url: /academy/power-electronics/components/
 render_with_liquid: false
 source_path: curriculum/03-converters/README.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 01322c91fae155763c8de6116c5ca98d1086deb82ffd532fb63838c4053616cd
 title: Steady-state converters
 track: dc-dc-conversion

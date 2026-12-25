@@ -39,6 +39,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -270,12 +271,114 @@ def lesson_position(match):
     return f'<p class="academy-lesson-position">第 {match["zn"]} 课（共 {match["zof"]} 课）· {html.escape(match["zh"])}</p>'
 
 
-def lesson_figure(alt, src, plan):
+INTERACTIVE_VERSION = "1.0"
+INTERACTIVE_LIMITS = {"label": 60, "value": 40, "alt": 240, "readout_label": 40, "readout_value": 24}
+FRAME_MAX_BYTES = 60000
+
+
+def interactive_manifest(manifest, folder, figure):
+    """Check an Academy interactive-figure manifest (schemas/interactive-figure.schema.json, version 1.0) and
+    the frames it names, by hand: the schema is flat, and what it cannot express is checked here too. Returns the
+    list of frame stems; raises ValueError with the first fault. Nothing is drawn or computed from the manifest."""
+    def keys(obj, required, optional=()):
+        if not isinstance(obj, dict) or not set(required) <= set(obj) <= set(required) | set(optional):
+            raise ValueError(f"unexpected or missing fields: {sorted(obj) if isinstance(obj, dict) else type(obj).__name__}")
+    keys(manifest, ("schema_version", "figure", "languages", "parameter", "default", "steps"))
+    if manifest["schema_version"] != INTERACTIVE_VERSION:
+        raise ValueError(f"schema_version {manifest['schema_version']!r} is not {INTERACTIVE_VERSION}")
+    if manifest["figure"] != figure or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", figure):
+        raise ValueError(f"figure {manifest['figure']!r} does not name {figure}")
+    languages = manifest["languages"]
+    has_zh = (folder / f"{figure}.zh-CN.svg").is_file()
+    if languages != (["en", "zh-CN"] if has_zh else ["en"]):
+        raise ValueError(f"languages {languages} are not those of the plain figure")
+    def text(obj, limit, what):
+        if not isinstance(obj, dict) or sorted(obj) != sorted(languages):
+            raise ValueError(f"{what}: a text needs exactly the languages {languages}")
+        for value in obj.values():
+            if not isinstance(value, str) or not 1 <= len(value) <= limit or re.search(r"[<>\x00-\x1f]", value):
+                raise ValueError(f"{what}: not plain text of 1 to {limit} characters")
+    parameter = manifest["parameter"]
+    keys(parameter, ("id", "kind", "label"))
+    if not isinstance(parameter["id"], str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,31}", parameter["id"]):
+        raise ValueError("parameter.id")
+    if parameter["kind"] not in ("range", "steps"):
+        raise ValueError(f"parameter.kind {parameter['kind']!r}")
+    text(parameter["label"], INTERACTIVE_LIMITS["label"], "parameter.label")
+    steps, default = manifest["steps"], manifest["default"]
+    if not isinstance(steps, list) or not 2 <= len(steps) <= 12:
+        raise ValueError("steps: two to twelve are allowed")
+    if type(default) is not int or not 0 <= default < len(steps):
+        raise ValueError(f"default {default!r} is not a step")
+    labels, numbers, frames = None, [], []
+    for index, step in enumerate(steps):
+        keys(step, ("frame", "value", "alt", "readouts"), ("number",))
+        expected = figure if index == default else f"{figure}.f{index+1:02d}"
+        if step["frame"] != expected:
+            raise ValueError(f"step {index}: frame {step['frame']!r} should be {expected}")
+        if (parameter["kind"] == "range") != ("number" in step):
+            raise ValueError(f"step {index}: 'number' belongs to kind range and only to it")
+        if "number" in step:
+            if type(step["number"]) not in (int, float):
+                raise ValueError(f"step {index}: number")
+            numbers.append(step["number"])
+        text(step["value"], INTERACTIVE_LIMITS["value"], f"step {index} value")
+        text(step["alt"], INTERACTIVE_LIMITS["alt"], f"step {index} alt")
+        if not isinstance(step["readouts"], list) or len(step["readouts"]) > 3:
+            raise ValueError(f"step {index}: at most three read-outs")
+        for readout in step["readouts"]:
+            keys(readout, ("label", "value"))
+            text(readout["label"], INTERACTIVE_LIMITS["readout_label"], f"step {index} read-out label")
+            text(readout["value"], INTERACTIVE_LIMITS["readout_value"], f"step {index} read-out value")
+        these = [r["label"] for r in step["readouts"]]
+        if labels is not None and these != labels:
+            raise ValueError(f"step {index}: read-outs differ from those of step 0")
+        labels = these
+        frames.append(step["frame"])
+    if numbers != sorted(set(numbers)):
+        raise ValueError("steps of a range must stand in ascending order of 'number'")
+    if len({json.dumps(s["value"], sort_keys=True) for s in steps}) != len(steps):
+        raise ValueError("two steps share a value")
+    for language in languages:
+        for edition in ("", ".narrow"):
+            boxes = set()
+            for frame in frames:
+                path = folder / f"{frame}{'' if language == 'en' else '.' + language}{edition}.svg"
+                if not path.is_file():
+                    raise ValueError(f"frame file missing: {path.name}")
+                data = path.read_bytes()
+                if len(data) > FRAME_MAX_BYTES:
+                    raise ValueError(f"{path.name} is larger than {FRAME_MAX_BYTES} bytes")
+                root = re.search(rb"<svg\b[^>]*>", data)
+                box = tuple(re.search(rb'\b' + name + rb'="([^"]*)"', root[0])[1] if root and re.search(rb'\b' + name + rb'="', root[0]) else None
+                            for name in (b"viewBox", b"width", b"height")) if root else None
+                if not box or None in box:
+                    raise ValueError(f"{path.name}: the root element needs viewBox, width and height")
+                boxes.add(box)
+            if len(boxes) != 1:
+                raise ValueError(f"the {language}{edition or ' wide'} frames do not share one canvas")
+    return frames
+
+
+def interactive_for_page(manifest, language):
+    """What the viewer needs for one page, in the page's language only: texts as the Academy wrote them."""
+    return {"version": manifest["schema_version"], "figure": manifest["figure"], "id": manifest["parameter"]["id"],
+            "kind": manifest["parameter"]["kind"], "label": manifest["parameter"]["label"][language],
+            "default": manifest["default"],
+            "steps": [{"frame": s["frame"], "value": s["value"][language], "alt": s["alt"][language],
+                       "readouts": [[r["label"][language], r["value"][language]] for r in s["readouts"]]} for s in manifest["steps"]]}
+
+
+def lesson_figure(alt, src, plan, interactive=None):
     """An SVG figure standing alone on a line becomes a figure card. Where the narrow edition was copied, a
     screen under 600 px wide gets it; otherwise every screen gets the one file."""
     narrow = src[:-4]+".narrow.svg"
     source_tag = f'<source media="(max-width: 600px)" srcset="{narrow}">' if narrow.lstrip("/") in plan else ""
-    return (f'<figure class="afig academy-figure"><picture>{source_tag}'
+    # An interactive figure carries its steps for the viewer (assets/interactive-figure.js). Without script the
+    # attribute does nothing and the plain figure stands.
+    data = (interactive or {}).get(src)
+    extra = f' data-interactive="{html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True)}"' if data else ""
+    return (f'<figure class="afig academy-figure"{extra}><picture>{source_tag}'
             f'<img src="{src}" alt="{html.escape(alt, quote=True)}" loading="lazy"></picture></figure>')
 
 
@@ -403,6 +506,8 @@ def make_plan(registry, academy, site=ROOT, tag=None):
     source_hashes = {}
     academy_provenance = provenance(academy)
 
+    interactive, interactive_seen = {}, set()
+
     def link_target(target, source):
         if not target or target.startswith(("#", "/", "http://", "https://", "mailto:")):
             return target
@@ -437,6 +542,28 @@ def make_plan(registry, academy, site=ROOT, tag=None):
                 twin = resolved.with_name(resolved.name[:-4]+".narrow.svg")
                 if twin.is_file():
                     link_target(os.path.relpath(twin, source.parent), source)
+                # An interactive figure has <figure>.interactive.json beside it: a manifest and one finished
+                # frame per step. Copy them only when the manifest and every frame pass the checks; otherwise
+                # the plain figure stands and the fault is reported.
+                language = "zh-CN" if resolved.name.endswith(".zh-CN.svg") else "en"
+                figure = resolved.name[:-len(".zh-CN.svg")] if language == "zh-CN" else resolved.name[:-4]
+                manifest_path = resolved.with_name(figure + ".interactive.json")
+                if manifest_path.is_file() and manifest_path not in interactive_seen:
+                    interactive_seen.add(manifest_path)
+                    try:
+                        manifest = json.loads(source_bytes(manifest_path))
+                        frames = interactive_manifest(manifest, resolved.parent, figure)
+                        for frame in frames:
+                            for lang in manifest["languages"]:
+                                name = f"{frame}{'' if lang == 'en' else '.' + lang}.svg"
+                                if name != resolved.name:
+                                    link_target(os.path.relpath(resolved.with_name(name), source.parent), source)
+                        link_target(os.path.relpath(manifest_path, source.parent), source)
+                        for lang in manifest["languages"]:      # one page payload per language of the plain figure
+                            plain = f"{figure}{'' if lang == 'en' else '.' + lang}.svg"
+                            interactive["/"+dest.rsplit("/", 1)[0]+"/"+plain] = interactive_for_page(manifest, lang)
+                    except (ValueError, KeyError, TypeError) as fault:
+                        print(f"warning: interactive figure {manifest_path.relative_to(academy)} is shown as a plain figure: {fault}", file=sys.stderr)
             return "/"+dest+suffix
         # Supporting reviews, prompts, labs and code remain linked to their canonical repository.
         return github_blob(rel)+suffix
@@ -450,7 +577,7 @@ def make_plan(registry, academy, site=ROOT, tag=None):
             raise ValueError("Academy uses sidecar metadata; source front matter needs explicit conversion")
         body = re.sub(r"^# [^\n]+\n+", "", body, count=1)
         body = re.sub(r"(!?\[[^\]]*\]\()([^\s)]+)(\))", lambda m: m[1]+link_target(m[2],source)+m[3], body)
-        body = re.sub(r"^!\[([^\]]*)\]\((/assets/academy/[^\s)]+\.svg)\)[ \t]*$", lambda m: lesson_figure(m[1], m[2], plan), body, flags=re.M)
+        body = re.sub(r"^!\[([^\]]*)\]\((/assets/academy/[^\s)]+\.svg)\)[ \t]*$", lambda m: lesson_figure(m[1], m[2], plan, interactive), body, flags=re.M)
         # A bare "|" inside $$...$$ makes kramdown read the line as a table row and the formula reaches the page
         # as raw text. \\vert draws the same bar and is not a table mark; "\\|" (a norm) is left alone.
         body = re.sub(r"\$\$(.+?)\$\$", lambda m: "$$"+re.sub(r"(?<!\\)\|", r"\\vert ", m[1])+"$$", body)

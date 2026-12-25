@@ -24,6 +24,8 @@ level: beginner
 math: true
 module: f.dc-circuits
 next_links:
+- title: Rates, areas and first-order equations
+  url: /academy/foundations/rates-areas-and-first-order-equations/
 - title: Devices and switching models
   url: /academy/power-electronics/components/
 - title: 'Buck converter fundamentals: from switch states to ripple and conduction
@@ -38,7 +40,7 @@ prerequisite_links:
   url: /academy/foundations/orientation/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/dc-circuit-fundamentals.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 6970689aac954c724454f17df7d7ef81f08a65b2fc8d83435194653e7965170c
 title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
 track: circuits

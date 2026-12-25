@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 7f28a6602f43c0ad21b704beb97ffcbbb9ee1144cbf143d30ad91b8300f3530a
 title: 'More from the same DC bus: third-harmonic injection and space-vector modulation'
 track: ac-dc-and-dc-ac

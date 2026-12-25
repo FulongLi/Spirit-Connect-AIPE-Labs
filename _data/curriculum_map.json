@@ -7,10 +7,10 @@
   },
   "counts": {
     "available": 6,
-    "draft": 33,
+    "draft": 43,
     "external": 34,
     "outline": 8,
-    "planned": 53
+    "planned": 48
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -18,9 +18,10 @@
       "article_count": 1,
       "counts": {
         "available": 2,
+        "draft": 8,
         "external": 1,
         "outline": 3,
-        "planned": 15
+        "planned": 11
       },
       "domain": "foundations",
       "modules": [
@@ -131,19 +132,31 @@
           "deferred": false,
           "id": "f.calculus",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Rates, areas and first-order equations",
+                "url": "/academy/foundations/rates-areas-and-first-order-equations/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "变化率、面积与一阶方程",
+                "url": "/academy/foundations/rates-areas-and-first-order-equations-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Rates, areas and first-order differential equations"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Calculus and differential equations",
             "zh": "微积分与微分方程"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -154,20 +167,33 @@
           "deferred": false,
           "id": "f.dynamics",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Capacitors, inductors and RC/RL transients",
+                "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电容、电感与 RC/RL 暂态",
+                "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/"
+              }
+            ]
           },
           "planned": [
-            "Capacitors, inductors and RC/RL transients",
             "RLC circuits and resonance"
           ],
-          "planned_count": 2,
+          "planned_count": 1,
           "title": {
             "en": "Energy storage dynamics",
             "zh": "储能元件动态"
           },
           "total": 2,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -178,20 +204,43 @@
           "deferred": false,
           "id": "f.ac",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Periodic waveforms: average, RMS and harmonics",
+                "url": "/academy/foundations/periodic-waveforms-average-rms-and-harmonics/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Phasors, impedance and AC power",
+                "url": "/academy/foundations/phasors-impedance-and-ac-power/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "周期波形：平均值、有效值与谐波",
+                "url": "/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "相量、阻抗与交流功率",
+                "url": "/academy/foundations/phasors-impedance-and-ac-power-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Periodic waveforms: average, RMS and harmonics",
-            "Phasors, impedance and AC power"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Waveforms and AC",
             "zh": "周期波形与交流"
           },
           "total": 2,
-          "written": 0
+          "written": 2
         },
         {
           "article_count": 0,
@@ -337,21 +386,21 @@
       "modules_deferred": 0,
       "order": 1,
       "plan": "active",
-      "planned_count": 15,
+      "planned_count": 11,
       "title": {
         "en": "Foundations",
         "zh": "基础"
       },
-      "written": 2
+      "written": 6
     },
     {
       "article_count": 29,
       "counts": {
         "available": 2,
-        "draft": 33,
+        "draft": 35,
         "external": 29,
         "outline": 5,
-        "planned": 34
+        "planned": 33
       },
       "domain": "power-electronics",
       "modules": [
@@ -364,20 +413,33 @@
           "deferred": false,
           "id": "pe.topologies",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The switching cell: buck, boost and the half-bridge",
+                "url": "/academy/power-electronics/switching-cells-and-steady-state-balance/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "开关单元：Buck、Boost 与半桥",
+                "url": "/academy/power-electronics/switching-cells-and-steady-state-balance-zh/"
+              }
+            ]
           },
           "planned": [
-            "The switching cell: buck, boost and the half-bridge",
             "The steady-state equivalent circuit: conversion ratio with losses"
           ],
-          "planned_count": 2,
+          "planned_count": 1,
           "title": {
             "en": "Converter fundamentals and topologies",
             "zh": "变换器基础与拓扑"
           },
           "total": 2,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -1377,12 +1439,12 @@
       "modules_deferred": 0,
       "order": 2,
       "plan": "active",
-      "planned_count": 34,
+      "planned_count": 33,
       "title": {
         "en": "Power Electronics",
         "zh": "电力电子"
       },
-      "written": 19
+      "written": 20
     },
     {
       "article_count": 4,

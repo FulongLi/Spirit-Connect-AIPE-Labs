@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: e6378c6c393af861714cbc8863a0ed65394296aec9bccc18f8d13d6390ef7dfd
 title: 正弦脉宽调制（SPWM）
 track: ac-dc-and-dc-ac

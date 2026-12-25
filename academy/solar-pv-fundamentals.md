@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/power-electronics/buck-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 2d4d77ce00b8f1071ea0506b9845b19e6b06889f966c93a9ae23ce34be53f60e
 title: 'Solar PV fundamentals: from photons to the maximum power point'
 track: solar-photovoltaics

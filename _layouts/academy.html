@@ -167,3 +167,6 @@ layout: default
   </div>
 </section>
 {%- endif -%}
+{%- if content contains 'data-interactive=' %}
+<script defer src="{{ '/assets/interactive-figure.js' | relative_url }}"></script>
+{%- endif %}

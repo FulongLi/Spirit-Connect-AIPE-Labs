@@ -44,6 +44,14 @@ stages:
       - /academy/foundations/orientation/
       - /academy/foundations/foundations/
       - /academy/foundations/dc-circuit-fundamentals/
+      - /academy/foundations/rates-areas-and-first-order-equations/
+      - /academy/foundations/rates-areas-and-first-order-equations-zh/
+      - /academy/foundations/capacitors-inductors-and-rc-rl-transients/
+      - /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
+      - /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
+      - /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
+      - /academy/foundations/phasors-impedance-and-ac-power/
+      - /academy/foundations/phasors-impedance-and-ac-power-zh/
       - /academy/foundations/prerequisite-path-zh/
       - /academy/foundations/first-circuit-zh/
     hub: [devices]
@@ -63,6 +71,8 @@ stages:
       zh: [器件, 变换器, 磁性元件, 控制, 仿真, 热设计, PCB / CAD]
     lessons:
       - /academy/power-electronics/components/
+      - /academy/power-electronics/switching-cells-and-steady-state-balance/
+      - /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
       - /academy/power-electronics/the-ideal-switch-and-real-devices/
       - /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
       - /academy/power-electronics/reading-a-power-device-datasheet/

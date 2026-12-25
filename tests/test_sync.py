@@ -205,6 +205,58 @@ class SyncV2Tests(unittest.TestCase):
         self.assertIn('<source media="(max-width: 600px)" srcset="/assets/academy/figs/a.narrow.svg"><img src="/assets/academy/figs/a.svg" alt="Curve &quot;a&quot; &amp; b"',page)
         self.assertIn('<picture><img src="/assets/academy/figs/b.svg" alt="Wide only"',page)
 
+    def interactive_fixture(self, change=None, frame_root='viewBox="0 0 720 300" width="720" height="300"'):
+        figures=self.academy/"assets/figs"; figures.mkdir(parents=True,exist_ok=True)
+        svg=lambda root,mark: f"<svg xmlns='http://www.w3.org/2000/svg' {root}><title>t</title><desc>{mark}</desc></svg>"
+        for stem,mark in (("k","one"),("k.f02","two")):
+            (figures/f"{stem}.svg").write_text(svg(frame_root if stem=="k.f02" else 'viewBox="0 0 720 300" width="720" height="300"',mark),encoding="utf-8")
+            (figures/f"{stem}.narrow.svg").write_text(svg('viewBox="0 0 440 300" width="290" height="198"',mark),encoding="utf-8")
+        text=lambda v: {"en":v}
+        manifest={"schema_version":"1.0","figure":"k","languages":["en"],
+                  "parameter":{"id":"gain","kind":"range","label":text("Gain")},"default":0,
+                  "steps":[{"frame":"k","number":1,"value":text("1"),"alt":text("Low gain."),"readouts":[{"label":text("Out"),"value":text("1 V")}]},
+                           {"frame":"k.f02","number":2,"value":text("2"),"alt":text("High gain."),"readouts":[{"label":text("Out"),"value":text("2 V")}]}]}
+        if change: change(manifest)
+        (figures/"k.interactive.json").write_text(json.dumps(manifest),encoding="utf-8")
+        body=self.en_body+"\n![Gain](../assets/figs/k.svg)\n"
+        (self.academy/"curriculum/dc.md").write_text(body,encoding="utf-8")
+        self.en["sha256"]=hashlib.sha256(body.encode()).hexdigest()
+        self.save()
+        return manifest
+
+    def test_interactive_figure_is_copied_and_written_into_the_page_only_when_it_passes(self):
+        """A figure with <figure>.interactive.json beside it gets its manifest and every frame copied, and the
+        steps written into the page for the viewer, in the page's language and as text. A manifest or a frame
+        that fails a check leaves the plain figure: nothing of the interactive set is copied."""
+        manifest=self.interactive_fixture()
+        plan=self.plan(); page=plan["academy/dc.md"].decode()
+        for name in ("k.svg","k.narrow.svg","k.f02.svg","k.f02.narrow.svg","k.interactive.json"):
+            self.assertIn("assets/academy/figs/"+name,plan)
+        self.assertEqual(json.loads(plan["assets/academy/figs/k.interactive.json"]),manifest)
+        import html,re
+        data=json.loads(html.unescape(re.search(r'data-interactive="([^"]*)"',page)[1]))
+        self.assertEqual(data,{"version":"1.0","figure":"k","id":"gain","kind":"range","label":"Gain","default":0,
+                               "steps":[{"frame":"k","value":"1","alt":"Low gain.","readouts":[["Out","1 V"]]},
+                                        {"frame":"k.f02","value":"2","alt":"High gain.","readouts":[["Out","2 V"]]}]})
+        faults={
+            "unknown version": lambda m: m.update(schema_version="2.0"),
+            "markup in a text": lambda m: m["steps"][1]["alt"].update(en="<b>High</b>"),
+            "wrong frame name": lambda m: m["steps"][1].update(frame="k.f03"),
+            "descending range": lambda m: m["steps"][1].update(number=0),
+            "unequal read-outs": lambda m: m["steps"][1].update(readouts=[]),
+            "default outside the steps": lambda m: m.update(default=5),
+            "extra field": lambda m: m.update(script="x"),
+            "language the figure lacks": lambda m: m.update(languages=["en","zh-CN"]),
+        }
+        for name,change in faults.items():
+            self.interactive_fixture(change)
+            plan=self.plan(); page=plan["academy/dc.md"].decode()
+            self.assertNotIn("data-interactive",page,name)
+            self.assertNotIn("assets/academy/figs/k.f02.svg",plan,name)
+            self.assertIn('<img src="/assets/academy/figs/k.svg" alt="Gain"',page,name)
+        self.interactive_fixture(frame_root='viewBox="0 0 720 340" width="720" height="340"')   # another canvas
+        self.assertNotIn("data-interactive",self.plan()["academy/dc.md"].decode())
+
     def test_folded_answers_and_formulas_are_made_renderable(self):
         """kramdown does not parse inside an HTML block and reads a bare bar in a formula as a table mark. The
         sync marks <details> for Markdown and writes the bar as \\vert, and leaves the source untouched."""

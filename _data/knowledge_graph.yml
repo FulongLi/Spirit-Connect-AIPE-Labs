@@ -44,11 +44,14 @@ nodes:
   summary:
     en: Slopes, areas, exponentials and first-order differential equations, introduced through charging and discharging circuits.
     zh: 斜率、面积、指数函数与一阶微分方程，通过充放电电路引入。
-  status: planned
+  status: draft
   requires:
   - f.quantities
   related:
   - f.dynamics
+  lessons:
+  - /academy/foundations/rates-areas-and-first-order-equations/
+  - /academy/foundations/rates-areas-and-first-order-equations-zh/
 - id: f.linear-algebra
   subject: foundations
   track: mathematics
@@ -106,10 +109,13 @@ nodes:
   summary:
     en: Capacitors and inductors, first-order differential equations, RC and RL responses and time constants.
     zh: 电容与电感、一阶微分方程、RC 与 RL 响应以及时间常数。
-  status: planned
+  status: draft
   requires:
   - f.dc-circuits
   - f.calculus
+  lessons:
+  - /academy/foundations/capacitors-inductors-and-rc-rl-transients/
+  - /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 - id: f.ac
   subject: foundations
   track: circuits
@@ -119,10 +125,15 @@ nodes:
   summary:
     en: Period, frequency, duty cycle, average and RMS values; complex numbers, phasors and impedance.
     zh: 周期、频率、占空比、平均值与有效值；复数、相量与阻抗。
-  status: planned
+  status: draft
   requires:
   - f.quantities
   - f.dynamics
+  lessons:
+  - /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
+  - /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
+  - /academy/foundations/phasors-impedance-and-ac-power/
+  - /academy/foundations/phasors-impedance-and-ac-power-zh/
 - id: f.electronics
   subject: foundations
   track: electronics
@@ -248,6 +259,8 @@ nodes:
   lessons:
   - /academy/power-electronics/buck-converter-fundamentals/
   - /academy/power-electronics/converters/
+  - /academy/power-electronics/switching-cells-and-steady-state-balance/
+  - /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
   resources:
   - url: /power/converters/
     localised: true

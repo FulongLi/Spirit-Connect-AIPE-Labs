@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/gate-drive-requirements.zh-CN.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 940dd5f6b8f6de21dcc03ed559887c45af5b6d03c4b3aa46fd228aae8561badf
 title: 栅极驱动必须做到什么
 track: practical-design

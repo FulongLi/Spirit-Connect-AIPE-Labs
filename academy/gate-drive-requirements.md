@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/gate-drive-requirements.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: bcf95a2fb260ff3ecf40bda0ac12fa200f111e49390e448815030b4a9ff2431d
 title: What a gate driver must do
 track: practical-design

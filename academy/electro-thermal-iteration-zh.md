@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/transient-thermal-design-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: a1a52f8b7bba98d74caf73bb24f5ed0a6545e2b0d8ad67fc95d595c0fabdc3d1
 title: 电热迭代
 track: losses-and-thermal

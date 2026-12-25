@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/inverter-device-and-dc-link-currents/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: e9fa4290f4b3c6cf077907a6916412b4416f18625757d75001693d02d7e75864
 title: Estimating conduction and switching loss
 track: losses-and-thermal
