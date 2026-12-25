@@ -58,6 +58,12 @@ against measurements that someone else published as open data; it must also name
 status reads "Compared with open measurements": it is not an experiment of this
 project, and the page must not word it as one.
 
+Evidence must be open to the reader. `tools/check_evidence_urls.py` (a step of the
+build job; it needs the network) requests every external evidence link without
+credentials and fails unless it answers with success, so a topic whose evidence sits
+in a private repository cannot be merged. Publish the files first, then record the
+evidence.
+
 A topic ends in one of three ways: `experimentally-validated`, `refuted` (the evidence
 contradicts the hypothesis) or `closed-inconclusive` (the work has stopped and the
 evidence decides neither way). All three keep the page published.
