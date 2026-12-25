@@ -25,7 +25,15 @@ Start with orientation and the foundation bridge. Outlines describe planned cove
 | [Dynamics, transfer functions and control](/academy/power-electronics/dynamics-and-control/) | stage | outline | 30 |
 | [Magnetics and practical design](/academy/power-electronics/practical-design/) | stage | outline | 30 |
 | [Systems and applications](/academy/power-electronics/systems-applications/) | stage | outline | 30 |
+| [Capacitors, inductors and RC/RL transients](/academy/foundations/capacitors-inductors-and-rc-rl-transients/) | lesson | draft | 45 |
+| [电容、电感与 RC/RL 暂态](/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/) | lesson | draft | 45 |
 | [DC circuit fundamentals: voltage, current, power and the circuit laws](/academy/foundations/dc-circuit-fundamentals/) | lesson | available | 90 |
+| [Periodic waveforms: average, RMS and harmonics](/academy/foundations/periodic-waveforms-average-rms-and-harmonics/) | lesson | draft | 45 |
+| [周期波形：平均值、有效值与谐波](/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/) | lesson | draft | 45 |
+| [Phasors, impedance and AC power](/academy/foundations/phasors-impedance-and-ac-power/) | lesson | draft | 50 |
+| [相量、阻抗与交流功率](/academy/foundations/phasors-impedance-and-ac-power-zh/) | lesson | draft | 50 |
+| [Rates, areas and first-order equations](/academy/foundations/rates-areas-and-first-order-equations/) | lesson | draft | 40 |
+| [变化率、面积与一阶方程](/academy/foundations/rates-areas-and-first-order-equations-zh/) | lesson | draft | 40 |
 | [The dq frame and the current loop](/academy/power-electronics/dq-frame-and-current-loop/) | lesson | draft | 50 |
 | [dq 坐标系与电流环](/academy/power-electronics/dq-frame-and-current-loop-zh/) | lesson | draft | 50 |
 | [What the switches and the DC link carry](/academy/power-electronics/inverter-device-and-dc-link-currents/) | lesson | draft | 45 |
@@ -37,6 +45,8 @@ Start with orientation and the foundation bridge. Outlines describe planned cove
 | [From DC to three-phase AC: the two-level bridge](/academy/power-electronics/two-level-inverter-switching-states/) | lesson | draft | 35 |
 | [从直流到三相交流：两电平逆变桥](/academy/power-electronics/two-level-inverter-switching-states-zh/) | lesson | draft | 35 |
 | [Buck converter fundamentals: from switch states to ripple and conduction modes](/academy/power-electronics/buck-converter-fundamentals/) | lesson | available | 120 |
+| [The switching cell: buck, boost and the half-bridge](/academy/power-electronics/switching-cells-and-steady-state-balance/) | lesson | draft | 50 |
+| [开关单元：Buck、Boost 与半桥](/academy/power-electronics/switching-cells-and-steady-state-balance-zh/) | lesson | draft | 50 |
 | [Conduction and switching behaviour of MOSFETs and IGBTs](/academy/power-electronics/conduction-and-switching-behaviour/) | lesson | draft | 50 |
 | [MOSFET 与 IGBT 的导通和开关行为](/academy/power-electronics/conduction-and-switching-behaviour-zh/) | lesson | draft | 50 |
 | [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/) | lesson | draft | 45 |

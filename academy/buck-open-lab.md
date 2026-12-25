@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/03-converters/buck-open-lab.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
 source_sha256: dd3c64bd570e1202202af736f4c78c93f6f9777fe791bf370770d90673085544
 title: Predict and check an ideal buck converter
 track: dc-dc-conversion

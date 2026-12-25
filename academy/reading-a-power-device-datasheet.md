@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/the-ideal-switch-and-real-devices/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
 source_sha256: 5f38f060833216d76131fe756de8d942007dd2d1dd09627220f2054426a3eba3
 title: Reading a power-device datasheet
 track: devices-and-components

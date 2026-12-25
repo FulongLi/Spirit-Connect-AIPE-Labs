@@ -27,7 +27,7 @@ prerequisite_links:
   url: /academy/foundations/foundations/
 render_with_liquid: false
 source_path: curriculum/02-components/README.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
 source_sha256: e983b99040112a73f3dc58f543771977def8b3149f9b5bb1c7ab5e0e5d7194ba
 title: Devices and switching models
 track: devices-and-components

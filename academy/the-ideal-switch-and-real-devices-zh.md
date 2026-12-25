@@ -27,9 +27,11 @@ permalink: /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
 prerequisite_links:
 - title: Devices and switching models
   url: /academy/power-electronics/components/
+- title: 开关单元：Buck、Boost 与半桥
+  url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
 source_sha256: b190336c4452017c775711c34dbfefb0bf1afaed39677b8ccd06733116d18062
 title: 理想开关与逼近它的实际器件
 track: devices-and-components

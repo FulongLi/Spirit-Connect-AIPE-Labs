@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md
-source_revision: d192b573b3425644a1501a777d93b64eef152922
+source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
 source_sha256: 18a9c758bc986c9f25a54f5222147c3575168ceea41be7b89e5788ca5ccf933d
 title: 开关和直流母线承受什么
 track: ac-dc-and-dc-ac

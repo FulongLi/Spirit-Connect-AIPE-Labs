@@ -81,3 +81,33 @@ figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit;
 .academy-figure { margin: 1.4rem 0 .6rem; padding: 20px 22px 16px; border: 1px solid rgba(36,28,16,.09); border-radius: 14px; background: #fff; }
 .academy-figure img { display: block; width: 100%; height: auto; color-scheme: light; }
 @media (max-width: 560px) { .academy-figure { padding: 12px 8px 10px; } }
+
+/* Interactive lesson figures: the control the viewer (assets/interactive-figure.js) adds under the picture. */
+.afig-control { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--af-hair); font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--af-ink); }
+.afig-control-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; }
+.afig-control-label { font-size: 13px; font-weight: 600; }
+.afig-control-value { min-width: 4.5em; text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.afig-control-track { display: grid; gap: 2px; }
+.afig-control-range { width: 100%; height: 28px; margin: 0; accent-color: var(--af-s1, #1f6f9c); cursor: pointer; }
+.afig-control-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--af-ink2); font-variant-numeric: tabular-nums; }
+.afig-control-steps { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 2 / -1; }
+.afig-control-step { min-height: 40px; padding: 8px 16px; border: 1.5px solid var(--af-hair); border-radius: 999px; background: var(--af-card); color: var(--af-ink); font: 600 13px/1.2 inherit; cursor: pointer; }
+.afig-control-step[aria-pressed="true"] { border-color: var(--af-accent); background: var(--af-accent-soft); }
+.afig-control-step:focus-visible, .afig-control-range:focus-visible { outline: 2px solid #1f6f9c; outline-offset: 2px; }
+.afig-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0 0; }
+.afig-readout { padding: 8px 12px; border: 1px solid var(--af-hair); border-radius: 10px; background: var(--af-soft); }
+.afig-readout dt { margin: 0; font-size: 11.5px; color: var(--af-ink2); }
+.afig-readout dd { margin: 2px 0 0; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.afig-control-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.afig-interactive { position: relative; }
+.afig-interactive.afig-loading img { opacity: .82; transition: opacity .12s; }
+@media (max-width: 600px) {
+  .afig-control-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .afig-control-track { grid-column: 1 / -1; grid-row: 2; }
+  .afig-control-steps { grid-column: 1 / -1; }
+  .afig-control-step { flex: 1 1 auto; }
+  .afig-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .afig-readout { padding: 6px 8px; }
+  .afig-readout dd { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .afig-interactive.afig-loading img { transition: none; } }
