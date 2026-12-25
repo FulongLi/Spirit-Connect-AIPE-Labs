@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.zh-CN.md
-source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 9a0de1a44656fdcf9e34c30c2c83446b2bd8e6bb5f1b5f36ce7f0a32566491d7
 title: 周期波形：平均值、有效值与谐波
 track: circuits

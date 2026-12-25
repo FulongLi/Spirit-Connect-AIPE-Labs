@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md
-source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 2a7133e3359bd0852fabc89d5e6af1661f3149a97ce5e8b41fe680e85ed56af6
 title: 开关单元：Buck、Boost 与半桥
 track: dc-dc-conversion

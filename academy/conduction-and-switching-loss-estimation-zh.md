@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.zh-CN.md
-source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 9c5ec615f9052d64c6a730c61c271bc2b8687514cf39ed238f5d794ae9b888e8
 title: 导通损耗与开关损耗的估算
 track: losses-and-thermal

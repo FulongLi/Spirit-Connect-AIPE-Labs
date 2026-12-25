@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md
-source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: 63ef41add2269535c69dca69be140beb418f3dbd572b5464987b9711b88f58e5
 title: 'The switching cell: buck, boost and the half-bridge'
 track: dc-dc-conversion

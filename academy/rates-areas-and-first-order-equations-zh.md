@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/dc-circuit-fundamentals/
 render_with_liquid: false
 source_path: curriculum/foundations/mathematics/rates-areas-and-first-order-equations.zh-CN.md
-source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: a152782165e5b8f65f5f385e54ebddc0dbda32e317875d6c46633a81bc0fabbb
 title: 变化率、面积与一阶方程
 track: mathematics

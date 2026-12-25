@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md
-source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: a5e0c1056f13fabdc9d1a163613461ebff7b79558ff47cf10bbe120f8133bcc6
 title: The ideal switch and the devices that approximate it
 track: devices-and-components

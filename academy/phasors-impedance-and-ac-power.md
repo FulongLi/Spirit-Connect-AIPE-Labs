@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/phasors-impedance-and-ac-power.md
-source_revision: 84dc946f5442bc2dd5c989cf5808c9bea2a4b93a
+source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
 source_sha256: b610afb38c9d217d7dbe439f2da203c3812b1a99521cdb0c67c9b29e9d24fbfb
 title: Phasors, impedance and AC power
 track: circuits
