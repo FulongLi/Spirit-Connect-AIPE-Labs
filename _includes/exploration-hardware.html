@@ -1,7 +1,8 @@
 {%- comment -%}
   The hardware stage of a Frontiers topic (front matter `hardware_stage`, checked by tools/content_data.py): what
   the software stage predicts and what a laboratory must measure to confirm or refute it. One card per
-  prediction, the number first. Used inside the topic's last section. No parameters.
+  prediction: the number and its band, then the acceptance criterion (what makes the row a test), then what to
+  build and measure. Used by the topic layout. No parameters.
 {%- endcomment -%}
 {%- assign eh_zh = false -%}{%- if page.lang == 'zh' -%}{%- assign eh_zh = true -%}{%- endif -%}
 {%- assign eh_rows = page.hardware_stage | size -%}
@@ -17,17 +18,17 @@
       <span class="afig-tile-v">{{ row.predicted.value }}<small>{{ row.predicted.unit }}</small></span>
       <span class="exploration-hardware-band">{% if eh_zh %}预测区间 {{ row.predicted.low }} 至 {{ row.predicted.high }} {{ row.predicted.unit }}{% else %}predicted band {{ row.predicted.low }} to {{ row.predicted.high }} {{ row.predicted.unit }}{% endif %}</span>
     </div>
+    <dl class="exploration-hardware-criterion">
+      <div><dt><span class="afig-st afig-st-ok"><i></i>{% if eh_zh %}证实{% else %}Confirmed{% endif %}</span></dt><dd>{{ row.criterion.confirmed }}</dd></div>
+      <div><dt><span class="afig-st afig-st-warn"><i></i>{% if eh_zh %}证伪{% else %}Refuted{% endif %}</span></dt><dd>{{ row.criterion.refuted }}</dd></div>
+      <div><dt><span class="afig-st"><i></i>{% if eh_zh %}无定论{% else %}Inconclusive{% endif %}</span></dt><dd>{{ row.criterion.inconclusive }}</dd></div>
+    </dl>
     <dl class="exploration-hardware-facts">
       <div><dt>{% if eh_zh %}物理量{% else %}Quantity{% endif %}</dt><dd>{{ row.quantity }}</dd></div>
       <div><dt>{% if eh_zh %}工作点{% else %}Operating point{% endif %}</dt><dd>{{ row.operating_point }}</dd></div>
       <div><dt>{% if eh_zh %}区间主要取决于{% else %}The band is dominated by{% endif %}</dt><dd>{{ row.predicted.dominated_by }}</dd></div>
       <div><dt>{% if eh_zh %}需要制作或测量{% else %}To build or measure{% endif %}</dt><dd>{{ row.build }}</dd></div>
       <div><dt>{% if eh_zh %}仪器{% else %}Instrument{% endif %}</dt><dd>{{ row.instrument.class }}{% if eh_zh %}；{% else %}; {% endif %}{{ row.instrument.requirement }}</dd></div>
-    </dl>
-    <dl class="exploration-hardware-criterion">
-      <div><dt><span class="afig-st afig-st-ok"><i></i>{% if eh_zh %}证实{% else %}Confirmed{% endif %}</span></dt><dd>{{ row.criterion.confirmed }}</dd></div>
-      <div><dt><span class="afig-st afig-st-warn"><i></i>{% if eh_zh %}证伪{% else %}Refuted{% endif %}</span></dt><dd>{{ row.criterion.refuted }}</dd></div>
-      <div><dt><span class="afig-st"><i></i>{% if eh_zh %}无定论{% else %}Inconclusive{% endif %}</span></dt><dd>{{ row.criterion.inconclusive }}</dd></div>
     </dl>
   </section>
   {%- endfor %}

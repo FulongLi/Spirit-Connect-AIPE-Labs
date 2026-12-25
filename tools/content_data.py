@@ -6,8 +6,11 @@ Explorations (_explorations/*.md, _explorations/zh/*.md) must:
   - use a status, evidence kinds and domains defined in the shared data files;
   - record the evidence their status claims (a status is never self-asserted);
   - contain the eight required sections, in order, in their own language; a topic of the second form
-    (schema: 2, required once it records model, simulation, open-data or experiment evidence) ends with the
-    hardware stage, whose rows each carry a number, an instrument and an acceptance criterion;
+    (schema: 2, required once it records model, simulation, open-data or experiment evidence) also carries a
+    finding, a short `done` and `limits`, and the hardware stage, whose rows each carry a number, an instrument
+    and an acceptance criterion;
+  - pin every evidence link into a git host to a commit (tools/check_evidence_urls.py, run by hand before a pull
+    request, then checks that each link opens without credentials);
   - link only Hub artifacts that exist and pages that resolve in their language;
   - keep the same status as their translation, when one exists.
 
@@ -60,10 +63,15 @@ def hub_ids(hub):
     return ids
 
 
-HARDWARE_INCLUDE = "{% include exploration-hardware.html %}"
+GIT_HOSTS = ("https://github.com/", "https://raw.githubusercontent.com/")
 
 
-def validate_hardware_stage(meta, body, where, errors):
+def pinned(link):
+    """An evidence link into a git host must name a commit, so the evidence cannot change under the page."""
+    return not link.startswith(GIT_HOSTS) or bool(re.search(r"/[0-9a-f]{40}(/|$)", link))
+
+
+def validate_hardware_stage(meta, where, errors):
     """The hardware stage of a schema 2 topic: either rows, each a prediction a laboratory can confirm or refute,
     or one sentence saying that nothing needs hardware. A row without a number, an instrument and a criterion is
     refused, so the page cannot hand over a wish. Returns whether the stage is filled in."""
@@ -107,8 +115,6 @@ def validate_hardware_stage(meta, body, where, errors):
         errors.append(f"{where}: hardware_stage ids must be unique")
     if note:
         errors.append(f"{where}: hardware_stage_note is for a topic with no rows")
-    if HARDWARE_INCLUDE not in body:
-        errors.append(f"{where}: the hardware section must show the rows with {HARDWARE_INCLUDE}")
     return len(errors) == before
 
 
@@ -178,6 +184,8 @@ def validate_explorations(root, hub, errors):
                 errors.append(f"{label}: human-review evidence must name the reviewer")
             if item.get("link") and not str(item["link"]).startswith("http") and not hub_data.resolves(item["link"], paths):
                 errors.append(f"{label}: unresolved link {item['link']}")
+            if item.get("link") and not pinned(str(item["link"])):
+                errors.append(f"{label}: link {item['link']} must name a commit (40 characters), not a branch")
         status = statuses.get(meta["status"])
         if not status:
             errors.append(f"{where}: unknown status {meta['status']}")
@@ -190,16 +198,25 @@ def validate_explorations(root, hub, errors):
         if meta.get("featured") and not recorded:
             errors.append(f"{where}: only explorations with recorded evidence can be featured")
 
-        # The second form of the template: a hardware-stage section at the end, backed by front matter.
+        # The second form of the template: a short page with the hardware stage, backed by front matter.
         schema = meta.get("schema", 1)
         if schema not in (1, 2):
             errors.append(f"{where}: schema must be 1 or 2")
         needs_hardware = recorded & {"model", "simulation", "open-data-comparison", "experiment"}
         if needs_hardware and schema != 2:
-            errors.append(f"{where}: a topic with {', '.join(sorted(needs_hardware))} evidence must use schema: 2 and end with the hardware stage")
+            errors.append(f"{where}: a topic with {', '.join(sorted(needs_hardware))} evidence must use schema: 2, which carries the hardware stage")
         hardware_filled = False
         if schema == 2:
-            hardware_filled = validate_hardware_stage(meta, body, where, errors)
+            hardware_filled = validate_hardware_stage(meta, where, errors)
+            limit = data["second_form"]["summary_limit"]
+            for field in ("finding", "done", "limits"):
+                text = str(meta.get(field) or "").strip()
+                if not text:
+                    errors.append(f"{where}: schema 2 needs {field}")
+                elif field != "finding" and len(text) > limit:
+                    errors.append(f"{where}: {field} is {len(text)} characters; keep it to two or three sentences (at most {limit})")
+            if data["hardware_section"][lang] in re.findall(r"^## (.+)$", body, flags=re.M):
+                errors.append(f"{where}: the hardware stage is shown by the page from hardware_stage; remove the section from the body")
         elif "hardware_stage" in meta or "hardware_stage_note" in meta:
             errors.append(f"{where}: hardware_stage belongs to schema: 2")
         if meta.get("software_stage_complete") not in (None, True, False):
@@ -218,8 +235,6 @@ def validate_explorations(root, hub, errors):
         # Body: the eight sections, in order, in the entry's language.
         headings = [h.strip() for h in re.findall(r"^## (.+)$", body, flags=re.M)]
         required = list(data["sections"].get(lang, []))
-        if schema == 2:
-            required.append(data["hardware_section"][lang])
         positions = [headings.index(h) if h in headings else -1 for h in required]
         absent = [h for h, p in zip(required, positions) if p < 0]
         if absent:

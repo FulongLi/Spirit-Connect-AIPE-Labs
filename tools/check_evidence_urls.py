@@ -6,7 +6,12 @@ without credentials. A link that does not answer with a success status fails the
 private repository answers "not found" to an anonymous reader, so it is not evidence a reader can
 inspect. Links inside this site are checked by `tools/content_data.py`.
 
-This needs the network, so it is a separate step of the build job and not part of `content_data.py`.
+This needs the network, so it is not part of the build job. Run it by hand before opening a pull request that
+adds or changes evidence, like the lesson checks:
+
+  python tools/check_evidence_urls.py
+
+`content_data.py` (in the build job, offline) requires each link into a git host to name a commit.
 """
 from __future__ import annotations
 

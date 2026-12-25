@@ -4,8 +4,9 @@ layout: default
 {%- comment -%}
   One AIPE Frontiers topic (an entry of the explorations collection). Front
   matter is documented in docs/exploration-template.md and checked by tools/content_data.py: the status must be supported by the
-  evidence list, and the body must contain the eight required sections; a topic of the second form (schema: 2)
-  also shows its finding first, its figures, and ends with the hardware stage.
+  evidence list, and the body must contain the eight required sections. A topic of the second form (schema: 2)
+  is a short page: finding, status, figures, what was done, limits, hardware stage, evidence; the eight
+  sections are folded below as the full record.
   The page reuses the article shell (table of contents, MathJax) of blog posts.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: 'en' -%}
@@ -14,6 +15,7 @@ layout: default
 {%- assign ex = site.data.explorations -%}
 {%- assign status = ex.statuses | where: "key", page.status | first -%}
 {%- assign hub = site.data.hub -%}
+{%- assign second = false -%}{%- if page.schema == 2 -%}{%- assign second = true -%}{%- endif -%}
 <header class="hero hero-compact exploration-hero">
   <div class="container">
     <nav class="hub-breadcrumb" aria-label="{% if lang == 'zh' %}位置{% else %}Breadcrumb{% endif %}">
@@ -39,9 +41,18 @@ layout: default
   <div class="container post-content-shell">
     <aside class="post-page-nav" aria-label="{% if lang == 'zh' %}本页目录{% else %}On this page{% endif %}">
       <span>{% if lang == 'zh' %}本页目录{% else %}On this page{% endif %}</span>
+      {%- if second %}
+      <nav>
+        <a href="#summary">{{ ex.second_form.done[lang] }}</a>
+        <a href="#hardware-stage">{{ ex.hardware_section[lang] }}</a>
+        <a href="#evidence-record">{{ t.explorations_evidence }}</a>
+        <a href="#full-record">{{ ex.second_form.record[lang] }}</a>
+      </nav>
+      {%- else %}
       <nav data-post-toc>
         <a class="is-active" href="#article-overview" aria-current="location">{% if lang == 'zh' %}概览{% else %}Overview{% endif %}</a>
       </nav>
+      {%- endif %}
     </aside>
     <div class="post-article-column">
       <aside class="exploration-panel" aria-label="{{ t.explorations_status }}">
@@ -68,9 +79,21 @@ layout: default
       </div>
       {%- endif %}
 
+      {%- if second %}
+      <section class="exploration-summary" id="summary">
+        <div><h2>{{ ex.second_form.done[lang] }}</h2><p>{{ page.done }}</p></div>
+        <div><h2>{{ ex.second_form.limits[lang] }}</h2><p>{{ page.limits }}</p></div>
+      </section>
+
+      <section class="exploration-record exploration-hardware-section" aria-labelledby="hardware-stage">
+        <h2 id="hardware-stage">{{ ex.hardware_section[lang] }}</h2>
+        {% include exploration-hardware.html %}
+      </section>
+      {%- else %}
       <article class="post-article blog-post-article exploration-article" id="article-overview">
         {{ content }}
       </article>
+      {%- endif %}
 
       <section class="exploration-record" aria-labelledby="evidence-record">
         <h2 id="evidence-record">{{ t.explorations_evidence }}</h2>
@@ -95,6 +118,15 @@ layout: default
         <p class="exploration-empty">{{ t.explorations_evidence_none }}</p>
         {%- endif %}
       </section>
+
+      {%- if second %}
+      <details class="exploration-full" id="full-record">
+        <summary>{{ ex.second_form.record[lang] }}<span>{{ ex.second_form.record_note[lang] }}</span></summary>
+        <article class="post-article exploration-article">
+          {{ content }}
+        </article>
+      </details>
+      {%- endif %}
 
       {%- assign uses_count = page.hub.uses | size %}
       {%- assign produces_count = page.hub.produces | size %}

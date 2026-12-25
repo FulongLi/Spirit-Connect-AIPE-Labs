@@ -2,7 +2,8 @@
   One Frontiers topic in a listing. Params: entry (a document of site.explorations), lang.
   Tags come from the entry's optional `topics` (in the entry's own language),
   falling back to its engineering domains. Anything short of Experimentally
-  validated or Refuted is marked as a hypothesis, not a result.
+  validated or Refuted is marked as a hypothesis, not a result; a status with its own
+  `card_note` (compared with open measurements) shows that line instead.
 {%- endcomment -%}
 {%- assign ec_lang = include.lang | default: page.lang | default: 'en' -%}
 {%- assign ec_t = site.data.i18n[ec_lang] -%}
@@ -11,9 +12,12 @@
 <a class="exploration-card" href="{{ entry.url | relative_url }}">
   <span class="exploration-card-meta">
     {% include exploration-status.html status=entry.status lang=ec_lang %}
-    {%- unless entry.status == 'experimentally-validated' or entry.status == 'refuted' or entry.status == 'closed-inconclusive' %}
+    {%- assign ec_status = site.data.explorations.statuses | where: "key", entry.status | first %}
+    {%- if ec_status.card_note %}
+    <span>{{ ec_status.card_note[ec_lang] }}</span>
+    {%- elsif entry.status != 'experimentally-validated' and entry.status != 'refuted' and entry.status != 'closed-inconclusive' %}
     <span>{{ ec_t.explorations_hypothesis_note }}</span>
-    {%- endunless %}
+    {%- endif %}
   </span>
   <strong>{{ entry.title }}</strong>
   {%- if entry.software_stage_complete %}

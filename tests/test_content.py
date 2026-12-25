@@ -111,20 +111,21 @@ class ContentDataTests(unittest.TestCase):
            "criterion": {"confirmed": "Inside 17 to 26 W.", "refuted": "Outside 17 to 26 W.", "inconclusive": "Uncertainty above 9 W."}}
     COMPARISON = {"kind": "open-data-comparison", "summary": "Model against measured loss", "date": TODAY, "link": "https://example.org/x",
                   "dataset": {"name": "MagNet", "source": "Princeton", "licence": "MIT"}}
-    SECTION = "\n## Hardware stage (to be validated)\n\nWhat is left for the laboratory.\n\n{% include exploration-hardware.html %}\n"
+    COMPARISON_PINNED = "https://github.com/example/research/tree/" + "a" * 40 + "/comparison"
 
-    def second_form(self, change=lambda m: None, section=SECTION, rows=None, zh=False):
+    def second_form(self, change=lambda m: None, rows=None, zh=False):
         import copy
         def apply(meta):
-            meta.update(schema=2, status="compared-with-open-data", evidence=[dict(self.COMPARISON)],
+            meta.update(schema=2, status="compared-with-open-data", evidence=[dict(self.COMPARISON)], finding="The model is 12 % low.",
+                        done="The loss model was compared with published measurements.", limits="Sinusoidal flux only.",
                         hardware_stage=copy.deepcopy([self.ROW] if rows is None else rows))
             change(meta)
-        self.edit_entry(ENTRY, apply, body=lambda t: t + section)
+        self.edit_entry(ENTRY, apply)
         if zh:
-            self.edit_entry(ENTRY_ZH, apply, body=lambda t: t + section.replace("Hardware stage (to be validated)", "硬件阶段（待验证）"))
+            self.edit_entry(ENTRY_ZH, apply)
 
     def test_second_form_passes_with_a_complete_hardware_stage(self):
-        self.second_form(lambda m: m.update(software_stage_complete=True, finding="The model is 12 % low."), zh=True)
+        self.second_form(lambda m: m.update(software_stage_complete=True), zh=True)
         self.assertEqual(self.errors(), "")
 
     def test_open_data_comparison_names_its_data_set_and_links_its_files(self):
@@ -141,7 +142,7 @@ class ContentDataTests(unittest.TestCase):
 
     def test_evidence_beyond_reasoning_needs_the_second_form(self):
         self.edit_entry(ENTRY, lambda m: m.update(status="compared-with-open-data", evidence=[dict(self.COMPARISON)]))
-        self.assertIn("must use schema: 2 and end with the hardware stage", self.errors())
+        self.assertIn("must use schema: 2, which carries the hardware stage", self.errors())
 
     def test_hardware_row_needs_a_number_an_instrument_and_a_criterion(self):
         import copy
@@ -159,19 +160,30 @@ class ContentDataTests(unittest.TestCase):
         self.second_form(rows=[row])
         self.assertIn("criterion needs confirmed, refuted and inconclusive", self.errors())
 
-    def test_hardware_section_is_required_last_and_shows_the_rows(self):
-        self.second_form(section="")
-        self.assertIn("missing sections ['Hardware stage (to be validated)']", self.errors())
+    def test_second_form_is_short_and_the_page_owns_the_hardware_section(self):
+        for field in ("finding", "done", "limits"):
+            self.second_form(lambda m: m.pop(field))
+            self.assertIn(f"schema 2 needs {field}", self.errors())
+            self.fresh()
+        self.second_form(lambda m: m.update(done="Long. " * 80))
+        self.assertIn("done is 479 characters; keep it to two or three sentences", self.errors())
         self.fresh()
-        self.second_form(section="\n## Hardware stage (to be validated)\n\nNothing shown.\n")
-        self.assertIn("the hardware section must show the rows", self.errors())
+        self.second_form()
+        self.edit_entry(ENTRY, lambda m: None, body=lambda t: t + "\n## Hardware stage (to be validated)\n\nText.\n")
+        self.assertIn("remove the section from the body", self.errors())
+
+    def test_evidence_link_into_a_git_host_names_a_commit(self):
+        self.second_form(lambda m: m["evidence"][0].update(link="https://github.com/example/research/tree/main/comparison"))
+        self.assertIn("must name a commit (40 characters), not a branch", self.errors())
+        self.fresh()
+        self.second_form(lambda m: m["evidence"][0].update(link=self.COMPARISON_PINNED))
+        self.assertNotIn("must name a commit", self.errors())
 
     def test_topic_with_nothing_for_hardware_says_so(self):
-        self.second_form(rows=[], section="\n## Hardware stage (to be validated)\n\n{% include exploration-hardware.html %}\n")
+        self.second_form(rows=[])
         self.assertIn("an empty hardware_stage needs hardware_stage_note", self.errors())
         self.fresh()
-        self.second_form(lambda m: m.update(hardware_stage_note="Nothing here needs hardware: the question is about a data format."), rows=[],
-                         section="\n## Hardware stage (to be validated)\n\n{% include exploration-hardware.html %}\n")
+        self.second_form(lambda m: m.update(hardware_stage_note="Nothing here needs hardware: the question is about a data format."), rows=[])
         self.assertEqual(self.errors().replace("exploration autonomous-dc-network-stability: translations disagree on status ['compared-with-open-data', 'concept']", ""), "")
 
     def test_software_stage_complete_needs_evidence_and_a_filled_hardware_stage(self):

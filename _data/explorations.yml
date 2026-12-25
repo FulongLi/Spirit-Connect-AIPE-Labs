@@ -56,6 +56,9 @@ statuses:
       en: "Model or simulation results have been compared with measurements that others published as open data. This project made no measurement; the comparison holds only for the conditions that data set covers."
       zh: "模型或仿真结果已与他人公开发布的测量数据对比。本项目没有做任何测量；对比只在该数据集覆盖的条件下成立。"
     requires: [open-data-comparison]
+    card_note:
+      en: "Compared with measurements published by others; not validated on AIPE hardware"
+      zh: "已与他人公开的测量数据对比；尚未在 AIPE 硬件上验证"
   - key: human-reviewed
     label: {en: "Human reviewed", zh: "已人工评审"}
     summary:
@@ -131,12 +134,22 @@ sections:
     - "人工评审与验证"
     - "开放贡献"
 
-# Topics written to the second form of the template (front matter `schema: 2`) end with one more section, backed
-# by the front-matter list `hardware_stage`: what the software stage predicts and what a laboratory must measure
-# to confirm or refute it. A topic that records model, simulation, open-data or experiment evidence must use it.
+# Topics written to the second form of the template (front matter `schema: 2`) are short pages: the finding, the
+# figures, `done` and `limits` (two or three sentences each), then the hardware stage from the front-matter list
+# `hardware_stage`: what the software stage predicts and what a laboratory must measure to confirm or refute it.
+# The eight sections stay required and are shown folded as the full record. A topic that records model,
+# simulation, open-data or experiment evidence must use this form.
 hardware_section:
   en: "Hardware stage (to be validated)"
   zh: "硬件阶段（待验证）"
+second_form:
+  summary_limit: 400   # characters, for `done` and for `limits`
+  done: {en: "What was done", zh: "做了什么"}
+  limits: {en: "Limits", zh: "局限"}
+  record: {en: "Full record", zh: "完整记录"}
+  record_note:
+    en: "Research question, hypothesis, background, method, findings, limits, review and references"
+    zh: "研究问题、假设、背景、方法、发现、局限、评审与参考文献"
 # A page may say that its software stage is complete (front matter `software_stage_complete: true`) only when it
 # records one of these kinds of evidence and its hardware stage is filled in. It is a plain line, not a status.
 software_stage:
