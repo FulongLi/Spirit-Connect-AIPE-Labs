@@ -2440,3 +2440,24 @@ img { max-width: 100%; height: auto; }
 .hub-project-card.hub-project-card-picture p.hub-project-thumb-note { margin: .5rem 0 .35rem; min-height: 2.8em; font-size: .74rem; line-height: 1.4; color: var(--fg-dim); flex: none; }
 .academy-modules-deferred { grid-column: 1 / -1; padding: 12px 18px; border: 1px dashed var(--border-hover); border-radius: 14px; }
 .academy-subject-deferred { margin: 1.2rem auto 0; max-width: 40rem; font-weight: 600; color: var(--fg); }
+/* Frontiers topics of the second form: the finding first, the software-stage line, the hardware stage. */
+.exploration-finding { max-width: 40ch; margin: 0 auto 1rem; font: 700 clamp(1.25rem, 2.6vw, 1.6rem)/1.35 var(--font-display); color: var(--fg); }
+.exploration-stage-line, .exploration-card-stage { font-size: .82rem; font-weight: 600; color: var(--fg); }
+.exploration-stage-line { margin: 0 auto 1.4rem; }
+.exploration-card-stage { display: block; margin-top: .35rem; }
+.exploration-status-compared-with-open-data { border-color: var(--fg); }
+.exploration-status-closed-inconclusive { border-style: dashed; }
+.exploration-figures { margin: 0 0 2rem; }
+.exploration-hardware { display: grid; gap: 12px; margin: 1.2rem 0; }
+.exploration-article .exploration-hardware-row h3 { margin: 0 0 12px; font: 600 1.05rem/1.4 var(--font-display, inherit); }
+.exploration-hardware-number { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 0 14px; }
+.exploration-hardware-band { font-size: .86rem; color: var(--af-ink2); }
+.exploration-hardware-facts, .exploration-hardware-criterion { display: grid; gap: 8px; margin: 0; }
+.exploration-hardware-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.exploration-hardware-facts > div, .exploration-hardware-criterion > div { padding: 8px 12px; border: 1px solid var(--af-hair); border-radius: 10px; background: var(--af-soft); }
+.exploration-hardware-criterion { margin-top: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.exploration-article .exploration-hardware dt { margin: 0 0 2px; font-size: .74rem; font-weight: 600; color: var(--af-ink2); }
+.exploration-article .exploration-hardware dd { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--af-ink); }
+.exploration-hardware-none { padding: 12px 16px; border: 1px dashed var(--border-hover); border-radius: 12px; }
+@media (max-width: 700px) { .exploration-hardware-facts, .exploration-hardware-criterion { grid-template-columns: 1fr; } }
+.exploration-hardware .afig-st:not(.afig-st-ok):not(.afig-st-warn) { background: #fff; border: 1px solid var(--af-hair); color: var(--af-ink2); } .exploration-hardware .afig-st:not(.afig-st-ok):not(.afig-st-warn) i { background: var(--af-ink2); }

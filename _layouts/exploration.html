@@ -4,7 +4,8 @@ layout: default
 {%- comment -%}
   One AIPE Frontiers topic (an entry of the explorations collection). Front
   matter is documented in docs/exploration-template.md and checked by tools/content_data.py: the status must be supported by the
-  evidence list, and the body must contain the eight required sections.
+  evidence list, and the body must contain the eight required sections; a topic of the second form (schema: 2)
+  also shows its finding first, its figures, and ends with the hardware stage.
   The page reuses the article shell (table of contents, MathJax) of blog posts.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: 'en' -%}
@@ -19,7 +20,13 @@ layout: default
       <a href="{{ lp | append: '/academia/' | relative_url }}">{{ t.nav_academia }}</a><span aria-hidden="true">/</span><a href="{{ lp | append: '/frontiers/' | relative_url }}">{{ t.nav_research }}</a><span aria-hidden="true">/</span>{% include exploration-status.html status=page.status lang=lang %}
     </nav>
     <h1>{{ page.title }}</h1>
+    {%- if page.finding %}
+    <p class="exploration-finding">{{ page.finding }}</p>
+    {%- endif %}
     <p class="exploration-question">{{ page.question }}</p>
+    {%- if page.software_stage_complete %}
+    <p class="exploration-stage-line">{{ ex.software_stage.line[lang] }}</p>
+    {%- endif %}
     <dl class="exploration-facts">
       <div><dt>{{ t.explorations_domains }}</dt><dd>{%- for key in page.domains -%}{%- assign domain = hub.domains | where: "key", key | first -%}{%- if domain.url %}{% assign domain_href = domain.url %}{% else %}{% assign domain_href = '/engineering/#' | append: domain.key %}{% endif -%}<a href="{{ lp | append: domain_href | relative_url }}">{{ domain.title[lang] }}</a>{% unless forloop.last %} · {% endunless %}{%- endfor -%}</dd></div>
       <div><dt>{{ t.explorations_opened }}</dt><dd>{% if lang == 'zh' %}{{ page.opened | date: "%Y年%-m月%-d日" }}{% else %}{{ page.opened | date: "%-d %B %Y" }}{% endif %}</dd></div>
@@ -52,6 +59,15 @@ layout: default
         {%- endif %}
       </aside>
 
+      {%- assign figure_count = page.figures | size %}
+      {%- if figure_count > 0 %}
+      <div class="exploration-figures {% if figure_count == 1 %}pj-single{% else %}pj-pair pj-pair-top{% endif %}">
+        {%- for f in page.figures %}
+        {% include {{ f }} lang=lang %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
       <article class="post-article blog-post-article exploration-article" id="article-overview">
         {{ content }}
       </article>
@@ -68,7 +84,7 @@ layout: default
               {%- assign kind = ex.evidence_kinds | where: "key", item.kind | first %}
               <tr>
                 <td>{{ kind.label[lang] }}</td>
-                <td>{{ item.summary }}{% if item.reviewer %}<br><span class="exploration-reviewer">{{ t.explorations_reviewer }}: {{ item.reviewer }}</span>{% endif %}{% if item.link %}<br><a href="{{ item.link | relative_url }}">{{ t.explorations_col_source }} →</a>{% endif %}</td>
+                <td>{{ item.summary }}{% if item.reviewer %}<br><span class="exploration-reviewer">{{ t.explorations_reviewer }}: {{ item.reviewer }}</span>{% endif %}{% if item.dataset %}<br><span class="exploration-reviewer">{% if lang == 'zh' %}数据集：{{ item.dataset.name }}；来源：{{ item.dataset.source }}；许可证：{{ item.dataset.licence }}{% else %}Data set: {{ item.dataset.name }}; source: {{ item.dataset.source }}; licence: {{ item.dataset.licence }}{% endif %}</span>{% endif %}{% if item.link %}<br><a href="{{ item.link | relative_url }}">{{ t.explorations_col_source }} →</a>{% endif %}</td>
                 <td>{{ item.date | date: "%Y-%m-%d" }}</td>
               </tr>
               {%- endfor %}

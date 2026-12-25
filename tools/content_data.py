@@ -5,7 +5,9 @@
 Explorations (_explorations/*.md, _explorations/zh/*.md) must:
   - use a status, evidence kinds and domains defined in the shared data files;
   - record the evidence their status claims (a status is never self-asserted);
-  - contain the eight required sections, in order, in their own language;
+  - contain the eight required sections, in order, in their own language; a topic of the second form
+    (schema: 2, required once it records model, simulation, open-data or experiment evidence) ends with the
+    hardware stage, whose rows each carry a number, an instrument and an acceptance criterion;
   - link only Hub artifacts that exist and pages that resolve in their language;
   - keep the same status as their translation, when one exists.
 
@@ -56,6 +58,58 @@ def hub_ids(hub):
     for item in hub["artifacts"]:
         ids.update(item[key] for key in ("registry", "id", "academy") if key in item)
     return ids
+
+
+HARDWARE_INCLUDE = "{% include exploration-hardware.html %}"
+
+
+def validate_hardware_stage(meta, body, where, errors):
+    """The hardware stage of a schema 2 topic: either rows, each a prediction a laboratory can confirm or refute,
+    or one sentence saying that nothing needs hardware. A row without a number, an instrument and a criterion is
+    refused, so the page cannot hand over a wish. Returns whether the stage is filled in."""
+    before = len(errors)
+    rows, note = meta.get("hardware_stage"), str(meta.get("hardware_stage_note") or "").strip()
+    if not isinstance(rows, list):
+        errors.append(f"{where}: schema 2 needs hardware_stage (a list; empty when nothing needs hardware)")
+        return False
+    if not rows:
+        if not note:
+            errors.append(f"{where}: an empty hardware_stage needs hardware_stage_note, one sentence saying that nothing needs hardware and why")
+        return bool(note)
+    number = lambda v: type(v) in (int, float)
+    filled = lambda v: isinstance(v, str) and bool(v.strip())
+    ids = []
+    for index, row in enumerate(rows):
+        label = f"{where}: hardware_stage[{index}]"
+        if not isinstance(row, dict):
+            errors.append(f"{label}: must be a mapping")
+            continue
+        ids.append(row.get("id"))
+        if not filled(row.get("id")) or not re.fullmatch(r"H[1-9][0-9]?", row["id"]):
+            errors.append(f"{label}: id must be H1, H2, ...")
+        for field in ("prediction", "quantity", "operating_point", "build"):
+            if not filled(row.get(field)):
+                errors.append(f"{label}: {field} is missing")
+        predicted = row.get("predicted") if isinstance(row.get("predicted"), dict) else {}
+        if not all(number(predicted.get(f)) for f in ("value", "low", "high")) or not filled(predicted.get("unit")):
+            errors.append(f"{label}: predicted needs a number: value, low, high and unit")
+        elif not predicted["low"] <= predicted["value"] <= predicted["high"] or predicted["low"] == predicted["high"]:
+            errors.append(f"{label}: predicted needs low <= value <= high and a band wider than zero")
+        if not filled(predicted.get("dominated_by")):
+            errors.append(f"{label}: predicted.dominated_by must say what dominates the band")
+        instrument = row.get("instrument") if isinstance(row.get("instrument"), dict) else {}
+        if not filled(instrument.get("class")) or not filled(instrument.get("requirement")):
+            errors.append(f"{label}: instrument needs its class and the accuracy or bandwidth required")
+        criterion = row.get("criterion") if isinstance(row.get("criterion"), dict) else {}
+        if not all(filled(criterion.get(f)) for f in ("confirmed", "refuted", "inconclusive")):
+            errors.append(f"{label}: criterion needs confirmed, refuted and inconclusive, written now")
+    if len(set(ids)) != len(ids):
+        errors.append(f"{where}: hardware_stage ids must be unique")
+    if note:
+        errors.append(f"{where}: hardware_stage_note is for a topic with no rows")
+    if HARDWARE_INCLUDE not in body:
+        errors.append(f"{where}: the hardware section must show the rows with {HARDWARE_INCLUDE}")
+    return len(errors) == before
 
 
 def validate_explorations(root, hub, errors):
@@ -115,6 +169,11 @@ def validate_explorations(root, hub, errors):
                 errors.append(f"{label}: needs a summary and a date")
             if kind.get("link") and not item.get("link"):
                 errors.append(f"{label}: {kind['key']} evidence must link to its files or data")
+            if kind.get("dataset"):
+                dataset = item.get("dataset") if isinstance(item.get("dataset"), dict) else {}
+                absent = [f for f in ("name", "source", "licence") if not str(dataset.get(f) or "").strip()]
+                if absent:
+                    errors.append(f"{label}: {kind['key']} evidence must name the data set ({', '.join(absent)} missing)")
             if kind.get("reviewer") and not item.get("reviewer"):
                 errors.append(f"{label}: human-review evidence must name the reviewer")
             if item.get("link") and not str(item["link"]).startswith("http") and not hub_data.resolves(item["link"], paths):
@@ -131,9 +190,36 @@ def validate_explorations(root, hub, errors):
         if meta.get("featured") and not recorded:
             errors.append(f"{where}: only explorations with recorded evidence can be featured")
 
+        # The second form of the template: a hardware-stage section at the end, backed by front matter.
+        schema = meta.get("schema", 1)
+        if schema not in (1, 2):
+            errors.append(f"{where}: schema must be 1 or 2")
+        needs_hardware = recorded & {"model", "simulation", "open-data-comparison", "experiment"}
+        if needs_hardware and schema != 2:
+            errors.append(f"{where}: a topic with {', '.join(sorted(needs_hardware))} evidence must use schema: 2 and end with the hardware stage")
+        hardware_filled = False
+        if schema == 2:
+            hardware_filled = validate_hardware_stage(meta, body, where, errors)
+        elif "hardware_stage" in meta or "hardware_stage_note" in meta:
+            errors.append(f"{where}: hardware_stage belongs to schema: 2")
+        if meta.get("software_stage_complete") not in (None, True, False):
+            errors.append(f"{where}: software_stage_complete must be true or false")
+        if meta.get("software_stage_complete") is True:
+            if not recorded & set(data["software_stage"]["needs_any"]):
+                errors.append(f"{where}: software_stage_complete needs one of {', '.join(data['software_stage']['needs_any'])} evidence")
+            if not hardware_filled:
+                errors.append(f"{where}: software_stage_complete needs the hardware stage filled in")
+        for name in meta.get("figures") or []:
+            if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.html", name) or not (root/"_includes"/name).is_file():
+                errors.append(f"{where}: figure {name} is not a file in _includes/")
+        if "finding" in meta and not str(meta["finding"] or "").strip():
+            errors.append(f"{where}: finding is empty")
+
         # Body: the eight sections, in order, in the entry's language.
         headings = [h.strip() for h in re.findall(r"^## (.+)$", body, flags=re.M)]
-        required = data["sections"].get(lang, [])
+        required = list(data["sections"].get(lang, []))
+        if schema == 2:
+            required.append(data["hardware_section"][lang])
         positions = [headings.index(h) if h in headings else -1 for h in required]
         absent = [h for h, p in zip(required, positions) if p < 0]
         if absent:
@@ -158,11 +244,12 @@ def validate_explorations(root, hub, errors):
             other_language = lesson.get("lang", "en") != lang if lesson else (url.startswith("/zh/") != (lang == "zh"))
             if other_language:
                 errors.append(f"{where}: learn URL {url} is not in {lang}")
-        pairs.setdefault(meta["translation_key"], {})[lang] = (where, meta["status"])
+        pairs.setdefault(meta["translation_key"], {})[lang] = (where, (meta["status"], bool(meta.get("software_stage_complete"))))
     for key, versions in pairs.items():
         states = {status for _, status in versions.values()}
         if len(states) > 1:
-            errors.append(f"exploration {key}: translations disagree on status {sorted(states)}")
+            errors.append(f"exploration {key}: translations disagree on status {sorted(str(state[0]) for state in states)}"
+                          + (" or on software_stage_complete" if len({state[0] for state in states}) == 1 else ""))
 
 
 def validate_ownership(root, academy, errors):

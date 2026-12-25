@@ -45,12 +45,61 @@ sequence: an entry can go from Concept straight to Refuted.
 | `under-investigation` | at least one of `literature`, `ai-analysis`, `derivation` |
 | `modelled` | a `model` item |
 | `simulated` | a `simulation` item |
+| `compared-with-open-data` | an `open-data-comparison` item |
 | `human-reviewed` | a `human-review` item naming the `reviewer` |
 | `experimentally-validated` | an `experiment` item |
 | `refuted` | any evidence item |
+| `closed-inconclusive` | any evidence item |
 
-`model`, `simulation` and `experiment` items must `link` to their files or data.
+`model`, `simulation`, `open-data-comparison` and `experiment` items must `link` to
+their files or data. An `open-data-comparison` item sets model or simulation results
+against measurements that someone else published as open data; it must also name the
+`dataset` (`name`, `source`, `licence`) and link to the script and result files. Its
+status reads "Compared with open measurements": it is not an experiment of this
+project, and the page must not word it as one.
+
+A topic ends in one of three ways: `experimentally-validated`, `refuted` (the evidence
+contradicts the hypothesis) or `closed-inconclusive` (the work has stopped and the
+evidence decides neither way). All three keep the page published.
 Only entries with recorded evidence may set `featured: true`.
+
+## The second form: finding first, hardware stage last (`schema: 2`)
+
+A topic that records `model`, `simulation`, `open-data-comparison` or `experiment`
+evidence must set `schema: 2`; a concept may. The second form keeps the eight sections
+and adds:
+
+- **`finding`** (optional): the result in one sentence, shown first on the page, above
+  the question. Write it only when there is a result.
+- **`figures`** (optional): include files (`_includes/<name>.html`) shown before the
+  text, in the shared figure style (`assets/figures.css`, reference sheet at
+  `/style/figures/`). A figure is drawn by a script from the topic's published result
+  files, never typed in; say in its caption what kind of result it is.
+- **A last section, "Hardware stage (to be validated)"** (Chinese: 硬件阶段（待验证）),
+  backed by the front-matter list `hardware_stage`. It is the hand-over to a
+  laboratory: each row is one prediction of the software stage that a measurement can
+  confirm or refute. A row has
+  - `id` (`H1`, `H2`, …) and `prediction`, one sentence;
+  - `quantity` and `operating_point`;
+  - `predicted`: `value`, `low`, `high` (numbers, `low <= value <= high`), `unit`, and
+    `dominated_by`, what dominates the width of the band;
+  - `build`: what must be built or measured;
+  - `instrument`: `class` and `requirement` (the accuracy or bandwidth needed);
+  - `criterion`: `confirmed`, `refuted` and `inconclusive`, written now, before any
+    measurement: confirmed inside the band, refuted outside it, inconclusive when the
+    measurement uncertainty is wider than the band.
+
+  The check refuses a row without a number, an instrument and a criterion. The section
+  shows the rows with `{% include exploration-hardware.html %}`. A topic with nothing
+  for hardware sets `hardware_stage: []` and says so in one sentence in
+  `hardware_stage_note`.
+- **`software_stage_complete: true`** (optional): allowed only when the topic records
+  `model`, `simulation` or `open-data-comparison` evidence and its hardware stage is
+  filled in. The page and the index then show the plain line "Software stage complete;
+  hardware validation open". It is not a status and does not replace one.
+
+Keep such a page short: the finding, the figures, and text only where a figure cannot
+say it.
 
 ## Hub artifacts
 
@@ -76,6 +125,9 @@ domains: [converters]                     # keys from _data/hub.yml domains
 topics: [Power Electronics]               # optional card tags, in the entry's language
 opened: 2026-10-08
 updated: 2026-10-08
+schema: 2                                 # required once model, simulation, open-data or experiment evidence is recorded
+# finding: "The result in one sentence."  # only when there is a result
+# figures: [pfig-<topic>-<name>.html]     # drawn by a script from the result files
 featured: false
 math: true                                # only if the page uses equations
 ai_disclosure: "How AI was used to prepare this page, and what has (not) been reviewed."
@@ -89,6 +141,26 @@ evidence: []
 #     summary: "Checked the derivation in sections 2–3; open concerns recorded in issue #12."
 #     reviewer: "Name, affiliation"
 #     date: 2026-11-15
+#   - kind: open-data-comparison
+#     summary: "What was compared with what, over which conditions, and how large the difference is."
+#     date: 2026-12-01
+#     link: https://github.com/<owner>/<repo>/tree/<commit>/comparison
+#     dataset: {name: "Data set name", source: "Who measured and published it", licence: "CC-BY-4.0"}
+hardware_stage: []                        # schema 2: rows as below, or [] with hardware_stage_note
+hardware_stage_note: "Nothing in this topic needs hardware yet: it has no prediction."
+# hardware_stage:
+#   - id: H1
+#     prediction: "One sentence a measurement can confirm or refute."
+#     quantity: "Core loss of the transformer"
+#     operating_point: "10 kW, 800 V to 400 V, 100 kHz, 100 °C"
+#     predicted: {value: 21.5, low: 17.0, high: 26.0, unit: "W", dominated_by: "What dominates the band."}
+#     build: "What must be built or measured."
+#     instrument: {class: "Instrument class", requirement: "Accuracy or bandwidth needed."}
+#     criterion:
+#       confirmed: "Measured value inside 17.0 to 26.0 W."
+#       refuted: "Measured value outside 17.0 to 26.0 W."
+#       inconclusive: "Measurement uncertainty wider than the band."
+# software_stage_complete: true           # only with model, simulation or open-data evidence and a filled hardware stage
 hub:
   uses: []                                # Hub artifact IDs this work could use
   produces: []                            # Hub artifact IDs this work produced
@@ -138,10 +210,17 @@ or further simulations that could confirm or falsify the hypothesis.
 How others can take part, with links to repositories, datasets, simulation files
 or discussions that exist.
 
+## Hardware stage (to be validated)
+
+One sentence on what the software stage could not settle. The rows come from the
+front matter:
+
+{% raw %}{% include exploration-hardware.html %}{% endraw %}
+
 ### References
 
 1. Authors, "Title," *Venue*, volume, year.
 ```
 
 Headings for Chinese entries are 研究问题, 假设, 已有知识, AI 辅助研究, 初步发现,
-局限与未知, 人工评审与验证 and 开放贡献.
+局限与未知, 人工评审与验证 and 开放贡献, and for the second form 硬件阶段（待验证）.

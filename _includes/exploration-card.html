@@ -11,11 +11,14 @@
 <a class="exploration-card" href="{{ entry.url | relative_url }}">
   <span class="exploration-card-meta">
     {% include exploration-status.html status=entry.status lang=ec_lang %}
-    {%- unless entry.status == 'experimentally-validated' or entry.status == 'refuted' %}
+    {%- unless entry.status == 'experimentally-validated' or entry.status == 'refuted' or entry.status == 'closed-inconclusive' %}
     <span>{{ ec_t.explorations_hypothesis_note }}</span>
     {%- endunless %}
   </span>
   <strong>{{ entry.title }}</strong>
+  {%- if entry.software_stage_complete %}
+  <span class="exploration-card-stage">{{ site.data.explorations.software_stage.line[ec_lang] }}</span>
+  {%- endif %}
   <span class="exploration-card-question">{{ entry.question }}</span>
   <span class="exploration-card-tags">
     {%- if entry.topics -%}
