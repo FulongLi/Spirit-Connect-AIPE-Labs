@@ -14,9 +14,10 @@
   <section class="afig exploration-hardware-row" id="{{ row.id | downcase }}">
     <p class="afig-label">{{ row.id }} · {% if eh_zh %}尚未在硬件上验证{% else %}not yet validated on hardware{% endif %}</p>
     <h3>{{ row.prediction }}</h3>
+    {%- assign eh_unit = row.predicted.unit | strip %}
     <div class="exploration-hardware-number">
-      <span class="afig-tile-v">{{ row.predicted.value }}<small>{{ row.predicted.unit }}</small></span>
-      <span class="exploration-hardware-band">{% if eh_zh %}预测区间 {{ row.predicted.low }} 至 {{ row.predicted.high }} {{ row.predicted.unit }}{% else %}predicted band {{ row.predicted.low }} to {{ row.predicted.high }} {{ row.predicted.unit }}{% endif %}</span>
+      <span class="afig-tile-v">{{ row.predicted.value }}{% if eh_unit != "" %}<small>{{ eh_unit }}</small>{% endif %}</span>
+      <span class="exploration-hardware-band">{% if eh_zh %}预测区间 {{ row.predicted.low }} 至 {{ row.predicted.high }}{% else %}predicted band {{ row.predicted.low }} to {{ row.predicted.high }}{% endif %}{% if eh_unit != "" %} {{ eh_unit }}{% endif %}</span>
     </div>
     <dl class="exploration-hardware-criterion">
       <div><dt><span class="afig-st afig-st-ok"><i></i>{% if eh_zh %}证实{% else %}Confirmed{% endif %}</span></dt><dd>{{ row.criterion.confirmed }}</dd></div>
@@ -34,4 +35,7 @@
   </section>
   {%- endfor %}
 </div>
+{%- if page.hardware_stage_link %}
+<p class="exploration-hardware-plan"><a href="{{ page.hardware_stage_link }}" target="_blank" rel="noopener">{% if eh_zh %}{{ site.data.explorations.second_form.test_plan.zh }}{% else %}{{ site.data.explorations.second_form.test_plan.en }}{% endif %} ↗</a></p>
+{%- endif %}
 {%- endif %}
