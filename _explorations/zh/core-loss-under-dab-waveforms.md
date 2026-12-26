@@ -102,15 +102,18 @@ hub:
   - aipe.electrical-design
   produces: []
 learn:
+- title: 磁芯损耗与绕组损耗
+  url: /academy/power-electronics/core-loss-and-winding-loss-zh/
+  kind: AIPE Academy
+- title: 变换器中的变压器：模型与设计
+  url: /academy/power-electronics/transformer-design-for-converters-zh/
+  kind: AIPE Academy
 - title: AIPE Magnetics Database（磁性元件数据库）
   url: /zh/database/magnetics/
   kind: 数据
 - title: AIPE Magnetics Design
   url: /zh/hub/tools/magnetics-design/
   kind: 工具
-- title: 损耗预算与效率曲线
-  url: /academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/
-  kind: AIPE Academy
 figures:
 - efig-core-loss-dab-temperature.html
 - efig-core-loss-dab-bias.html

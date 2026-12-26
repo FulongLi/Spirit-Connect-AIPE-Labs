@@ -97,11 +97,14 @@ hub:
   - aipe.semiconductor-database
   produces: []
 learn:
+- title: 双有源桥基础
+  url: /academy/power-electronics/dual-active-bridge-fundamentals-zh/
+  kind: AIPE Academy
+- title: 软开关：零电压开关与零电流开关
+  url: /academy/power-electronics/soft-switching-zvs-and-zcs-zh/
+  kind: AIPE Academy
 - title: 死区、米勒误导通与保护
   url: /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
-  kind: AIPE Academy
-- title: MOSFET 与 IGBT 的导通和开关行为
-  url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
   kind: AIPE Academy
 - title: AIPE Electrical Design
   url: /zh/hub/tools/electrical-design/

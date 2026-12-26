@@ -97,11 +97,14 @@ hub:
     - "aipe.semiconductor-database"
   produces: []
 learn:
+  - title: "Dual active bridge fundamentals"
+    url: /academy/power-electronics/dual-active-bridge-fundamentals/
+    kind: "AIPE Academy"
+  - title: "Soft switching: ZVS and ZCS"
+    url: /academy/power-electronics/soft-switching-zvs-and-zcs/
+    kind: "AIPE Academy"
   - title: "Dead time, Miller turn-on and protection"
     url: /academy/power-electronics/dead-time-miller-turn-on-and-protection/
-    kind: "AIPE Academy"
-  - title: "Conduction and switching behaviour of MOSFETs and IGBTs"
-    url: /academy/power-electronics/conduction-and-switching-behaviour/
     kind: "AIPE Academy"
   - title: "AIPE Electrical Design"
     url: /hub/tools/electrical-design/
