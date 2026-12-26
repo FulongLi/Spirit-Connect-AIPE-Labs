@@ -29,6 +29,13 @@ efig-core-loss-dab-temperature:
   file: topics/001-core-loss-under-dab-waveforms/results/design_fixed_published.csv
   sha256: c717b1b00506ce53b4ef5c238251060b7b094769376bd630d0525f2e7450247b
   rows: v2_V == 400, T_degC <= 90, measured_covered true, dwell_fraction in 0, 0.125, 0.2, 0.4
+  also:
+    file: topics/001-core-loss-under-dab-waveforms/results/heldout_verdicts.json
+    sha256: 0492cc82a53fea2d95aca41e41b3009924ede4506f6b09ba5c7244de5cdc663f
+    values:
+      median_error_percent_first_and_last_temperature:
+      - 37.52
+      - -2.61
   values:
     temperatures_degC:
     - 25.0
