@@ -31,6 +31,9 @@ class ContentDataTests(unittest.TestCase):
         cls.pristine = tempfile.TemporaryDirectory()
         cls.base = Path(cls.pristine.name)/"site"
         shutil.copytree(ROOT, cls.base, ignore=ignore)
+        (cls.base/"_includes").mkdir()                 # the figures that published topics name must exist
+        for figure in (ROOT/"_includes").glob("efig-*.html"):
+            shutil.copy(figure, cls.base/"_includes")
 
     @classmethod
     def tearDownClass(cls):
@@ -190,6 +193,56 @@ class ContentDataTests(unittest.TestCase):
         self.second_form(lambda m: m.update(hardware_stage_note="Nothing here needs hardware: the question is about a data format."), rows=[])
         self.assertEqual(self.errors().replace("exploration autonomous-dc-network-stability: translations disagree on status ['compared-with-open-data', 'concept']", ""), "")
 
+    def test_second_form_cannot_grow_into_a_report(self):
+        import copy
+        self.second_form(lambda m: m.update(finding="F" * 201))
+        self.assertIn("finding is 201 characters (at most 200)", self.errors())
+        for path, limit in ((("prediction",), 160), (("quantity",), 140), (("operating_point",), 140), (("build",), 140),
+                            (("measurement",), 140), (("predicted", "dominated_by"), 140), (("instrument", "class"), 120),
+                            (("instrument", "requirement"), 160), (("criterion", "refuted"), 100)):
+            self.fresh()
+            row = copy.deepcopy(self.ROW)
+            target = row
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = "x" * (limit + 1)
+            self.second_form(rows=[row])
+            self.assertIn(f"{'.'.join(path)} is {limit + 1} characters (at most {limit})", self.errors())
+            self.fresh()
+            target[path[-1]] = "x" * limit
+            self.second_form(rows=[row])
+            self.assertNotIn("characters (at most", self.errors())
+        self.fresh()
+        rows = [dict(copy.deepcopy(self.ROW), id=f"H{n}") for n in range(1, 5)]
+        self.second_form(rows=rows)
+        self.assertIn("hardware_stage has 4 rows (at most 3)", self.errors())
+
+    def test_a_ratio_has_an_empty_unit(self):
+        import copy
+        row = copy.deepcopy(self.ROW); row["predicted"].update(value=1.87, low=1.68, high=2.05, unit="")
+        self.second_form(rows=[row])
+        self.assertNotIn("hardware_stage[0]", self.errors())
+        self.fresh()
+        row["predicted"]["unit"] = "1"
+        self.second_form(rows=[row])
+        self.assertIn('a ratio has an empty unit, not "1"', self.errors())
+        self.fresh()
+        row["predicted"].pop("unit")
+        self.second_form(rows=[row])
+        self.assertIn("predicted needs a number", self.errors())
+
+    def test_test_plan_link_names_a_commit_in_github(self):
+        good = "https://github.com/example/research/blob/" + "a" * 40 + "/topics/001/HARDWARE-STAGE.md"
+        self.second_form(lambda m: m.update(hardware_stage_link=good))
+        self.assertNotIn("hardware_stage_link", self.errors())
+        for bad in ("https://github.com/example/research/blob/main/HARDWARE-STAGE.md", "https://example.org/plan", "/hub/"):
+            self.fresh()
+            self.second_form(lambda m: m.update(hardware_stage_link=bad))
+            self.assertIn("hardware_stage_link must be a link into GitHub at a full commit", self.errors())
+        self.fresh()
+        self.second_form(lambda m: m.update(hardware_stage_link=good, hardware_stage_note="Nothing needs hardware."), rows=[])
+        self.assertIn("hardware_stage_link needs hardware rows", self.errors())
+
     def test_software_stage_complete_needs_evidence_and_a_filled_hardware_stage(self):
         lit = {"kind": "literature", "summary": "Read", "date": TODAY}
         self.second_form(lambda m: m.update(status="under-investigation", evidence=[lit], software_stage_complete=True))
@@ -197,6 +250,23 @@ class ContentDataTests(unittest.TestCase):
         self.fresh()
         self.second_form(lambda m: m.update(software_stage_complete=True), rows=[])
         self.assertIn("software_stage_complete needs the hardware stage filled in", self.errors())
+
+    def test_figures_of_published_topics_are_drawn_from_a_recorded_result_file(self):
+        """A research figure (an include named efig-*) is written by a script from a result file at a commit; the
+        record names both, so a figure cannot be typed in or outlive its script."""
+        records = yaml.safe_load((ROOT/"_data/exploration_figures.yml").read_text(encoding="utf-8"))
+        used = set()
+        for path in content_data.exploration_files(ROOT):
+            meta, _ = content_data.split_front_matter(path)
+            for name in meta.get("figures") or []:
+                self.assertTrue(name.startswith("efig-"), f"{path.name}: {name} is not a research figure")
+                used.add(name[:-len(".html")])
+        self.assertEqual(used, set(records))
+        for name, rec in records.items():
+            self.assertRegex(rec["commit"], r"^[0-9a-f]{40}$", name)
+            self.assertRegex(rec["sha256"], r"^[0-9a-f]{64}$", name)
+            self.assertTrue((ROOT/rec["script"]).is_file(), name)
+            self.assertIn("Generated by " + rec["script"], (ROOT/"_includes"/f"{name}.html").read_text(encoding="utf-8"), name)
 
     def test_closed_inconclusive_needs_some_evidence_and_concepts_stay_as_they_are(self):
         self.edit_entry(ENTRY, lambda m: m.update(status="closed-inconclusive"))

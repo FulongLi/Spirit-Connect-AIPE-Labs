@@ -1,0 +1,119 @@
+# Data figures of research topic pages, written by the scripts in tools/figures/. Do not edit by hand.
+# Each names the repository, commit and result file it was drawn from, with the file's SHA-256.
+efig-core-loss-dab-bias:
+  repository: FulongLi/AIPE-Research
+  commit: c2d5ade41a191461d9f6c08958629497b7ff955f
+  script: tools/figures/research_core_loss_dab.py
+  file: topics/001-core-loss-under-dab-waveforms/results/design_bias_sensitivity.csv
+  sha256: 58401b33b969c637f550e33e720da461c0ff67d7c18faf8e6887f0f06dfb3a2e
+  rows: covered true
+  values:
+    dc_field_A_per_m: 15.0
+    temperatures_degC:
+    - 25.0
+    - 50.0
+    - 70.0
+    - 90.0
+    ratio_to_zero_bias:
+    - 1.2
+    - 1.2258
+    - 1.1864
+    - 1.1307
+    not_covered_A_per_m:
+      '30': rows do not bracket the point
+      '45': 0 rows in the window (< 8)
+efig-core-loss-dab-temperature:
+  repository: FulongLi/AIPE-Research
+  commit: c2d5ade41a191461d9f6c08958629497b7ff955f
+  script: tools/figures/research_core_loss_dab.py
+  file: topics/001-core-loss-under-dab-waveforms/results/design_fixed_published.csv
+  sha256: c717b1b00506ce53b4ef5c238251060b7b094769376bd630d0525f2e7450247b
+  rows: v2_V == 400, T_degC <= 90, measured_covered true, dwell_fraction in 0, 0.125, 0.2, 0.4
+  also:
+    file: topics/001-core-loss-under-dab-waveforms/results/heldout_verdicts.json
+    sha256: 0492cc82a53fea2d95aca41e41b3009924ede4506f6b09ba5c7244de5cdc663f
+    values:
+      median_error_percent_first_and_last_temperature:
+      - 37.52
+      - -2.61
+  values:
+    temperatures_degC:
+    - 25.0
+    - 50.0
+    - 70.0
+    - 90.0
+    flux_density_T: 0.146428
+    error_percent:
+      '0':
+      - 37.46
+      - 19.97
+      - 9.04
+      - -3.34
+      '0.125':
+      - 25.48
+      - 9.87
+      - 0.7
+      - -9.63
+      '0.2':
+      - 20.18
+      - 5.85
+      - -2.03
+      - -11.01
+      '0.4':
+      - 13.39
+      - 0.99
+      - -3.67
+      - -9.13
+efig-dab-soft-switching-boundary:
+  repository: FulongLi/AIPE-Research
+  commit: 789549f95cfda70af647eb206b89625a1473b581
+  script: tools/figures/research_dab_soft_switching.py
+  file: topics/002-dab-soft-switching-range/results/boundaries.csv
+  sha256: 164f37066c74c55428d0e4971b8bb38c45261d78a974af490ae05ede0645a85a
+  rows: all 21 rows; columns A_bridge1_W, B1_bridge1_W, B2_bridge1_W, C_bridge1_W; inf drawn at 10 kW
+  values:
+    boundary_kW_at_400V:
+      C_bridge1_W: 5.2255
+      A_bridge1_W: 0.1
+      B1_bridge1_W: 1.9375
+      B2_bridge1_W: 2.4625
+    lowest_power_of_plane_kW: 0.1
+    criterion_C_not_soft_up_to_rated_power_at_V:
+    - '450'
+efig-dab-soft-switching-dead-time:
+  repository: FulongLi/AIPE-Research
+  commit: 789549f95cfda70af647eb206b89625a1473b581
+  script: tools/figures/research_dab_soft_switching.py
+  file: topics/002-dab-soft-switching-range/results/sensitivities.csv
+  sha256: 52dbc21cb2b9cf34df6785a1612a6618a71d963cb7359c5357ae9c443db1503d
+  rows: name == baseline (200 ns) or name starts with dead_time_ns= and has no _and_; boundary1_400V_W and boundary2_400V_W; inf drawn at 10 kW
+  values:
+    dead_time_ns:
+    - 50.0
+    - 75.0
+    - 100.0
+    - 125.0
+    - 150.0
+    - 200.0
+    - 300.0
+    - 400.0
+    leading_bridge_boundary_kW:
+    - 3.2432
+    - 2.4409
+    - 2.1954
+    - 2.2986
+    - 3.1996
+    - 5.2332
+    - 8.4905
+    - 10.0
+    lagging_bridge_boundary_kW:
+    - 2.0146
+    - 1.661
+    - 1.6442
+    - 1.5935
+    - 1.3946
+    - 0.8275
+    - 0.8887
+    - 0.7757
+    leading_bridge_not_soft_up_to_rated_power_at_ns:
+    - '400'

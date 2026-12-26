@@ -147,6 +147,21 @@ hardware_section:
   zh: "硬件阶段（待验证）"
 second_form:
   summary_limit: 400   # characters, for `done` and for `limits`
+  # Length limits in characters, so that a page cannot grow into a report; detail belongs in the full record
+  # or behind `hardware_stage_link`.
+  limits_chars:
+    finding: 200
+    prediction: 160
+    quantity: 140
+    operating_point: 140
+    build: 140
+    measurement: 140
+    dominated_by: 140
+    instrument_class: 120
+    instrument_requirement: 160
+    criterion: 100
+  max_hardware_rows: 3
+  test_plan: {en: "Full test plan", zh: "完整测试方案"}
   done: {en: "What was done", zh: "做了什么"}
   limits: {en: "Limits", zh: "局限"}
   record: {en: "Full record", zh: "完整记录"}
@@ -157,6 +172,12 @@ second_form:
 # records one of these kinds of evidence and its hardware stage is filled in. It is a plain line, not a status.
 software_stage:
   needs_any: [model, simulation, open-data-comparison]
+  # A topic of the second form with its software stage complete and one of these statuses is a computed and
+  # checked result, not a bare hypothesis: its index card and the counter say so.
+  result_statuses: [modelled, simulated]
+  result_note:
+    en: "Model and simulation result; not validated on hardware"
+    zh: "模型与仿真结果；尚未在硬件上验证"
   line:
     en: "Software stage complete; hardware validation open"
     zh: "软件阶段已完成；硬件验证待进行"
