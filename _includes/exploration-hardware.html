@@ -15,8 +15,22 @@
     <p class="afig-label">{{ row.id }} · {% if eh_zh %}尚未在硬件上验证{% else %}not yet validated on hardware{% endif %}</p>
     <h3>{{ row.prediction }}</h3>
     {%- assign eh_unit = row.predicted.unit | strip %}
+    {%- comment -%}Print the value with as many decimals as its band (1.2 with a band of 1.13 to 1.27 reads 1.20).{%- endcomment -%}
+    {%- assign eh_value = row.predicted.value | append: "" %}
+    {%- assign eh_need = 0 %}
+    {%- for eh_end in (1..2) %}
+    {%- if eh_end == 1 %}{% assign eh_text = row.predicted.low | append: "" %}{% else %}{% assign eh_text = row.predicted.high | append: "" %}{% endif %}
+    {%- if eh_text contains "." %}{% assign eh_dec = eh_text | split: "." | last | size %}{% if eh_dec > eh_need %}{% assign eh_need = eh_dec %}{% endif %}{% endif %}
+    {%- endfor %}
+    {%- assign eh_have = 0 %}
+    {%- if eh_value contains "." %}{% assign eh_have = eh_value | split: "." | last | size %}{% endif %}
+    {%- if eh_need > eh_have %}
+    {%- if eh_have == 0 %}{% assign eh_value = eh_value | append: "." %}{% endif %}
+    {%- assign eh_pad = eh_need | minus: eh_have %}
+    {%- for eh_i in (1..eh_pad) %}{% assign eh_value = eh_value | append: "0" %}{% endfor %}
+    {%- endif %}
     <div class="exploration-hardware-number">
-      <span class="afig-tile-v">{{ row.predicted.value }}{% if eh_unit != "" %}<small>{{ eh_unit }}</small>{% endif %}</span>
+      <span class="afig-tile-v">{{ eh_value }}{% if eh_unit != "" %}<small>{{ eh_unit }}</small>{% endif %}</span>
       <span class="exploration-hardware-band">{% if eh_zh %}预测区间 {{ row.predicted.low }} 至 {{ row.predicted.high }}{% else %}predicted band {{ row.predicted.low }} to {{ row.predicted.high }}{% endif %}{% if eh_unit != "" %} {{ eh_unit }}{% endif %}</span>
     </div>
     <dl class="exploration-hardware-criterion">

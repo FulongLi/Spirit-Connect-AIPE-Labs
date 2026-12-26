@@ -18,10 +18,11 @@ def fmt(v):
 
 def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, aria, refs=(), bands=(),
           marks=(), notes=(), xunit="", right=None, points=False):
-    """series: (ys, colour index 1-4, end label html or "", dashed?). refs: (y, label). bands: (x0, x1).
+    """series: (ys, colour index 1-4, end label html or "", dashed?[, lighter?]). refs: (y, label). bands: (x0, x1).
     marks: (x, y, label, anchor). notes: (x, y, dy, colour index, label), a line named beside it when its
     end is not a clear place for the name. Returns the two <svg> elements."""
     out = []
+    series = [(tuple(s) + (False,))[:5] for s in series]      # an optional fifth value draws the line lighter
     for kind, g in GEOM.items():
         g = dict(g)
         if right:
@@ -42,16 +43,16 @@ def curve(xs, series, *, xmin, xmax, ymin, ymax, yticks, xticks, xticks_narrow, 
         for y, label in refs:
             p.append(f'<line class="afig-ref" x1="{x0}" y1="{fy(y):.1f}" x2="{x1}" y2="{fy(y):.1f}"/>')
             p.append(f'<text class="afig-rl" x="{x0+8}" y="{fy(y)-9:.1f}">{label}</text>')
-        for ys, colour, label, dashed in series:
+        for ys, colour, label, dashed, light in series:
             d = "M" + " L".join(f"{fx(x):.1f},{fy(y):.1f}" for x, y in zip(xs, ys))
             dash = ' stroke-dasharray="7 5"' if dashed else ""
-            p.append(f'<path class="afig-line afig-s{colour}"{dash} d="{d}"/>')
+            p.append(f'<path class="afig-line afig-s{colour}{" afig-light" if light else ""}"{dash} d="{d}"/>')
             if points:                            # the series is a few solved values: show each one
-                p.extend(f'<circle class="afig-dot afig-f{colour}" cx="{fx(x):.1f}" cy="{fy(y):.1f}" r="3.5"/>' for x, y in zip(xs, ys))
-        for ys, colour, label, dashed in series:
+                p.extend(f'<circle class="afig-dot afig-f{colour}" cx="{fx(x):.1f}" cy="{fy(y):.1f}" r="{2.5 if light else 3.5}"/>' for x, y in zip(xs, ys))
+        for ys, colour, label, dashed, light in series:
             if label:
                 p.append(f'<circle class="afig-dot afig-f{colour}" cx="{fx(xs[-1]):.1f}" cy="{fy(ys[-1]):.1f}" r="4"/>')
-        ends = sorted(((fy(ys[-1]), label) for ys, _, label, _ in series if label), key=lambda e: e[0])
+        ends = sorted(((fy(ys[-1]), label) for ys, _, label, _, _ in series if label), key=lambda e: e[0])
         last = -99
         for y, label in ends:                     # keep end labels at least 15 px apart
             y = max(y, last + 15); last = y
