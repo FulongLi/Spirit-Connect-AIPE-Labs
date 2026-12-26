@@ -70,25 +70,25 @@ hardware_stage:
       confirmed: "Measured value between 0 and 40 V."
       refuted: "Measured value outside 0 to 40 V."
       inconclusive: "Measurement uncertainty above 40 V (half the band, or 5 % of the bus if larger)."
-  - id: "H10"
-    prediction: "The output charge of C3M0025065K from 0 to 350 V is 126.5 nC, as the law fitted to four datasheet values gives."
-    quantity: "Output charge of the device from 0 V to 350 V, gate shorted to source"
-    operating_point: "Single device, off state, 25 °C, five parts"
+  - id: "H8"
+    prediction: "At 400 V and 2 kW, shortening the dead time from 200 ns to 100 ns lowers the converter loss by 26.6 W, the capacitive turn-on energy."
+    quantity: "Converter loss with 200 ns dead time minus converter loss with 100 ns"
+    operating_point: "800 V, 400 V, 2 kW, 100 kHz, single phase shift, dead time 200 ns and 100 ns at the gates, equal heat-sink temperature"
     predicted:
-      value: 126.5
-      low: 101
-      high: 152
-      unit: "nC"
-      dominated_by: "Assumed part tolerance of 20 %; the three fitted capacitance forms differ by less than 1 %"
-    build: "No converter: five parts of C3M0025065K (and of C4MS047120K to 800 V) in a test fixture."
-    measurement: "Capacitance against drain-source voltage under DC bias, integrated to charge."
+      value: 26.6
+      low: 11.5
+      high: 34.1
+      unit: "W"
+      dominated_by: "Stray capacitance at the switching node (0 to 100 pF assumed), then the dead time"
+    build: "Dual active bridge, 800 V to 400 V, turns ratio 2, 35 µH, C4MS047120K and C3M0025065K, open-loop single phase shift, dead time switchable."
+    measurement: "DC power on both ports, the two dead times alternated after thermal settling; difference of the losses."
     instrument:
-      class: "Power device analyser or impedance analyser with a high-voltage bias fixture"
-      requirement: "bias to 800 V and 3 % capacitance uncertainty from 20 pF to 3 nF; the band to resolve is 20 %"
+      class: "Two-port power analyser, 0.05 % of reading plus 0.05 % of range or better"
+      requirement: "about 3 W of loss uncertainty at 2 kW before the difference cancels gain and offset, against a predicted 26.6 W; electrical measurement suffices"
     criterion:
-      confirmed: "Measured value between 101 and 152 nC."
-      refuted: "Measured value outside 101 to 152 nC."
-      inconclusive: "Measurement uncertainty above 26 nC, the half-width of the band."
+      confirmed: "Measured value between 11.5 and 34.1 W."
+      refuted: "Measured value outside 11.5 to 34.1 W."
+      inconclusive: "Measurement uncertainty above 11.3 W, the half-width of the band."
 hardware_stage_link: "https://github.com/FulongLi/AIPE-Research/blob/ddd61124f54d70624c5dadfba63031ceb5efdcb4/topics/002-dab-soft-switching-range/HARDWARE-STAGE.md"
 software_stage_complete: true
 hub:

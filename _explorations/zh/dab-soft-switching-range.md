@@ -70,25 +70,25 @@ hardware_stage:
     confirmed: 测量值在 0 到 40 V 之间。
     refuted: 测量值在 0 到 40 V 之外。
     inconclusive: 测量不确定度大于 40 V（区间的一半；若母线电压的 5 % 更大则取后者）。
-- id: H10
-  prediction: C3M0025065K 从 0 到 350 V 的输出电荷为 126.5 nC，与由四个数据手册数值拟合的规律一致。
-  quantity: 器件从 0 V 到 350 V 的输出电荷，栅极与源极短接
-  operating_point: 单个器件，关断状态，25 °C，五只样品
+- id: H8
+  prediction: 在 400 V、2 kW 下，把死区时间从 200 ns 缩短到 100 ns，变换器损耗降低 26.6 W，即开通时的电容能量。
+  quantity: 死区时间为 200 ns 时的变换器损耗减去 100 ns 时的变换器损耗
+  operating_point: 800 V，400 V，2 kW，100 kHz，单移相，栅极处死区时间 200 ns 和 100 ns，散热器温度相同
   predicted:
-    value: 126.5
-    low: 101
-    high: 152
-    unit: nC
-    dominated_by: 假设的器件离散为 20 %；三种拟合的电容形式相差不到 1 %
-  build: 不需要变换器：五只 C3M0025065K（以及测到 800 V 的 C4MS047120K）装在测试夹具中。
-  measurement: 在直流偏压下测电容随漏源电压的变化，再积分得到电荷。
+    value: 26.6
+    low: 11.5
+    high: 34.1
+    unit: W
+    dominated_by: 开关节点的杂散电容（假设为 0 到 100 pF），其次是死区时间
+  build: 双有源桥，800 V 转 400 V，变比 2，35 µH，C4MS047120K 和 C3M0025065K，开环单移相，死区时间可切换。
+  measurement: 测两个端口的直流功率，热稳定后交替切换两种死区时间；取两次损耗之差。
   instrument:
-    class: 功率器件分析仪，或带高压偏置夹具的阻抗分析仪
-    requirement: 偏压到 800 V，在 20 pF 到 3 nF 范围内电容不确定度为 3 %；需要分辨的区间是 20 %
+    class: 双端口功率分析仪，精度为读数的 0.05 % 加量程的 0.05 % 或更好
+    requirement: 在 2 kW 下损耗不确定度约 3 W（作差后增益和偏移误差抵消之前），对应预测的 26.6 W；电气测量即可
   criterion:
-    confirmed: 测量值在 101 到 152 nC 之间。
-    refuted: 测量值在 101 到 152 nC 之外。
-    inconclusive: 测量不确定度大于 26 nC，即区间的半宽。
+    confirmed: 测量值在 11.5 到 34.1 W 之间。
+    refuted: 测量值在 11.5 到 34.1 W 之外。
+    inconclusive: 测量不确定度大于 11.3 W，即区间的半宽。
 hardware_stage_link: https://github.com/FulongLi/AIPE-Research/blob/ddd61124f54d70624c5dadfba63031ceb5efdcb4/topics/002-dab-soft-switching-range/HARDWARE-STAGE.md
 software_stage_complete: true
 hub:
