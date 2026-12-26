@@ -3,7 +3,8 @@
   Tags come from the entry's optional `topics` (in the entry's own language),
   falling back to its engineering domains. Anything short of Experimentally
   validated or Refuted is marked as a hypothesis, not a result; a status with its own
-  `card_note` (compared with open measurements) shows that line instead.
+  `card_note` (compared with open measurements) shows that line instead, and so does a
+  modelled or simulated topic of the second form whose software stage is complete.
 {%- endcomment -%}
 {%- assign ec_lang = include.lang | default: page.lang | default: 'en' -%}
 {%- assign ec_t = site.data.i18n[ec_lang] -%}
@@ -13,7 +14,11 @@
   <span class="exploration-card-meta">
     {% include exploration-status.html status=entry.status lang=ec_lang %}
     {%- assign ec_status = site.data.explorations.statuses | where: "key", entry.status | first %}
-    {%- if ec_status.card_note %}
+    {%- assign ec_result = false %}
+    {%- if entry.schema == 2 and entry.software_stage_complete and site.data.explorations.software_stage.result_statuses contains entry.status %}{% assign ec_result = true %}{% endif %}
+    {%- if ec_result %}
+    <span>{{ site.data.explorations.software_stage.result_note[ec_lang] }}</span>
+    {%- elsif ec_status.card_note %}
     <span>{{ ec_status.card_note[ec_lang] }}</span>
     {%- elsif entry.status != 'experimentally-validated' and entry.status != 'refuted' and entry.status != 'closed-inconclusive' %}
     <span>{{ ec_t.explorations_hypothesis_note }}</span>

@@ -172,6 +172,12 @@ second_form:
 # records one of these kinds of evidence and its hardware stage is filled in. It is a plain line, not a status.
 software_stage:
   needs_any: [model, simulation, open-data-comparison]
+  # A topic of the second form with its software stage complete and one of these statuses is a computed and
+  # checked result, not a bare hypothesis: its index card and the counter say so.
+  result_statuses: [modelled, simulated]
+  result_note:
+    en: "Model and simulation result; not validated on hardware"
+    zh: "模型与仿真结果；尚未在硬件上验证"
   line:
     en: "Software stage complete; hardware validation open"
     zh: "软件阶段已完成；硬件验证待进行"

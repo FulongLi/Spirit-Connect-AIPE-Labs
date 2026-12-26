@@ -116,3 +116,4 @@ figure.afig h3, .section figure.afig h3 { margin: 0 0 2px; font-family: inherit;
 .afig-legend { margin: 8px 0 0; line-height: 1.9; }
 .afig-swatch i.afig-b1 { background: var(--af-s1); height: 4px; } .afig-swatch i.afig-b2 { background: var(--af-s2); } .afig-swatch i.afig-b3 { background: var(--af-s3); } .afig-swatch i.afig-b4 { background: var(--af-s4); }
 .afig-swatch b { font-weight: 600; }
+.afig-legend .afig-swatch i { flex: none; }

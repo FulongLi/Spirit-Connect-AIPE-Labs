@@ -19,7 +19,12 @@ layout: default
 {%- assign compared = entries | where: "status", "compared-with-open-data" -%}
 {%- assign compared_status = ex.statuses | where: "key", "compared-with-open-data" | first -%}
 {%- assign inconclusive = entries | where: "status", "closed-inconclusive" -%}
-{%- assign hypotheses = entries.size | minus: validated.size | minus: refuted.size | minus: compared.size | minus: inconclusive.size -%}
+{%- assign computed = 0 -%}
+{%- for entry in entries -%}{%- if entry.schema == 2 and entry.software_stage_complete and ex.software_stage.result_statuses contains entry.status -%}{%- assign computed = computed | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign hypotheses = entries.size | minus: validated.size | minus: refuted.size | minus: compared.size | minus: inconclusive.size | minus: computed -%}
+{%- assign stat_cells = 3 -%}
+{%- if compared.size > 0 -%}{%- assign stat_cells = stat_cells | plus: 1 -%}{%- endif -%}
+{%- if computed > 0 -%}{%- assign stat_cells = stat_cells | plus: 1 -%}{%- endif -%}
 <header class="explorations-hero">
   <div class="container">
     <nav class="hub-breadcrumb" aria-label="{% if lang == 'zh' %}位置{% else %}Breadcrumb{% endif %}">
@@ -32,9 +37,12 @@ layout: default
       <a class="btn btn-primary" href="#topics">{{ t.explorations_topics }}</a>
       <a class="btn btn-ghost" href="#status">{{ t.explorations_status_kicker }}</a>
     </div>
-    <dl class="explorations-stats{% if compared.size > 0 %} explorations-stats-4{% endif %}">
+    <dl class="explorations-stats{% if stat_cells > 3 %} explorations-stats-more explorations-stats-{{ stat_cells }}{% endif %}">
       <div><dt>{{ t.explorations_topics }}</dt><dd>{{ entries.size }}</dd></div>
       <div><dt>{{ t.explorations_hypotheses }}</dt><dd>{{ hypotheses }}</dd></div>
+      {%- if computed > 0 %}
+      <div><dt>{{ ex.software_stage.result_note[lang] }}</dt><dd>{{ computed }}</dd></div>
+      {%- endif %}
       {%- if compared.size > 0 %}
       <div><dt>{{ compared_status.count_label[lang] }}</dt><dd>{{ compared.size }}</dd></div>
       {%- endif %}
