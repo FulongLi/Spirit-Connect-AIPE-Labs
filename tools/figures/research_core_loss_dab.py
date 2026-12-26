@@ -8,23 +8,18 @@ topics/001-core-loss-under-dab-waveforms/website/figures.md. To regenerate:
     git clone https://github.com/FulongLi/AIPE-Research research && git -C research checkout <COMMIT>
     python tools/figures/research_core_loss_dab.py --checkout research
 """
-import argparse, csv, hashlib, json, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
-
-import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 from afig import curve  # noqa: E402
-from common import ROOT, both, commit_at, head, write  # noqa: E402
+from common import both, commit_at, write  # noqa: E402
+from research import REPOSITORY, frame as _frame, only, record as _record, rows_of as _rows_of  # noqa: E402
 
-REPOSITORY = "FulongLi/AIPE-Research"
 COMMIT = "c2d5ade41a191461d9f6c08958629497b7ff955f"
 TOPIC = "topics/001-core-loss-under-dab-waveforms"
 SCRIPT = "research_core_loss_dab.py"
 SOURCE = f"{REPOSITORY} at {COMMIT[:7]}"
-RECORD = ROOT / "_data" / "exploration_figures.yml"
-RECORD_HEADER = ("# Data figures of research topic pages, written by the scripts in tools/figures/. Do not edit by hand.\n"
-                 "# Each names the repository, commit and result file it was drawn from, with the file's SHA-256.\n")
 DWELLS = ["0", "0.125", "0.2", "0.4"]            # the rows figures.md selects; 0 is the 50 % triangle
 REASONS_ZH = {"rows do not bracket the point": "数据行没有包住该工作点", "0 rows in the window (< 8)": "窗口内 0 行（少于 8 行）"}
 SOURCE_NOTE = both(
@@ -33,25 +28,15 @@ SOURCE_NOTE = both(
 
 
 def rows_of(checkout, name):
-    path = Path(checkout) / TOPIC / "results" / name
-    return list(csv.DictReader(path.open(encoding="utf-8"))), hashlib.sha256(path.read_bytes()).hexdigest()
+    return _rows_of(checkout, TOPIC, name)
 
 
 def record(name, **fields):
-    data = (yaml.safe_load(RECORD.read_text(encoding="utf-8")) if RECORD.exists() else {}) or {}
-    data[name] = dict(repository=REPOSITORY, commit=COMMIT, script="tools/figures/" + SCRIPT, **fields)
-    RECORD.write_text(RECORD_HEADER + yaml.safe_dump(dict(sorted(data.items())), sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
+    _record(name, COMMIT, SCRIPT, **fields)
 
 
 def frame(title, sub, svg, note, caption):
-    return (head(SCRIPT, SOURCE) + '<figure class="afig">\n  <h3>' + title + '</h3>\n  <p class="afig-sub">' + sub + "</p>\n  " + svg
-            + ('\n  <p class="afig-note">' + note + "</p>" if note else "") + "\n  <figcaption>" + caption + "</figcaption>\n</figure>\n")
-
-
-def only(values, what):
-    if len(set(values)) != 1:
-        sys.exit(f"{what} is not one value: {sorted(set(values))}")
-    return values[0]
+    return _frame(SCRIPT, SOURCE, title, sub, svg, note, caption)
 
 
 def main():
