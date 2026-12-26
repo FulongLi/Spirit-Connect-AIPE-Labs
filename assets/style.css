@@ -2496,3 +2496,5 @@ img { max-width: 100%; height: auto; }
 .exploration-summary { grid-template-columns: 1fr; }
 .exploration-card-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .5rem; }
 .exploration-card-chips span { padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: .78rem; font-weight: 600; color: var(--fg); background: var(--bg-white, #fff); }
+.exploration-intro .exploration-intro-question { margin-top: .8rem; font-size: .95rem; line-height: 1.6; color: var(--fg-dim); }
+.exploration-intro-question span { font-weight: 600; }

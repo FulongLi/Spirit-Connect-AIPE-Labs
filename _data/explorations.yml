@@ -166,7 +166,7 @@ second_form:
     criterion: 100
   max_hardware_rows: 3
   done_items: [2, 6]          # rows of `done_items`: what is done, and how each item was checked
-  open_software_max: 5        # rows of `open_software`; empty only when the software stage is complete
+  open_software_max: 5        # rows of `open_software`; must not be empty while the software stage is open
   no_result_status: concept   # the one status whose page may have no `finding`
   labels:
     intro: {en: "Introduction", zh: "简介"}
@@ -176,7 +176,9 @@ second_form:
     done_checked: {en: "Done and checked", zh: "已完成并核对"}
     checked: {en: "Check", zh: "核对"}
     open_software: {en: "Still to do in software", zh: "软件部分尚待完成"}
-    nothing_open: {en: "Nothing open: the software stage is complete.", zh: "无：软件阶段已完成。"}
+    next_software: {en: "Next in software (beyond this topic's question)", zh: "软件方面的后续工作（超出本课题的问题）"}
+    nothing_planned: {en: "Nothing planned.", zh: "暂无。"}
+    question: {en: "The question:", zh: "研究问题："}
     hardware: {en: "To be validated on hardware", zh: "有待硬件验证"}
     hardware_later: {en: "To be defined when the software stage is complete.", zh: "待软件阶段完成后确定。"}
     band: {en: "band", zh: "区间"}

@@ -74,7 +74,8 @@ Only entries with recorded evidence may set `featured: true`.
 ## The page form (`schema: 2`)
 
 Every topic, a concept included, has one page form, so that topics are easy to look
-through. The page shows, in this order: the title; "Introduction"; "Result"; "Where
+through. The page shows, in this order: the title; "Introduction", with the question
+as one line under it; "Result"; "Where
 it stands" in three blocks (done and checked; still to do in software; to be
 validated on hardware); the status with the evidence dots; the figures; "Limits"; the
 hardware cards; the evidence record. The eight sections stay required and checked,
@@ -91,9 +92,11 @@ matter carries:
   and `check` (at most 90: how it was checked, for example "recomputed by a separate
   checker with its own code", or "not checked independently"). A concept lists what
   exists (the question framed, the literature compared) with an honest `check`.
-- **`open_software`**: 0 to 5 rows of at most 140 characters: what is still to do in
-  software. An empty list says that the software stage is complete and is allowed
-  only together with `software_stage_complete: true`; the two must agree.
+- **`open_software`**: 0 to 5 rows of at most 140 characters. While the software stage
+  is open the block is headed "Still to do in software" and must not be empty. With
+  `software_stage_complete: true` the topic's question is answered; the block is then
+  headed "Next in software (beyond this topic's question)", may hold what would extend
+  the work, and prints "Nothing planned." when empty.
 - **`limits`**: two or three sentences (at most 400 characters): where the result
   stops holding.
 - **`figures`** (optional): include files (`_includes/<name>.html`) in the shared
@@ -131,8 +134,7 @@ matter carries:
   adds one sentence in `hardware_stage_note`.
 - **`software_stage_complete: true`** (optional): allowed only when the topic records
   `model`, `simulation` or `open-data-comparison` evidence, its hardware stage is
-  filled in (rows, or the note that nothing needs hardware) and `open_software` is
-  empty. Pure software work can be finished and is then said to be finished; what is
+  filled in (rows, or the note that nothing needs hardware). Pure software work can be finished and is then said to be finished; what is
   still open on hardware is listed.
 
 On the index, a topic's card shows two plain chips under the title: "Software:
@@ -171,7 +173,7 @@ done_items:                               # 2 to 6 rows
     check: "How it was checked, or: not checked independently (at most 90)."
   - text: "What is done."
     check: "How it was checked."
-open_software:                            # 0 to 5 rows; [] only with software_stage_complete: true
+open_software:                            # 0 to 5 rows; not empty while the software stage is open
   - "What is still to do in software (at most 140 characters)."
 limits: "Two or three sentences: where the result stops holding."
 # figures: [pfig-<topic>-<name>.html]     # drawn by a script from the result files

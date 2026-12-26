@@ -259,7 +259,7 @@ def validate_explorations(root, hub, errors):
         todo = meta.get("open_software")
         complete = meta.get("software_stage_complete") is True
         if not isinstance(todo, list) or len(todo) > form["open_software_max"]:
-            errors.append(f"{where}: open_software must be a list of at most {form['open_software_max']} rows (empty when the software stage is complete)")
+            errors.append(f"{where}: open_software must be a list of at most {form['open_software_max']} rows")
         else:
             for index, row in enumerate(todo):
                 if not isinstance(row, str) or not row.strip():
@@ -267,9 +267,7 @@ def validate_explorations(root, hub, errors):
                 elif len(row.strip()) > chars["open_software"]:
                     errors.append(f"{where}: open_software[{index}] is {len(row.strip())} characters (at most {chars['open_software']})")
             if not todo and not complete:
-                errors.append(f"{where}: open_software is empty, which says the software stage is complete; set software_stage_complete or list what is open")
-            if todo and complete:
-                errors.append(f"{where}: software_stage_complete with open_software rows; one of the two is wrong")
+                errors.append(f"{where}: open_software is empty although the software stage is not complete; list what is still to do")
         if data["hardware_section"][lang] in re.findall(r"^## (.+)$", body, flags=re.M):
             errors.append(f"{where}: the hardware stage is shown by the page from hardware_stage; remove the section from the body")
         if meta.get("software_stage_complete") not in (None, True, False):

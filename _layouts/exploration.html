@@ -50,6 +50,7 @@ layout: default
       <section class="exploration-intro" aria-labelledby="introduction">
         <h2 id="introduction">{{ lb.intro[lang] }}</h2>
         <p>{{ page.intro }}</p>
+        <p class="exploration-intro-question"><span>{{ lb.question[lang] }}</span> {{ page.question }}</p>
       </section>
 
       <section class="exploration-result" aria-labelledby="result">
@@ -73,12 +74,12 @@ layout: default
             </ul>
           </div>
           <div class="exploration-stand">
-            <h3>{{ lb.open_software[lang] }}</h3>
+            <h3>{% if page.software_stage_complete %}{{ lb.next_software[lang] }}{% else %}{{ lb.open_software[lang] }}{% endif %}</h3>
             {%- assign open_count = page.open_software | size %}
             {%- if open_count > 0 %}
             <ul>{% for row in page.open_software %}<li>{{ row }}</li>{% endfor %}</ul>
             {%- else %}
-            <p>{{ lb.nothing_open[lang] }}</p>
+            <p>{{ lb.nothing_planned[lang] }}</p>
             {%- endif %}
           </div>
           <div class="exploration-stand">

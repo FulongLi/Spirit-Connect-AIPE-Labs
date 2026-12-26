@@ -175,12 +175,13 @@ class ContentDataTests(unittest.TestCase):
         self.edit_entry(ENTRY, lambda m: m.update(done_items=[item, item]))
         self.assertEqual(self.errors(), "")
 
-    def test_open_software_is_empty_only_when_the_software_stage_is_complete(self):
+    def test_open_software_must_not_be_empty_while_the_software_stage_is_open(self):
         self.edit_entry(ENTRY, lambda m: m.update(open_software=[]))
-        self.assertIn("open_software is empty, which says the software stage is complete", self.errors())
-        self.fresh()
-        self.second_form(lambda m: m.update(software_stage_complete=True))
-        self.assertIn("software_stage_complete with open_software rows", self.errors())
+        self.assertIn("open_software is empty although the software stage is not complete", self.errors())
+        for complete_rows in ([], ["Other modulation schemes: the next topic."]):     # complete: rows are what comes next, or none
+            self.fresh()
+            self.second_form(lambda m: m.update(software_stage_complete=True, open_software=complete_rows))
+            self.assertNotIn("open_software", self.errors())
         for rows, message in ((["x"] * 6, "at most 5 rows"), (["R" * 141], "open_software[0] is 141 characters (at most 140)"), (None, "open_software must be a list")):
             self.fresh()
             self.edit_entry(ENTRY, lambda m: m.update(open_software=rows))
