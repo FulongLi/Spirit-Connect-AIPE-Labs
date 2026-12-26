@@ -88,6 +88,8 @@ for old, new in (("/academy/renewables/", "/academy/renewable-energy/"), ("/zh/a
     redirect = site/old.strip("/")/"index.html"
     if not redirect.is_file() or f'url={new}"' not in redirect.read_text(encoding="utf-8"):
         raise SystemExit(f"Former Academy subject URL does not redirect: {old} -> {new}")
+FORMER_EXPLORATIONS = {lang + "/explorations/" + slug for lang in ("", "/zh")
+                       for slug in ("", "autonomous-dc-network-stability/", "semiconductor-ageing-from-operational-data/")}
 frontiers = ["/frontiers/", "/zh/frontiers/"]
 for source in sorted((root/"_explorations").rglob("*.md")):
     frontiers.append(yaml.safe_load(source.read_text(encoding="utf-8").split("---",2)[1])["permalink"])
@@ -95,8 +97,13 @@ for url in frontiers:
     rendered = (site/url.strip("/")/"index.html").read_text(encoding="utf-8")
     if "<h1>" not in rendered or "{%" in rendered:
         raise SystemExit(f"Unrendered Frontiers page: {url}")
-    # Frontiers was published as Explorations; every former URL must redirect.
+    # Frontiers was published as Explorations; every former URL must redirect. A topic opened after the rename
+    # never had such a URL and gets none.
     old = url.replace("/frontiers/", "/explorations/", 1)
+    if old not in FORMER_EXPLORATIONS:
+        if (site/old.strip("/")/"index.html").is_file():
+            raise SystemExit(f"{old} was never published and must not exist")
+        continue
     redirect = site/old.strip("/")/"index.html"
     if not redirect.is_file() or f'url={url}"' not in redirect.read_text(encoding="utf-8"):
         raise SystemExit(f"Former Explorations URL does not redirect: {old} -> {url}")

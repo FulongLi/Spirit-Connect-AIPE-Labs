@@ -1,0 +1,59 @@
+# Data figures of research topic pages, written by the scripts in tools/figures/. Do not edit by hand.
+# Each names the repository, commit and result file it was drawn from, with the file's SHA-256.
+efig-core-loss-dab-bias:
+  repository: FulongLi/AIPE-Research
+  commit: c2d5ade41a191461d9f6c08958629497b7ff955f
+  script: tools/figures/research_core_loss_dab.py
+  file: topics/001-core-loss-under-dab-waveforms/results/design_bias_sensitivity.csv
+  sha256: 58401b33b969c637f550e33e720da461c0ff67d7c18faf8e6887f0f06dfb3a2e
+  rows: covered true
+  values:
+    dc_field_A_per_m: 15.0
+    temperatures_degC:
+    - 25.0
+    - 50.0
+    - 70.0
+    - 90.0
+    ratio_to_zero_bias:
+    - 1.2
+    - 1.2258
+    - 1.1864
+    - 1.1307
+    not_covered_A_per_m:
+      '30': rows do not bracket the point
+      '45': 0 rows in the window (< 8)
+efig-core-loss-dab-temperature:
+  repository: FulongLi/AIPE-Research
+  commit: c2d5ade41a191461d9f6c08958629497b7ff955f
+  script: tools/figures/research_core_loss_dab.py
+  file: topics/001-core-loss-under-dab-waveforms/results/design_fixed_published.csv
+  sha256: c717b1b00506ce53b4ef5c238251060b7b094769376bd630d0525f2e7450247b
+  rows: v2_V == 400, T_degC <= 90, measured_covered true, dwell_fraction in 0, 0.125, 0.2, 0.4
+  values:
+    temperatures_degC:
+    - 25.0
+    - 50.0
+    - 70.0
+    - 90.0
+    flux_density_T: 0.146428
+    error_percent:
+      '0':
+      - 37.46
+      - 19.97
+      - 9.04
+      - -3.34
+      '0.125':
+      - 25.48
+      - 9.87
+      - 0.7
+      - -9.63
+      '0.2':
+      - 20.18
+      - 5.85
+      - -2.03
+      - -11.01
+      '0.4':
+      - 13.39
+      - 0.99
+      - -3.67
+      - -9.13
