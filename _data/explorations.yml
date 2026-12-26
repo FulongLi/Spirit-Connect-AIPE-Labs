@@ -147,6 +147,21 @@ hardware_section:
   zh: "硬件阶段（待验证）"
 second_form:
   summary_limit: 400   # characters, for `done` and for `limits`
+  # Length limits in characters, so that a page cannot grow into a report; detail belongs in the full record
+  # or behind `hardware_stage_link`.
+  limits_chars:
+    finding: 200
+    prediction: 160
+    quantity: 140
+    operating_point: 140
+    build: 140
+    measurement: 140
+    dominated_by: 140
+    instrument_class: 120
+    instrument_requirement: 160
+    criterion: 100
+  max_hardware_rows: 3
+  test_plan: {en: "Full test plan", zh: "完整测试方案"}
   done: {en: "What was done", zh: "做了什么"}
   limits: {en: "Limits", zh: "局限"}
   record: {en: "Full record", zh: "完整记录"}

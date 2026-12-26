@@ -2447,7 +2447,7 @@ img { max-width: 100%; height: auto; }
 .exploration-card-stage { display: block; margin-top: .35rem; }
 .exploration-status-compared-with-open-data { border-color: var(--fg); }
 .exploration-status-closed-inconclusive { border-style: dashed; }
-.exploration-figures { margin: 0 0 2rem; }
+.exploration-figures { max-width: 720px; margin: 0 0 2rem; }
 .exploration-hardware { display: grid; gap: 12px; margin: 1.2rem 0; }
 .section .exploration-record .exploration-hardware-row h3 { margin: 0 0 12px; color: var(--fg); font: 600 1.05rem/1.4 var(--font-display, inherit); letter-spacing: 0; text-transform: none; }
 .exploration-hardware-number { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 0 14px; }
@@ -2472,3 +2472,6 @@ img { max-width: 100%; height: auto; }
 .exploration-full[open] > summary { margin-bottom: 1.5rem; }
 .explorations-stats-4 { grid-template-columns: repeat(4, minmax(0,1fr)); width: min(100%, 820px); }
 @media (max-width: 700px) { .explorations-stats-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .explorations-stats-4 div:nth-child(3) { border-left: 0; } .explorations-stats-4 div:nth-child(n+3) { border-top: 1px solid var(--border); } }
+.exploration-hardware-row, .exploration-summary, .exploration-finding { overflow-wrap: anywhere; }
+.exploration-hardware-row > * { min-width: 0; }
+.exploration-hardware-plan { margin: 0; font-weight: 600; }
