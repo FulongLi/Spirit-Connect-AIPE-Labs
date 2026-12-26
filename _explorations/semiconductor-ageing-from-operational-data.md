@@ -33,6 +33,21 @@ learn:
   - title: "From Mission Profile to Lifetime: Damage Models, Weibull Statistics and Uncertainty"
     url: /resources/blog/mission-profile-lifetime-estimation/
     kind: "Engineering article"
+schema: 2
+intro: "Power modules in inverters, drives and DC-DC converters wear out: bond wires lift off and solder layers fatigue. Laboratories detect this with dedicated measurements, which most converters in the field never perform. This topic asks whether the same wear can be estimated from signals a converter already measures for control (currents, DC-link voltage, switching commands, a heatsink temperature), without added sensors, test modes or downtime. It is written for engineers who design converters or look after installed ones."
+done_items:
+  - text: "The question and a hypothesis are stated: which measured relationships ageing changes, and what must be separated from it."
+    check: "not checked independently"
+  - text: "The established knowledge on failure mechanisms, temperature estimation and lifetime models is listed with references."
+    check: "references not verified one by one; no independent review"
+  - text: "A method is proposed: observability analysis, synthetic ageing, then public ageing data."
+    check: "not carried out; the public data sets have not been assessed"
+open_software:
+  - "Compute how strongly a heatsink sensor's response depends on junction-to-case resistance, and the smallest detectable change."
+  - "Impose gradual degradation on a loss and thermal model with ambient, cooling and sensor drift; test whether the cause is found correctly."
+  - "Assess whether public accelerated-ageing data hold the signals a converter would have, and evaluate the estimator on them."
+limits: "A heatsink sensor may be too far from the die and too slow to show junction-to-case changes. Cooling degradation and ambient changes look like solder ageing. Losses computed from datasheet values carry errors as large as the effect sought. Methods for IGBTs may not transfer to SiC MOSFETs, and any drift estimate needs a baseline from commissioning."
+hardware_stage: []
 ---
 
 ## Research question

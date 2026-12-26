@@ -19,7 +19,6 @@ updated: 2026-12-25
 featured: false
 schema: 2
 finding: "With its 200 ns dead time the reference bridge hard-switches below about 5 kW at 400 V; the current-direction rule the tools use calls it soft down to no load."
-done: "Registered three criteria and thresholds first; solved the dead-time interval in time with voltage-dependent output capacitance over the plane of power and port-2 voltage; ran sensitivities to dead time, inductance and turns ratio; a separate checker confirmed the turn-on voltages with its own ngspice circuit and recomputed the headline numbers; wrote ten hardware predictions, three shown here."
 limits: "The result hinges on the effective dead time at the devices, which no source states: 20 ns moves the 400 V boundary by about 0.7 kW. Model and circuits leave out the same parasitics (loop inductance, gate-drive spread, winding capacitance, reverse recovery). Capacitance law fitted to four datasheet scalars per part. Loss is the capacitive energy only. Not reviewed by a person."
 ai_disclosure: "Planned, computed, checked and written by AI agents: a builder and a separate checker that wrote its own circuit and recomputed the headline numbers, supervised by a planning agent that rebuilt the results. No person has reviewed the code, the numbers or this text. Nothing was built or measured by AIPE."
 evidence:
@@ -112,6 +111,15 @@ learn:
 figures:
   - "efig-dab-soft-switching-boundary.html"
   - "efig-dab-soft-switching-dead-time.html"
+intro: "PLACEHOLDER (website session; the research session will supply this text). A dual active bridge is efficient when its switches turn on at zero voltage. Design tools decide that from the direction of the current alone; in a real bridge the charge on the device capacitances must also be moved within the dead time. This topic computes where a 10 kW reference design really keeps zero-voltage switching once charge and dead time are counted, and how far that is from the tools' rule. It is for engineers who design or tune such converters."
+done_items:
+  - text: "PLACEHOLDER: three criteria and their thresholds registered before the first result."
+    check: "registered first"
+  - text: "PLACEHOLDER: the dead-time interval solved in time with voltage-dependent output capacitance over the plane of power and port-2 voltage."
+    check: "turn-on voltages confirmed by an independent circuit simulation, 36 points"
+  - text: "PLACEHOLDER: sensitivities to dead time, inductance and turns ratio."
+    check: "headline numbers recomputed by a separate checker"
+open_software: []
 ---
 
 ## Research question

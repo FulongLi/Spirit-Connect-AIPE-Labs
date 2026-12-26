@@ -19,7 +19,6 @@ updated: 2026-12-25
 featured: false
 schema: 2
 finding: "For the 10 kW reference transformer the tool's core-loss model is adequate when the core is hot; on a cold core it reads 38 % high, and it has no term for DC bias."
-done: "Compared the design tool's Steinmetz and iGSE loss with about 143 thousand measured rows for N87 and nine more ferrites; held out the 85 to 120 kHz band; reran the 10 kW transformer design with measured loss; fitted and tested one DC-bias correction; an independent checker recomputed the headline numbers; wrote five hardware predictions, three of them shown here."
 limits: "One small toroid per material: nothing here is agreement with a built E-core transformer. No data above 90 °C; the published design is at 100 °C. Three-slope flux is not covered. DC bias is covered at the design flux only up to 15 A/m. Copper loss and temperature rise are the tool's unvalidated estimates. Not reviewed by a person."
 ai_disclosure: "Planned, computed, checked and written by AI agents: a builder and a separate checker that recomputed the headline numbers with its own code, supervised by a planning agent that rebuilt the results. No person has reviewed the code, the numbers or this text. Nothing was built or measured by AIPE."
 evidence:
@@ -117,6 +116,17 @@ learn:
 figures:
   - "efig-core-loss-dab-temperature.html"
   - "efig-core-loss-dab-bias.html"
+intro: "PLACEHOLDER (website session; the research session will supply this text). A converter design tool estimates the loss in a transformer core with formulas fitted to sinusoidal tests, but a dual active bridge drives the core with triangular and trapezoidal flux. This topic measures how far the tool's formulas are from published loss measurements under such waveforms, and whether the difference would change the transformer of a 10 kW reference converter. It is for engineers who size magnetics with such tools."
+done_items:
+  - text: "PLACEHOLDER: the tool's Steinmetz and iGSE loss compared with about 143 thousand measured rows for N87 and nine more ferrites."
+    check: "headline numbers recomputed by a separate checker with its own code"
+  - text: "PLACEHOLDER: the 85 to 120 kHz band held out and opened once."
+    check: "registered before the first result"
+  - text: "PLACEHOLDER: the 10 kW transformer redesigned with measured loss in place of iGSE."
+    check: "recomputed by a separate checker"
+  - text: "PLACEHOLDER: one DC-bias correction fitted outside the held-out band and tested inside it."
+    check: "tested against a refitted baseline on held-out rows"
+open_software: []
 ---
 
 ## Research question

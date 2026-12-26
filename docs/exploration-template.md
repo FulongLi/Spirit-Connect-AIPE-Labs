@@ -71,21 +71,31 @@ contradicts the hypothesis) or `closed-inconclusive` (the work has stopped and t
 evidence decides neither way). All three keep the page published.
 Only entries with recorded evidence may set `featured: true`.
 
-## The second form: a short page with the hardware stage (`schema: 2`)
+## The page form (`schema: 2`)
 
-A topic that records `model`, `simulation`, `open-data-comparison` or `experiment`
-evidence must set `schema: 2`. A concept with no result stays in the first form.
+Every topic, a concept included, has one page form, so that topics are easy to look
+through. The page shows, in this order: the title; "Introduction"; "Result"; "Where
+it stands" in three blocks (done and checked; still to do in software; to be
+validated on hardware); the status with the evidence dots; the figures; "Limits"; the
+hardware cards; the evidence record. The eight sections stay required and checked,
+and are shown folded below as "Full record", with the references inside. The front
+matter carries:
 
-The page of the second form is short by construction. It shows, in this order: the
-finding; the software-stage line and the status; the figures; "What was done" and
-"Limits"; the hardware stage; the evidence record. The eight sections stay required
-and checked, and are shown folded below as "Full record", with the references inside.
-The front matter carries:
-
-- **`finding`**: the result in one sentence, shown first on the page, above the
-  question.
-- **`done`** and **`limits`**: two or three sentences each (at most 400 characters).
-  What was computed or compared, and where the result stops holding.
+- **`intro`**: plain language, at most 600 characters: what the thing is, which
+  problem this work addresses and for whom, for an engineer who is not a specialist
+  in it. It comes before the result.
+- **`finding`**: the result in one sentence (at most 200 characters). Only a topic
+  with the status Concept may leave it out; its page then says "No result yet: this
+  is an open question."
+- **`done_items`**: 2 to 6 rows, each `text` (at most 140 characters: what is done)
+  and `check` (at most 90: how it was checked, for example "recomputed by a separate
+  checker with its own code", or "not checked independently"). A concept lists what
+  exists (the question framed, the literature compared) with an honest `check`.
+- **`open_software`**: 0 to 5 rows of at most 140 characters: what is still to do in
+  software. An empty list says that the software stage is complete and is allowed
+  only together with `software_stage_complete: true`; the two must agree.
+- **`limits`**: two or three sentences (at most 400 characters): where the result
+  stops holding.
 - **`figures`** (optional): include files (`_includes/<name>.html`) in the shared
   figure style (`assets/figures.css`, reference sheet at `/style/figures/`). A figure
   is drawn by a script from the topic's published result files, never typed in; say in
@@ -116,12 +126,18 @@ The front matter carries:
   record or in the test plan: the optional top-level `hardware_stage_link`, a link
   into GitHub at a full commit, is shown under the cards as "Full test plan"
   (完整测试方案) and is checked like an evidence link. A topic
-  with nothing for hardware sets `hardware_stage: []` and says so in one sentence in
-  `hardware_stage_note`.
+  whose rows are not defined yet sets `hardware_stage: []`, and the page says "To be
+  defined when the software stage is complete."; a topic with nothing for hardware
+  adds one sentence in `hardware_stage_note`.
 - **`software_stage_complete: true`** (optional): allowed only when the topic records
-  `model`, `simulation` or `open-data-comparison` evidence and its hardware stage is
-  filled in. The page and the index then show the plain line "Software stage complete;
-  hardware validation open". It is not a status and does not replace one.
+  `model`, `simulation` or `open-data-comparison` evidence, its hardware stage is
+  filled in (rows, or the note that nothing needs hardware) and `open_software` is
+  empty. Pure software work can be finished and is then said to be finished; what is
+  still open on hardware is listed.
+
+On the index, a topic's card shows two plain chips under the title: "Software:
+complete / in progress / not started" and "Hardware: n predictions open / not defined
+yet / not needed / validated".
 
 ## Hub artifacts
 
@@ -147,10 +163,17 @@ domains: [converters]                     # keys from _data/hub.yml domains
 topics: [Power Electronics]               # optional card tags, in the entry's language
 opened: 2026-10-08
 updated: 2026-10-08
-# schema: 2                               # second form; required once model, simulation, open-data or experiment evidence is recorded
-# finding: "The result in one sentence."  # schema 2
-# done: "Two or three sentences: what was computed or compared."        # schema 2
-# limits: "Two or three sentences: where the result stops holding."     # schema 2
+schema: 2
+intro: "What the thing is, which problem this work addresses and for whom; plain language, at most 600 characters."
+# finding: "The result in one sentence."  # required unless the status is concept
+done_items:                               # 2 to 6 rows
+  - text: "What is done (at most 140 characters)."
+    check: "How it was checked, or: not checked independently (at most 90)."
+  - text: "What is done."
+    check: "How it was checked."
+open_software:                            # 0 to 5 rows; [] only with software_stage_complete: true
+  - "What is still to do in software (at most 140 characters)."
+limits: "Two or three sentences: where the result stops holding."
 # figures: [pfig-<topic>-<name>.html]     # drawn by a script from the result files
 featured: false
 math: true                                # only if the page uses equations
@@ -170,7 +193,7 @@ evidence: []
 #     date: 2026-12-01
 #     link: https://github.com/<owner>/<repo>/tree/<commit>/comparison
 #     dataset: {name: "Data set name", source: "Who measured and published it", licence: "CC-BY-4.0"}
-# hardware_stage: []                      # schema 2: rows as below, or [] with hardware_stage_note
+hardware_stage: []                        # rows as below; [] while they are not defined yet
 # hardware_stage_note: "Nothing in this topic needs hardware: the question is about a data format."
 # hardware_stage:
 #   - id: H1

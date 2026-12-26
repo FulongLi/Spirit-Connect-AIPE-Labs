@@ -1,0 +1,18 @@
+{%- comment -%}
+  A predicted value printed with as many decimals as its band (1.2 with a band of 1.13 to 1.27 reads 1.20).
+  Param: predicted (value, low, high). Outputs the text only.
+{%- endcomment -%}
+{%- assign ev_value = include.predicted.value | append: "" -%}
+{%- assign ev_need = 0 -%}
+{%- for ev_end in (1..2) -%}
+{%- if ev_end == 1 -%}{%- assign ev_text = include.predicted.low | append: "" -%}{%- else -%}{%- assign ev_text = include.predicted.high | append: "" -%}{%- endif -%}
+{%- if ev_text contains "." -%}{%- assign ev_dec = ev_text | split: "." | last | size -%}{%- if ev_dec > ev_need -%}{%- assign ev_need = ev_dec -%}{%- endif -%}{%- endif -%}
+{%- endfor -%}
+{%- assign ev_have = 0 -%}
+{%- if ev_value contains "." -%}{%- assign ev_have = ev_value | split: "." | last | size -%}{%- endif -%}
+{%- if ev_need > ev_have -%}
+{%- if ev_have == 0 -%}{%- assign ev_value = ev_value | append: "." -%}{%- endif -%}
+{%- assign ev_pad = ev_need | minus: ev_have -%}
+{%- for ev_i in (1..ev_pad) -%}{%- assign ev_value = ev_value | append: "0" -%}{%- endfor -%}
+{%- endif -%}
+{{- ev_value -}}
