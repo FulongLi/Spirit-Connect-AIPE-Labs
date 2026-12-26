@@ -1,0 +1,203 @@
+---
+academic_references:
+- mit-6-002-2007
+academy_page: true
+canonical_source_url: https://github.com/FulongLi/AIPE-Academy/blob/main/curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md
+concept: circuit-analysis-methods
+covers: []
+domain: foundations
+en_url: /academy/foundations/circuit-analysis-methods/
+estimated_time: 55
+lab_urls:
+- https://github.com/FulongLi/AIPE-Academy/blob/main/labs/foundations/circuit_methods.py
+labs:
+- labs/foundations/circuit_methods.py
+lang: zh
+layout: academy
+lesson_format: aipe-lesson-v3
+lesson_status: draft
+lesson_type: lesson
+level: beginner
+math: true
+module: f.dc-circuits
+next_links:
+- title: 变化率、面积与一阶方程
+  url: /academy/foundations/rates-areas-and-first-order-equations-zh/
+permalink: /academy/foundations/circuit-analysis-methods-zh/
+prerequisite_links:
+- title: 直流电路基础：电压、电流、功率与电路定律
+  url: /academy/foundations/dc-circuit-fundamentals-zh/
+render_with_liquid: false
+source_path: curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 4c923b6e4ed707a2ba602f0777fc39181d0471c279d3d5fa6e12d384d49c71f7
+title: 节点法、网孔法与等效电路
+track: circuits
+translation_status: machine-translation
+translations:
+  en: /academy/foundations/circuit-analysis-methods/
+  zh: /academy/foundations/circuit-analysis-methods-zh/
+zh_url: /academy/foundations/circuit-analysis-methods-zh/
+---
+
+> 模块：`f.dc-circuits` · 直流电路，第 2 课 · 难度：入门 · 建议用时：55 分钟 · 实验：`labs/foundations/circuit_methods.py`
+
+基尔霍夫定律能解任何电路，但如果没有章法地列方程，方程会多得没人愿意解。本课给出两套章法，节点电压法（简称节点法）和网孔电流法（简称网孔法），还有一个常常让两者都用不上的想法：从两个端子看进去，一个网络就是一个电源加一只电阻。
+
+## 学完能做什么
+
+- 用节点法求解电阻网络，并说出什么时候网孔法更省事。
+- 把从两个端子看进去的网络换成戴维南或诺顿等效电路，并求出任意负载两端的电压。
+- 对电压和电流使用叠加定理，并说明它为什么不适用于功率。
+
+## 核心图
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/dc-circuits/d2-equivalent.zh-CN.narrow.svg"><img src="/assets/academy/foundations/dc-circuits/d2-equivalent.zh-CN.svg" alt="两个电路，都以两个开路端子结束：一个是由电源和两只电阻组成的分压器，旁边是一个电源串联一只电阻，它在端子上的表现与分压器相同；两个电路的上端子都标正号" loading="lazy"></picture></figure>
+
+*图 1　上一课的分压器（24 V 和两只 2.4 Ω 的电阻）及其等效电路：12 V 串联 1.2 Ω。*
+
+## 节点法
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/dc-circuits/d2-nodes.zh-CN.narrow.svg"><img src="/assets/academy/foundations/dc-circuits/d2-nodes.zh-CN.svg" alt="电源接电阻 R1；在节点 A，电阻 R2 向下接到下方导线；电阻 R3 继续通向节点 B，负载在那里向下接到下方导线，下方导线带有接地符号" loading="lazy"></picture></figure>
+
+*图 2　分压器经过一段 1.2 Ω 的导线给 4.8 Ω 的负载供电。*
+
+选一个节点作参考节点，把它的电压记为零；这里选下方导线。通过电源与参考节点相连的节点，电压已经知道。剩下两个：$$v_\mathrm{A}$$ 和 $$v_\mathrm{B}$$。
+
+在这两个节点上分别列基尔霍夫电流定律，每个电流都按经电阻流出节点来计：
+
+$$
+\frac{v_\mathrm{A} - V}{R_1} + \frac{v_\mathrm{A}}{R_2} + \frac{v_\mathrm{A} - v_\mathrm{B}}{R_3} = 0, \qquad \frac{v_\mathrm{B} - v_\mathrm{A}}{R_3} + \frac{v_\mathrm{B}}{R_\mathrm{L}} = 0
+$$
+
+由第二式得 $$v_\mathrm{A} = 1.25\,v_\mathrm{B}$$；代入第一式，得到 $$v_\mathrm{B}$$ = 8 V，于是 $$v_\mathrm{A}$$ = 10 V。
+
+## 网孔法
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/dc-circuits/d2-meshes.zh-CN.narrow.svg"><img src="/assets/academy/foundations/dc-circuits/d2-meshes.zh-CN.svg" alt="图 2 的电路，两个网孔里各有四个箭头顺时针绕一圈：电源和 R2 之间的网孔里是网孔电流 i1，R2 和负载之间的网孔里是网孔电流 i2" loading="lazy"></picture></figure>
+
+*图 3　图 2 的电路及其两个网孔电流；一个网孔里的四个箭头表示同一个电流。*
+
+网孔法把电流当作未知数。网孔就是图上的一个“窗口”；给每个网孔设一个沿它绕行的电流，叫作网孔电流，都取顺时针方向：$$i_1$$ 和 $$i_2$$。两个网孔共用的电阻（这里是 $$R_2$$）流过的是两者之差。
+
+沿每个网孔列基尔霍夫电压定律：
+
+$$
+R_1 i_1 + R_2 (i_1 - i_2) = V, \qquad R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
+$$
+
+解得 $$i_1$$ = 5.83 A，$$i_2$$ = 1.67 A。所以流过 $$R_2$$ 的是 $$i_1 - i_2$$ = 4.17 A，方向向下，而 $$R_\mathrm{L} i_2$$ 正是 B 点同样的 8 V。
+
+未知数少的方法更省事：数一数没有被电压源确定的节点电压有几个，没有被电流源确定的网孔电流有几个。这里是两个对两个。许多元件串联成的一个回路只有一个网孔，却有许多节点；两个节点之间并着许多支路时，网孔很多，节点方程却只有一个。
+
+## 戴维南等效电路
+
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d2-load-line&quot;,&quot;id&quot;:&quot;load&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;负载电阻&quot;,&quot;default&quot;:4,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d2-load-line.f01&quot;,&quot;value&quot;:&quot;0.3 Ω&quot;,&quot;alt&quot;:&quot;负载 0.3 Ω，重载，接近短路电流：两线交于 2.4 V、8 A，负载得到 19.2 W。&quot;,&quot;readouts&quot;:[[&quot;负载电压&quot;,&quot;2.4 V&quot;],[&quot;负载电流&quot;,&quot;8 A&quot;],[&quot;负载功率&quot;,&quot;19.2 W&quot;]]},{&quot;frame&quot;:&quot;d2-load-line.f02&quot;,&quot;value&quot;:&quot;0.6 Ω&quot;,&quot;alt&quot;:&quot;负载 0.6 Ω，小于电源的电阻，负载较重：两线交于 4 V、6.7 A，负载得到 26.7 W。&quot;,&quot;readouts&quot;:[[&quot;负载电压&quot;,&quot;4 V&quot;],[&quot;负载电流&quot;,&quot;6.7 A&quot;],[&quot;负载功率&quot;,&quot;26.7 W&quot;]]},{&quot;frame&quot;:&quot;d2-load-line.f03&quot;,&quot;value&quot;:&quot;1.2 Ω&quot;,&quot;alt&quot;:&quot;负载 1.2 Ω，等于电源的电阻：两线交于 6 V、5 A，电压正好是开路电压的一半，负载得到 30 W，是这个电源能给出的最大功率。&quot;,&quot;readouts&quot;:[[&quot;负载电压&quot;,&quot;6 V&quot;],[&quot;负载电流&quot;,&quot;5 A&quot;],[&quot;负载功率&quot;,&quot;30 W&quot;]]},{&quot;frame&quot;:&quot;d2-load-line.f04&quot;,&quot;value&quot;:&quot;2.4 Ω&quot;,&quot;alt&quot;:&quot;负载 2.4 Ω，大于电源的电阻，负载较轻：两线交于 8 V、3.3 A，负载得到 26.7 W。&quot;,&quot;readouts&quot;:[[&quot;负载电压&quot;,&quot;8 V&quot;],[&quot;负载电流&quot;,&quot;3.3 A&quot;],[&quot;负载功率&quot;,&quot;26.7 W&quot;]]},{&quot;frame&quot;:&quot;d2-load-line&quot;,&quot;value&quot;:&quot;4.8 Ω&quot;,&quot;alt&quot;:&quot;负载 4.8 Ω，大于电源的电阻，负载较轻：两线交于 9.6 V、2 A，负载得到 19.2 W。&quot;,&quot;readouts&quot;:[[&quot;负载电压&quot;,&quot;9.6 V&quot;],[&quot;负载电流&quot;,&quot;2 A&quot;],[&quot;负载功率&quot;,&quot;19.2 W&quot;]]},{&quot;frame&quot;:&quot;d2-load-line.f06&quot;,&quot;value&quot;:&quot;9.6 Ω&quot;,&quot;alt&quot;:&quot;负载 9.6 Ω，大于电源的电阻，负载较轻：两线交于 10.7 V、1.1 A，负载得到 11.9 W。&quot;,&quot;readouts&quot;:[[&quot;负载电压&quot;,&quot;10.7 V&quot;],[&quot;负载电流&quot;,&quot;1.1 A&quot;],[&quot;负载功率&quot;,&quot;11.9 W&quot;]]},{&quot;frame&quot;:&quot;d2-load-line.f07&quot;,&quot;value&quot;:&quot;19.2 Ω&quot;,&quot;alt&quot;:&quot;负载 19.2 Ω，轻载，接近开路电压：两线交于 11.3 V、0.6 A，负载得到 6.6 W。&quot;,&quot;readouts&quot;:[[&quot;负载电压&quot;,&quot;11.3 V&quot;],[&quot;负载电流&quot;,&quot;0.6 A&quot;],[&quot;负载功率&quot;,&quot;6.6 W&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/dc-circuits/d2-load-line.zh-CN.narrow.svg"><img src="/assets/academy/foundations/dc-circuits/d2-load-line.zh-CN.svg" alt="表示电压随电流变化的两条直线：电源的直线从 12 伏下降，到 10 安时降为零；负载的直线从原点上升；两线交于 9.6 伏、2 安，交点下方的矩形涂成阴影，表示负载的功率" loading="lazy"></picture></figure>
+
+*图 4　把分压器看成 12 V 串联 1.2 Ω 的电源，接 4.8 Ω 的负载；在 AIPE 网站上可调负载。重载的阻值小、取用的电流大，工作点靠近电源直线的短路一端；轻载的工作点靠近开路一端。*
+
+戴维南定理说：由电源和电阻组成的任何网络，从两个端子看进去，都相当于一个电压源 $$V_\mathrm{Th}$$ 串联一只电阻 $$R_\mathrm{Th}$$。
+
+$$V_\mathrm{Th}$$ 是端子的开路电压。$$R_\mathrm{Th}$$ 是把所有电源置零之后从端子看进去的电阻：电压源短路（换成一根导线）；电流源不管两端电压多大，电流都不变，把它开路（断开）。对分压器来说，就是 12 V，以及 2.4 Ω 与 2.4 Ω 并联，即 1.2 Ω。
+
+于是任何负载 $$R_\mathrm{L}$$ 都与 $$R_\mathrm{Th}$$ 组成一个分压器：
+
+$$
+v = V_\mathrm{Th}\,\frac{R_\mathrm{L}}{R_\mathrm{Th} + R_\mathrm{L}}
+$$
+
+这就是上一课里输出电压下降的原因：分压器是一个内阻为 1.2 Ω 的 12 V 电源。在图 4 中，负载的工作点位于它自己的直线 $$v = R_\mathrm{L}\,i$$ 与电源的直线 $$v = V_\mathrm{Th} - R_\mathrm{Th}\,i$$ 的交点上。
+
+阴影面积是负载的功率。负载等于 $$R_\mathrm{Th}$$ 时它最大，为 30 W；往两边去，矩形不是变扁就是变窄。
+
+这叫作最大功率传输，它说的是哪个负载能从给定的电源得到最多的功率，而不是电源应该怎样设计。在这一点上，等效电路损耗的和送出的一样多，效率为 50 %，而它背后真实的分压器只有 16.7 %。电力电子要的正相反：电源的内阻远小于负载电阻。
+
+## 诺顿等效电路与电源等效变换
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/dc-circuits/d2-norton.zh-CN.narrow.svg"><img src="/assets/academy/foundations/dc-circuits/d2-norton.zh-CN.svg" alt="两个电路，各有两个开路端子：12 伏的电压源串联一只 1.2 欧的电阻，以及 10 安的电流源并联同一只电阻" loading="lazy"></picture></figure>
+
+*图 5　同一个分压器的戴维南形式和诺顿形式；电流源的箭头指向标正号的端子。*
+
+诺顿等效电路是一个电流源 $$I_\mathrm{N}$$（即端子的短路电流）并联一只电阻 $$R_\mathrm{N}$$：
+
+$$
+I_\mathrm{N} = \frac{V_\mathrm{Th}}{R_\mathrm{Th}}, \qquad R_\mathrm{N} = R_\mathrm{Th}
+$$
+
+对分压器来说，就是 10 A 并联 1.2 Ω。两种形式在什么都不接时都是 12 V，短路时都流过 10 A，对两者之间的任何负载结果也都相同。
+
+把一种形式换成另一种，叫作电源等效变换；换成电流源之后，如果它的并联电阻能与别的并联支路合并，电路就简单了。
+
+## 叠加定理
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/dc-circuits/d2-superposition.zh-CN.narrow.svg"><img src="/assets/academy/foundations/dc-circuits/d2-superposition.zh-CN.svg" alt="一只负载电阻位于两个电源之间：左边 24 伏，右边 12 伏，各经一只电阻接到负载的上端；负载上端的节点电压为 14.4 伏" loading="lazy"></picture></figure>
+
+*图 6　4.8 Ω 的负载接在两个电源之间：24 V 串联 $$R_1$$，12 V 串联 $$R_4$$，两只电阻都是 2.4 Ω。*
+
+有多个电源时，先求每个电源单独作用时的响应（其余电源置零），再相加。这样做之所以成立，是因为上面的每个方程都是线性的：没有哪个电压或电流被平方。
+
+只有 24 V 时，另一个电源相当于一根导线，$$R_4$$ 处在 $$R_2$$ 的位置上：这就是上一课带负载的分压器，9.6 V。只有 12 V 时得到 4.8 V。合在一起是 14.4 V。
+
+功率不是线性的：$$p = v^2/R_\mathrm{L}$$。两个电源单独作用时，送入负载的功率分别是 19.2 W 和 4.8 W；一起作用时负载得到 43.2 W。电压和电流可以叠加，功率绝不能。
+
+## 算例
+
+图 1 的分压器接 4.8 Ω 的负载。
+
+1. 开路电压：端子上没有电流流出，所以两只电阻对 24 V 分压：$$V_\mathrm{Th}$$ = 12 V。
+2. 电阻：把电源换成一根导线，两只 2.4 Ω 的电阻并联：$$R_\mathrm{Th}$$ = 1.2 Ω。
+3. 检查：短路电流为 24 V/2.4 Ω = 10 A，而 12 V/10 A = 1.2 Ω。
+4. 负载电压：$$v$$ = 12 V × 4.8 Ω/(1.2 Ω + 4.8 Ω) = 9.6 V，下降了 2.4 V。
+5. 负载电流和功率：2 A 和 19.2 W。
+6. 用节点法：由 $$(v - V)/R_1 + v/R_2 + v/R_\mathrm{L} = 0$$ 得到同样的 9.6 V。
+7. 内部：按等效电路算，电阻上只有 4.8 W 变成热；真实的分压器里却是 124.8 W。等效电路只在端子上成立。
+
+以上是对理想元件的计算，不是测量值。
+
+## 动手试试
+
+```sh
+python labs/foundations/circuit_methods.py
+python labs/foundations/circuit_methods.py --load 1.2
+python labs/foundations/circuit_methods.py --wire 0.6 --load 9.6
+```
+
+脚本只需要 Python。它用节点法和网孔法分别求解图 2 的电路；两种结果不一致时脚本会停止。
+
+先预测：负载为 1.2 Ω 时，图 1 的分压器的负载电压和负载功率各是多少？
+
+## 自测
+
+1. 一个网络开路时端子上是 9 V，短路时流过 3 A。它的戴维南电压和电阻各是多少？6 Ω 的负载得到多大的电压？
+2. 给出 20 V 串联 4 Ω 的电源的诺顿等效电路。
+3. 把图 2 的负载拿掉。A 和 B 的电压各是多少？
+4. 一个电路有 6 个节点和 3 个网孔。其中一个节点是参考节点，另一个通过电压源与它相连。两种方法各有几个未知数？
+5. 把图 6 中 12 V 的电源换成 24 V 的。负载电压和负载功率各是多少？
+
+<details markdown="1"><summary>答案</summary>
+
+1. $$V_\mathrm{Th}$$ = 9 V，$$R_\mathrm{Th}$$ = 9 V/3 A = 3 Ω。负载得到 9 V × 6 Ω/(3 Ω + 6 Ω) = 6 V。
+2. $$I_\mathrm{N}$$ = 20 V/4 Ω = 5 A，并联 4 Ω。
+3. $$R_3$$ 中没有电流，所以 B 的电压与 A 相同，而 A 就是空载的分压器：两者都是 12 V。
+4. 节点法有 6 − 2 = 4 个未知电压，网孔法有 3 个未知电流：网孔法更省事。
+5. 每个电源单独作用时都得到 9.6 V，所以合起来是 9.6 V + 9.6 V = 19.2 V。功率为 $$v^2/R_\mathrm{L}$$ = (19.2 V)² /4.8 Ω = 76.8 W，而不是 19.2 W + 19.2 W。
+
+</details>
+
+## AIPE 中的应用
+
+[稳态等效电路](/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/)一课，把变换器换成一个直流等效电路，其中有理想变比和各个损耗元件。
+
+电路仿真器求解的就是节点方程：装有 ngspice 时，[开关和直流母线承受什么](/academy/power-electronics/inverter-device-and-dc-link-currents-zh/)一课的实验脚本还会用 ngspice 把它的电路再仿真一遍，作为可选的核对。本课不需要任何 AIPE 工具。
+
+## 参考资料
+
+延伸阅读；本课没有转载以下任何内容。书目信息尚未联网核对。
+
+- A. Agarwal, J. H. Lang, *Foundations of Analog and Digital Electronic Circuits*, Morgan Kaufmann, 2005：网络定理一章（节点法、叠加定理、戴维南和诺顿等效电路）。
+- J. W. Nilsson, S. A. Riedel, *Electric Circuits*, 第 11 版, Pearson, 2019：电路分析方法一章。
+- MIT 6.002 — Circuits and Electronics (Spring 2007), https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+
+本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
+
+上一课：[直流电路基础：电压、电流、功率与电路定律](/academy/foundations/dc-circuit-fundamentals-zh/)。下一课：[变化率、面积与一阶方程](/academy/foundations/rates-areas-and-first-order-equations-zh/)。

@@ -43,17 +43,44 @@ stages:
     lessons:
       - /academy/foundations/orientation/
       - /academy/foundations/foundations/
+      - /academy/foundations/quantities-units-and-estimation/
+      - /academy/foundations/quantities-units-and-estimation-zh/
       - /academy/foundations/dc-circuit-fundamentals/
+      - /academy/foundations/circuit-analysis-methods/
+      - /academy/foundations/first-circuit-zh/
+      - /academy/foundations/dc-circuit-fundamentals-zh/
+      - /academy/foundations/circuit-analysis-methods-zh/
       - /academy/foundations/rates-areas-and-first-order-equations/
       - /academy/foundations/rates-areas-and-first-order-equations-zh/
       - /academy/foundations/capacitors-inductors-and-rc-rl-transients/
       - /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
+      - /academy/foundations/rlc-circuits-and-resonance/
+      - /academy/foundations/rlc-circuits-and-resonance-zh/
       - /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
       - /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
+      - /academy/foundations/complex-numbers-for-ac-circuits/
+      - /academy/foundations/complex-numbers-for-ac-circuits-zh/
       - /academy/foundations/phasors-impedance-and-ac-power/
       - /academy/foundations/phasors-impedance-and-ac-power-zh/
       - /academy/foundations/prerequisite-path-zh/
-      - /academy/foundations/first-circuit-zh/
+      - /academy/foundations/python-for-engineering-calculations/
+      - /academy/foundations/python-for-engineering-calculations-zh/
+      - /academy/foundations/numerical-integration-of-circuit-equations/
+      - /academy/foundations/numerical-integration-of-circuit-equations-zh/
+      - /academy/foundations/fields-flux-and-induction/
+      - /academy/foundations/fields-flux-and-induction-zh/
+      - /academy/foundations/diodes-and-transistors-as-switches/
+      - /academy/foundations/diodes-and-transistors-as-switches-zh/
+      - /academy/foundations/measuring-voltage-current-and-time/
+      - /academy/foundations/measuring-voltage-current-and-time-zh/
+      - /academy/foundations/magnetic-circuits-and-inductance/
+      - /academy/foundations/magnetic-circuits-and-inductance-zh/
+      - /academy/foundations/vectors-matrices-and-state-space/
+      - /academy/foundations/vectors-matrices-and-state-space-zh/
+      - /academy/foundations/transfer-functions-and-bode-plots/
+      - /academy/foundations/transfer-functions-and-bode-plots-zh/
+      - /academy/foundations/feedback-loop-gain-and-stability-margins/
+      - /academy/foundations/feedback-loop-gain-and-stability-margins-zh/
     hub: [devices]
     resources:
       - url: https://github.com/FulongLi/AIPE-Academy/blob/main/START-HERE.md
@@ -70,27 +97,55 @@ stages:
       en: [Devices, Converters, Magnetics, Control, Simulation, Thermal, PCB / CAD]
       zh: [器件, 变换器, 磁性元件, 控制, 仿真, 热设计, PCB / CAD]
     lessons:
-      - /academy/power-electronics/components/
       - /academy/power-electronics/switching-cells-and-steady-state-balance/
       - /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
+      - /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/
+      - /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/
+      - /academy/power-electronics/components/
       - /academy/power-electronics/the-ideal-switch-and-real-devices/
-      - /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
       - /academy/power-electronics/reading-a-power-device-datasheet/
-      - /academy/power-electronics/reading-a-power-device-datasheet-zh/
       - /academy/power-electronics/conduction-and-switching-behaviour/
+      - /academy/power-electronics/power-diodes-and-reverse-recovery/
+      - /academy/power-electronics/mosfet-and-igbt-structure/
+      - /academy/power-electronics/safe-operating-area/
+      - /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
+      - /academy/power-electronics/reading-a-power-device-datasheet-zh/
       - /academy/power-electronics/conduction-and-switching-behaviour-zh/
+      - /academy/power-electronics/power-diodes-and-reverse-recovery-zh/
+      - /academy/power-electronics/mosfet-and-igbt-structure-zh/
+      - /academy/power-electronics/safe-operating-area-zh/
+      - /academy/power-electronics/capacitors-in-power-converters/
+      - /academy/power-electronics/capacitors-in-power-converters-zh/
+      - /academy/power-electronics/converters/
+      - /academy/power-electronics/buck-converter-fundamentals/
+      - /academy/power-electronics/buck-open-lab/
+      - /academy/power-electronics/buck-converter/
+      - /academy/power-electronics/boost-converter-fundamentals/
+      - /academy/power-electronics/boost-converter-fundamentals-zh/
+      - /academy/power-electronics/buck-boost-converter-fundamentals/
+      - /academy/power-electronics/buck-boost-converter-fundamentals-zh/
       - /academy/power-electronics/gate-drive-requirements/
       - /academy/power-electronics/gate-drive-requirements-zh/
       - /academy/power-electronics/high-side-driving-and-isolation/
       - /academy/power-electronics/high-side-driving-and-isolation-zh/
       - /academy/power-electronics/dead-time-miller-turn-on-and-protection/
       - /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
-      - /academy/power-electronics/converters/
-      - /academy/power-electronics/buck-converter-fundamentals/
-      - /academy/power-electronics/buck-converter/
-      - /academy/power-electronics/dynamics-and-control/
-      - /academy/power-electronics/practical-design/
-      - /academy/power-electronics/systems-applications/
+      - /academy/power-electronics/switching-loops-and-pcb-layout/
+      - /academy/power-electronics/switching-loops-and-pcb-layout-zh/
+      - /academy/power-electronics/conducted-emi-and-filter-design/
+      - /academy/power-electronics/conducted-emi-and-filter-design-zh/
+      - /academy/power-electronics/grounding-and-shielding/
+      - /academy/power-electronics/grounding-and-shielding-zh/
+      - /academy/power-electronics/inductor-design-step-by-step/
+      - /academy/power-electronics/inductor-design-step-by-step-zh/
+      - /academy/power-electronics/core-loss-and-winding-loss/
+      - /academy/power-electronics/core-loss-and-winding-loss-zh/
+      - /academy/power-electronics/switching-simulation-with-ngspice/
+      - /academy/power-electronics/switching-simulation-with-ngspice-zh/
+      - /academy/power-electronics/diode-rectifiers-single-and-three-phase/
+      - /academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/
+      - /academy/power-electronics/power-factor-correction-boost-rectifier/
+      - /academy/power-electronics/power-factor-correction-boost-rectifier-zh/
       - /academy/power-electronics/two-level-inverter-switching-states/
       - /academy/power-electronics/two-level-inverter-switching-states-zh/
       - /academy/power-electronics/sine-triangle-pwm/
@@ -99,8 +154,12 @@ stages:
       - /academy/power-electronics/third-harmonic-injection-and-svm-zh/
       - /academy/power-electronics/inverter-device-and-dc-link-currents/
       - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
-      - /academy/power-electronics/dq-frame-and-current-loop/
-      - /academy/power-electronics/dq-frame-and-current-loop-zh/
+      - /academy/power-electronics/single-phase-inverter-and-pwm/
+      - /academy/power-electronics/single-phase-inverter-and-pwm-zh/
+      - /academy/power-electronics/output-filters-l-lc-lcl/
+      - /academy/power-electronics/output-filters-l-lc-lcl-zh/
+      - /academy/power-electronics/multilevel-inverters/
+      - /academy/power-electronics/multilevel-inverters-zh/
       - /academy/power-electronics/conduction-and-switching-loss-estimation/
       - /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
       - /academy/power-electronics/loss-breakdown-and-efficiency-curves/
@@ -111,6 +170,51 @@ stages:
       - /academy/power-electronics/transient-thermal-design-zh/
       - /academy/power-electronics/electro-thermal-iteration/
       - /academy/power-electronics/electro-thermal-iteration-zh/
+      - /academy/power-electronics/pcb-cooling-of-surface-mount-devices/
+      - /academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/
+      - /academy/power-electronics/dynamics-and-control/
+      - /academy/power-electronics/averaging-and-the-buck-small-signal-model/
+      - /academy/power-electronics/design-oriented-analysis-of-transfer-functions/
+      - /academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/
+      - /academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/
+      - /academy/power-electronics/voltage-mode-control-and-compensator-design/
+      - /academy/power-electronics/voltage-mode-control-and-compensator-design-zh/
+      - /academy/power-electronics/current-mode-control/
+      - /academy/power-electronics/current-mode-control-zh/
+      - /academy/power-electronics/input-filter-design-and-loop-interaction/
+      - /academy/power-electronics/input-filter-design-and-loop-interaction-zh/
+      - /academy/power-electronics/cascaded-loops-limits-and-anti-windup/
+      - /academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/
+      - /academy/power-electronics/digital-control-sampling-and-delay/
+      - /academy/power-electronics/digital-control-sampling-and-delay-zh/
+      - /academy/power-electronics/dq-frame-and-current-loop/
+      - /academy/power-electronics/dq-frame-and-current-loop-zh/
+      - /academy/power-electronics/practical-design/
+      - /academy/power-electronics/from-schematic-to-prototype/
+      - /academy/power-electronics/current-and-voltage-sensing/
+      - /academy/power-electronics/probing-switching-waveforms/
+      - /academy/power-electronics/measuring-efficiency-and-loss/
+      - /academy/power-electronics/precharge-and-converter-protection/
+      - /academy/power-electronics/insulation-creepage-and-clearance/
+      - /academy/power-electronics/from-schematic-to-prototype-zh/
+      - /academy/power-electronics/current-and-voltage-sensing-zh/
+      - /academy/power-electronics/probing-switching-waveforms-zh/
+      - /academy/power-electronics/measuring-efficiency-and-loss-zh/
+      - /academy/power-electronics/precharge-and-converter-protection-zh/
+      - /academy/power-electronics/insulation-creepage-and-clearance-zh/
+      - /academy/power-electronics/transformer-design-for-converters/
+      - /academy/power-electronics/transformer-design-for-converters-zh/
+      - /academy/power-electronics/flyback-converter-fundamentals/
+      - /academy/power-electronics/flyback-converter-fundamentals-zh/
+      - /academy/power-electronics/dual-active-bridge-fundamentals/
+      - /academy/power-electronics/dual-active-bridge-fundamentals-zh/
+      - /academy/power-electronics/soft-switching-zvs-and-zcs/
+      - /academy/power-electronics/soft-switching-zvs-and-zcs-zh/
+      - /academy/power-electronics/llc-gain-curve-fundamentals/
+      - /academy/power-electronics/llc-gain-curve-fundamentals-zh/
+      - /academy/power-electronics/systems-applications/
+      - /academy/power-electronics/converter-specification-to-design-review/
+      - /academy/power-electronics/converter-specification-to-design-review-zh/
     hub: [devices, converters, magnetics, control]
     examples: [site.converter-netlists, site.ccm-analysis-scripts, site.llc-fha-gain]
     planned_labs: true

@@ -22,16 +22,18 @@ level: beginner
 math: true
 module: f.ac
 next_links:
-- title: 'The switching cell: buck, boost and the half-bridge'
-  url: /academy/power-electronics/switching-cells-and-steady-state-balance/
+- title: Python for engineering calculations
+  url: /academy/foundations/python-for-engineering-calculations/
 permalink: /academy/foundations/phasors-impedance-and-ac-power/
 prerequisite_links:
 - title: 'Periodic waveforms: average, RMS and harmonics'
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
+- title: Complex numbers for AC circuits
+  url: /academy/foundations/complex-numbers-for-ac-circuits/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/phasors-impedance-and-ac-power.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: b610afb38c9d217d7dbe439f2da203c3812b1a99521cdb0c67c9b29e9d24fbfb
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 7bd26e1d5f80e990d60c053570b4c144502b264452925ab749778f0c8844b30a
 title: Phasors, impedance and AC power
 track: circuits
 translation_status: original
@@ -41,7 +43,7 @@ translations:
 zh_url: /academy/foundations/phasors-impedance-and-ac-power-zh/
 ---
 
-<p class="academy-lesson-position">Lesson 2 of 2 · Waveforms and AC</p>
+<p class="academy-lesson-position">Lesson 3 of 3 · Waveforms and AC</p>
 
 In a circuit driven by one sine, every voltage and every current is a sine of the same frequency. Only two things can differ between them, a size and a shift in time, and an arrow holds both.
 
@@ -63,7 +65,7 @@ In a circuit driven by one sine, every voltage and every current is a sine of th
 
 *Figure 2. The height of the tip of a turning arrow, drawn against the angle.*
 
-Let an arrow of length $$\hat{X}$$ turn anticlockwise at a constant rate, once per period. The height of its tip traces a sine:
+Let an arrow of length $$\hat{X}$$ turn anticlockwise at a constant rate, once per period. The height of its tip, the vertical or imaginary part of the last lesson, traces a sine:
 
 $$
 x(t) = \hat{X}\,\sin(\omega t + \varphi), \qquad \omega = 2\pi f
@@ -87,9 +89,9 @@ The factor $$j$$ turns an arrow a quarter turn forward, and dividing by $$j$$ tu
 
 ## Adding voltages
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a4-adding.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a4-adding.svg" alt="Left, the source voltage, the current and the voltage at the converter end of the inductor; right, the tips enlarged: a short arrow of 12.6 V at a right angle to the current joins the two voltage tips" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a4-adding&quot;,&quot;id&quot;:&quot;lag&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Angle by which the current lags&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a4-adding.f01&quot;,&quot;value&quot;:&quot;8.1° (power factor 0.99)&quot;,&quot;alt&quot;:&quot;The current of 14.58 A lags the source voltage E of 230.9 V by 8.1 degrees. The inductor voltage of 11.5 V, at a right angle to the current, leads from the tip of E to the tip of U: 232.8 V, 2.79 degrees ahead of E.&quot;,&quot;readouts&quot;:[[&quot;Current&quot;,&quot;14.58 A&quot;],[&quot;Across the inductor&quot;,&quot;11.5 V&quot;],[&quot;Converter end, U&quot;,&quot;232.8 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f02&quot;,&quot;value&quot;:&quot;18.2° (power factor 0.95)&quot;,&quot;alt&quot;:&quot;The current of 15.19 A lags the source voltage E of 230.9 V by 18.2 degrees. The inductor voltage of 11.9 V, at a right angle to the current, leads from the tip of E to the tip of U: 234.9 V, 2.77 degrees ahead of E.&quot;,&quot;readouts&quot;:[[&quot;Current&quot;,&quot;15.19 A&quot;],[&quot;Across the inductor&quot;,&quot;11.9 V&quot;],[&quot;Converter end, U&quot;,&quot;234.9 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding&quot;,&quot;value&quot;:&quot;25.8° (power factor 0.9)&quot;,&quot;alt&quot;:&quot;The current of 16.04 A lags the source voltage E of 230.9 V by 25.8 degrees. The inductor voltage of 12.6 V, at a right angle to the current, leads from the tip of E to the tip of U: 236.7 V, 2.75 degrees ahead of E.&quot;,&quot;readouts&quot;:[[&quot;Current&quot;,&quot;16.04 A&quot;],[&quot;Across the inductor&quot;,&quot;12.6 V&quot;],[&quot;Converter end, U&quot;,&quot;236.7 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f04&quot;,&quot;value&quot;:&quot;36.9° (power factor 0.8)&quot;,&quot;alt&quot;:&quot;The current of 18.04 A lags the source voltage E of 230.9 V by 36.9 degrees. The inductor voltage of 14.2 V, at a right angle to the current, leads from the tip of E to the tip of U: 239.7 V, 2.71 degrees ahead of E.&quot;,&quot;readouts&quot;:[[&quot;Current&quot;,&quot;18.04 A&quot;],[&quot;Across the inductor&quot;,&quot;14.2 V&quot;],[&quot;Converter end, U&quot;,&quot;239.7 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f05&quot;,&quot;value&quot;:&quot;45.6° (power factor 0.7)&quot;,&quot;alt&quot;:&quot;The current of 20.62 A lags the source voltage E of 230.9 V by 45.6 degrees. The inductor voltage of 16.2 V, at a right angle to the current, leads from the tip of E to the tip of U: 242.8 V, 2.68 degrees ahead of E.&quot;,&quot;readouts&quot;:[[&quot;Current&quot;,&quot;20.62 A&quot;],[&quot;Across the inductor&quot;,&quot;16.2 V&quot;],[&quot;Converter end, U&quot;,&quot;242.8 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f06&quot;,&quot;value&quot;:&quot;53.1° (power factor 0.6)&quot;,&quot;alt&quot;:&quot;The current of 24.06 A lags the source voltage E of 230.9 V by 53.1 degrees. The inductor voltage of 18.9 V, at a right angle to the current, leads from the tip of E to the tip of U: 246.3 V, 2.64 degrees ahead of E.&quot;,&quot;readouts&quot;:[[&quot;Current&quot;,&quot;24.06 A&quot;],[&quot;Across the inductor&quot;,&quot;18.9 V&quot;],[&quot;Converter end, U&quot;,&quot;246.3 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f07&quot;,&quot;value&quot;:&quot;60.0° (power factor 0.5)&quot;,&quot;alt&quot;:&quot;The current of 28.87 A lags the source voltage E of 230.9 V by 60.0 degrees. The inductor voltage of 22.7 V, at a right angle to the current, leads from the tip of E to the tip of U: 250.8 V, 2.59 degrees ahead of E.&quot;,&quot;readouts&quot;:[[&quot;Current&quot;,&quot;28.87 A&quot;],[&quot;Across the inductor&quot;,&quot;22.7 V&quot;],[&quot;Converter end, U&quot;,&quot;250.8 V&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a4-adding.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a4-adding.svg" alt="Left, the source voltage, the current and the voltage at the converter end of the inductor; right, the tips enlarged: a short arrow of 12.6 V at a right angle to the current joins the two voltage tips" loading="lazy"></picture></figure>
 
-*Figure 4. Kirchhoff's voltage law with arrows.*
+*Figure 4. Kirchhoff's voltage law with arrows. On the AIPE website the angle by which the current lags can be changed.*
 
 Kirchhoff's laws hold for phasors as they hold for DC values, but the sums are sums of arrows. Impedances in series add in the same way, real parts and imaginary parts separately. Two voltages that are not in phase add up to less than the sum of their sizes.
 
@@ -177,4 +179,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Periodic waveforms: average, RMS and harmonics](/academy/foundations/periodic-waveforms-average-rms-and-harmonics/). Next: [The switching cell: buck, boost and the half-bridge](/academy/power-electronics/switching-cells-and-steady-state-balance/).
+Previous: [Complex numbers for AC circuits](/academy/foundations/complex-numbers-for-ac-circuits/). Next: [Python for engineering calculations](/academy/foundations/python-for-engineering-calculations/).

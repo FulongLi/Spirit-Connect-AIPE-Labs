@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/foundations/dc-circuit-fundamentals/
 render_with_liquid: false
 source_path: curriculum/foundations/mathematics/rates-areas-and-first-order-equations.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 83e2f4984905b2bcf06eb2a468aca92689fe2167052b3cd6e37a7150003963ab
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 20de017426936aa1112bcb8e3c3f2db916852f93c162de1de730137aa1d44f66
 title: Rates, areas and first-order equations
 track: mathematics
 translation_status: original
@@ -119,11 +119,11 @@ After five time constants less than 1 % is left, which for most purposes is the 
 
 ## Solving by stepping
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a1-stepping.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a1-stepping.svg" alt="The first 120 seconds of the cooling: the exact curve and a chain of ten straight pieces that follows it slightly below" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a1-stepping&quot;,&quot;id&quot;:&quot;steps&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Number of steps&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a1-stepping.f01&quot;,&quot;value&quot;:&quot;2 steps&quot;,&quot;alt&quot;:&quot;2 steps of 60 seconds: the chain of straight pieces ends at 41.2 degrees, the exact curve at 48.9; the chain is 7.7 kelvin too low.&quot;,&quot;readouts&quot;:[[&quot;Stepped&quot;,&quot;41.2 °C&quot;],[&quot;Exact&quot;,&quot;48.9 °C&quot;],[&quot;Off by&quot;,&quot;−7.7 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f02&quot;,&quot;value&quot;:&quot;5 steps&quot;,&quot;alt&quot;:&quot;5 steps of 24 seconds: the chain of straight pieces ends at 46.3 degrees, the exact curve at 48.9; the chain is 2.6 kelvin too low.&quot;,&quot;readouts&quot;:[[&quot;Stepped&quot;,&quot;46.3 °C&quot;],[&quot;Exact&quot;,&quot;48.9 °C&quot;],[&quot;Off by&quot;,&quot;−2.6 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping&quot;,&quot;value&quot;:&quot;10 steps&quot;,&quot;alt&quot;:&quot;10 steps of 12 seconds: the chain of straight pieces ends at 47.7 degrees, the exact curve at 48.9; the chain is 1.2 kelvin too low.&quot;,&quot;readouts&quot;:[[&quot;Stepped&quot;,&quot;47.7 °C&quot;],[&quot;Exact&quot;,&quot;48.9 °C&quot;],[&quot;Off by&quot;,&quot;−1.2 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f04&quot;,&quot;value&quot;:&quot;20 steps&quot;,&quot;alt&quot;:&quot;20 steps of 6 seconds: the chain of straight pieces ends at 48.3 degrees, the exact curve at 48.9; the chain is 0.6 kelvin too low.&quot;,&quot;readouts&quot;:[[&quot;Stepped&quot;,&quot;48.3 °C&quot;],[&quot;Exact&quot;,&quot;48.9 °C&quot;],[&quot;Off by&quot;,&quot;−0.6 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f05&quot;,&quot;value&quot;:&quot;50 steps&quot;,&quot;alt&quot;:&quot;50 steps of 2.4 seconds: the chain of straight pieces ends at 48.7 degrees, the exact curve at 48.9; the chain is 0.2 kelvin too low.&quot;,&quot;readouts&quot;:[[&quot;Stepped&quot;,&quot;48.7 °C&quot;],[&quot;Exact&quot;,&quot;48.9 °C&quot;],[&quot;Off by&quot;,&quot;−0.2 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f06&quot;,&quot;value&quot;:&quot;100 steps&quot;,&quot;alt&quot;:&quot;100 steps of 1.2 seconds: the chain of straight pieces ends at 48.8 degrees, the exact curve at 48.9; the chain is 0.1 kelvin too low.&quot;,&quot;readouts&quot;:[[&quot;Stepped&quot;,&quot;48.8 °C&quot;],[&quot;Exact&quot;,&quot;48.9 °C&quot;],[&quot;Off by&quot;,&quot;−0.1 K&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a1-stepping.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a1-stepping.svg" alt="The first 120 seconds of the cooling: the exact curve and a chain of ten straight pieces that follows it slightly below" loading="lazy"></picture></figure>
 
-*Figure 6. Ten steps against the exact curve.*
+*Figure 6. Ten steps against the exact curve. On the AIPE website the number of steps can be changed.*
 
-The equation can also be taken at its word. Compute the slope now, move along it for a short step, and repeat. The shorter the step, the closer the chain of straight pieces comes to the exact curve; this is how a circuit simulator works.
+The equation can also be taken at its word. Compute the slope now, move along it for a short step, and repeat. The shorter the step, the closer the chain of straight pieces comes to the exact curve; this is the idea behind every circuit simulator.
 
 ## Worked example
 
@@ -182,4 +182,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [DC circuit fundamentals](/academy/foundations/dc-circuit-fundamentals/). Next: [Capacitors, inductors and RC/RL transients](/academy/foundations/capacitors-inductors-and-rc-rl-transients/).
+Previous: [Node, mesh and equivalent-circuit methods](/academy/foundations/circuit-analysis-methods/). Next: [Capacitors, inductors and RC/RL transients](/academy/foundations/capacitors-inductors-and-rc-rl-transients/).

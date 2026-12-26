@@ -22,16 +22,16 @@ level: beginner
 math: true
 module: f.ac
 next_links:
-- title: 相量、阻抗与交流功率
-  url: /academy/foundations/phasors-impedance-and-ac-power-zh/
+- title: 交流电路用到的复数
+  url: /academy/foundations/complex-numbers-for-ac-circuits-zh/
 permalink: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
 prerequisite_links:
 - title: 电容、电感与 RC/RL 暂态
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 9a0de1a44656fdcf9e34c30c2c83446b2bd8e6bb5f1b5f36ce7f0a32566491d7
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 8ea634c077069b24aaf81d47e3ff2ac8c4754c9feabffef794275d77f65c3333
 title: 周期波形：平均值、有效值与谐波
 track: circuits
 translation_status: machine-translation
@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
 ---
 
-<p class="academy-lesson-position">第 1 课（共 2 课）· 周期波形与交流</p>
+<p class="academy-lesson-position">第 1 课（共 3 课）· 周期波形与交流</p>
 
 变换器靠开关动作产生电压，所以它的波形是周而复始的矩形和三角形。平均值、有效值和组成它的各个正弦分量，就能说明这样的波形对电路做了什么。
 
@@ -115,9 +115,9 @@ $$
 
 ## 读懂频谱
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.zh-CN.svg" alt="24 V 矩形波的柱状图：零频率处 12 V，基波处 15.3 V，之后在各奇数倍频处是越来越小的柱" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a3-spectrum&quot;,&quot;id&quot;:&quot;duty&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;矩形波的占空比&quot;,&quot;default&quot;:4,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a3-spectrum.f01&quot;,&quot;value&quot;:&quot;10 %&quot;,&quot;alt&quot;:&quot;占空比 10 %：平均值的柱高 2.4 V，基波 4.72 V，2 次谐波 4.49 V。10 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;2.4 V&quot;],[&quot;基波&quot;,&quot;4.72 V&quot;],[&quot;2 次谐波&quot;,&quot;4.49 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f02&quot;,&quot;value&quot;:&quot;20 %&quot;,&quot;alt&quot;:&quot;占空比 20 %：平均值的柱高 4.8 V，基波 8.98 V，2 次谐波 7.27 V。5、10、15 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;4.8 V&quot;],[&quot;基波&quot;,&quot;8.98 V&quot;],[&quot;2 次谐波&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f03&quot;,&quot;value&quot;:&quot;30 %&quot;,&quot;alt&quot;:&quot;占空比 30 %：平均值的柱高 7.2 V，基波 12.36 V，2 次谐波 7.27 V。10 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;7.2 V&quot;],[&quot;基波&quot;,&quot;12.36 V&quot;],[&quot;2 次谐波&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f04&quot;,&quot;value&quot;:&quot;40 %&quot;,&quot;alt&quot;:&quot;占空比 40 %：平均值的柱高 9.6 V，基波 14.53 V，2 次谐波 4.49 V。5、10、15 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;9.6 V&quot;],[&quot;基波&quot;,&quot;14.53 V&quot;],[&quot;2 次谐波&quot;,&quot;4.49 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum&quot;,&quot;value&quot;:&quot;50 %&quot;,&quot;alt&quot;:&quot;占空比 50 %：平均值的柱高 12.0 V，基波 15.28 V，2 次谐波 0.00 V。偶数次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;12.0 V&quot;],[&quot;基波&quot;,&quot;15.28 V&quot;],[&quot;2 次谐波&quot;,&quot;0.00 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f06&quot;,&quot;value&quot;:&quot;60 %&quot;,&quot;alt&quot;:&quot;占空比 60 %：平均值的柱高 14.4 V，基波 14.53 V，2 次谐波 4.49 V。5、10、15 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;14.4 V&quot;],[&quot;基波&quot;,&quot;14.53 V&quot;],[&quot;2 次谐波&quot;,&quot;4.49 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f07&quot;,&quot;value&quot;:&quot;70 %&quot;,&quot;alt&quot;:&quot;占空比 70 %：平均值的柱高 16.8 V，基波 12.36 V，2 次谐波 7.27 V。10 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;16.8 V&quot;],[&quot;基波&quot;,&quot;12.36 V&quot;],[&quot;2 次谐波&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f08&quot;,&quot;value&quot;:&quot;80 %&quot;,&quot;alt&quot;:&quot;占空比 80 %：平均值的柱高 19.2 V，基波 8.98 V，2 次谐波 7.27 V。5、10、15 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;19.2 V&quot;],[&quot;基波&quot;,&quot;8.98 V&quot;],[&quot;2 次谐波&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f09&quot;,&quot;value&quot;:&quot;90 %&quot;,&quot;alt&quot;:&quot;占空比 90 %：平均值的柱高 21.6 V，基波 4.72 V，2 次谐波 4.49 V。10 次谐波不存在。&quot;,&quot;readouts&quot;:[[&quot;平均值&quot;,&quot;21.6 V&quot;],[&quot;基波&quot;,&quot;4.72 V&quot;],[&quot;2 次谐波&quot;,&quot;4.49 V&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.zh-CN.svg" alt="24 V 矩形波的柱状图：零频率处 12 V，基波处 15.3 V，之后在各奇数倍频处是越来越小的柱" loading="lazy"></picture></figure>
 
-*图 6　把图 1 的矩形波画成频谱。*
+*图 6　把图 1 的矩形波画成频谱。在 AIPE 网站上可以改变占空比。*
 
 频谱给每个分量画一根柱：零频率处是平均值，然后是各次谐波。电感或滤波器对每根柱分别处理，因为它在每个频率下的反应不同。
 
@@ -180,4 +180,4 @@ python labs/foundations/periodic_waveforms.py --ripple 2.0
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[电容、电感与 RC/RL 暂态](/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/)。下一课：[相量、阻抗与交流功率](/academy/foundations/phasors-impedance-and-ac-power-zh/)。
+上一课：[RLC 电路与谐振](/academy/foundations/rlc-circuits-and-resonance-zh/)。下一课：[交流电路用到的复数](/academy/foundations/complex-numbers-for-ac-circuits-zh/)。

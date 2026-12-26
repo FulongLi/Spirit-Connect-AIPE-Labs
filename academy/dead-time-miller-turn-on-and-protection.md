@@ -21,16 +21,16 @@ level: undergraduate
 math: true
 module: pe.gate-driving
 next_links:
-- title: 'From DC to three-phase AC: the two-level bridge'
-  url: /academy/power-electronics/two-level-inverter-switching-states/
+- title: Switching loops and PCB layout
+  url: /academy/power-electronics/switching-loops-and-pcb-layout/
 permalink: /academy/power-electronics/dead-time-miller-turn-on-and-protection/
 prerequisite_links:
 - title: High-side driving, bootstrap and isolation
   url: /academy/power-electronics/high-side-driving-and-isolation/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 910de427eeceb7023a56cf9af4c184ce953eb019c007d3c862f30acb399ba970
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 1df601bc7890d8f2abe7e5d29404e680357bda5a4c23177a143312aab89ff9c3
 title: Dead time, Miller turn-on and protection
 track: practical-design
 translation_status: original
@@ -52,9 +52,9 @@ Two switches in series across a DC link must never conduct together, and when so
 
 ## The key picture
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.svg" alt="Gate commands of the upper and lower switch over one period with two dead times between them, and the output voltage for the two directions of the current" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d6-dead-time&quot;,&quot;id&quot;:&quot;dead-time&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Dead time&quot;,&quot;default&quot;:0,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d6-dead-time&quot;,&quot;value&quot;:&quot;150 ns&quot;,&quot;alt&quot;:&quot;Gate commands and output of a leg with a dead time of 150 ns, drawn much too long: in truth 0.15 % of the period. The output pulse is shorter or longer by one dead time, 1.206 V of average voltage; the fundamental is off by 0.46 %.&quot;,&quot;readouts&quot;:[[&quot;Share of the period&quot;,&quot;0.15 %&quot;],[&quot;Average voltage error&quot;,&quot;1.206 V&quot;],[&quot;Fundamental error&quot;,&quot;0.46 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f02&quot;,&quot;value&quot;:&quot;200 ns&quot;,&quot;alt&quot;:&quot;Gate commands and output of a leg with a dead time of 200 ns, drawn much too long: in truth 0.20 % of the period. The output pulse is shorter or longer by one dead time, 1.608 V of average voltage; the fundamental is off by 0.61 %.&quot;,&quot;readouts&quot;:[[&quot;Share of the period&quot;,&quot;0.20 %&quot;],[&quot;Average voltage error&quot;,&quot;1.608 V&quot;],[&quot;Fundamental error&quot;,&quot;0.61 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f03&quot;,&quot;value&quot;:&quot;300 ns&quot;,&quot;alt&quot;:&quot;Gate commands and output of a leg with a dead time of 300 ns, drawn much too long: in truth 0.30 % of the period. The output pulse is shorter or longer by one dead time, 2.412 V of average voltage; the fundamental is off by 0.92 %.&quot;,&quot;readouts&quot;:[[&quot;Share of the period&quot;,&quot;0.30 %&quot;],[&quot;Average voltage error&quot;,&quot;2.412 V&quot;],[&quot;Fundamental error&quot;,&quot;0.92 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f04&quot;,&quot;value&quot;:&quot;400 ns&quot;,&quot;alt&quot;:&quot;Gate commands and output of a leg with a dead time of 400 ns, drawn much too long: in truth 0.40 % of the period. The output pulse is shorter or longer by one dead time, 3.216 V of average voltage; the fundamental is off by 1.22 %.&quot;,&quot;readouts&quot;:[[&quot;Share of the period&quot;,&quot;0.40 %&quot;],[&quot;Average voltage error&quot;,&quot;3.216 V&quot;],[&quot;Fundamental error&quot;,&quot;1.22 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f05&quot;,&quot;value&quot;:&quot;500 ns&quot;,&quot;alt&quot;:&quot;Gate commands and output of a leg with a dead time of 500 ns, drawn much too long: in truth 0.50 % of the period. The output pulse is shorter or longer by one dead time, 4.020 V of average voltage; the fundamental is off by 1.53 %.&quot;,&quot;readouts&quot;:[[&quot;Share of the period&quot;,&quot;0.50 %&quot;],[&quot;Average voltage error&quot;,&quot;4.020 V&quot;],[&quot;Fundamental error&quot;,&quot;1.53 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f06&quot;,&quot;value&quot;:&quot;600 ns&quot;,&quot;alt&quot;:&quot;Gate commands and output of a leg with a dead time of 600 ns, drawn much too long: in truth 0.60 % of the period. The output pulse is shorter or longer by one dead time, 4.824 V of average voltage; the fundamental is off by 1.83 %.&quot;,&quot;readouts&quot;:[[&quot;Share of the period&quot;,&quot;0.60 %&quot;],[&quot;Average voltage error&quot;,&quot;4.824 V&quot;],[&quot;Fundamental error&quot;,&quot;1.83 %&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.svg" alt="Gate commands of the upper and lower switch over one period with two dead times between them, and the output voltage for the two directions of the current" loading="lazy"></picture></figure>
 
-*Figure 1. Gate commands of one leg and its output voltage. The dead time is drawn much too long.*
+*Figure 1. Gate commands of one leg and its output voltage. The dead time is drawn much too long. On the AIPE website the dead time can be changed.*
 
 ## How much dead time
 
@@ -173,4 +173,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [High-side driving, bootstrap and isolation](/academy/power-electronics/high-side-driving-and-isolation/). Next written lesson: [The two-level bridge](/academy/power-electronics/two-level-inverter-switching-states/).
+Previous: [High-side driving, bootstrap and isolation](/academy/power-electronics/high-side-driving-and-isolation/). Next: [Switching loops and PCB layout](/academy/power-electronics/switching-loops-and-pcb-layout/).

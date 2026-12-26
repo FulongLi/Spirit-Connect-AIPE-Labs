@@ -23,15 +23,15 @@ level: undergraduate
 math: true
 module: pe.buck
 next_links:
-- title: Predict and check an ideal buck converter
-  url: /academy/power-electronics/buck-open-lab/
+- title: 'The boost converter: a higher voltage from a lower one'
+  url: /academy/power-electronics/boost-converter-fundamentals/
 permalink: /academy/power-electronics/buck-converter/
 prerequisite_links:
 - title: Steady-state converters
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/03-converters/buck-converter.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
 source_sha256: 5d30e67000ff970c9e22dcb2ab5681e5cfc9361b420939605cf8d853594edfec
 title: 'Buck converter: from principles to design'
 track: dc-dc-conversion

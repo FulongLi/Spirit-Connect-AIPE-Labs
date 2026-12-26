@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 7f28a6602f43c0ad21b704beb97ffcbbb9ee1144cbf143d30ad91b8300f3530a
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 937357c807e8d06431bf24c07527bfeacfee16f0b79ab199df84f14d48e73ab6
 title: 'More from the same DC bus: third-harmonic injection and space-vector modulation'
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -52,9 +52,9 @@ Sine-triangle PWM stops at 78.5 % of the six-step fundamental. A signal that the
 
 ## The key picture
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l3-references.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l3-references.svg" alt="A plain sinusoidal reference of amplitude 1.08 leaves the carrier range near its peaks; with a third harmonic added the flattened reference stays inside" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l3-references&quot;,&quot;id&quot;:&quot;added-signal&quot;,&quot;kind&quot;:&quot;steps&quot;,&quot;label&quot;:&quot;Signal added to all three references&quot;,&quot;default&quot;:1,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l3-references.f01&quot;,&quot;value&quot;:&quot;Sine alone&quot;,&quot;alt&quot;:&quot;Sine alone at a modulation index of 1.08: the reference of leg a has a peak of 1.08, beyond the carrier range. The signal added to all three legs has a peak of 0.&quot;,&quot;readouts&quot;:[[&quot;Peak of the reference&quot;,&quot;1.08&quot;],[&quot;Peak of the added signal&quot;,&quot;0&quot;],[&quot;Reference against the carrier&quot;,&quot;beyond the carrier range&quot;]]},{&quot;frame&quot;:&quot;l3-references&quot;,&quot;value&quot;:&quot;One-sixth third harmonic&quot;,&quot;alt&quot;:&quot;One-sixth third harmonic at a modulation index of 1.08: the reference of leg a has a peak of 0.94, inside the carrier range. The signal added to all three legs has a peak of 0.18.&quot;,&quot;readouts&quot;:[[&quot;Peak of the reference&quot;,&quot;0.94&quot;],[&quot;Peak of the added signal&quot;,&quot;0.18&quot;],[&quot;Reference against the carrier&quot;,&quot;inside the carrier range&quot;]]},{&quot;frame&quot;:&quot;l3-references.f03&quot;,&quot;value&quot;:&quot;Min-max (space-vector)&quot;,&quot;alt&quot;:&quot;Min-max (space-vector) at a modulation index of 1.08: the reference of leg a has a peak of 0.94, inside the carrier range. The signal added to all three legs has a peak of 0.27.&quot;,&quot;readouts&quot;:[[&quot;Peak of the reference&quot;,&quot;0.94&quot;],[&quot;Peak of the added signal&quot;,&quot;0.27&quot;],[&quot;Reference against the carrier&quot;,&quot;inside the carrier range&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l3-references.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l3-references.svg" alt="A plain sinusoidal reference of amplitude 1.08 leaves the carrier range near its peaks; with a third harmonic added the flattened reference stays inside" loading="lazy"></picture></figure>
 
-*Figure 1. The same fundamental with and without one-sixth third harmonic, at $$M$$ = 1.08.*
+*Figure 1. The same fundamental with and without one-sixth third harmonic, at $$M$$ = 1.08. On the AIPE website the added signal can be changed.*
 
 ## A common signal cancels between the legs
 

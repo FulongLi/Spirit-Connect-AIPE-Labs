@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: a5e0c1056f13fabdc9d1a163613461ebff7b79558ff47cf10bbe120f8133bcc6
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 5d8f7452da345d3c3a8f8601ffa4c884356cfb44f01cd40f1deebe8ee4025541
 title: The ideal switch and the devices that approximate it
 track: devices-and-components
 translation_status: original
@@ -54,9 +54,9 @@ Every converter is drawn with switches, and every switch has to be built from re
 
 ## The key picture
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.svg" alt="Five small current-voltage planes: a diode, a transistor, a transistor with anti-parallel diode, a reverse-blocking switch and a bidirectional switch, each marked with the current directions it carries and the voltage polarities it blocks" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d1-arrangements&quot;,&quot;id&quot;:&quot;arrangement&quot;,&quot;kind&quot;:&quot;steps&quot;,&quot;label&quot;:&quot;Arrangement of devices&quot;,&quot;default&quot;:0,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d1-arrangements&quot;,&quot;value&quot;:&quot;all five&quot;,&quot;alt&quot;:&quot;Five small current-voltage planes: diode, transistor, transistor with diode, reverse-blocking switch and bidirectional switch, each with the current directions it carries and the voltage polarities it blocks.&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f02&quot;,&quot;value&quot;:&quot;diode&quot;,&quot;alt&quot;:&quot;The five current-voltage planes, with one of them on a tinted ground. Diode: carries current in the direction opposite to a transistor&#x27;s and blocks one voltage polarity; it has no gate.&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f03&quot;,&quot;value&quot;:&quot;transistor&quot;,&quot;alt&quot;:&quot;The five current-voltage planes, with one of them on a tinted ground. Transistor: carries current in one direction and blocks one voltage polarity: 1 quadrant.&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f04&quot;,&quot;value&quot;:&quot;transistor + diode&quot;,&quot;alt&quot;:&quot;The five current-voltage planes, with one of them on a tinted ground. Transistor + diode: carries current in both directions and blocks one voltage polarity: 2 quadrants.&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f05&quot;,&quot;value&quot;:&quot;reverse-blocking switch&quot;,&quot;alt&quot;:&quot;The five current-voltage planes, with one of them on a tinted ground. Reverse-blocking switch: carries current in one direction and blocks both voltage polarities: 2 quadrants.&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f06&quot;,&quot;value&quot;:&quot;bidirectional switch&quot;,&quot;alt&quot;:&quot;The five current-voltage planes, with one of them on a tinted ground. Bidirectional switch: carries current in both directions and blocks both voltage polarities: 4 quadrants.&quot;,&quot;readouts&quot;:[]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.svg" alt="Five small current-voltage planes: a diode, a transistor, a transistor with anti-parallel diode, a reverse-blocking switch and a bidirectional switch, each marked with the current directions it carries and the voltage polarities it blocks" loading="lazy"></picture></figure>
 
-*Figure 1. Five arrangements of devices. Blue: current carried while on. Orange: voltage blocked while off. Directions are those of a transistor in the same position.*
+*Figure 1. Five arrangements of devices. Blue: current carried while on. Orange: voltage blocked while off. Directions are those of a transistor in the same position. On the AIPE website each arrangement can be picked out.*
 
 ## Two states and nothing in between
 
@@ -179,4 +179,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-The inverter this switch position belongs to is built in a later module, [Three-phase inverter and modulation](/academy/power-electronics/two-level-inverter-switching-states/). Next: [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/).
+The inverter this switch position belongs to is built in a later module, [Three-phase inverter and modulation](/academy/power-electronics/two-level-inverter-switching-states/). Previous: [The steady-state equivalent circuit](/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/). Next: [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/).

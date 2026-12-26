@@ -26,8 +26,8 @@ prerequisite_links:
   url: /academy/foundations/orientation/
 render_with_liquid: false
 source_path: curriculum/01-foundations/prerequisite-path.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 5fafaae38dc7777970dae69aadb942ad9da2f16872d8429a2a9de7c4ddaf85a7
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 7c7b49f3d6cebe153b71125430ca83531f2d0f03db5eb4da9b608a99207c2595
 title: 电力电子之前：先修课程路线
 track: learning-methods
 translation_status: original
@@ -52,7 +52,7 @@ zh_url: /academy/foundations/prerequisite-path-zh/
 | F04 微积分与储能动态 | 斜率、面积、指数；电容和电感；一阶微分方程、RC/RL 响应 | 画出充放电曲线，解释时间常数、初始值和最终值 | F02；基础绘图能力 |
 | F05 周期波形与交流基础 | 周期、频率、占空比、平均值、RMS；复数、相量和阻抗入门 | 比较相同峰值不同占空比的脉冲波，计算平均值和 RMS | F01、F04 |
 | F06 器件与基础电子电路 | 二极管、MOSFET 的简化模型、运放、工作点与小信号、损耗与额定值 | 比较理想开关和带导通电阻开关的损耗 | F02、F04；衔接 Stage 02 |
-| F07 信号、系统与反馈 | LTI、阶跃、频率响应、拉普拉斯变换、极点、Bode 图、负反馈 | 给 RC 电路扫频，再解释输出对快速变化的响应 | F04、F05 |
+| F07 信号、系统与反馈 | LTI、阶跃、频率响应、拉普拉斯变换、极点、波特图、负反馈 | 给 RC 电路扫频，再解释输出对快速变化的响应 | F04、F05 |
 | F08 磁学与工程测量 | 磁通、感应、磁路、饱和；量程、采样、参考点、误差与热 | 比较两种电感模型，列出预测失效的条件 | F04、F06；测量意识从 F02 贯穿 |
 | F09 线性代数、数值方法与研究准备 | 方程组、矩阵、状态空间、数值步长、误差与基本统计 | 比较不同仿真步长或模型阶次，写差异报告 | F03、F04；动态系统任务需 F07 |
 

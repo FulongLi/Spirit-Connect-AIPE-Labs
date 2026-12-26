@@ -21,18 +21,20 @@ level: undergraduate
 math: true
 module: pe.topologies
 next_links:
-- title: 理想开关与逼近它的实际器件
-  url: /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
+- title: 稳态等效电路：计入损耗的变比
+  url: /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/
 permalink: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 prerequisite_links:
 - title: 电容、电感与 RC/RL 暂态
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 - title: 周期波形：平均值、有效值与谐波
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
+- title: 用作开关的二极管与晶体管
+  url: /academy/foundations/diodes-and-transistors-as-switches-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 2a7133e3359bd0852fabc89d5e6af1661f3149a97ce5e8b41fe680e85ed56af6
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 02c57398d7d13887138cb2c10540e58a9fa8390f9399c153f7312f6e6b3e6d31
 title: 开关单元：Buck、Boost 与半桥
 track: dc-dc-conversion
 translation_status: machine-translation
@@ -183,7 +185,7 @@ python labs/power-electronics/switching_cell.py --inductance 47e-6 --no-simulati
 
 ## AIPE 中的应用
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) 所建模的逆变器，三个桥臂就是三个这样的开关单元；第 6 步的 334.7 V 就是[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)一课中的桥侧电压。目前没有哪个 AIPE 工具计算单独的 Buck 或 Boost 级，所以本课的实验脚本不依赖其他工具，并用本仓库的开关仿真加以核对。
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) 所建模的逆变器，三个桥臂就是三个这样的开关单元；第 6 步的 334.7 V 就是[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)一课中的桥侧电压。这个软件包还能为连续导通的单个 Buck 级和 Boost 级计算电感量和电容量（`aipe_electrical.analysis.dcdc`），[Boost 变换器](/academy/power-electronics/boost-converter-fundamentals-zh/)一课的实验就拿它来对比。本课的实验脚本不使用任何 AIPE 工具，并用本仓库的开关仿真加以核对。
 
 ## 参考资料
 
@@ -195,4 +197,4 @@ python labs/power-electronics/switching_cell.py --inductance 47e-6 --no-simulati
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[相量、阻抗与交流功率](/academy/foundations/phasors-impedance-and-ac-power-zh/)。下一篇已写成的课：[理想开关与逼近它的实际器件](/academy/power-electronics/the-ideal-switch-and-real-devices-zh/)。
+上一课：[反馈、环路增益与稳定裕度](/academy/foundations/feedback-loop-gain-and-stability-margins-zh/)。下一课：[稳态等效电路：计入损耗的变比](/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/)。

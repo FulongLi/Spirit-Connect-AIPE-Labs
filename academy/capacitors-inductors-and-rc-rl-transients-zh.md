@@ -21,18 +21,18 @@ level: beginner
 math: true
 module: f.dynamics
 next_links:
-- title: 周期波形：平均值、有效值与谐波
-  url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
+- title: RLC 电路与谐振
+  url: /academy/foundations/rlc-circuits-and-resonance-zh/
 permalink: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 prerequisite_links:
-- title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
-  url: /academy/foundations/dc-circuit-fundamentals/
+- title: 直流电路基础：电压、电流、功率与电路定律
+  url: /academy/foundations/dc-circuit-fundamentals-zh/
 - title: 变化率、面积与一阶方程
   url: /academy/foundations/rates-areas-and-first-order-equations-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 8992cac4fcdbf2c18f725479abb5ca6607be6543c5e38ef6dc3e024c6663b3c5
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: a03d82461e402d1801c3f313264b05e1dcd1824f92e02f876da8c0fe0221a883
 title: 电容、电感与 RC/RL 暂态
 track: circuits
 translation_status: machine-translation
@@ -116,9 +116,9 @@ $$
 
 ## 一个周期内的平衡
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a2-balance.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a2-balance.zh-CN.svg" alt="左：正负伏秒相等，三角波电流周而复始。右：正电压时间更长，每个周期结束时电流高出 0.16 A" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a2-balance&quot;,&quot;id&quot;:&quot;positive-share&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;正电压在周期中所占的比例&quot;,&quot;default&quot;:3,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a2-balance.f01&quot;,&quot;value&quot;:&quot;30 %&quot;,&quot;alt&quot;:&quot;左边正负各半，电流周而复始。右边正电压在 10 微秒中占 3 微秒：+36 和 −84 微伏秒不能抵消，每个周期结束时电流比开始时低 0.32 A。&quot;,&quot;readouts&quot;:[[&quot;正伏秒&quot;,&quot;+36 μV·s&quot;],[&quot;负伏秒&quot;,&quot;−84 μV·s&quot;],[&quot;每周期电流变化&quot;,&quot;−0.32 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance.f02&quot;,&quot;value&quot;:&quot;40 %&quot;,&quot;alt&quot;:&quot;左边正负各半，电流周而复始。右边正电压在 10 微秒中占 4 微秒：+48 和 −72 微伏秒不能抵消，每个周期结束时电流比开始时低 0.16 A。&quot;,&quot;readouts&quot;:[[&quot;正伏秒&quot;,&quot;+48 μV·s&quot;],[&quot;负伏秒&quot;,&quot;−72 μV·s&quot;],[&quot;每周期电流变化&quot;,&quot;−0.16 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance.f03&quot;,&quot;value&quot;:&quot;50 %&quot;,&quot;alt&quot;:&quot;左右是同一种情况：正电压在 10 微秒中占 5 微秒，+60 和 −60 微伏秒相互抵消，电流每个周期都回到起始值。&quot;,&quot;readouts&quot;:[[&quot;正伏秒&quot;,&quot;+60 μV·s&quot;],[&quot;负伏秒&quot;,&quot;−60 μV·s&quot;],[&quot;每周期电流变化&quot;,&quot;0.00 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance&quot;,&quot;value&quot;:&quot;60 %&quot;,&quot;alt&quot;:&quot;左边正负各半，电流周而复始。右边正电压在 10 微秒中占 6 微秒：+72 和 −48 微伏秒不能抵消，每个周期结束时电流比开始时高 0.16 A。&quot;,&quot;readouts&quot;:[[&quot;正伏秒&quot;,&quot;+72 μV·s&quot;],[&quot;负伏秒&quot;,&quot;−48 μV·s&quot;],[&quot;每周期电流变化&quot;,&quot;+0.16 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance.f05&quot;,&quot;value&quot;:&quot;70 %&quot;,&quot;alt&quot;:&quot;左边正负各半，电流周而复始。右边正电压在 10 微秒中占 7 微秒：+84 和 −36 微伏秒不能抵消，每个周期结束时电流比开始时高 0.32 A。&quot;,&quot;readouts&quot;:[[&quot;正伏秒&quot;,&quot;+84 μV·s&quot;],[&quot;负伏秒&quot;,&quot;−36 μV·s&quot;],[&quot;每周期电流变化&quot;,&quot;+0.32 A&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a2-balance.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a2-balance.zh-CN.svg" alt="左：正负伏秒相等，三角波电流周而复始。右：正电压时间更长，每个周期结束时电流高出 0.16 A" loading="lazy"></picture></figure>
 
-*图 6　周期性电压驱动的电感：平衡与不平衡两种情况。*
+*图 6　周期性电压驱动的电感：平衡与不平衡两种情况。在 AIPE 网站上可以改变正电压持续的时间。*
 
 在一段时间内，电感电流的变化量等于其电压曲线下方的面积除以 $$L$$。电路若周期性工作，电流必须回到起始值，所以一个周期内的面积为零：
 
@@ -185,4 +185,4 @@ python labs/foundations/storage_transients.py --resistance 48
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[变化率、面积与一阶方程](/academy/foundations/rates-areas-and-first-order-equations-zh/)。下一课：[周期波形：平均值、有效值与谐波](/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/)。
+上一课：[变化率、面积与一阶方程](/academy/foundations/rates-areas-and-first-order-equations-zh/)。下一课：[RLC 电路与谐振](/academy/foundations/rlc-circuits-and-resonance-zh/)。

@@ -22,16 +22,16 @@ level: beginner
 math: true
 module: f.ac
 next_links:
-- title: Phasors, impedance and AC power
-  url: /academy/foundations/phasors-impedance-and-ac-power/
+- title: Complex numbers for AC circuits
+  url: /academy/foundations/complex-numbers-for-ac-circuits/
 permalink: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
 prerequisite_links:
 - title: Capacitors, inductors and RC/RL transients
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: b925d20928b15bd0ed0f6d9f3ece88cf3bcd5437d161b8d57736e9c4f45440c7
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 03a9cdaa663362bf0b8d6423b056f1bf9db6b74d42788764aed6dd12398be8ad
 title: 'Periodic waveforms: average, RMS and harmonics'
 track: circuits
 translation_status: original
@@ -41,7 +41,7 @@ translations:
 zh_url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
 ---
 
-<p class="academy-lesson-position">Lesson 1 of 2 · Waveforms and AC</p>
+<p class="academy-lesson-position">Lesson 1 of 3 · Waveforms and AC</p>
 
 A converter makes its voltages by switching, so its waveforms are rectangles and triangles that repeat. Its average, its RMS value and the sines it is made of say what such a waveform does to a circuit.
 
@@ -115,9 +115,9 @@ Sharp edges need high harmonics. That is why a switched voltage disturbs circuit
 
 ## Reading a spectrum
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.svg" alt="A bar chart of the 24 V rectangle: 12 V at zero frequency, 15.3 V at the fundamental, then smaller bars at the odd multiples" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a3-spectrum&quot;,&quot;id&quot;:&quot;duty&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Duty cycle of the rectangle&quot;,&quot;default&quot;:4,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a3-spectrum.f01&quot;,&quot;value&quot;:&quot;10 %&quot;,&quot;alt&quot;:&quot;Duty cycle 10 percent: the bar of the average is 2.4 V high, the fundamental 4.72 V and the second harmonic 4.49 V. The harmonic of order 10 is missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;2.4 V&quot;],[&quot;Fundamental&quot;,&quot;4.72 V&quot;],[&quot;2nd harmonic&quot;,&quot;4.49 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f02&quot;,&quot;value&quot;:&quot;20 %&quot;,&quot;alt&quot;:&quot;Duty cycle 20 percent: the bar of the average is 4.8 V high, the fundamental 8.98 V and the second harmonic 7.27 V. The harmonics of order 5, 10 and 15 are missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;4.8 V&quot;],[&quot;Fundamental&quot;,&quot;8.98 V&quot;],[&quot;2nd harmonic&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f03&quot;,&quot;value&quot;:&quot;30 %&quot;,&quot;alt&quot;:&quot;Duty cycle 30 percent: the bar of the average is 7.2 V high, the fundamental 12.36 V and the second harmonic 7.27 V. The harmonic of order 10 is missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;7.2 V&quot;],[&quot;Fundamental&quot;,&quot;12.36 V&quot;],[&quot;2nd harmonic&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f04&quot;,&quot;value&quot;:&quot;40 %&quot;,&quot;alt&quot;:&quot;Duty cycle 40 percent: the bar of the average is 9.6 V high, the fundamental 14.53 V and the second harmonic 4.49 V. The harmonics of order 5, 10 and 15 are missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;9.6 V&quot;],[&quot;Fundamental&quot;,&quot;14.53 V&quot;],[&quot;2nd harmonic&quot;,&quot;4.49 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum&quot;,&quot;value&quot;:&quot;50 %&quot;,&quot;alt&quot;:&quot;Duty cycle 50 percent: the bar of the average is 12.0 V high, the fundamental 15.28 V and the second harmonic 0.00 V. The even multiples are missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;12.0 V&quot;],[&quot;Fundamental&quot;,&quot;15.28 V&quot;],[&quot;2nd harmonic&quot;,&quot;0.00 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f06&quot;,&quot;value&quot;:&quot;60 %&quot;,&quot;alt&quot;:&quot;Duty cycle 60 percent: the bar of the average is 14.4 V high, the fundamental 14.53 V and the second harmonic 4.49 V. The harmonics of order 5, 10 and 15 are missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;14.4 V&quot;],[&quot;Fundamental&quot;,&quot;14.53 V&quot;],[&quot;2nd harmonic&quot;,&quot;4.49 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f07&quot;,&quot;value&quot;:&quot;70 %&quot;,&quot;alt&quot;:&quot;Duty cycle 70 percent: the bar of the average is 16.8 V high, the fundamental 12.36 V and the second harmonic 7.27 V. The harmonic of order 10 is missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;16.8 V&quot;],[&quot;Fundamental&quot;,&quot;12.36 V&quot;],[&quot;2nd harmonic&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f08&quot;,&quot;value&quot;:&quot;80 %&quot;,&quot;alt&quot;:&quot;Duty cycle 80 percent: the bar of the average is 19.2 V high, the fundamental 8.98 V and the second harmonic 7.27 V. The harmonics of order 5, 10 and 15 are missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;19.2 V&quot;],[&quot;Fundamental&quot;,&quot;8.98 V&quot;],[&quot;2nd harmonic&quot;,&quot;7.27 V&quot;]]},{&quot;frame&quot;:&quot;a3-spectrum.f09&quot;,&quot;value&quot;:&quot;90 %&quot;,&quot;alt&quot;:&quot;Duty cycle 90 percent: the bar of the average is 21.6 V high, the fundamental 4.72 V and the second harmonic 4.49 V. The harmonic of order 10 is missing.&quot;,&quot;readouts&quot;:[[&quot;Average&quot;,&quot;21.6 V&quot;],[&quot;Fundamental&quot;,&quot;4.72 V&quot;],[&quot;2nd harmonic&quot;,&quot;4.49 V&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a3-spectrum.svg" alt="A bar chart of the 24 V rectangle: 12 V at zero frequency, 15.3 V at the fundamental, then smaller bars at the odd multiples" loading="lazy"></picture></figure>
 
-*Figure 6. The rectangle of Figure 1 as a spectrum.*
+*Figure 6. The rectangle of Figure 1 as a spectrum. On the AIPE website the duty cycle can be changed.*
 
 A spectrum draws one bar per component: the average at zero frequency, then the harmonics. An inductor or a filter treats each bar separately, because it reacts differently at each frequency.
 
@@ -180,4 +180,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Capacitors, inductors and RC/RL transients](/academy/foundations/capacitors-inductors-and-rc-rl-transients/). Next: [Phasors, impedance and AC power](/academy/foundations/phasors-impedance-and-ac-power/).
+Previous: [RLC circuits and resonance](/academy/foundations/rlc-circuits-and-resonance/). Next: [Complex numbers for AC circuits](/academy/foundations/complex-numbers-for-ac-circuits/).

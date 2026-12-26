@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/sine-triangle-pwm.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: e6378c6c393af861714cbc8863a0ed65394296aec9bccc18f8d13d6390ef7dfd
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: e9a3f40704f099c8cdb434a8469bb89d074dfd1eee6d1642f44a81226a5c4944
 title: 正弦脉宽调制（SPWM）
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -53,9 +53,9 @@ zh_url: /academy/power-electronics/sine-triangle-pwm-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l2-carrier-reference.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l2-carrier-reference.zh-CN.svg" alt="上：正弦调制波与三角载波；下：两电平的桥臂电压，其局部平均值跟随调制波" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l2-carrier-reference&quot;,&quot;id&quot;:&quot;modulation-index&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;调制比 M&quot;,&quot;default&quot;:3,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l2-carrier-reference.f01&quot;,&quot;value&quot;:&quot;M = 0.20&quot;,&quot;alt&quot;:&quot;调制比 0.20：桥臂电压基波峰值 80 V，线电压基波有效值 98 V，上管占空比为 40% 至 60%。&quot;,&quot;readouts&quot;:[[&quot;桥臂电压基波峰值&quot;,&quot;80 V&quot;],[&quot;线电压基波有效值&quot;,&quot;98 V&quot;],[&quot;上管占空比&quot;,&quot;40% 至 60%&quot;]]},{&quot;frame&quot;:&quot;l2-carrier-reference.f02&quot;,&quot;value&quot;:&quot;M = 0.40&quot;,&quot;alt&quot;:&quot;调制比 0.40：桥臂电压基波峰值 160 V，线电压基波有效值 196 V，上管占空比为 30% 至 70%。&quot;,&quot;readouts&quot;:[[&quot;桥臂电压基波峰值&quot;,&quot;160 V&quot;],[&quot;线电压基波有效值&quot;,&quot;196 V&quot;],[&quot;上管占空比&quot;,&quot;30% 至 70%&quot;]]},{&quot;frame&quot;:&quot;l2-carrier-reference.f03&quot;,&quot;value&quot;:&quot;M = 0.60&quot;,&quot;alt&quot;:&quot;调制比 0.60：桥臂电压基波峰值 240 V，线电压基波有效值 294 V，上管占空比为 20% 至 80%。&quot;,&quot;readouts&quot;:[[&quot;桥臂电压基波峰值&quot;,&quot;240 V&quot;],[&quot;线电压基波有效值&quot;,&quot;294 V&quot;],[&quot;上管占空比&quot;,&quot;20% 至 80%&quot;]]},{&quot;frame&quot;:&quot;l2-carrier-reference&quot;,&quot;value&quot;:&quot;M = 0.84&quot;,&quot;alt&quot;:&quot;调制比 0.84：桥臂电压基波峰值 335 V，线电压基波有效值 410 V，上管占空比为 8% 至 92%。&quot;,&quot;readouts&quot;:[[&quot;桥臂电压基波峰值&quot;,&quot;335 V&quot;],[&quot;线电压基波有效值&quot;,&quot;410 V&quot;],[&quot;上管占空比&quot;,&quot;8% 至 92%&quot;]]},{&quot;frame&quot;:&quot;l2-carrier-reference.f05&quot;,&quot;value&quot;:&quot;M = 1.00&quot;,&quot;alt&quot;:&quot;调制比 1.00：桥臂电压基波峰值 400 V，线电压基波有效值 490 V，上管占空比为 0% 至 100%。&quot;,&quot;readouts&quot;:[[&quot;桥臂电压基波峰值&quot;,&quot;400 V&quot;],[&quot;线电压基波有效值&quot;,&quot;490 V&quot;],[&quot;上管占空比&quot;,&quot;0% 至 100%&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l2-carrier-reference.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l2-carrier-reference.zh-CN.svg" alt="上：正弦调制波与三角载波；下：两电平的桥臂电压，其局部平均值跟随调制波" loading="lazy"></picture></figure>
 
-*图 1　每个桥臂把自己的调制波与公共三角载波比较：调制波高于载波时上管导通。*
+*图 1　每个桥臂把自己的调制波与公共三角载波比较：调制波高于载波时上管导通。在 AIPE 网站上可以改变调制比。*
 
 ## 占空比跟着调制波走
 

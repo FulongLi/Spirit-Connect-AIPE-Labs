@@ -21,16 +21,16 @@ level: undergraduate
 math: true
 module: pe.thermal
 next_links:
-- title: dq 坐标系与电流环
-  url: /academy/power-electronics/dq-frame-and-current-loop-zh/
+- title: 通过电路板为贴片器件散热
+  url: /academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/
 permalink: /academy/power-electronics/electro-thermal-iteration-zh/
 prerequisite_links:
 - title: 瞬态热设计
   url: /academy/power-electronics/transient-thermal-design-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: a1a52f8b7bba98d74caf73bb24f5ed0a6545e2b0d8ad67fc95d595c0fabdc3d1
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 93796b9c0a929a944a906c5f17242f63e119542acd3dc8c5f1513a07558cc526
 title: 电热迭代
 track: losses-and-thermal
 translation_status: machine-translation
@@ -72,9 +72,9 @@ $$
 
 ## 绕回路迭代
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.zh-CN.svg" alt="从 40 °C 出发，绕回路每一圈之后的结温：104.8 °C、111.9 °C、113.0 °C、113.2 °C，逐步逼近 113.2 °C" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;t5-iteration&quot;,&quot;id&quot;:&quot;sink-resistance&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;散热器热阻&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;t5-iteration.f01&quot;,&quot;value&quot;:&quot;0.6 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 0.6 K/W 时，结温稳定在 77.3 °C，绕回路 2 圈后进入 1 K 以内，环路增益为 0.06。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;稳定在 77.3 °C&quot;],[&quot;收敛到 1 K 以内需要&quot;,&quot;2 圈&quot;],[&quot;环路增益&quot;,&quot;0.06&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f02&quot;,&quot;value&quot;:&quot;0.9 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 0.9 K/W 时，结温稳定在 94.4 °C，绕回路 2 圈后进入 1 K 以内，环路增益为 0.11。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;稳定在 94.4 °C&quot;],[&quot;收敛到 1 K 以内需要&quot;,&quot;2 圈&quot;],[&quot;环路增益&quot;,&quot;0.11&quot;]]},{&quot;frame&quot;:&quot;t5-iteration&quot;,&quot;value&quot;:&quot;1.2 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.2 K/W 时，结温稳定在 113.2 °C，绕回路 3 圈后进入 1 K 以内，环路增益为 0.17。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;稳定在 113.2 °C&quot;],[&quot;收敛到 1 K 以内需要&quot;,&quot;3 圈&quot;],[&quot;环路增益&quot;,&quot;0.17&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f04&quot;,&quot;value&quot;:&quot;1.5 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.5 K/W 时，结温稳定在 134.6 °C，绕回路 3 圈后进入 1 K 以内，环路增益为 0.24。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;稳定在 134.6 °C&quot;],[&quot;收敛到 1 K 以内需要&quot;,&quot;3 圈&quot;],[&quot;环路增益&quot;,&quot;0.24&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f05&quot;,&quot;value&quot;:&quot;1.8 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.8 K/W 时，结温稳定在 160.0 °C，绕回路 4 圈后进入 1 K 以内，环路增益为 0.34。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;稳定在 160.0 °C&quot;],[&quot;收敛到 1 K 以内需要&quot;,&quot;4 圈&quot;],[&quot;环路增益&quot;,&quot;0.34&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f06&quot;,&quot;value&quot;:&quot;2.1 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 2.1 K/W 时，结温稳定在 193.0 °C，绕回路 6 圈后进入 1 K 以内，环路增益为 0.47。这已高于 175 °C 的器件上限，模型在那里只能示意。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;稳定在 193.0 °C&quot;],[&quot;收敛到 1 K 以内需要&quot;,&quot;6 圈&quot;],[&quot;环路增益&quot;,&quot;0.47&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f07&quot;,&quot;value&quot;:&quot;2.7 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 2.7 K/W 时迭代不会稳定。第 1 圈之后结温为 178.2 °C，已高于 175 °C 的器件上限；随后曲线超出刻度。已经没有工作点：这就是热失控。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;不会稳定&quot;],[&quot;收敛到 1 K 以内需要&quot;,&quot;永远不会&quot;],[&quot;环路增益&quot;,&quot;没有工作点&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.zh-CN.svg" alt="从 40 °C 出发，绕回路每一圈之后的结温：104.8 °C、111.9 °C、113.0 °C、113.2 °C，逐步逼近 113.2 °C" loading="lazy"></picture></figure>
 
-*图 3　从环境温度出发，每一圈之后的结温。*
+*图 3　从环境温度出发，每一圈之后的结温。在 AIPE 网站上可以改变散热器的热阻。*
 
 最简单的办法是先猜一个温度，算出损耗，再算出温度，如此反复：
 
@@ -175,4 +175,4 @@ python labs/power-electronics/thermal_electro.py --steep --load 1.2
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[瞬态热设计](/academy/power-electronics/transient-thermal-design-zh/)。下一节已写成的课：[dq 坐标系与电流环](/academy/power-electronics/dq-frame-and-current-loop-zh/)。
+上一课：[瞬态热设计](/academy/power-electronics/transient-thermal-design-zh/)。下一课：[通过电路板为贴片器件散热](/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/)。

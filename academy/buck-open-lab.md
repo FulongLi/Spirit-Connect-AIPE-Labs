@@ -21,15 +21,15 @@ level: undergraduate
 math: true
 module: pe.buck
 next_links:
-- title: Dynamics, transfer functions and control
-  url: /academy/power-electronics/dynamics-and-control/
+- title: 'Buck converter: from principles to design'
+  url: /academy/power-electronics/buck-converter/
 permalink: /academy/power-electronics/buck-open-lab/
 prerequisite_links:
 - title: Steady-state converters
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/03-converters/buck-open-lab.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
 source_sha256: dd3c64bd570e1202202af736f4c78c93f6f9777fe791bf370770d90673085544
 title: Predict and check an ideal buck converter
 track: dc-dc-conversion

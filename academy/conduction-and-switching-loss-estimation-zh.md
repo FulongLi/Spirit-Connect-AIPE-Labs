@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 9c5ec615f9052d64c6a730c61c271bc2b8687514cf39ed238f5d794ae9b888e8
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 5c4193f1c7be007d93b5cc30a1559214f2cc042018927a4aa0247ef73e43c8a6
 title: 导通损耗与开关损耗的估算
 track: losses-and-thermal
 translation_status: machine-translation
@@ -114,9 +114,9 @@ $$
 
 ## 开关频率
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t1-frequency.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t1-frequency.zh-CN.svg" alt="一个位置的损耗随开关频率的变化：导通损耗不变，开关损耗成正比上升，两者在 25.4 kHz 处相等" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;t1-frequency&quot;,&quot;id&quot;:&quot;switching-frequency&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;开关频率&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;t1-frequency.f01&quot;,&quot;value&quot;:&quot;2 kHz&quot;,&quot;alt&quot;:&quot;开关频率 2 kHz 时，该位置损耗 7.8 W：导通损耗 7.20 W，占 93%；开关损耗 0.57 W，占 7%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;7.8 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（93%）&quot;],[&quot;开关损耗&quot;,&quot;0.57 W（7%）&quot;]]},{&quot;frame&quot;:&quot;t1-frequency.f02&quot;,&quot;value&quot;:&quot;5 kHz&quot;,&quot;alt&quot;:&quot;开关频率 5 kHz 时，该位置损耗 8.6 W：导通损耗 7.20 W，占 83%；开关损耗 1.42 W，占 16%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;8.6 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（83%）&quot;],[&quot;开关损耗&quot;,&quot;1.42 W（16%）&quot;]]},{&quot;frame&quot;:&quot;t1-frequency&quot;,&quot;value&quot;:&quot;10.05 kHz&quot;,&quot;alt&quot;:&quot;开关频率 10.05 kHz 时，该位置损耗 10.1 W：导通损耗 7.20 W，占 71%；开关损耗 2.85 W，占 28%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;10.1 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（71%）&quot;],[&quot;开关损耗&quot;,&quot;2.85 W（28%）&quot;]]},{&quot;frame&quot;:&quot;t1-frequency.f04&quot;,&quot;value&quot;:&quot;15 kHz&quot;,&quot;alt&quot;:&quot;开关频率 15 kHz 时，该位置损耗 11.5 W：导通损耗 7.20 W，占 62%；开关损耗 4.25 W，占 37%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;11.5 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（62%）&quot;],[&quot;开关损耗&quot;,&quot;4.25 W（37%）&quot;]]},{&quot;frame&quot;:&quot;t1-frequency.f05&quot;,&quot;value&quot;:&quot;20 kHz&quot;,&quot;alt&quot;:&quot;开关频率 20 kHz 时，该位置损耗 13.0 W：导通损耗 7.20 W，占 55%；开关损耗 5.67 W，占 44%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;13.0 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（55%）&quot;],[&quot;开关损耗&quot;,&quot;5.67 W（44%）&quot;]]},{&quot;frame&quot;:&quot;t1-frequency.f06&quot;,&quot;value&quot;:&quot;25 kHz&quot;,&quot;alt&quot;:&quot;开关频率 25 kHz 时，该位置损耗 14.4 W：导通损耗 7.20 W，占 50%；开关损耗 7.09 W，占 49%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;14.4 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（50%）&quot;],[&quot;开关损耗&quot;,&quot;7.09 W（49%）&quot;]]},{&quot;frame&quot;:&quot;t1-frequency.f07&quot;,&quot;value&quot;:&quot;30 kHz&quot;,&quot;alt&quot;:&quot;开关频率 30 kHz 时，该位置损耗 15.9 W：导通损耗 7.20 W，占 45%；开关损耗 8.50 W，占 54%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;15.9 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（45%）&quot;],[&quot;开关损耗&quot;,&quot;8.50 W（54%）&quot;]]},{&quot;frame&quot;:&quot;t1-frequency.f08&quot;,&quot;value&quot;:&quot;40 kHz&quot;,&quot;alt&quot;:&quot;开关频率 40 kHz 时，该位置损耗 18.8 W：导通损耗 7.20 W，占 38%；开关损耗 11.34 W，占 60%。导通损耗不随频率变化，开关损耗与频率成正比。&quot;,&quot;readouts&quot;:[[&quot;总损耗&quot;,&quot;18.8 W&quot;],[&quot;导通损耗&quot;,&quot;7.20 W（38%）&quot;],[&quot;开关损耗&quot;,&quot;11.34 W（60%）&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t1-frequency.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t1-frequency.zh-CN.svg" alt="一个位置的损耗随开关频率的变化：导通损耗不变，开关损耗成正比上升，两者在 25.4 kHz 处相等" loading="lazy"></picture></figure>
 
-*图 6　一个位置的损耗随开关频率的变化。*
+*图 6　一个位置的损耗随开关频率的变化。在 AIPE 网站上可以改变开关频率。*
 
 导通损耗与开关频率无关，开关损耗和死区损耗都与它成正比。开关损耗与导通损耗相等时的频率是一个有用的参考点。
 
@@ -177,4 +177,4 @@ python labs/power-electronics/loss_position.py --f-sw 20000 --no-chain
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一模块：[开关和直流母线承受什么](/academy/power-electronics/inverter-device-and-dc-link-currents-zh/)。下一课：[损耗预算与效率曲线](/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/)。
+上一课：[多电平逆变器：中点钳位、飞跨电容与级联 H 桥](/academy/power-electronics/multilevel-inverters-zh/)。下一课：[损耗预算与效率曲线](/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/)。

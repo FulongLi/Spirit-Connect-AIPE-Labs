@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 86efef71bb51e0683361e31684ff730253d552977894304d76357ee2bd7a370c
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 6615f6c8d5752ab782bfb0d6ccf4ed34ca9af7a73b40527462c8b1919e350777
 title: 损耗预算与效率曲线
 track: losses-and-thermal
 translation_status: machine-translation
@@ -72,9 +72,9 @@ $$
 
 ## 效率曲线
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t2-efficiency-curve.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t2-efficiency-curve.zh-CN.svg" alt="效率随负载率的变化：轻载时迅速上升，在 59% 负载处有一个平坦的最大值 99.16%，到额定功率缓慢降到 99.05%" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;t2-efficiency-curve&quot;,&quot;id&quot;:&quot;load&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;负载率&quot;,&quot;default&quot;:9,&quot;steps&quot;:[{&quot;frame&quot;:&quot;t2-efficiency-curve.f01&quot;,&quot;value&quot;:&quot;10%&quot;,&quot;alt&quot;:&quot;10% 负载时效率为 97.69%。恒定损耗 22.0 W，随负载平方增长的损耗 0.6 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;97.69%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;0.6 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f02&quot;,&quot;value&quot;:&quot;20%&quot;,&quot;alt&quot;:&quot;20% 负载时效率为 98.68%。恒定损耗 22.0 W，随负载平方增长的损耗 2.5 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;98.68%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;2.5 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f03&quot;,&quot;value&quot;:&quot;30%&quot;,&quot;alt&quot;:&quot;30% 负载时效率为 98.98%。恒定损耗 22.0 W，随负载平方增长的损耗 5.7 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;98.98%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;5.7 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f04&quot;,&quot;value&quot;:&quot;40%&quot;,&quot;alt&quot;:&quot;40% 负载时效率为 99.10%。恒定损耗 22.0 W，随负载平方增长的损耗 10.1 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;99.10%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;10.1 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f05&quot;,&quot;value&quot;:&quot;50%&quot;,&quot;alt&quot;:&quot;50% 负载时效率为 99.14%。恒定损耗 22.0 W，随负载平方增长的损耗 15.7 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;99.14%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;15.7 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f06&quot;,&quot;value&quot;:&quot;60%&quot;,&quot;alt&quot;:&quot;60% 负载时效率为 99.16%。恒定损耗 22.0 W，随负载平方增长的损耗 22.6 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;99.16%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;22.6 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f07&quot;,&quot;value&quot;:&quot;70%&quot;,&quot;alt&quot;:&quot;70% 负载时效率为 99.14%。恒定损耗 22.0 W，随负载平方增长的损耗 30.8 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;99.14%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;30.8 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f08&quot;,&quot;value&quot;:&quot;80%&quot;,&quot;alt&quot;:&quot;80% 负载时效率为 99.12%。恒定损耗 22.0 W，随负载平方增长的损耗 40.2 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;99.12%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;40.2 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve.f09&quot;,&quot;value&quot;:&quot;90%&quot;,&quot;alt&quot;:&quot;90% 负载时效率为 99.09%。恒定损耗 22.0 W，随负载平方增长的损耗 50.9 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;99.09%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;50.9 W&quot;]]},{&quot;frame&quot;:&quot;t2-efficiency-curve&quot;,&quot;value&quot;:&quot;100%&quot;,&quot;alt&quot;:&quot;100% 负载时效率为 99.05%。恒定损耗 22.0 W，随负载平方增长的损耗 62.8 W。最高效率 99.16% 出现在 59% 负载处。&quot;,&quot;readouts&quot;:[[&quot;效率&quot;,&quot;99.05%&quot;],[&quot;恒定损耗&quot;,&quot;22.0 W&quot;],[&quot;平方项损耗&quot;,&quot;62.8 W&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t2-efficiency-curve.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t2-efficiency-curve.zh-CN.svg" alt="效率随负载率的变化：轻载时迅速上升，在 59% 负载处有一个平坦的最大值 99.16%，到额定功率缓慢降到 99.05%" loading="lazy"></picture></figure>
 
-*图 3　逆变器效率随负载率的变化。*
+*图 3　逆变器效率随负载率的变化。在 AIPE 网站上可以改变负载率。*
 
 效率反映损耗相对于交流侧输出功率 $$P_{out}$$ 的大小：
 
@@ -169,7 +169,7 @@ python labs/power-electronics/loss_budget.py --parallel 2
 
 ## AIPE 中的应用
 
-[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) 计算一个工作点下各元件承载的电流，[AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md) 把开关器件的电流换算成损耗，做法与上一课相同。目前还没有 AIPE 工具把磁性元件、电容和辅助电路一起汇总成完整的预算。本实验对这些部分全部采用假设参数来完成这件事；磁芯损耗的模型属于磁性元件模块，该模块尚在规划中。
+[AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/component-stress.md) 计算一个工作点下各元件承载的电流，[AIPE Semiconductor Database](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/docs/loss-evaluation.md) 把开关器件的电流换算成损耗，做法与上一课相同。目前还没有 AIPE 工具把磁性元件、电容和辅助电路一起汇总成完整的预算。本实验对这些部分全部采用假设参数来完成这件事；磁芯损耗的模型见[磁芯损耗与绕组损耗](/academy/power-electronics/core-loss-and-winding-loss-zh/)一课。
 
 ## 参考资料
 
@@ -181,4 +181,4 @@ python labs/power-electronics/loss_budget.py --parallel 2
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[导通损耗与开关损耗的估算](/academy/power-electronics/conduction-and-switching-loss-estimation-zh/)。下一模块：[热网络与散热器选型](/academy/power-electronics/thermal-networks-and-heatsink-selection-zh/)。
+上一课：[导通损耗与开关损耗的估算](/academy/power-electronics/conduction-and-switching-loss-estimation-zh/)。下一课：[热网络与散热器选型](/academy/power-electronics/thermal-networks-and-heatsink-selection-zh/)。

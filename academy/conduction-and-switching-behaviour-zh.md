@@ -22,16 +22,16 @@ level: undergraduate
 math: true
 module: pe.devices
 next_links:
-- title: 栅极驱动必须做到什么
-  url: /academy/power-electronics/gate-drive-requirements-zh/
+- title: 功率二极管与反向恢复
+  url: /academy/power-electronics/power-diodes-and-reverse-recovery-zh/
 permalink: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 prerequisite_links:
 - title: 读懂功率器件的数据手册
   url: /academy/power-electronics/reading-a-power-device-datasheet-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 67e51b81a6f8244084584c1df9631ac1ea8ed485b9bbf07c32150043c5983898
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 1a3d45ac191da81b01beed26b9c8a4d91a28aa570ffb52c4d5e1f0207e78e60f
 title: MOSFET 与 IGBT 的导通和开关行为
 track: devices-and-components
 translation_status: machine-translation
@@ -53,9 +53,9 @@ zh_url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.zh-CN.svg" alt="一次开通过程中栅极电压、漏极电流和漏极电压随时间的变化：先是延迟，然后电流在满电压下上升，之后电压下降而栅压停在平台附近" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d3-turn-on&quot;,&quot;id&quot;:&quot;gate-resistance&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;外部栅极电阻&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d3-turn-on.f01&quot;,&quot;value&quot;:&quot;5 Ω&quot;,&quot;alt&quot;:&quot;外部栅极电阻 5 Ω 时的开通：栅压在 5.0 ns 时达到阈值，电流在 12.1 ns 时达到负载电流，电压在 29.8 ns 时降完。电流峰值 46.8 A，开通能量 315.4 μJ。&quot;,&quot;readouts&quot;:[[&quot;电压降完的时刻&quot;,&quot;29.8 ns&quot;],[&quot;电流峰值&quot;,&quot;46.8 A&quot;],[&quot;开通能量&quot;,&quot;315.4 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on.f02&quot;,&quot;value&quot;:&quot;7.5 Ω&quot;,&quot;alt&quot;:&quot;外部栅极电阻 7.5 Ω 时的开通：栅压在 6.7 ns 时达到阈值，电流在 15.8 ns 时达到负载电流，电压在 38.8 ns 时降完。电流峰值 41.7 A，开通能量 379.2 μJ。&quot;,&quot;readouts&quot;:[[&quot;电压降完的时刻&quot;,&quot;38.8 ns&quot;],[&quot;电流峰值&quot;,&quot;41.7 A&quot;],[&quot;开通能量&quot;,&quot;379.2 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on&quot;,&quot;value&quot;:&quot;10 Ω&quot;,&quot;alt&quot;:&quot;外部栅极电阻 10 Ω 时的开通：栅压在 8.5 ns 时达到阈值，电流在 19.7 ns 时达到负载电流，电压在 48.1 ns 时降完。电流峰值 38.7 A，开通能量 440.7 μJ。&quot;,&quot;readouts&quot;:[[&quot;电压降完的时刻&quot;,&quot;48.1 ns&quot;],[&quot;电流峰值&quot;,&quot;38.7 A&quot;],[&quot;开通能量&quot;,&quot;440.7 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on.f04&quot;,&quot;value&quot;:&quot;15 Ω&quot;,&quot;alt&quot;:&quot;外部栅极电阻 15 Ω 时的开通：栅压在 12.0 ns 时达到阈值，电流在 27.4 ns 时达到负载电流，电压在 66.5 ns 时降完。电流峰值 35.0 A，开通能量 558.1 μJ。&quot;,&quot;readouts&quot;:[[&quot;电压降完的时刻&quot;,&quot;66.5 ns&quot;],[&quot;电流峰值&quot;,&quot;35.0 A&quot;],[&quot;开通能量&quot;,&quot;558.1 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on.f05&quot;,&quot;value&quot;:&quot;20 Ω&quot;,&quot;alt&quot;:&quot;外部栅极电阻 20 Ω 时的开通：栅压在 15.6 ns 时达到阈值，电流在 35.0 ns 时达到负载电流，电压在 84.8 ns 时降完。电流峰值 32.8 A，开通能量 672.9 μJ。&quot;,&quot;readouts&quot;:[[&quot;电压降完的时刻&quot;,&quot;84.8 ns&quot;],[&quot;电流峰值&quot;,&quot;32.8 A&quot;],[&quot;开通能量&quot;,&quot;672.9 μJ&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.zh-CN.svg" alt="一次开通过程中栅极电压、漏极电流和漏极电压随时间的变化：先是延迟，然后电流在满电压下上升，之后电压下降而栅压停在平台附近" loading="lazy"></picture></figure>
 
-*图 1　代表性 MOSFET 在 800 V、22.7 A 下的开通过程，由电路模型算出。*
+*图 1　代表性 MOSFET 在 800 V、22.7 A 下的开通过程，由电路模型算出。在 AIPE 网站上可以改变栅极电阻。*
 
 ## 边沿背后的电路
 
@@ -185,4 +185,4 @@ AIPE 网站上的[《双脉冲测试》](https://aipel.co.uk/zh/resources/blog/d
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/)。下一节已写成的课：[Buck converter fundamentals](/academy/power-electronics/buck-converter-fundamentals/)（仅有英文版）。这只器件的驱动见[栅极驱动必须做到什么](/academy/power-electronics/gate-drive-requirements-zh/)。
+上一课：[读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/)。下一课：[功率二极管与反向恢复](/academy/power-electronics/power-diodes-and-reverse-recovery-zh/)。这只器件的驱动见[栅极驱动必须做到什么](/academy/power-electronics/gate-drive-requirements-zh/)。

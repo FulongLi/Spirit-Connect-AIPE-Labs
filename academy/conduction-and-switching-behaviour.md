@@ -22,17 +22,16 @@ level: undergraduate
 math: true
 module: pe.devices
 next_links:
-- title: 'Buck converter fundamentals: from switch states to ripple and conduction
-    modes'
-  url: /academy/power-electronics/buck-converter-fundamentals/
+- title: Power diodes and reverse recovery
+  url: /academy/power-electronics/power-diodes-and-reverse-recovery/
 permalink: /academy/power-electronics/conduction-and-switching-behaviour/
 prerequisite_links:
 - title: Reading a power-device datasheet
   url: /academy/power-electronics/reading-a-power-device-datasheet/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 250c42469ae2e2d1cc90cc6ec5692e52e4fccb404cbb8867f078a259f2584d88
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 18e7a4197338d98611948c7f127f885126469178bed54a31a5c2e09edead1999
 title: Conduction and switching behaviour of MOSFETs and IGBTs
 track: devices-and-components
 translation_status: original
@@ -54,9 +53,9 @@ Between its two states a switch carries current and voltage together, for some t
 
 ## The key picture
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.svg" alt="Gate voltage, drain current and drain voltage of a turn-on against time: a delay, then the current rises at full voltage, then the voltage falls while the gate voltage stays near its plateau" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d3-turn-on&quot;,&quot;id&quot;:&quot;gate-resistance&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;External gate resistance&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d3-turn-on.f01&quot;,&quot;value&quot;:&quot;5 Ω&quot;,&quot;alt&quot;:&quot;Turn-on with 5 ohms of external gate resistance: gate at its threshold after 5.0 ns, load current reached after 12.1 ns, voltage down after 29.8 ns. Current peak 46.8 A, turn-on energy 315.4 microjoules.&quot;,&quot;readouts&quot;:[[&quot;Voltage down after&quot;,&quot;29.8 ns&quot;],[&quot;Current peak&quot;,&quot;46.8 A&quot;],[&quot;Turn-on energy&quot;,&quot;315.4 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on.f02&quot;,&quot;value&quot;:&quot;7.5 Ω&quot;,&quot;alt&quot;:&quot;Turn-on with 7.5 ohms of external gate resistance: gate at its threshold after 6.7 ns, load current reached after 15.8 ns, voltage down after 38.8 ns. Current peak 41.7 A, turn-on energy 379.2 microjoules.&quot;,&quot;readouts&quot;:[[&quot;Voltage down after&quot;,&quot;38.8 ns&quot;],[&quot;Current peak&quot;,&quot;41.7 A&quot;],[&quot;Turn-on energy&quot;,&quot;379.2 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on&quot;,&quot;value&quot;:&quot;10 Ω&quot;,&quot;alt&quot;:&quot;Turn-on with 10 ohms of external gate resistance: gate at its threshold after 8.5 ns, load current reached after 19.7 ns, voltage down after 48.1 ns. Current peak 38.7 A, turn-on energy 440.7 microjoules.&quot;,&quot;readouts&quot;:[[&quot;Voltage down after&quot;,&quot;48.1 ns&quot;],[&quot;Current peak&quot;,&quot;38.7 A&quot;],[&quot;Turn-on energy&quot;,&quot;440.7 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on.f04&quot;,&quot;value&quot;:&quot;15 Ω&quot;,&quot;alt&quot;:&quot;Turn-on with 15 ohms of external gate resistance: gate at its threshold after 12.0 ns, load current reached after 27.4 ns, voltage down after 66.5 ns. Current peak 35.0 A, turn-on energy 558.1 microjoules.&quot;,&quot;readouts&quot;:[[&quot;Voltage down after&quot;,&quot;66.5 ns&quot;],[&quot;Current peak&quot;,&quot;35.0 A&quot;],[&quot;Turn-on energy&quot;,&quot;558.1 μJ&quot;]]},{&quot;frame&quot;:&quot;d3-turn-on.f05&quot;,&quot;value&quot;:&quot;20 Ω&quot;,&quot;alt&quot;:&quot;Turn-on with 20 ohms of external gate resistance: gate at its threshold after 15.6 ns, load current reached after 35.0 ns, voltage down after 84.8 ns. Current peak 32.8 A, turn-on energy 672.9 microjoules.&quot;,&quot;readouts&quot;:[[&quot;Voltage down after&quot;,&quot;84.8 ns&quot;],[&quot;Current peak&quot;,&quot;32.8 A&quot;],[&quot;Turn-on energy&quot;,&quot;672.9 μJ&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d3-turn-on.svg" alt="Gate voltage, drain current and drain voltage of a turn-on against time: a delay, then the current rises at full voltage, then the voltage falls while the gate voltage stays near its plateau" loading="lazy"></picture></figure>
 
-*Figure 1. Turn-on of the representative MOSFET at 800 V and 22.7 A, from the circuit model.*
+*Figure 1. Turn-on of the representative MOSFET at 800 V and 22.7 A, from the circuit model. On the AIPE website the gate resistance can be changed.*
 
 ## The circuit behind an edge
 
@@ -186,4 +185,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/). Next written lesson: [Buck converter fundamentals](/academy/power-electronics/buck-converter-fundamentals/). This device is driven in [What a gate driver must do](/academy/power-electronics/gate-drive-requirements/).
+Previous: [Reading a power-device datasheet](/academy/power-electronics/reading-a-power-device-datasheet/). Next: [Power diodes and reverse recovery](/academy/power-electronics/power-diodes-and-reverse-recovery/). This device is driven in [What a gate driver must do](/academy/power-electronics/gate-drive-requirements/).
