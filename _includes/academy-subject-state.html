@@ -1,18 +1,26 @@
 {%- comment -%}
   One line on the state of an Academy subject, from the curriculum map: what is written, placed and planned,
-  with zero parts left out; a deferred subject gets one sentence and no counts. Params: subject (map entry), lang.
+  with zero parts left out, and how many of the written lessons are drafts; a deferred subject gets one sentence and no counts. Params: subject (map entry), lang.
 {%- endcomment -%}
 {%- assign ss = include.subject -%}
+{%- comment -%}How many of the written lessons are still drafts: the written ones less those released in a language.{%- endcomment -%}
+{%- assign ss_released_en = 0 -%}{%- assign ss_released_zh = 0 -%}
+{%- for ss_m in ss.modules -%}
+  {%- for ss_l in ss_m.lessons.en -%}{%- if ss_l.kind != 'stage' and ss_l.availability == 'available' -%}{%- assign ss_released_en = ss_released_en | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- for ss_l in ss_m.lessons.zh -%}{%- if ss_l.kind != 'stage' and ss_l.availability == 'available' -%}{%- assign ss_released_zh = ss_released_zh | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+{%- assign ss_released = ss_released_en -%}{%- if ss_released_zh > ss_released -%}{%- assign ss_released = ss_released_zh -%}{%- endif -%}
+{%- assign ss_drafts = ss.written | minus: ss_released -%}
 {%- if include.lang == 'zh' -%}
   {%- if ss.plan == 'deferred' -%}留待以后；目前先把电力电子课程写完。
   {%- else -%}
-    {%- capture ss_line %}{% if ss.written > 0 %}已写 {{ ss.written }} 节课|{% endif %}{% if ss.article_count > 0 %}{{ ss.article_count }} 篇文章|{% endif %}{% if ss.planned_count > 0 %}计划中 {{ ss.planned_count }} 节|{% endif %}{% if ss.plan == 'partly-deferred' %}其余留待以后|{% endif %}{% endcapture -%}
+    {%- capture ss_line %}{% if ss.written > 0 %}已写 {{ ss.written }} 节课{% if ss_drafts > 0 %}{% if ss_drafts == ss.written %}，全部为待评审的草稿{% else %}，其中 {{ ss_drafts }} 节为待评审的草稿{% endif %}{% endif %}|{% endif %}{% if ss.article_count > 0 %}{{ ss.article_count }} 篇文章|{% endif %}{% if ss.planned_count > 0 %}计划中 {{ ss.planned_count }} 节|{% endif %}{% if ss.plan == 'partly-deferred' %}其余留待以后|{% endif %}{% endcapture -%}
     {{- ss_line | split: '|' | join: ' · ' -}}
   {%- endif -%}
 {%- else -%}
   {%- if ss.plan == 'deferred' -%}Planned for later; the course is being completed in power electronics first.
   {%- else -%}
-    {%- capture ss_line %}{% if ss.written > 0 %}{{ ss.written }} {% if ss.written == 1 %}lesson{% else %}lessons{% endif %} written|{% endif %}{% if ss.article_count > 0 %}{{ ss.article_count }} {% if ss.article_count == 1 %}article{% else %}articles{% endif %}|{% endif %}{% if ss.planned_count > 0 %}{{ ss.planned_count }} planned|{% endif %}{% if ss.plan == 'partly-deferred' %}the rest planned for later|{% endif %}{% endcapture -%}
+    {%- capture ss_line %}{% if ss.written > 0 %}{{ ss.written }} {% if ss.written == 1 %}lesson{% else %}lessons{% endif %} written{% if ss_drafts > 0 %}{% if ss_drafts == ss.written %}, all drafts for review{% else %}, {{ ss_drafts }} of them drafts for review{% endif %}{% endif %}|{% endif %}{% if ss.article_count > 0 %}{{ ss.article_count }} {% if ss.article_count == 1 %}article{% else %}articles{% endif %}|{% endif %}{% if ss.planned_count > 0 %}{{ ss.planned_count }} planned|{% endif %}{% if ss.plan == 'partly-deferred' %}the rest planned for later|{% endif %}{% endcapture -%}
     {{- ss_line | split: '|' | join: ' · ' -}}
   {%- endif -%}
 {%- endif -%}

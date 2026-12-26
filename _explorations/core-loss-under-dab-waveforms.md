@@ -102,15 +102,18 @@ hub:
     - "aipe.electrical-design"
   produces: []
 learn:
+  - title: "Core loss and winding loss"
+    url: /academy/power-electronics/core-loss-and-winding-loss/
+    kind: "AIPE Academy"
+  - title: "The transformer in a converter: model and design"
+    url: /academy/power-electronics/transformer-design-for-converters/
+    kind: "AIPE Academy"
   - title: "AIPE Magnetics Database"
     url: /database/magnetics/
     kind: "Data"
   - title: "AIPE Magnetics Design"
     url: /hub/tools/magnetics-design/
     kind: "Tool"
-  - title: "Loss budget and the efficiency curve"
-    url: /academy/power-electronics/loss-breakdown-and-efficiency-curves/
-    kind: "AIPE Academy"
 figures:
   - "efig-core-loss-dab-temperature.html"
   - "efig-core-loss-dab-bias.html"
