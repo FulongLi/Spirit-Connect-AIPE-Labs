@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: dffa7952ab8620be0e7cf926a05da8729ac8fa88630ba758caab97001c4777f9
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 8c317e0b066b234967b564babe865d318689d8fc4378364d3dd1c0c66fe01741
 title: 向同一条直流母线多要一点：三次谐波注入与空间矢量调制
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -52,9 +52,9 @@ zh_url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l3-references.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l3-references.zh-CN.svg" alt="幅值 1.08 的纯正弦调制波在峰值附近超出载波范围；加入三次谐波后波顶被压平，回到范围之内" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l3-references&quot;,&quot;id&quot;:&quot;added-signal&quot;,&quot;kind&quot;:&quot;steps&quot;,&quot;label&quot;:&quot;加到三相调制波上的信号&quot;,&quot;default&quot;:1,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l3-references.f01&quot;,&quot;value&quot;:&quot;纯正弦&quot;,&quot;alt&quot;:&quot;纯正弦，调制比 1.08：a 相调制波峰值 1.08，超出载波范围。加到三个桥臂上的信号峰值为 0。&quot;,&quot;readouts&quot;:[[&quot;调制波峰值&quot;,&quot;1.08&quot;],[&quot;加入信号的峰值&quot;,&quot;0&quot;],[&quot;调制波与载波相比&quot;,&quot;超出载波范围&quot;]]},{&quot;frame&quot;:&quot;l3-references&quot;,&quot;value&quot;:&quot;六分之一三次谐波&quot;,&quot;alt&quot;:&quot;六分之一三次谐波，调制比 1.08：a 相调制波峰值 0.94，在载波范围之内。加到三个桥臂上的信号峰值为 0.18。&quot;,&quot;readouts&quot;:[[&quot;调制波峰值&quot;,&quot;0.94&quot;],[&quot;加入信号的峰值&quot;,&quot;0.18&quot;],[&quot;调制波与载波相比&quot;,&quot;在载波范围之内&quot;]]},{&quot;frame&quot;:&quot;l3-references.f03&quot;,&quot;value&quot;:&quot;min-max（空间矢量）&quot;,&quot;alt&quot;:&quot;min-max（空间矢量），调制比 1.08：a 相调制波峰值 0.94，在载波范围之内。加到三个桥臂上的信号峰值为 0.27。&quot;,&quot;readouts&quot;:[[&quot;调制波峰值&quot;,&quot;0.94&quot;],[&quot;加入信号的峰值&quot;,&quot;0.27&quot;],[&quot;调制波与载波相比&quot;,&quot;在载波范围之内&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l3-references.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l3-references.zh-CN.svg" alt="幅值 1.08 的纯正弦调制波在峰值附近超出载波范围；加入三次谐波后波顶被压平，回到范围之内" loading="lazy"></picture></figure>
 
-*图 1　$$M$$ = 1.08 时，加入六分之一的三次谐波前后的同一个基波。*
+*图 1　$$M$$ = 1.08 时，加入六分之一的三次谐波前后的同一个基波。在 AIPE 网站上可以更换加入的信号。*
 
 ## 公共信号在桥臂之间抵消
 

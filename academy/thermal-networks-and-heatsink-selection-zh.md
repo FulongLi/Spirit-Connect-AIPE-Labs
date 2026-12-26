@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 87e328c46f057b9b4a5d7bd27a475e65acbf9cdbe85ee6d2c224f9b81c3469fc
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 04a1157a2052c62185f275b1d74c418e8a1407cf52d16602630853f3e6f1a8bd
 title: 热网络与散热器选型
 track: losses-and-thermal
 translation_status: machine-translation
@@ -52,9 +52,9 @@ zh_url: /academy/power-electronics/thermal-networks-and-heatsink-selection-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t3-ladder.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t3-ladder.zh-CN.svg" alt="沿散热路径的四个温度：结 120.3 °C、壳 115.3 °C、散热器 112.8 °C、环境 40 °C，都低于 150 °C 的设计上限和 175 °C 的器件上限" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;t3-ladder&quot;,&quot;id&quot;:&quot;sink-resistance&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;散热器热阻&quot;,&quot;default&quot;:3,&quot;steps&quot;:[{&quot;frame&quot;:&quot;t3-ladder.f01&quot;,&quot;value&quot;:&quot;0.6 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 0.6 K/W 时：结 84.0 °C、壳 78.9 °C、散热器 76.4 °C、环境 40 °C。结温比 150 °C 的设计上限低 66.0 K。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;84.0 °C&quot;],[&quot;散热器温度&quot;,&quot;76.4 °C&quot;],[&quot;结温相对设计上限&quot;,&quot;低 66.0 K&quot;]]},{&quot;frame&quot;:&quot;t3-ladder.f02&quot;,&quot;value&quot;:&quot;0.8 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 0.8 K/W 时：结 96.1 °C、壳 91.0 °C、散热器 88.5 °C、环境 40 °C。结温比 150 °C 的设计上限低 53.9 K。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;96.1 °C&quot;],[&quot;散热器温度&quot;,&quot;88.5 °C&quot;],[&quot;结温相对设计上限&quot;,&quot;低 53.9 K&quot;]]},{&quot;frame&quot;:&quot;t3-ladder.f03&quot;,&quot;value&quot;:&quot;1.0 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.0 K/W 时：结 108.2 °C、壳 103.2 °C、散热器 100.6 °C、环境 40 °C。结温比 150 °C 的设计上限低 41.8 K。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;108.2 °C&quot;],[&quot;散热器温度&quot;,&quot;100.6 °C&quot;],[&quot;结温相对设计上限&quot;,&quot;低 41.8 K&quot;]]},{&quot;frame&quot;:&quot;t3-ladder&quot;,&quot;value&quot;:&quot;1.2 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.2 K/W 时：结 120.3 °C、壳 115.3 °C、散热器 112.8 °C、环境 40 °C。结温比 150 °C 的设计上限低 29.7 K。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;120.3 °C&quot;],[&quot;散热器温度&quot;,&quot;112.8 °C&quot;],[&quot;结温相对设计上限&quot;,&quot;低 29.7 K&quot;]]},{&quot;frame&quot;:&quot;t3-ladder.f05&quot;,&quot;value&quot;:&quot;1.4 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.4 K/W 时：结 132.5 °C、壳 127.4 °C、散热器 124.9 °C、环境 40 °C。结温比 150 °C 的设计上限低 17.5 K。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;132.5 °C&quot;],[&quot;散热器温度&quot;,&quot;124.9 °C&quot;],[&quot;结温相对设计上限&quot;,&quot;低 17.5 K&quot;]]},{&quot;frame&quot;:&quot;t3-ladder.f06&quot;,&quot;value&quot;:&quot;1.6 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.6 K/W 时：结 144.6 °C、壳 139.5 °C、散热器 137.0 °C、环境 40 °C。结温比 150 °C 的设计上限低 5.4 K。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;144.6 °C&quot;],[&quot;散热器温度&quot;,&quot;137.0 °C&quot;],[&quot;结温相对设计上限&quot;,&quot;低 5.4 K&quot;]]},{&quot;frame&quot;:&quot;t3-ladder.f07&quot;,&quot;value&quot;:&quot;1.8 K/W&quot;,&quot;alt&quot;:&quot;散热器热阻 1.8 K/W 时：结 156.7 °C、壳 151.7 °C、散热器 149.1 °C、环境 40 °C。结温比 150 °C 的设计上限高 6.7 K。&quot;,&quot;readouts&quot;:[[&quot;结温&quot;,&quot;156.7 °C&quot;],[&quot;散热器温度&quot;,&quot;149.1 °C&quot;],[&quot;结温相对设计上限&quot;,&quot;高 6.7 K&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t3-ladder.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t3-ladder.zh-CN.svg" alt="沿散热路径的四个温度：结 120.3 °C、壳 115.3 °C、散热器 112.8 °C、环境 40 °C，都低于 150 °C 的设计上限和 175 °C 的器件上限" loading="lazy"></picture></figure>
 
-*图 1　额定功率下一只器件沿散热路径的温度。*
+*图 1　额定功率下一只器件沿散热路径的温度。在 AIPE 网站上可以改变散热器的热阻。*
 
 ## 把热流看作电路
 
@@ -172,4 +172,4 @@ python labs/power-electronics/thermal_chain.py --t-ambient 60 --r-cs 0.1
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一模块：[损耗预算与效率曲线](/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/)。下一课：[瞬态热设计](/academy/power-electronics/transient-thermal-design-zh/)。
+上一课：[损耗预算与效率曲线](/academy/power-electronics/loss-breakdown-and-efficiency-curves-zh/)。下一课：[瞬态热设计](/academy/power-electronics/transient-thermal-design-zh/)。

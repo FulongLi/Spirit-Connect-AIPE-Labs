@@ -21,16 +21,16 @@ level: undergraduate
 math: true
 module: pe.thermal
 next_links:
-- title: The dq frame and the current loop
-  url: /academy/power-electronics/dq-frame-and-current-loop/
+- title: Cooling surface-mount devices through the board
+  url: /academy/power-electronics/pcb-cooling-of-surface-mount-devices/
 permalink: /academy/power-electronics/electro-thermal-iteration/
 prerequisite_links:
 - title: Transient thermal design
   url: /academy/power-electronics/transient-thermal-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 388f737cd79fcb40f551cf12558305a29cf81d214e1aaf20a899a9f43660d285
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: abb1c3c5e7f2b354617d5069fcb5da43939dfeac1d25ca92bbd4a168cae85f45
 title: Electro-thermal iteration
 track: losses-and-thermal
 translation_status: original
@@ -72,9 +72,9 @@ Here $$R_{th}$$ is the rise of the junction per watt in the device, with a share
 
 ## Going round the loop
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.svg" alt="Junction temperature after each pass round the loop, starting at 40 degrees: 104.8, 111.9, 113.0 and 113.2 degrees, closing in on 113.2" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;t5-iteration&quot;,&quot;id&quot;:&quot;sink-resistance&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Thermal resistance of the heat sink&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;t5-iteration.f01&quot;,&quot;value&quot;:&quot;0.6 K/W&quot;,&quot;alt&quot;:&quot;With a heat sink of 0.6 K/W the junction temperature settles at 77.3 degrees Celsius. It is within one kelvin of that after 2 passes; the loop gain is 0.06.&quot;,&quot;readouts&quot;:[[&quot;Junction temperature&quot;,&quot;settles at 77.3 °C&quot;],[&quot;Within one kelvin after&quot;,&quot;2 passes&quot;],[&quot;Loop gain&quot;,&quot;0.06&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f02&quot;,&quot;value&quot;:&quot;0.9 K/W&quot;,&quot;alt&quot;:&quot;With a heat sink of 0.9 K/W the junction temperature settles at 94.4 degrees Celsius. It is within one kelvin of that after 2 passes; the loop gain is 0.11.&quot;,&quot;readouts&quot;:[[&quot;Junction temperature&quot;,&quot;settles at 94.4 °C&quot;],[&quot;Within one kelvin after&quot;,&quot;2 passes&quot;],[&quot;Loop gain&quot;,&quot;0.11&quot;]]},{&quot;frame&quot;:&quot;t5-iteration&quot;,&quot;value&quot;:&quot;1.2 K/W&quot;,&quot;alt&quot;:&quot;With a heat sink of 1.2 K/W the junction temperature settles at 113.2 degrees Celsius. It is within one kelvin of that after 3 passes; the loop gain is 0.17.&quot;,&quot;readouts&quot;:[[&quot;Junction temperature&quot;,&quot;settles at 113.2 °C&quot;],[&quot;Within one kelvin after&quot;,&quot;3 passes&quot;],[&quot;Loop gain&quot;,&quot;0.17&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f04&quot;,&quot;value&quot;:&quot;1.5 K/W&quot;,&quot;alt&quot;:&quot;With a heat sink of 1.5 K/W the junction temperature settles at 134.6 degrees Celsius. It is within one kelvin of that after 3 passes; the loop gain is 0.24.&quot;,&quot;readouts&quot;:[[&quot;Junction temperature&quot;,&quot;settles at 134.6 °C&quot;],[&quot;Within one kelvin after&quot;,&quot;3 passes&quot;],[&quot;Loop gain&quot;,&quot;0.24&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f05&quot;,&quot;value&quot;:&quot;1.8 K/W&quot;,&quot;alt&quot;:&quot;With a heat sink of 1.8 K/W the junction temperature settles at 160.0 degrees Celsius. It is within one kelvin of that after 4 passes; the loop gain is 0.34.&quot;,&quot;readouts&quot;:[[&quot;Junction temperature&quot;,&quot;settles at 160.0 °C&quot;],[&quot;Within one kelvin after&quot;,&quot;4 passes&quot;],[&quot;Loop gain&quot;,&quot;0.34&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f06&quot;,&quot;value&quot;:&quot;2.1 K/W&quot;,&quot;alt&quot;:&quot;With a heat sink of 2.1 K/W the junction temperature settles at 193.0 degrees Celsius. It is within one kelvin of that after 6 passes; the loop gain is 0.47. That is above the device limit of 175 degrees, where the model is only a sketch.&quot;,&quot;readouts&quot;:[[&quot;Junction temperature&quot;,&quot;settles at 193.0 °C&quot;],[&quot;Within one kelvin after&quot;,&quot;6 passes&quot;],[&quot;Loop gain&quot;,&quot;0.47&quot;]]},{&quot;frame&quot;:&quot;t5-iteration.f07&quot;,&quot;value&quot;:&quot;2.7 K/W&quot;,&quot;alt&quot;:&quot;With a heat sink of 2.7 K/W the iteration does not settle. After the first pass the junction is at 178.2 degrees Celsius, above the device limit of 175 degrees; then the line leaves the scale. No operating point is left: thermal runaway.&quot;,&quot;readouts&quot;:[[&quot;Junction temperature&quot;,&quot;does not settle&quot;],[&quot;Within one kelvin after&quot;,&quot;never&quot;],[&quot;Loop gain&quot;,&quot;no operating point&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t5-iteration.svg" alt="Junction temperature after each pass round the loop, starting at 40 degrees: 104.8, 111.9, 113.0 and 113.2 degrees, closing in on 113.2" loading="lazy"></picture></figure>
 
-*Figure 3. Junction temperature after each pass, starting from the ambient temperature.*
+*Figure 3. Junction temperature after each pass, starting from the ambient temperature. On the AIPE website the thermal resistance of the heat sink can be changed.*
 
 The simplest method starts with a guess, computes the loss, then the temperature, and repeats:
 
@@ -175,4 +175,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Transient thermal design](/academy/power-electronics/transient-thermal-design/). Next written lesson: [The dq frame and the current loop](/academy/power-electronics/dq-frame-and-current-loop/).
+Previous: [Transient thermal design](/academy/power-electronics/transient-thermal-design/). Next: [Cooling surface-mount devices through the board](/academy/power-electronics/pcb-cooling-of-surface-mount-devices/).

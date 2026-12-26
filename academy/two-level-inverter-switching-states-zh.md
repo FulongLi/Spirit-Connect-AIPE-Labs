@@ -28,8 +28,8 @@ permalink: /academy/power-electronics/two-level-inverter-switching-states-zh/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 9e988b2b58ff335780af831665175e0db0687dccf85bf073355bf14d811f688a
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 83333dbd6dc7fe81dc89b0438d8a5a460896aa48074e4db2fcf2ba94a551dd18
 title: 从直流到三相交流：两电平逆变桥
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -51,9 +51,9 @@ zh_url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l1-bridge-state.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l1-bridge-state.zh-CN.svg" alt="三个半桥桥臂接在直流母线之间，向星形负载供电；a 相接正母线，b、c 相接负母线" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l1-bridge-state&quot;,&quot;id&quot;:&quot;state&quot;,&quot;kind&quot;:&quot;steps&quot;,&quot;label&quot;:&quot;开关状态&quot;,&quot;default&quot;:1,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l1-bridge-state.f01&quot;,&quot;value&quot;:&quot;V0 (0, 0, 0)&quot;,&quot;alt&quot;:&quot;状态 V0 (0, 0, 0)。三个桥臂都接负母线，负载上没有电压。线电压 ab 为 0 V，a 相相电压 0 V，中性点相对中点为 −400 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;0 V&quot;],[&quot;a 相相电压&quot;,&quot;0 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;−400 V&quot;]]},{&quot;frame&quot;:&quot;l1-bridge-state&quot;,&quot;value&quot;:&quot;V1 (1, 0, 0)&quot;,&quot;alt&quot;:&quot;状态 V1 (1, 0, 0)。a 相接正母线，b、c 相接负母线。线电压 ab 为 +800 V，a 相相电压 +533 V，中性点相对中点为 −133 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;+800 V&quot;],[&quot;a 相相电压&quot;,&quot;+533 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;−133 V&quot;]]},{&quot;frame&quot;:&quot;l1-bridge-state.f03&quot;,&quot;value&quot;:&quot;V2 (1, 1, 0)&quot;,&quot;alt&quot;:&quot;状态 V2 (1, 1, 0)。a、b 相接正母线，c 相接负母线。线电压 ab 为 0 V，a 相相电压 +267 V，中性点相对中点为 +133 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;0 V&quot;],[&quot;a 相相电压&quot;,&quot;+267 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;+133 V&quot;]]},{&quot;frame&quot;:&quot;l1-bridge-state.f04&quot;,&quot;value&quot;:&quot;V3 (0, 1, 0)&quot;,&quot;alt&quot;:&quot;状态 V3 (0, 1, 0)。b 相接正母线，a、c 相接负母线。线电压 ab 为 −800 V，a 相相电压 −267 V，中性点相对中点为 −133 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;−800 V&quot;],[&quot;a 相相电压&quot;,&quot;−267 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;−133 V&quot;]]},{&quot;frame&quot;:&quot;l1-bridge-state.f05&quot;,&quot;value&quot;:&quot;V4 (0, 1, 1)&quot;,&quot;alt&quot;:&quot;状态 V4 (0, 1, 1)。b、c 相接正母线，a 相接负母线。线电压 ab 为 −800 V，a 相相电压 −533 V，中性点相对中点为 +133 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;−800 V&quot;],[&quot;a 相相电压&quot;,&quot;−533 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;+133 V&quot;]]},{&quot;frame&quot;:&quot;l1-bridge-state.f06&quot;,&quot;value&quot;:&quot;V5 (0, 0, 1)&quot;,&quot;alt&quot;:&quot;状态 V5 (0, 0, 1)。c 相接正母线，a、b 相接负母线。线电压 ab 为 0 V，a 相相电压 −267 V，中性点相对中点为 −133 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;0 V&quot;],[&quot;a 相相电压&quot;,&quot;−267 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;−133 V&quot;]]},{&quot;frame&quot;:&quot;l1-bridge-state.f07&quot;,&quot;value&quot;:&quot;V6 (1, 0, 1)&quot;,&quot;alt&quot;:&quot;状态 V6 (1, 0, 1)。a、c 相接正母线，b 相接负母线。线电压 ab 为 +800 V，a 相相电压 +267 V，中性点相对中点为 +133 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;+800 V&quot;],[&quot;a 相相电压&quot;,&quot;+267 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;+133 V&quot;]]},{&quot;frame&quot;:&quot;l1-bridge-state.f08&quot;,&quot;value&quot;:&quot;V7 (1, 1, 1)&quot;,&quot;alt&quot;:&quot;状态 V7 (1, 1, 1)。三个桥臂都接正母线，负载上没有电压。线电压 ab 为 0 V，a 相相电压 0 V，中性点相对中点为 +400 V。&quot;,&quot;readouts&quot;:[[&quot;线电压 ab&quot;,&quot;0 V&quot;],[&quot;a 相相电压&quot;,&quot;0 V&quot;],[&quot;中性点相对中点 O&quot;,&quot;+400 V&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l1-bridge-state.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l1-bridge-state.zh-CN.svg" alt="三个半桥桥臂接在直流母线之间，向星形负载供电；a 相接正母线，b、c 相接负母线" loading="lazy"></picture></figure>
 
-*图 1　直流母线 800 V、状态 (1, 0, 0) 下的两电平逆变桥。每个桥臂只能把输出接到两条母线之一，逆变桥能做的只有这件事。*
+*图 1　直流母线 800 V、状态 (1, 0, 0) 下的两电平逆变桥。每个桥臂只能把输出接到两条母线之一，逆变桥能做的只有这件事。在 AIPE 网站上可以切换开关状态。*
 
 ## 一个桥臂，两种状态
 
@@ -178,4 +178,4 @@ python labs/power-electronics/inverter_switching_states.py --v-dc 600
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一节已写成的课：[死区、米勒误导通与保护](/academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/)。下一课：[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)。
+上一课：[用 Boost 整流器校正功率因数](/academy/power-electronics/power-factor-correction-boost-rectifier-zh/)。下一课：[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)。

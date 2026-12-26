@@ -21,8 +21,8 @@ level: beginner
 math: true
 module: f.dynamics
 next_links:
-- title: 'Periodic waveforms: average, RMS and harmonics'
-  url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
+- title: RLC circuits and resonance
+  url: /academy/foundations/rlc-circuits-and-resonance/
 permalink: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 prerequisite_links:
 - title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: c81c17a80e4b14702c60b3b95d13106a75116a28c3a5a5031fbd8cd5e2ae68b8
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 4a6660cdaf262e26e1ccaa7b5a13f82969917f063d1f4fb42f468c41381ec301
 title: Capacitors, inductors and RC/RL transients
 track: circuits
 translation_status: original
@@ -116,9 +116,9 @@ At the first instant the inductor, still without current, looks like an open cir
 
 ## Balance over a period
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a2-balance.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a2-balance.svg" alt="Left: equal positive and negative volt-seconds and a triangular current that repeats. Right: a longer positive part and a current that ends each period 0.16 A higher" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a2-balance&quot;,&quot;id&quot;:&quot;positive-share&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Share of the period with positive voltage&quot;,&quot;default&quot;:3,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a2-balance.f01&quot;,&quot;value&quot;:&quot;30 %&quot;,&quot;alt&quot;:&quot;Left, equal parts and a current that repeats. Right, positive voltage for 3 of the 10 microseconds: +36 and −84 microvolt-seconds do not cancel, and the current ends each period 0.32 A lower than it began.&quot;,&quot;readouts&quot;:[[&quot;Positive volt-seconds&quot;,&quot;+36 μV·s&quot;],[&quot;Negative volt-seconds&quot;,&quot;−84 μV·s&quot;],[&quot;Current per period&quot;,&quot;−0.32 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance.f02&quot;,&quot;value&quot;:&quot;40 %&quot;,&quot;alt&quot;:&quot;Left, equal parts and a current that repeats. Right, positive voltage for 4 of the 10 microseconds: +48 and −72 microvolt-seconds do not cancel, and the current ends each period 0.16 A lower than it began.&quot;,&quot;readouts&quot;:[[&quot;Positive volt-seconds&quot;,&quot;+48 μV·s&quot;],[&quot;Negative volt-seconds&quot;,&quot;−72 μV·s&quot;],[&quot;Current per period&quot;,&quot;−0.16 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance.f03&quot;,&quot;value&quot;:&quot;50 %&quot;,&quot;alt&quot;:&quot;Left and right show the same case: positive voltage for 5 of the 10 microseconds, +60 and −60 microvolt-seconds cancel, and the current returns to its starting value every period.&quot;,&quot;readouts&quot;:[[&quot;Positive volt-seconds&quot;,&quot;+60 μV·s&quot;],[&quot;Negative volt-seconds&quot;,&quot;−60 μV·s&quot;],[&quot;Current per period&quot;,&quot;0.00 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance&quot;,&quot;value&quot;:&quot;60 %&quot;,&quot;alt&quot;:&quot;Left, equal parts and a current that repeats. Right, positive voltage for 6 of the 10 microseconds: +72 and −48 microvolt-seconds do not cancel, and the current ends each period 0.16 A higher than it began.&quot;,&quot;readouts&quot;:[[&quot;Positive volt-seconds&quot;,&quot;+72 μV·s&quot;],[&quot;Negative volt-seconds&quot;,&quot;−48 μV·s&quot;],[&quot;Current per period&quot;,&quot;+0.16 A&quot;]]},{&quot;frame&quot;:&quot;a2-balance.f05&quot;,&quot;value&quot;:&quot;70 %&quot;,&quot;alt&quot;:&quot;Left, equal parts and a current that repeats. Right, positive voltage for 7 of the 10 microseconds: +84 and −36 microvolt-seconds do not cancel, and the current ends each period 0.32 A higher than it began.&quot;,&quot;readouts&quot;:[[&quot;Positive volt-seconds&quot;,&quot;+84 μV·s&quot;],[&quot;Negative volt-seconds&quot;,&quot;−36 μV·s&quot;],[&quot;Current per period&quot;,&quot;+0.32 A&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a2-balance.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a2-balance.svg" alt="Left: equal positive and negative volt-seconds and a triangular current that repeats. Right: a longer positive part and a current that ends each period 0.16 A higher" loading="lazy"></picture></figure>
 
-*Figure 6. An inductor driven by a voltage that repeats, balanced and unbalanced.*
+*Figure 6. An inductor driven by a voltage that repeats, balanced and unbalanced. On the AIPE website the length of the positive part can be changed.*
 
 Over a time interval the current of an inductor changes by the area under its voltage, divided by $$L$$. If a circuit repeats, the current must return to its starting value, so the area over one period is zero:
 
@@ -185,4 +185,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Rates, areas and first-order equations](/academy/foundations/rates-areas-and-first-order-equations/). Next: [Periodic waveforms: average, RMS and harmonics](/academy/foundations/periodic-waveforms-average-rms-and-harmonics/).
+Previous: [Rates, areas and first-order equations](/academy/foundations/rates-areas-and-first-order-equations/). Next: [RLC circuits and resonance](/academy/foundations/rlc-circuits-and-resonance/).

@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 21ee4e86dabb0c5f1323a73664c1886e357cde5ba0f702c28e2df1e250a691d3
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 8f743e86a5ca1f78ab7924508479dda5c1fe6eb02ea55d2b5e9c12b0688277d2
 title: 读懂功率器件的数据手册
 track: devices-and-components
 translation_status: machine-translation
@@ -59,9 +59,9 @@ zh_url: /academy/power-electronics/reading-a-power-device-datasheet-zh/
 
 ## 热态电阻
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d2-r-on-temperature.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d2-r-on-temperature.zh-CN.svg" alt="导通电阻随结温的变化：典型值曲线从 25 °C 的 40 mΩ 上升到 150 °C 的 56 mΩ，最大值曲线高 30%" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d2-r-on-temperature&quot;,&quot;id&quot;:&quot;junction-temperature&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;结温&quot;,&quot;default&quot;:5,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d2-r-on-temperature.f01&quot;,&quot;value&quot;:&quot;25 °C&quot;,&quot;alt&quot;:&quot;导通电阻随结温变化的曲线，读数位置为 25 °C：典型值 40.0 mΩ，为 25 °C 时的 1.00 倍；最大值 52.0 mΩ。&quot;,&quot;readouts&quot;:[[&quot;典型值&quot;,&quot;40.0 mΩ&quot;],[&quot;最大值&quot;,&quot;52.0 mΩ&quot;],[&quot;相对 25 °C&quot;,&quot;1.00 倍&quot;]]},{&quot;frame&quot;:&quot;d2-r-on-temperature.f02&quot;,&quot;value&quot;:&quot;50 °C&quot;,&quot;alt&quot;:&quot;导通电阻随结温变化的曲线，读数位置为 50 °C：典型值 41.4 mΩ，为 25 °C 时的 1.04 倍；最大值 53.9 mΩ。&quot;,&quot;readouts&quot;:[[&quot;典型值&quot;,&quot;41.4 mΩ&quot;],[&quot;最大值&quot;,&quot;53.9 mΩ&quot;],[&quot;相对 25 °C&quot;,&quot;1.04 倍&quot;]]},{&quot;frame&quot;:&quot;d2-r-on-temperature.f03&quot;,&quot;value&quot;:&quot;75 °C&quot;,&quot;alt&quot;:&quot;导通电阻随结温变化的曲线，读数位置为 75 °C：典型值 43.8 mΩ，为 25 °C 时的 1.09 倍；最大值 56.9 mΩ。&quot;,&quot;readouts&quot;:[[&quot;典型值&quot;,&quot;43.8 mΩ&quot;],[&quot;最大值&quot;,&quot;56.9 mΩ&quot;],[&quot;相对 25 °C&quot;,&quot;1.09 倍&quot;]]},{&quot;frame&quot;:&quot;d2-r-on-temperature.f04&quot;,&quot;value&quot;:&quot;100 °C&quot;,&quot;alt&quot;:&quot;导通电阻随结温变化的曲线，读数位置为 100 °C：典型值 47.0 mΩ，为 25 °C 时的 1.17 倍；最大值 61.0 mΩ。&quot;,&quot;readouts&quot;:[[&quot;典型值&quot;,&quot;47.0 mΩ&quot;],[&quot;最大值&quot;,&quot;61.0 mΩ&quot;],[&quot;相对 25 °C&quot;,&quot;1.17 倍&quot;]]},{&quot;frame&quot;:&quot;d2-r-on-temperature.f05&quot;,&quot;value&quot;:&quot;125 °C&quot;,&quot;alt&quot;:&quot;导通电阻随结温变化的曲线，读数位置为 125 °C：典型值 51.0 mΩ，为 25 °C 时的 1.28 倍；最大值 66.4 mΩ。&quot;,&quot;readouts&quot;:[[&quot;典型值&quot;,&quot;51.0 mΩ&quot;],[&quot;最大值&quot;,&quot;66.4 mΩ&quot;],[&quot;相对 25 °C&quot;,&quot;1.28 倍&quot;]]},{&quot;frame&quot;:&quot;d2-r-on-temperature&quot;,&quot;value&quot;:&quot;150 °C&quot;,&quot;alt&quot;:&quot;导通电阻随结温变化的曲线，读数位置为 150 °C：典型值 56.0 mΩ，为 25 °C 时的 1.40 倍；最大值 72.8 mΩ。&quot;,&quot;readouts&quot;:[[&quot;典型值&quot;,&quot;56.0 mΩ&quot;],[&quot;最大值&quot;,&quot;72.8 mΩ&quot;],[&quot;相对 25 °C&quot;,&quot;1.40 倍&quot;]]},{&quot;frame&quot;:&quot;d2-r-on-temperature.f07&quot;,&quot;value&quot;:&quot;175 °C&quot;,&quot;alt&quot;:&quot;导通电阻随结温变化的曲线，读数位置为 175 °C：典型值 61.8 mΩ，为 25 °C 时的 1.55 倍；最大值 80.4 mΩ。&quot;,&quot;readouts&quot;:[[&quot;典型值&quot;,&quot;61.8 mΩ&quot;],[&quot;最大值&quot;,&quot;80.4 mΩ&quot;],[&quot;相对 25 °C&quot;,&quot;1.55 倍&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d2-r-on-temperature.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d2-r-on-temperature.zh-CN.svg" alt="导通电阻随结温的变化：典型值曲线从 25 °C 的 40 mΩ 上升到 150 °C 的 56 mΩ，最大值曲线高 30%" loading="lazy"></picture></figure>
 
-*图 2　代表性器件的导通电阻随结温的变化。*
+*图 2　代表性器件的导通电阻随结温的变化。在 AIPE 网站上可以改变读数处的结温。*
 
 标称的 $$R_{DS(on)}$$ 是 25 °C、满栅压下的典型值。工作中的器件是热的，本例中这时电阻是标称值的 1.4 倍。硅 MOSFET 升得更多，常常达到两倍。
 

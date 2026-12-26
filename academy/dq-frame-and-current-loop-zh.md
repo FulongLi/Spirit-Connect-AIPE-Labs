@@ -23,15 +23,17 @@ lesson_type: lesson
 level: undergraduate
 math: true
 module: pe.control
-next_links: []
+next_links:
+- title: 从原理图到样机：首次上电计划
+  url: /academy/power-electronics/from-schematic-to-prototype-zh/
 permalink: /academy/power-electronics/dq-frame-and-current-loop-zh/
 prerequisite_links:
 - title: 开关和直流母线承受什么
   url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 342f42ea1391b6a0c507c7218ee82f8bf7111477bd494bc718c48bbde3b740f3
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 9f987f12148c7e34c13a4de1ca82f51a031c7d13d2e2d32802566fcd59f21046
 title: dq 坐标系与电流环
 track: modelling-and-control
 translation_status: machine-translation
@@ -102,9 +104,9 @@ $$
 
 ## 阶跃响应
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.zh-CN.svg" alt="d 轴电流给定从 18.4 A 阶跃到 20.4 A 的仿真响应，以及有、无解耦时它在 q 轴上引起的扰动" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l5-step-response&quot;,&quot;id&quot;:&quot;crossover&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;穿越频率 / 开关频率&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l5-step-response.f01&quot;,&quot;value&quot;:&quot;1/40&quot;,&quot;alt&quot;:&quot;穿越频率为开关频率的 1/40，即 251.25 Hz：相位裕度 76.5°，阶跃超调 0.0%，1.99 ms 后保持在给定的 ±2% 以内。&quot;,&quot;readouts&quot;:[[&quot;相位裕度&quot;,&quot;76.5°&quot;],[&quot;超调&quot;,&quot;0.0%&quot;],[&quot;进入给定 ±2% 所需时间&quot;,&quot;1.99 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f02&quot;,&quot;value&quot;:&quot;1/30&quot;,&quot;alt&quot;:&quot;穿越频率为开关频率的 1/30，即 335 Hz：相位裕度 72.0°，阶跃超调 0.0%，1.29 ms 后保持在给定的 ±2% 以内。&quot;,&quot;readouts&quot;:[[&quot;相位裕度&quot;,&quot;72.0°&quot;],[&quot;超调&quot;,&quot;0.0%&quot;],[&quot;进入给定 ±2% 所需时间&quot;,&quot;1.29 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response&quot;,&quot;value&quot;:&quot;1/20&quot;,&quot;alt&quot;:&quot;穿越频率为开关频率的 1/20，即 502.5 Hz：相位裕度 62.9°，阶跃超调 2.2%，0.80 ms 后保持在给定的 ±2% 以内。&quot;,&quot;readouts&quot;:[[&quot;相位裕度&quot;,&quot;62.9°&quot;],[&quot;超调&quot;,&quot;2.2%&quot;],[&quot;进入给定 ±2% 所需时间&quot;,&quot;0.80 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f04&quot;,&quot;value&quot;:&quot;1/15&quot;,&quot;alt&quot;:&quot;穿越频率为开关频率的 1/15，即 670 Hz：相位裕度 53.7°，阶跃超调 15%，0.80 ms 后保持在给定的 ±2% 以内。&quot;,&quot;readouts&quot;:[[&quot;相位裕度&quot;,&quot;53.7°&quot;],[&quot;超调&quot;,&quot;15%&quot;],[&quot;进入给定 ±2% 所需时间&quot;,&quot;0.80 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f05&quot;,&quot;value&quot;:&quot;1/10&quot;,&quot;alt&quot;:&quot;穿越频率为开关频率的 1/10，即 1005 Hz：相位裕度 35.0°，阶跃超调 49%，1.59 ms 后保持在给定的 ±2% 以内。&quot;,&quot;readouts&quot;:[[&quot;相位裕度&quot;,&quot;35.0°&quot;],[&quot;超调&quot;,&quot;49%&quot;],[&quot;进入给定 ±2% 所需时间&quot;,&quot;1.59 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f06&quot;,&quot;value&quot;:&quot;1/8&quot;,&quot;alt&quot;:&quot;穿越频率为开关频率的 1/8，即 1256.25 Hz：相位裕度 20.6°，阶跃超调 74%，3.08 ms 后保持在给定的 ±2% 以内。&quot;,&quot;readouts&quot;:[[&quot;相位裕度&quot;,&quot;20.6°&quot;],[&quot;超调&quot;,&quot;74%&quot;],[&quot;进入给定 ±2% 所需时间&quot;,&quot;3.08 ms&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.zh-CN.svg" alt="d 轴电流给定从 18.4 A 阶跃到 20.4 A 的仿真响应，以及有、无解耦时它在 q 轴上引起的扰动" loading="lazy"></picture></figure>
 
-*图 4　穿越频率取开关频率的二十分之一时的 10 % 阶跃。*
+*图 4　穿越频率取开关频率的二十分之一时的 10 % 阶跃。在 AIPE 网站上可以改变穿越频率。*
 
 新的电压在阶跃之后一个周期才施加出去，控制器要再过一个周期才采到第一个变化了的电流值。此后的上升时间约为 0.3 ms。
 
@@ -181,4 +183,4 @@ python labs/power-electronics/inverter_dq_current_loop.py --trace
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-工作点来自[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)。上一节已写成的课：[电热迭代](/academy/power-electronics/electro-thermal-iteration-zh/)。
+工作点来自[正弦脉宽调制（SPWM）](/academy/power-electronics/sine-triangle-pwm-zh/)。上一课：[数字控制：采样、延迟与离散补偿器](/academy/power-electronics/digital-control-sampling-and-delay-zh/)。下一课：[从原理图到样机：首次上电计划](/academy/power-electronics/from-schematic-to-prototype-zh/)。

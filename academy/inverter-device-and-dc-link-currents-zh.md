@@ -22,16 +22,16 @@ level: undergraduate
 math: true
 module: pe.inverters
 next_links:
-- title: 导通损耗与开关损耗的估算
-  url: /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
+- title: 单相半桥与全桥逆变器
+  url: /academy/power-electronics/single-phase-inverter-and-pwm-zh/
 permalink: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 prerequisite_links:
 - title: 向同一条直流母线多要一点：三次谐波注入与空间矢量调制
   url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 18a9c758bc986c9f25a54f5222147c3575168ceea41be7b89e5788ca5ccf933d
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: f86e483557fb51167a95ff4e34bacf9bd5d5d5a7204b2da2d4031b7ff43bbff9
 title: 开关和直流母线承受什么
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -53,9 +53,9 @@ zh_url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.zh-CN.svg" alt="一个周期内的相电流，以及其中由 a 相上桥臂承担的部分：电流为正时是开关，电流为负时是二极管" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l4-who-conducts&quot;,&quot;id&quot;:&quot;lag-angle&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;电流滞后电源电压的角度&quot;,&quot;default&quot;:1,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l4-who-conducts.f01&quot;,&quot;value&quot;:&quot;0°&quot;,&quot;alt&quot;:&quot;相电流滞后电源电压 0°。上管平均电流 5.9 A，上二极管平均电流 1.3 A；桥侧的 M cos φ 为 0.82。&quot;,&quot;readouts&quot;:[[&quot;上管平均电流&quot;,&quot;5.9 A&quot;],[&quot;上二极管平均电流&quot;,&quot;1.3 A&quot;],[&quot;桥侧的 M cos φ&quot;,&quot;0.82&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts&quot;,&quot;value&quot;:&quot;25.8°&quot;,&quot;alt&quot;:&quot;相电流滞后电源电压 25.8°。上管平均电流 5.7 A，上二极管平均电流 1.5 A；桥侧的 M cos φ 为 0.73。&quot;,&quot;readouts&quot;:[[&quot;上管平均电流&quot;,&quot;5.7 A&quot;],[&quot;上二极管平均电流&quot;,&quot;1.5 A&quot;],[&quot;桥侧的 M cos φ&quot;,&quot;0.73&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f03&quot;,&quot;value&quot;:&quot;45°&quot;,&quot;alt&quot;:&quot;相电流滞后电源电压 45°。上管平均电流 5.2 A，上二极管平均电流 2.0 A；桥侧的 M cos φ 为 0.58。&quot;,&quot;readouts&quot;:[[&quot;上管平均电流&quot;,&quot;5.2 A&quot;],[&quot;上二极管平均电流&quot;,&quot;2.0 A&quot;],[&quot;桥侧的 M cos φ&quot;,&quot;0.58&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f04&quot;,&quot;value&quot;:&quot;60°&quot;,&quot;alt&quot;:&quot;相电流滞后电源电压 60°。上管平均电流 4.8 A，上二极管平均电流 2.5 A；桥侧的 M cos φ 为 0.41。&quot;,&quot;readouts&quot;:[[&quot;上管平均电流&quot;,&quot;4.8 A&quot;],[&quot;上二极管平均电流&quot;,&quot;2.5 A&quot;],[&quot;桥侧的 M cos φ&quot;,&quot;0.41&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f05&quot;,&quot;value&quot;:&quot;75°&quot;,&quot;alt&quot;:&quot;相电流滞后电源电压 75°。上管平均电流 4.2 A，上二极管平均电流 3.0 A；桥侧的 M cos φ 为 0.21。&quot;,&quot;readouts&quot;:[[&quot;上管平均电流&quot;,&quot;4.2 A&quot;],[&quot;上二极管平均电流&quot;,&quot;3.0 A&quot;],[&quot;桥侧的 M cos φ&quot;,&quot;0.21&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f06&quot;,&quot;value&quot;:&quot;85°&quot;,&quot;alt&quot;:&quot;相电流滞后电源电压 85°。上管平均电流 3.8 A，上二极管平均电流 3.4 A；桥侧的 M cos φ 为 0.07。&quot;,&quot;readouts&quot;:[[&quot;上管平均电流&quot;,&quot;3.8 A&quot;],[&quot;上二极管平均电流&quot;,&quot;3.4 A&quot;],[&quot;桥侧的 M cos φ&quot;,&quot;0.07&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.zh-CN.svg" alt="一个周期内的相电流，以及其中由 a 相上桥臂承担的部分：电流为正时是开关，电流为负时是二极管" loading="lazy"></picture></figure>
 
-*图 1　10 kW 工作点的相电流（虚线），以及 a 相上桥臂承担的电流（按载波周期平均）。*
+*图 1　10 kW 工作点的相电流（虚线），以及 a 相上桥臂承担的电流（按载波周期平均）。在 AIPE 网站上可以改变电流滞后的角度。*
 
 ## 电流方向说了算
 
@@ -175,4 +175,4 @@ python labs/power-electronics/inverter_currents.py --no-ngspice --scheme svm
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[三次谐波注入与空间矢量调制](/academy/power-electronics/third-harmonic-injection-and-svm-zh/)。下一模块：[导通损耗与开关损耗的估算](/academy/power-electronics/conduction-and-switching-loss-estimation-zh/)。
+上一课：[三次谐波注入与空间矢量调制](/academy/power-electronics/third-harmonic-injection-and-svm-zh/)。下一课：[单相半桥与全桥逆变器](/academy/power-electronics/single-phase-inverter-and-pwm-zh/)。

@@ -6,22 +6,21 @@
     "revision": "b44cac45a62e90f2740e1227cc5888975ff368f3"
   },
   "counts": {
-    "available": 6,
-    "draft": 43,
+    "available": 5,
+    "draft": 147,
     "external": 34,
     "outline": 8,
-    "planned": 48
+    "planned": 4
   },
   "schema_version": "0.1.0",
   "subjects": [
     {
       "article_count": 1,
       "counts": {
-        "available": 2,
-        "draft": 8,
+        "available": 1,
+        "draft": 36,
         "external": 1,
-        "outline": 3,
-        "planned": 11
+        "outline": 3
       },
       "domain": "foundations",
       "modules": [
@@ -72,19 +71,31 @@
           "deferred": false,
           "id": "f.quantities",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Quantities, units and engineering estimation",
+                "url": "/academy/foundations/quantities-units-and-estimation/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "物理量、单位与工程估算",
+                "url": "/academy/foundations/quantities-units-and-estimation-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Quantities, units and engineering estimation"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Quantities, units and algebra",
             "zh": "数量、单位与代数"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -97,10 +108,16 @@
           "lessons": {
             "en": [
               {
-                "availability": "available",
+                "availability": "draft",
                 "kind": "lesson",
                 "title": "DC circuit fundamentals: voltage, current, power and the circuit laws",
                 "url": "/academy/foundations/dc-circuit-fundamentals/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Node, mesh and equivalent-circuit methods",
+                "url": "/academy/foundations/circuit-analysis-methods/"
               }
             ],
             "zh": [
@@ -109,19 +126,29 @@
                 "kind": "lesson",
                 "title": "一个简单电路用了多少电？",
                 "url": "/academy/foundations/first-circuit-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "直流电路基础：电压、电流、功率与电路定律",
+                "url": "/academy/foundations/dc-circuit-fundamentals-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "节点法、网孔法与等效电路",
+                "url": "/academy/foundations/circuit-analysis-methods-zh/"
               }
             ]
           },
-          "planned": [
-            "Node, mesh and equivalent-circuit methods"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "DC circuits",
             "zh": "直流电路"
           },
           "total": 3,
-          "written": 2
+          "written": 3
         },
         {
           "article_count": 0,
@@ -173,6 +200,12 @@
                 "kind": "lesson",
                 "title": "Capacitors, inductors and RC/RL transients",
                 "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "RLC circuits and resonance",
+                "url": "/academy/foundations/rlc-circuits-and-resonance/"
               }
             ],
             "zh": [
@@ -181,19 +214,23 @@
                 "kind": "lesson",
                 "title": "电容、电感与 RC/RL 暂态",
                 "url": "/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "RLC 电路与谐振",
+                "url": "/academy/foundations/rlc-circuits-and-resonance-zh/"
               }
             ]
           },
-          "planned": [
-            "RLC circuits and resonance"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Energy storage dynamics",
             "zh": "储能元件动态"
           },
           "total": 2,
-          "written": 1
+          "written": 2
         },
         {
           "article_count": 0,
@@ -214,6 +251,12 @@
               {
                 "availability": "draft",
                 "kind": "lesson",
+                "title": "Complex numbers for AC circuits",
+                "url": "/academy/foundations/complex-numbers-for-ac-circuits/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
                 "title": "Phasors, impedance and AC power",
                 "url": "/academy/foundations/phasors-impedance-and-ac-power/"
               }
@@ -224,6 +267,12 @@
                 "kind": "lesson",
                 "title": "周期波形：平均值、有效值与谐波",
                 "url": "/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "交流电路用到的复数",
+                "url": "/academy/foundations/complex-numbers-for-ac-circuits-zh/"
               },
               {
                 "availability": "draft",
@@ -239,8 +288,8 @@
             "en": "Waveforms and AC",
             "zh": "周期波形与交流"
           },
-          "total": 2,
-          "written": 2
+          "total": 3,
+          "written": 3
         },
         {
           "article_count": 0,
@@ -251,20 +300,43 @@
           "deferred": false,
           "id": "f.computation",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Python for engineering calculations",
+                "url": "/academy/foundations/python-for-engineering-calculations/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Numerical integration of circuit equations",
+                "url": "/academy/foundations/numerical-integration-of-circuit-equations/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "用 Python 做工程计算",
+                "url": "/academy/foundations/python-for-engineering-calculations-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电路方程的数值积分",
+                "url": "/academy/foundations/numerical-integration-of-circuit-equations-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Python for engineering calculations",
-            "Numerical integration of circuit equations"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Computation and numerics",
             "zh": "计算与数值方法"
           },
           "total": 2,
-          "written": 0
+          "written": 2
         },
         {
           "article_count": 0,
@@ -275,19 +347,31 @@
           "deferred": false,
           "id": "f.electromagnetism",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Electric and magnetic fields, flux and induction",
+                "url": "/academy/foundations/fields-flux-and-induction/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电场、磁场、磁通与电磁感应",
+                "url": "/academy/foundations/fields-flux-and-induction-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Electric and magnetic fields, flux and induction"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Electricity and magnetism",
             "zh": "电磁学"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -298,19 +382,43 @@
           "deferred": false,
           "id": "f.electronics",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Diodes and transistors as switches",
+                "url": "/academy/foundations/diodes-and-transistors-as-switches/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Measuring voltage, current and time",
+                "url": "/academy/foundations/measuring-voltage-current-and-time/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "用作开关的二极管与晶体管",
+                "url": "/academy/foundations/diodes-and-transistors-as-switches-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电压、电流和时间的测量",
+                "url": "/academy/foundations/measuring-voltage-current-and-time-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Diodes and transistors as switches"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Basic electronic devices",
             "zh": "基础电子器件"
           },
-          "total": 1,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -321,19 +429,31 @@
           "deferred": false,
           "id": "f.magnetism",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Magnetic circuits, inductance and saturation",
+                "url": "/academy/foundations/magnetic-circuits-and-inductance/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "磁路、电感与饱和",
+                "url": "/academy/foundations/magnetic-circuits-and-inductance-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Magnetic circuits, inductance and saturation"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Magnetism and measurement",
             "zh": "磁学与工程测量"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -344,19 +464,31 @@
           "deferred": false,
           "id": "f.linear-algebra",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Vectors, matrices and state space",
+                "url": "/academy/foundations/vectors-matrices-and-state-space/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "向量、矩阵与状态空间",
+                "url": "/academy/foundations/vectors-matrices-and-state-space-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Vectors, matrices and state space"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Linear algebra and state space",
             "zh": "线性代数与状态空间"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -367,40 +499,62 @@
           "deferred": false,
           "id": "f.signals",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Transfer functions and Bode plots",
+                "url": "/academy/foundations/transfer-functions-and-bode-plots/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Feedback, loop gain and stability margins",
+                "url": "/academy/foundations/feedback-loop-gain-and-stability-margins/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "传递函数与波特图",
+                "url": "/academy/foundations/transfer-functions-and-bode-plots-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "反馈、环路增益与稳定裕度",
+                "url": "/academy/foundations/feedback-loop-gain-and-stability-margins-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Transfer functions and Bode plots",
-            "Feedback, loop gain and stability margins"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Signals and feedback",
             "zh": "信号、系统与反馈"
           },
           "total": 2,
-          "written": 0
+          "written": 2
         }
       ],
       "modules_deferred": 0,
       "order": 1,
       "plan": "active",
-      "planned_count": 11,
+      "planned_count": 0,
       "title": {
         "en": "Foundations",
         "zh": "基础"
       },
-      "written": 6
+      "written": 19
     },
     {
       "article_count": 29,
       "counts": {
         "available": 2,
-        "draft": 35,
+        "draft": 111,
         "external": 29,
-        "outline": 5,
-        "planned": 33
+        "outline": 5
       },
       "domain": "power-electronics",
       "modules": [
@@ -419,6 +573,12 @@
                 "kind": "lesson",
                 "title": "The switching cell: buck, boost and the half-bridge",
                 "url": "/academy/power-electronics/switching-cells-and-steady-state-balance/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The steady-state equivalent circuit: conversion ratio with losses",
+                "url": "/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/"
               }
             ],
             "zh": [
@@ -427,19 +587,23 @@
                 "kind": "lesson",
                 "title": "开关单元：Buck、Boost 与半桥",
                 "url": "/academy/power-electronics/switching-cells-and-steady-state-balance-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "稳态等效电路：计入损耗的变比",
+                "url": "/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/"
               }
             ]
           },
-          "planned": [
-            "The steady-state equivalent circuit: conversion ratio with losses"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Converter fundamentals and topologies",
             "zh": "变换器基础与拓扑"
           },
           "total": 2,
-          "written": 1
+          "written": 2
         },
         {
           "article_count": 0,
@@ -474,6 +638,24 @@
                 "kind": "lesson",
                 "title": "Conduction and switching behaviour of MOSFETs and IGBTs",
                 "url": "/academy/power-electronics/conduction-and-switching-behaviour/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Power diodes and reverse recovery",
+                "url": "/academy/power-electronics/power-diodes-and-reverse-recovery/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Inside a power MOSFET and an IGBT",
+                "url": "/academy/power-electronics/mosfet-and-igbt-structure/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Safe operating area",
+                "url": "/academy/power-electronics/safe-operating-area/"
               }
             ],
             "zh": [
@@ -494,21 +676,35 @@
                 "kind": "lesson",
                 "title": "MOSFET 与 IGBT 的导通和开关行为",
                 "url": "/academy/power-electronics/conduction-and-switching-behaviour-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "功率二极管与反向恢复",
+                "url": "/academy/power-electronics/power-diodes-and-reverse-recovery-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "功率 MOSFET 与 IGBT 的内部结构",
+                "url": "/academy/power-electronics/mosfet-and-igbt-structure-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "安全工作区",
+                "url": "/academy/power-electronics/safe-operating-area-zh/"
               }
             ]
           },
-          "planned": [
-            "Power diodes and reverse recovery",
-            "Inside a power MOSFET and an IGBT",
-            "Safe operating area"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Power semiconductor devices",
             "zh": "功率半导体器件"
           },
           "total": 6,
-          "written": 3
+          "written": 6
         },
         {
           "article_count": 0,
@@ -519,19 +715,31 @@
           "deferred": false,
           "id": "pe.passives",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Capacitors in power converters",
+                "url": "/academy/power-electronics/capacitors-in-power-converters/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "功率变换器中的电容",
+                "url": "/academy/power-electronics/capacitors-in-power-converters-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Capacitors in power converters"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Passive and magnetic components",
             "zh": "无源与磁性元件"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 1,
@@ -624,19 +832,43 @@
           "deferred": false,
           "id": "pe.boost",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The boost converter: a higher voltage from a lower one",
+                "url": "/academy/power-electronics/boost-converter-fundamentals/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Buck-boost converter fundamentals",
+                "url": "/academy/power-electronics/buck-boost-converter-fundamentals/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Boost 变换器：从低电压得到高电压",
+                "url": "/academy/power-electronics/boost-converter-fundamentals-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Buck-Boost 变换器基础",
+                "url": "/academy/power-electronics/buck-boost-converter-fundamentals-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Boost converter fundamentals"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Boost and buck-boost converters",
             "zh": "Boost 与 Buck-Boost 变换器"
           },
-          "total": 1,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -706,21 +938,55 @@
           "deferred": false,
           "id": "pe.emi-pcb",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Switching loops and PCB layout",
+                "url": "/academy/power-electronics/switching-loops-and-pcb-layout/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Conducted EMI and filter design",
+                "url": "/academy/power-electronics/conducted-emi-and-filter-design/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Grounding and shielding",
+                "url": "/academy/power-electronics/grounding-and-shielding/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "换流回路与 PCB 布局",
+                "url": "/academy/power-electronics/switching-loops-and-pcb-layout-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "传导 EMI 与滤波器设计",
+                "url": "/academy/power-electronics/conducted-emi-and-filter-design-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "接地与屏蔽",
+                "url": "/academy/power-electronics/grounding-and-shielding-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Switching loops and PCB layout",
-            "Conducted EMI and filter design",
-            "Grounding and shielding"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "EMI and PCB design",
             "zh": "EMI 与 PCB 设计"
           },
           "total": 3,
-          "written": 0
+          "written": 3
         },
         {
           "article_count": 0,
@@ -731,20 +997,43 @@
           "deferred": false,
           "id": "pe.magnetics",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Inductor design step by step",
+                "url": "/academy/power-electronics/inductor-design-step-by-step/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Core loss and winding loss",
+                "url": "/academy/power-electronics/core-loss-and-winding-loss/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电感设计：一步一步来",
+                "url": "/academy/power-electronics/inductor-design-step-by-step-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "磁芯损耗与绕组损耗",
+                "url": "/academy/power-electronics/core-loss-and-winding-loss-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Inductor design step by step",
-            "Core loss and winding loss"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Magnetics design",
             "zh": "磁性元件设计"
           },
           "total": 2,
-          "written": 0
+          "written": 2
         },
         {
           "article_count": 0,
@@ -755,19 +1044,31 @@
           "deferred": false,
           "id": "pe.simulation",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Switching simulation with ngspice",
+                "url": "/academy/power-electronics/switching-simulation-with-ngspice/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "用 ngspice 做开关仿真",
+                "url": "/academy/power-electronics/switching-simulation-with-ngspice-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Switching simulation with ngspice"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Simulation",
             "zh": "仿真"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 0,
@@ -778,20 +1079,43 @@
           "deferred": false,
           "id": "pe.rectifiers",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Diode rectifiers, single- and three-phase",
+                "url": "/academy/power-electronics/diode-rectifiers-single-and-three-phase/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Power factor correction with a boost rectifier",
+                "url": "/academy/power-electronics/power-factor-correction-boost-rectifier/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "二极管整流：单相与三相",
+                "url": "/academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "用 Boost 整流器校正功率因数",
+                "url": "/academy/power-electronics/power-factor-correction-boost-rectifier-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Diode rectifiers, single- and three-phase",
-            "Power factor correction with a boost rectifier"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "AC/DC rectifiers",
             "zh": "AC/DC 整流器"
           },
           "total": 2,
-          "written": 0
+          "written": 2
         },
         {
           "article_count": 0,
@@ -826,6 +1150,24 @@
                 "kind": "lesson",
                 "title": "What the switches and the DC link carry",
                 "url": "/academy/power-electronics/inverter-device-and-dc-link-currents/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Single-phase half- and full-bridge inverter",
+                "url": "/academy/power-electronics/single-phase-inverter-and-pwm/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Output filters: L, LC and LCL",
+                "url": "/academy/power-electronics/output-filters-l-lc-lcl/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge",
+                "url": "/academy/power-electronics/multilevel-inverters/"
               }
             ],
             "zh": [
@@ -852,21 +1194,35 @@
                 "kind": "lesson",
                 "title": "开关和直流母线承受什么",
                 "url": "/academy/power-electronics/inverter-device-and-dc-link-currents-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "单相半桥与全桥逆变器",
+                "url": "/academy/power-electronics/single-phase-inverter-and-pwm-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "输出滤波器：L、LC 与 LCL",
+                "url": "/academy/power-electronics/output-filters-l-lc-lcl-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "多电平逆变器：中点钳位、飞跨电容与级联 H 桥",
+                "url": "/academy/power-electronics/multilevel-inverters-zh/"
               }
             ]
           },
-          "planned": [
-            "Single-phase half- and full-bridge inverter",
-            "Output filters: L, LC and LCL",
-            "Multilevel inverters: NPC, flying capacitor and cascaded H-bridge"
-          ],
-          "planned_count": 3,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "DC/AC inverters",
             "zh": "DC/AC 逆变器"
           },
           "total": 7,
-          "written": 4
+          "written": 7
         },
         {
           "article_count": 0,
@@ -942,6 +1298,12 @@
                 "kind": "lesson",
                 "title": "Electro-thermal iteration",
                 "url": "/academy/power-electronics/electro-thermal-iteration/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Cooling surface-mount devices through the board",
+                "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices/"
               }
             ],
             "zh": [
@@ -962,19 +1324,23 @@
                 "kind": "lesson",
                 "title": "电热迭代",
                 "url": "/academy/power-electronics/electro-thermal-iteration-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "通过电路板为贴片器件散热",
+                "url": "/academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/"
               }
             ]
           },
-          "planned": [
-            "Cooling surface-mount devices through the board"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Thermal management",
             "zh": "热管理"
           },
           "total": 4,
-          "written": 3
+          "written": 4
         },
         {
           "article_count": 1,
@@ -1001,21 +1367,43 @@
                 "kind": "stage",
                 "title": "Dynamics, transfer functions and control",
                 "url": "/academy/power-electronics/dynamics-and-control/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Averaging and the small-signal model of the buck converter",
+                "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Design-oriented analysis of transfer functions",
+                "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions/"
               }
             ],
-            "zh": []
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "平均法与 Buck 变换器的小信号模型",
+                "url": "/academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "面向设计的传递函数分析",
+                "url": "/academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Averaging and the small-signal model of the buck converter",
-            "Design-oriented analysis of transfer functions"
-          ],
-          "planned_count": 2,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Converter modelling",
             "zh": "变换器建模"
           },
           "total": 2,
-          "written": 0
+          "written": 2
         },
         {
           "article_count": 2,
@@ -1048,6 +1436,36 @@
               {
                 "availability": "draft",
                 "kind": "lesson",
+                "title": "Voltage-mode control and compensator design",
+                "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Current-mode control",
+                "url": "/academy/power-electronics/current-mode-control/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Input filter design and its interaction with the control loop",
+                "url": "/academy/power-electronics/input-filter-design-and-loop-interaction/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Cascaded loops, limits and anti-windup",
+                "url": "/academy/power-electronics/cascaded-loops-limits-and-anti-windup/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Digital control: sampling, delay and discrete compensators",
+                "url": "/academy/power-electronics/digital-control-sampling-and-delay/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
                 "title": "The dq frame and the current loop",
                 "url": "/academy/power-electronics/dq-frame-and-current-loop/"
               }
@@ -1056,25 +1474,49 @@
               {
                 "availability": "draft",
                 "kind": "lesson",
+                "title": "电压模式控制与补偿器设计",
+                "url": "/academy/power-electronics/voltage-mode-control-and-compensator-design-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电流模式控制",
+                "url": "/academy/power-electronics/current-mode-control-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "输入滤波器设计及其与控制环的相互作用",
+                "url": "/academy/power-electronics/input-filter-design-and-loop-interaction-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "级联环路、限幅与抗积分饱和",
+                "url": "/academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "数字控制：采样、延迟与离散补偿器",
+                "url": "/academy/power-electronics/digital-control-sampling-and-delay-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
                 "title": "dq 坐标系与电流环",
                 "url": "/academy/power-electronics/dq-frame-and-current-loop-zh/"
               }
             ]
           },
-          "planned": [
-            "Voltage-mode control and compensator design",
-            "Current-mode control",
-            "Input filter design and its interaction with the control loop",
-            "Cascaded loops, limits and anti-windup",
-            "Digital control: sampling, delay and discrete compensators"
-          ],
-          "planned_count": 5,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Feedback and digital control",
             "zh": "反馈与数字控制"
           },
           "total": 6,
-          "written": 1
+          "written": 6
         },
         {
           "article_count": 0,
@@ -1091,24 +1533,91 @@
                 "kind": "stage",
                 "title": "Magnetics and practical design",
                 "url": "/academy/power-electronics/practical-design/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "From schematic to prototype: a bring-up plan",
+                "url": "/academy/power-electronics/from-schematic-to-prototype/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Current and voltage sensing",
+                "url": "/academy/power-electronics/current-and-voltage-sensing/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Probing switching waveforms",
+                "url": "/academy/power-electronics/probing-switching-waveforms/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Measuring efficiency and loss",
+                "url": "/academy/power-electronics/measuring-efficiency-and-loss/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Pre-charge and converter protection",
+                "url": "/academy/power-electronics/precharge-and-converter-protection/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Insulation, creepage and clearance",
+                "url": "/academy/power-electronics/insulation-creepage-and-clearance/"
               }
             ],
-            "zh": []
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "从原理图到样机：首次上电计划",
+                "url": "/academy/power-electronics/from-schematic-to-prototype-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电流与电压检测",
+                "url": "/academy/power-electronics/current-and-voltage-sensing-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "开关波形的探测",
+                "url": "/academy/power-electronics/probing-switching-waveforms-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "效率与损耗的测量",
+                "url": "/academy/power-electronics/measuring-efficiency-and-loss-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "预充电与变换器保护",
+                "url": "/academy/power-electronics/precharge-and-converter-protection-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "绝缘、爬电距离与电气间隙",
+                "url": "/academy/power-electronics/insulation-creepage-and-clearance-zh/"
+              }
+            ]
           },
-          "planned": [
-            "From schematic to prototype: a bring-up plan",
-            "Probing switching waveforms",
-            "Measuring efficiency and loss",
-            "Pre-charge and converter protection",
-            "Insulation, creepage and clearance"
-          ],
-          "planned_count": 5,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Practical design",
             "zh": "工程实践设计"
           },
-          "total": 5,
-          "written": 0
+          "total": 6,
+          "written": 6
         },
         {
           "article_count": 6,
@@ -1169,19 +1678,55 @@
           "deferred": false,
           "id": "pe.isolated",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The transformer in a converter: model and design",
+                "url": "/academy/power-electronics/transformer-design-for-converters/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Flyback converter fundamentals",
+                "url": "/academy/power-electronics/flyback-converter-fundamentals/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Dual active bridge fundamentals",
+                "url": "/academy/power-electronics/dual-active-bridge-fundamentals/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "变换器中的变压器：模型与设计",
+                "url": "/academy/power-electronics/transformer-design-for-converters-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "反激变换器基础",
+                "url": "/academy/power-electronics/flyback-converter-fundamentals-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "双有源桥基础",
+                "url": "/academy/power-electronics/dual-active-bridge-fundamentals-zh/"
+              }
+            ]
           },
-          "planned": [
-            "The transformer in a converter: model and design"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Isolated converters",
             "zh": "隔离型变换器"
           },
-          "total": 1,
-          "written": 0
+          "total": 3,
+          "written": 3
         },
         {
           "article_count": 1,
@@ -1202,19 +1747,43 @@
           "deferred": false,
           "id": "pe.resonant",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Soft switching: ZVS and ZCS",
+                "url": "/academy/power-electronics/soft-switching-zvs-and-zcs/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "LLC gain curve fundamentals",
+                "url": "/academy/power-electronics/llc-gain-curve-fundamentals/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "软开关：零电压开关与零电流开关",
+                "url": "/academy/power-electronics/soft-switching-zvs-and-zcs-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "LLC 增益曲线基础",
+                "url": "/academy/power-electronics/llc-gain-curve-fundamentals-zh/"
+              }
+            ]
           },
-          "planned": [
-            "Soft switching: ZVS and ZCS"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Resonant and soft-switched converters",
             "zh": "谐振与软开关变换器"
           },
-          "total": 1,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -1231,20 +1800,31 @@
                 "kind": "stage",
                 "title": "Systems and applications",
                 "url": "/academy/power-electronics/systems-applications/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "From specification to design review",
+                "url": "/academy/power-electronics/converter-specification-to-design-review/"
               }
             ],
-            "zh": []
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "从规格到设计评审",
+                "url": "/academy/power-electronics/converter-specification-to-design-review-zh/"
+              }
+            ]
           },
-          "planned": [
-            "From specification to design review"
-          ],
-          "planned_count": 1,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Systems and applications",
             "zh": "系统与应用"
           },
           "total": 1,
-          "written": 0
+          "written": 1
         },
         {
           "article_count": 3,
@@ -1439,12 +2019,12 @@
       "modules_deferred": 0,
       "order": 2,
       "plan": "active",
-      "planned_count": 33,
+      "planned_count": 0,
       "title": {
         "en": "Power Electronics",
         "zh": "电力电子"
       },
-      "written": 20
+      "written": 58
     },
     {
       "article_count": 4,

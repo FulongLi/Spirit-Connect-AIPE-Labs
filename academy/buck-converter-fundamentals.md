@@ -28,10 +28,6 @@ module: pe.buck
 next_links:
 - title: Predict and check an ideal buck converter
   url: /academy/power-electronics/buck-open-lab/
-- title: 'Buck converter: from principles to design'
-  url: /academy/power-electronics/buck-converter/
-- title: What a gate driver must do
-  url: /academy/power-electronics/gate-drive-requirements/
 permalink: /academy/power-electronics/buck-converter-fundamentals/
 prerequisite_links:
 - title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
@@ -40,7 +36,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/buck-converter-fundamentals.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
 source_sha256: 283bd287b7f5e6140e0f51cc6dd54aeee621948f9a6e39d205525a173960b438
 title: 'Buck converter fundamentals: from switch states to ripple and conduction modes'
 track: dc-dc-conversion

@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: b190336c4452017c775711c34dbfefb0bf1afaed39677b8ccd06733116d18062
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 6607f6d55f01a7d4e269228b0474f12a8f3d52eb40a701ebf2a65b28b0f561e3
 title: 理想开关与逼近它的实际器件
 track: devices-and-components
 translation_status: machine-translation
@@ -54,9 +54,9 @@ zh_url: /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.zh-CN.svg" alt="五个小的电流-电压平面：二极管、晶体管、带反并联二极管的晶体管、逆阻型开关和双向开关，各自标出能承载的电流方向和能阻断的电压极性" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d1-arrangements&quot;,&quot;id&quot;:&quot;arrangement&quot;,&quot;kind&quot;:&quot;steps&quot;,&quot;label&quot;:&quot;器件组合&quot;,&quot;default&quot;:0,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d1-arrangements&quot;,&quot;value&quot;:&quot;全部五种&quot;,&quot;alt&quot;:&quot;五个小的电流-电压平面：二极管、晶体管、晶体管加反并联二极管、逆阻型开关和双向开关，各自标出能承载的电流方向和能阻断的电压极性。&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f02&quot;,&quot;value&quot;:&quot;二极管&quot;,&quot;alt&quot;:&quot;五个电流-电压平面，其中一个带有底色。二极管：承载与晶体管方向相反的电流，阻断一种极性的电压；不可控。&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f03&quot;,&quot;value&quot;:&quot;晶体管&quot;,&quot;alt&quot;:&quot;五个电流-电压平面，其中一个带有底色。晶体管：承载一个方向的电流，阻断一种极性的电压：1 象限。&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f04&quot;,&quot;value&quot;:&quot;晶体管 + 反并联二极管&quot;,&quot;alt&quot;:&quot;五个电流-电压平面，其中一个带有底色。晶体管 + 反并联二极管：承载两个方向的电流，阻断一种极性的电压：2 象限。&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f05&quot;,&quot;value&quot;:&quot;逆阻型开关&quot;,&quot;alt&quot;:&quot;五个电流-电压平面，其中一个带有底色。逆阻型开关：承载一个方向的电流，阻断两种极性的电压：2 象限。&quot;,&quot;readouts&quot;:[]},{&quot;frame&quot;:&quot;d1-arrangements.f06&quot;,&quot;value&quot;:&quot;双向开关&quot;,&quot;alt&quot;:&quot;五个电流-电压平面，其中一个带有底色。双向开关：承载两个方向的电流，阻断两种极性的电压：4 象限。&quot;,&quot;readouts&quot;:[]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d1-arrangements.zh-CN.svg" alt="五个小的电流-电压平面：二极管、晶体管、带反并联二极管的晶体管、逆阻型开关和双向开关，各自标出能承载的电流方向和能阻断的电压极性" loading="lazy"></picture></figure>
 
-*图 1　五种器件组合。蓝色：导通时承载的电流；橙色：关断时阻断的电压。方向以处在同一位置的晶体管为准。*
+*图 1　五种器件组合。蓝色：导通时承载的电流；橙色：关断时阻断的电压。方向以处在同一位置的晶体管为准。在 AIPE 网站上可以逐个选出每种组合。*
 
 ## 只有两种状态，没有中间状态
 
@@ -179,4 +179,4 @@ python labs/power-electronics/device_quadrants.py --current 60
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-这个开关位置所在的逆变器，在后面的[三相逆变器与调制](/academy/power-electronics/two-level-inverter-switching-states-zh/)模块中搭建。下一课：[读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/)。
+这个开关位置所在的逆变器，在后面的[三相逆变器与调制](/academy/power-electronics/two-level-inverter-switching-states-zh/)模块中搭建。上一课：[稳态等效电路：计入损耗的变比](/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/)。下一课：[读懂功率器件的数据手册](/academy/power-electronics/reading-a-power-device-datasheet-zh/)。

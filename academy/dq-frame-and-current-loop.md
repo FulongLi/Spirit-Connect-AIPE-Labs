@@ -23,15 +23,17 @@ lesson_type: lesson
 level: undergraduate
 math: true
 module: pe.control
-next_links: []
+next_links:
+- title: 'From schematic to prototype: a bring-up plan'
+  url: /academy/power-electronics/from-schematic-to-prototype/
 permalink: /academy/power-electronics/dq-frame-and-current-loop/
 prerequisite_links:
 - title: What the switches and the DC link carry
   url: /academy/power-electronics/inverter-device-and-dc-link-currents/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 5f28b0994c3378127aa72bac5993433981499c0d523056254684c50a8696f048
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: e02bec4296d5b2805ba9a7ae9952dd4ad149eda35063e465a095b47ab4793592
 title: The dq frame and the current loop
 track: modelling-and-control
 translation_status: original
@@ -102,9 +104,9 @@ places its zero on the plant pole. The loop gain becomes $$\omega_c/s$$: crossov
 
 ## The step response
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.svg" alt="Simulated step of the d-axis current reference from 18.4 A to 20.4 A, and the disturbance it causes on the q axis with and without decoupling" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l5-step-response&quot;,&quot;id&quot;:&quot;crossover&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Crossover frequency over switching frequency&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l5-step-response.f01&quot;,&quot;value&quot;:&quot;1/40&quot;,&quot;alt&quot;:&quot;Crossover at 1/40 of the switching frequency, 251.25 Hz: the phase margin is 76.5°, the step overshoots by 0.0 % and stays within 2 % of the reference after 1.99 ms.&quot;,&quot;readouts&quot;:[[&quot;Phase margin&quot;,&quot;76.5°&quot;],[&quot;Overshoot&quot;,&quot;0.0 %&quot;],[&quot;Within 2 % of the reference after&quot;,&quot;1.99 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f02&quot;,&quot;value&quot;:&quot;1/30&quot;,&quot;alt&quot;:&quot;Crossover at 1/30 of the switching frequency, 335 Hz: the phase margin is 72.0°, the step overshoots by 0.0 % and stays within 2 % of the reference after 1.29 ms.&quot;,&quot;readouts&quot;:[[&quot;Phase margin&quot;,&quot;72.0°&quot;],[&quot;Overshoot&quot;,&quot;0.0 %&quot;],[&quot;Within 2 % of the reference after&quot;,&quot;1.29 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response&quot;,&quot;value&quot;:&quot;1/20&quot;,&quot;alt&quot;:&quot;Crossover at 1/20 of the switching frequency, 502.5 Hz: the phase margin is 62.9°, the step overshoots by 2.2 % and stays within 2 % of the reference after 0.80 ms.&quot;,&quot;readouts&quot;:[[&quot;Phase margin&quot;,&quot;62.9°&quot;],[&quot;Overshoot&quot;,&quot;2.2 %&quot;],[&quot;Within 2 % of the reference after&quot;,&quot;0.80 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f04&quot;,&quot;value&quot;:&quot;1/15&quot;,&quot;alt&quot;:&quot;Crossover at 1/15 of the switching frequency, 670 Hz: the phase margin is 53.7°, the step overshoots by 15 % and stays within 2 % of the reference after 0.80 ms.&quot;,&quot;readouts&quot;:[[&quot;Phase margin&quot;,&quot;53.7°&quot;],[&quot;Overshoot&quot;,&quot;15 %&quot;],[&quot;Within 2 % of the reference after&quot;,&quot;0.80 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f05&quot;,&quot;value&quot;:&quot;1/10&quot;,&quot;alt&quot;:&quot;Crossover at 1/10 of the switching frequency, 1005 Hz: the phase margin is 35.0°, the step overshoots by 49 % and stays within 2 % of the reference after 1.59 ms.&quot;,&quot;readouts&quot;:[[&quot;Phase margin&quot;,&quot;35.0°&quot;],[&quot;Overshoot&quot;,&quot;49 %&quot;],[&quot;Within 2 % of the reference after&quot;,&quot;1.59 ms&quot;]]},{&quot;frame&quot;:&quot;l5-step-response.f06&quot;,&quot;value&quot;:&quot;1/8&quot;,&quot;alt&quot;:&quot;Crossover at 1/8 of the switching frequency, 1256.25 Hz: the phase margin is 20.6°, the step overshoots by 74 % and stays within 2 % of the reference after 3.08 ms.&quot;,&quot;readouts&quot;:[[&quot;Phase margin&quot;,&quot;20.6°&quot;],[&quot;Overshoot&quot;,&quot;74 %&quot;],[&quot;Within 2 % of the reference after&quot;,&quot;3.08 ms&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l5-step-response.svg" alt="Simulated step of the d-axis current reference from 18.4 A to 20.4 A, and the disturbance it causes on the q axis with and without decoupling" loading="lazy"></picture></figure>
 
-*Figure 4. A 10 % step with the crossover at a twentieth of the switching frequency.*
+*Figure 4. A 10 % step with the crossover at a twentieth of the switching frequency. On the AIPE website the crossover frequency can be changed.*
 
 The new voltage is applied one period after the step, and the controller sees the first changed current sample one period later still. Then it rises in about 0.3 ms.
 
@@ -181,4 +183,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above courses. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-The operating point comes from [Sine-triangle PWM](/academy/power-electronics/sine-triangle-pwm/). Previous written lesson: [Electro-thermal iteration](/academy/power-electronics/electro-thermal-iteration/).
+The operating point comes from [Sine-triangle PWM](/academy/power-electronics/sine-triangle-pwm/). Previous: [Digital control: sampling, delay and discrete compensators](/academy/power-electronics/digital-control-sampling-and-delay/). Next: [From schematic to prototype: a bring-up plan](/academy/power-electronics/from-schematic-to-prototype/).

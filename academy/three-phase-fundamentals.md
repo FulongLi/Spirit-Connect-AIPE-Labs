@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/dc-circuit-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 0abda21ff2c2bce11e1578eebed4f2cdfff04431bb06acc9a7425f5dafad3814
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 0b2d467559891b7cab445549c541abf6814a589f637d9390096147b51e993537
 title: 'Three-phase system fundamentals: balanced operation, power and the per-unit
   system'
 track: ac-power-networks
@@ -410,5 +410,5 @@ This lesson has been independently developed by AIPE Academy with reference to t
 
 - Next available lesson (the catalogue's `next`): [Solar PV fundamentals](/academy/renewable-energy/solar-pv-fundamentals/) (slug `solar-pv-fundamentals`, module `re.pv`); its planned follow-on on PV systems, inverters and grid interfaces will reuse this lesson's phase and line quantities.
 - Power-systems track: transformers and network components (`ps.transformers`, `ps.components`), power flow (`ps.power-flow`), which solves the per-unit network of many buses, faults and symmetrical components (`ps.faults`), which extend this lab's balance check, and protection (`ps.protection`). All are planned modules without a lesson yet, taught from their summaries as tutor-generated material.
-- Cross-domain links: three-phase rectifiers and inverters (`pe.rectifiers`, `pe.inverters`, outlined so far only in the converters stage) and grid-connected converters (`ps.grid-converters`, planned) use this lesson's phase and line quantities; the open buck lab [`buck-open-lab.md`](/academy/power-electronics/buck-open-lab/) applies the same predict-then-run method to a DC-DC converter.
+- Cross-domain links: three-phase rectifiers and inverters (`pe.rectifiers`, `pe.inverters`: [Diode rectifiers, single- and three-phase](/academy/power-electronics/diode-rectifiers-single-and-three-phase/) and [From DC to three-phase AC: the two-level bridge](/academy/power-electronics/two-level-inverter-switching-states/)) and grid-connected converters (`ps.grid-converters`, planned) use this lesson's phase and line quantities; the open buck lab [`buck-open-lab.md`](/academy/power-electronics/buck-open-lab/) applies the same predict-then-run method to a DC-DC converter.
 - Validation: these results are analytical, with one sampled numerical check; a follow-on lab in `ps.components` can compare them with a time-domain simulation including source and line impedance.

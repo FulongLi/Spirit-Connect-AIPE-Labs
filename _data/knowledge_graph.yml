@@ -34,7 +34,10 @@ nodes:
   status: available
   lessons:
   - /academy/foundations/dc-circuit-fundamentals/
+  - /academy/foundations/dc-circuit-fundamentals-zh/
   - /academy/foundations/first-circuit-zh/
+  - /academy/foundations/quantities-units-and-estimation/
+  - /academy/foundations/quantities-units-and-estimation-zh/
 - id: f.calculus
   subject: foundations
   track: mathematics
@@ -61,12 +64,15 @@ nodes:
   summary:
     en: Systems of linear equations, matrices and state-space descriptions, introduced when node equations and dynamic models need them.
     zh: 线性方程组、矩阵与状态空间描述，在节点方程与动态模型需要时引入。
-  status: planned
+  status: draft
   requires:
   - f.quantities
   related:
   - f.computation
   - f.signals
+  lessons:
+  - /academy/foundations/vectors-matrices-and-state-space/
+  - /academy/foundations/vectors-matrices-and-state-space-zh/
 - id: f.electromagnetism
   subject: foundations
   track: physics
@@ -76,13 +82,16 @@ nodes:
   summary:
     en: Charge, electric field and potential, current, magnetic fields, Faraday's law and energy stored in fields.
     zh: 电荷、电场与电势、电流、磁场、法拉第定律以及场中储存的能量。
-  status: planned
+  status: draft
   requires:
   - f.quantities
   - f.calculus
   related:
   - f.dc-circuits
   - f.magnetism
+  lessons:
+  - /academy/foundations/fields-flux-and-induction/
+  - /academy/foundations/fields-flux-and-induction-zh/
 - id: f.dc-circuits
   subject: foundations
   track: circuits
@@ -98,7 +107,10 @@ nodes:
   related:
   - f.electromagnetism
   lessons:
+  - /academy/foundations/circuit-analysis-methods/
+  - /academy/foundations/circuit-analysis-methods-zh/
   - /academy/foundations/dc-circuit-fundamentals/
+  - /academy/foundations/dc-circuit-fundamentals-zh/
   - /academy/foundations/first-circuit-zh/
 - id: f.dynamics
   subject: foundations
@@ -116,6 +128,8 @@ nodes:
   lessons:
   - /academy/foundations/capacitors-inductors-and-rc-rl-transients/
   - /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
+  - /academy/foundations/rlc-circuits-and-resonance/
+  - /academy/foundations/rlc-circuits-and-resonance-zh/
 - id: f.ac
   subject: foundations
   track: circuits
@@ -130,6 +144,8 @@ nodes:
   - f.quantities
   - f.dynamics
   lessons:
+  - /academy/foundations/complex-numbers-for-ac-circuits/
+  - /academy/foundations/complex-numbers-for-ac-circuits-zh/
   - /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
   - /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
   - /academy/foundations/phasors-impedance-and-ac-power/
@@ -143,10 +159,15 @@ nodes:
   summary:
     en: Simplified models of diodes and MOSFETs, operating points, losses and ratings.
     zh: 二极管与 MOSFET 的简化模型、工作点、损耗与额定值。
-  status: planned
+  status: draft
   requires:
   - f.dc-circuits
   - f.dynamics
+  lessons:
+  - /academy/foundations/diodes-and-transistors-as-switches/
+  - /academy/foundations/diodes-and-transistors-as-switches-zh/
+  - /academy/foundations/measuring-voltage-current-and-time/
+  - /academy/foundations/measuring-voltage-current-and-time-zh/
 - id: f.signals
   subject: foundations
   track: signals-and-control
@@ -155,13 +176,18 @@ nodes:
     zh: 信号、系统与反馈
   summary:
     en: Linear time-invariant systems, step and frequency response, Laplace transforms, poles, Bode plots and negative feedback.
-    zh: 线性时不变系统、阶跃与频率响应、拉普拉斯变换、极点、Bode 图与负反馈。
-  status: planned
+    zh: 线性时不变系统、阶跃与频率响应、拉普拉斯变换、极点、波特图与负反馈。
+  status: draft
   requires:
   - f.dynamics
   - f.ac
   related:
   - f.linear-algebra
+  lessons:
+  - /academy/foundations/feedback-loop-gain-and-stability-margins/
+  - /academy/foundations/feedback-loop-gain-and-stability-margins-zh/
+  - /academy/foundations/transfer-functions-and-bode-plots/
+  - /academy/foundations/transfer-functions-and-bode-plots-zh/
 - id: f.computation
   subject: foundations
   track: computation
@@ -171,12 +197,17 @@ nodes:
   summary:
     en: Scripts, plots and simulation models; numerical integration, step sizes and numerical error.
     zh: 脚本、绘图与仿真模型；数值积分、仿真步长与数值误差。
-  status: planned
+  status: draft
   requires:
   - f.quantities
   - f.dynamics
   related:
   - f.linear-algebra
+  lessons:
+  - /academy/foundations/numerical-integration-of-circuit-equations/
+  - /academy/foundations/numerical-integration-of-circuit-equations-zh/
+  - /academy/foundations/python-for-engineering-calculations/
+  - /academy/foundations/python-for-engineering-calculations-zh/
 - id: f.magnetism
   subject: foundations
   track: magnetism-and-measurement
@@ -186,12 +217,15 @@ nodes:
   summary:
     en: Flux, induction, magnetic circuits and saturation; measurement range, sampling, reference points and error.
     zh: 磁通、感应、磁路与饱和；测量量程、采样、参考点与误差。
-  status: planned
+  status: draft
   requires:
   - f.dynamics
   - f.electronics
   related:
   - f.electromagnetism
+  lessons:
+  - /academy/foundations/magnetic-circuits-and-inductance/
+  - /academy/foundations/magnetic-circuits-and-inductance-zh/
 - id: pe.devices
   subject: power-electronics
   track: devices-and-components
@@ -211,8 +245,14 @@ nodes:
   - /academy/power-electronics/components/
   - /academy/power-electronics/conduction-and-switching-behaviour/
   - /academy/power-electronics/conduction-and-switching-behaviour-zh/
+  - /academy/power-electronics/mosfet-and-igbt-structure/
+  - /academy/power-electronics/mosfet-and-igbt-structure-zh/
+  - /academy/power-electronics/power-diodes-and-reverse-recovery/
+  - /academy/power-electronics/power-diodes-and-reverse-recovery-zh/
   - /academy/power-electronics/reading-a-power-device-datasheet/
   - /academy/power-electronics/reading-a-power-device-datasheet-zh/
+  - /academy/power-electronics/safe-operating-area/
+  - /academy/power-electronics/safe-operating-area-zh/
   - /academy/power-electronics/the-ideal-switch-and-real-devices/
   - /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
   resources:
@@ -235,13 +275,15 @@ nodes:
   summary:
     en: 'Capacitors and inductors as real components: ESR, ESL, ripple-current ratings, saturation and tolerance.'
     zh: 作为真实元件的电容与电感：ESR、ESL、纹波电流额定值、饱和与公差。
-  status: outline
+  status: draft
   requires:
   - f.dynamics
   - f.ac
   related:
   - pe.magnetics
   lessons:
+  - /academy/power-electronics/capacitors-in-power-converters/
+  - /academy/power-electronics/capacitors-in-power-converters-zh/
   - /academy/power-electronics/components/
 - id: pe.topologies
   subject: power-electronics
@@ -259,6 +301,8 @@ nodes:
   lessons:
   - /academy/power-electronics/buck-converter-fundamentals/
   - /academy/power-electronics/converters/
+  - /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/
+  - /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/
   - /academy/power-electronics/switching-cells-and-steady-state-balance/
   - /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
   resources:
@@ -302,10 +346,14 @@ nodes:
   summary:
     en: Step-up and inverting converters, their conversion ratios, stresses and the right-half-plane zero.
     zh: 升压与反相变换器，它们的变比、应力以及右半平面零点。
-  status: outline
+  status: draft
   requires:
   - pe.buck
   lessons:
+  - /academy/power-electronics/boost-converter-fundamentals/
+  - /academy/power-electronics/boost-converter-fundamentals-zh/
+  - /academy/power-electronics/buck-boost-converter-fundamentals/
+  - /academy/power-electronics/buck-boost-converter-fundamentals-zh/
   - /academy/power-electronics/converters/
 - id: pe.rectifiers
   subject: power-electronics
@@ -316,7 +364,7 @@ nodes:
   summary:
     en: Diode and controlled rectifiers, harmonics, power factor and power factor correction.
     zh: 二极管整流与可控整流、谐波、功率因数与功率因数校正。
-  status: outline
+  status: draft
   requires:
   - pe.topologies
   - f.ac
@@ -324,6 +372,10 @@ nodes:
   - ps.three-phase
   lessons:
   - /academy/power-electronics/converters/
+  - /academy/power-electronics/diode-rectifiers-single-and-three-phase/
+  - /academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/
+  - /academy/power-electronics/power-factor-correction-boost-rectifier/
+  - /academy/power-electronics/power-factor-correction-boost-rectifier-zh/
 - id: pe.inverters
   subject: power-electronics
   track: ac-dc-and-dc-ac
@@ -347,8 +399,14 @@ nodes:
   - /academy/power-electronics/dq-frame-and-current-loop-zh/
   - /academy/power-electronics/inverter-device-and-dc-link-currents/
   - /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
+  - /academy/power-electronics/multilevel-inverters/
+  - /academy/power-electronics/multilevel-inverters-zh/
+  - /academy/power-electronics/output-filters-l-lc-lcl/
+  - /academy/power-electronics/output-filters-l-lc-lcl-zh/
   - /academy/power-electronics/sine-triangle-pwm/
   - /academy/power-electronics/sine-triangle-pwm-zh/
+  - /academy/power-electronics/single-phase-inverter-and-pwm/
+  - /academy/power-electronics/single-phase-inverter-and-pwm-zh/
   - /academy/power-electronics/third-harmonic-injection-and-svm/
   - /academy/power-electronics/third-harmonic-injection-and-svm-zh/
   - /academy/power-electronics/two-level-inverter-switching-states/
@@ -363,7 +421,7 @@ nodes:
   summary:
     en: Transformer-based converters such as flyback, forward, bridge and dual-active-bridge stages.
     zh: 基于变压器的变换器，例如反激、正激、桥式与双有源桥。
-  status: outline
+  status: draft
   requires:
   - pe.topologies
   - pe.magnetics
@@ -371,6 +429,12 @@ nodes:
   - ps.sst
   lessons:
   - /academy/power-electronics/converters/
+  - /academy/power-electronics/dual-active-bridge-fundamentals/
+  - /academy/power-electronics/dual-active-bridge-fundamentals-zh/
+  - /academy/power-electronics/flyback-converter-fundamentals/
+  - /academy/power-electronics/flyback-converter-fundamentals-zh/
+  - /academy/power-electronics/transformer-design-for-converters/
+  - /academy/power-electronics/transformer-design-for-converters-zh/
   resources:
   - url: /resources/prototypes/dab/
     localised: true
@@ -386,12 +450,17 @@ nodes:
   summary:
     en: Resonant tanks, LLC stages, zero-voltage and zero-current switching.
     zh: 谐振腔、LLC 变换器、零电压与零电流开关。
-  status: planned
+  status: draft
   requires:
   - pe.isolated
   - f.signals
   related:
   - pe.losses
+  lessons:
+  - /academy/power-electronics/llc-gain-curve-fundamentals/
+  - /academy/power-electronics/llc-gain-curve-fundamentals-zh/
+  - /academy/power-electronics/soft-switching-zvs-and-zcs/
+  - /academy/power-electronics/soft-switching-zvs-and-zcs-zh/
 - id: pe.losses
   subject: power-electronics
   track: losses-and-thermal
@@ -434,6 +503,8 @@ nodes:
   lessons:
   - /academy/power-electronics/electro-thermal-iteration/
   - /academy/power-electronics/electro-thermal-iteration-zh/
+  - /academy/power-electronics/pcb-cooling-of-surface-mount-devices/
+  - /academy/power-electronics/pcb-cooling-of-surface-mount-devices-zh/
   - /academy/power-electronics/practical-design/
   - /academy/power-electronics/reading-a-power-device-datasheet/
   - /academy/power-electronics/reading-a-power-device-datasheet-zh/
@@ -455,7 +526,11 @@ nodes:
   - pe.topologies
   - f.signals
   lessons:
+  - /academy/power-electronics/averaging-and-the-buck-small-signal-model/
+  - /academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/
   - /academy/power-electronics/buck-converter/
+  - /academy/power-electronics/design-oriented-analysis-of-transfer-functions/
+  - /academy/power-electronics/design-oriented-analysis-of-transfer-functions-zh/
   - /academy/power-electronics/dynamics-and-control/
 - id: pe.control
   subject: power-electronics
@@ -471,9 +546,19 @@ nodes:
   - pe.modelling
   lessons:
   - /academy/power-electronics/buck-converter/
+  - /academy/power-electronics/cascaded-loops-limits-and-anti-windup/
+  - /academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/
+  - /academy/power-electronics/current-mode-control/
+  - /academy/power-electronics/current-mode-control-zh/
+  - /academy/power-electronics/digital-control-sampling-and-delay/
+  - /academy/power-electronics/digital-control-sampling-and-delay-zh/
   - /academy/power-electronics/dq-frame-and-current-loop/
   - /academy/power-electronics/dq-frame-and-current-loop-zh/
   - /academy/power-electronics/dynamics-and-control/
+  - /academy/power-electronics/input-filter-design-and-loop-interaction/
+  - /academy/power-electronics/input-filter-design-and-loop-interaction-zh/
+  - /academy/power-electronics/voltage-mode-control-and-compensator-design/
+  - /academy/power-electronics/voltage-mode-control-and-compensator-design-zh/
 - id: pe.simulation
   subject: power-electronics
   track: modelling-and-control
@@ -483,7 +568,7 @@ nodes:
   summary:
     en: Switching and averaged simulation with open tools, and checking a simulation result against hand analysis.
     zh: 使用开源工具进行开关模型与平均模型仿真，并用手算结果核对仿真。
-  status: outline
+  status: draft
   requires:
   - pe.topologies
   - f.computation
@@ -491,6 +576,8 @@ nodes:
   - pe.modelling
   lessons:
   - /academy/power-electronics/dynamics-and-control/
+  - /academy/power-electronics/switching-simulation-with-ngspice/
+  - /academy/power-electronics/switching-simulation-with-ngspice-zh/
 - id: pe.magnetics
   subject: power-electronics
   track: magnetics-design
@@ -500,13 +587,17 @@ nodes:
   summary:
     en: 'Inductor and transformer design: saturation, core loss, copper loss and leakage.'
     zh: 电感与变压器设计：饱和、磁芯损耗、铜损与漏感。
-  status: outline
+  status: draft
   requires:
   - f.magnetism
   - f.ac
   related:
   - pe.passives
   lessons:
+  - /academy/power-electronics/core-loss-and-winding-loss/
+  - /academy/power-electronics/core-loss-and-winding-loss-zh/
+  - /academy/power-electronics/inductor-design-step-by-step/
+  - /academy/power-electronics/inductor-design-step-by-step-zh/
   - /academy/power-electronics/practical-design/
   resources:
   - url: /database/magnetics/
@@ -532,7 +623,19 @@ nodes:
   - pe.thermal
   lessons:
   - /academy/power-electronics/buck-converter/
+  - /academy/power-electronics/current-and-voltage-sensing/
+  - /academy/power-electronics/current-and-voltage-sensing-zh/
+  - /academy/power-electronics/from-schematic-to-prototype/
+  - /academy/power-electronics/from-schematic-to-prototype-zh/
+  - /academy/power-electronics/insulation-creepage-and-clearance/
+  - /academy/power-electronics/insulation-creepage-and-clearance-zh/
+  - /academy/power-electronics/measuring-efficiency-and-loss/
+  - /academy/power-electronics/measuring-efficiency-and-loss-zh/
   - /academy/power-electronics/practical-design/
+  - /academy/power-electronics/precharge-and-converter-protection/
+  - /academy/power-electronics/precharge-and-converter-protection-zh/
+  - /academy/power-electronics/probing-switching-waveforms/
+  - /academy/power-electronics/probing-switching-waveforms-zh/
   resources:
   - url: /resources/ai-agent-team/aipe-pcb-agent/
     localised: true
@@ -570,11 +673,17 @@ nodes:
   summary:
     en: Commutation loops, parasitic inductance, layout, filters and electromagnetic compatibility.
     zh: 换流回路、寄生电感、布局、滤波器与电磁兼容。
-  status: outline
+  status: draft
   requires:
   - pe.gate-driving
   lessons:
+  - /academy/power-electronics/conducted-emi-and-filter-design/
+  - /academy/power-electronics/conducted-emi-and-filter-design-zh/
+  - /academy/power-electronics/grounding-and-shielding/
+  - /academy/power-electronics/grounding-and-shielding-zh/
   - /academy/power-electronics/practical-design/
+  - /academy/power-electronics/switching-loops-and-pcb-layout/
+  - /academy/power-electronics/switching-loops-and-pcb-layout-zh/
 - id: pe.applications
   subject: power-electronics
   track: systems-integration
@@ -584,7 +693,7 @@ nodes:
   summary:
     en: 'How converters become products: chargers, server supplies, EV drives, solar inverters, requirements and trade-offs.'
     zh: 变换器如何成为产品：充电器、服务器电源、电动汽车驱动、光伏逆变器，以及需求与权衡。
-  status: outline
+  status: draft
   requires:
   - pe.control
   - pe.practical
@@ -593,6 +702,8 @@ nodes:
   - re.pv
   - re.storage
   lessons:
+  - /academy/power-electronics/converter-specification-to-design-review/
+  - /academy/power-electronics/converter-specification-to-design-review-zh/
   - /academy/power-electronics/systems-applications/
 - id: ps.three-phase
   subject: power-systems

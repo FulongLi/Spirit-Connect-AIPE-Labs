@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/gate-drive-requirements-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/high-side-driving-and-isolation.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: bd7db06e6aa0dc7d6e9a37ba11bdedbbda8496fa512addc391fad99bb99b938a
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 7e475f3cf151a7937e235d26f9f702f36afed452f735bf2957f0814d965097a5
 title: 上管驱动、自举与隔离
 track: practical-design
 translation_status: machine-translation
@@ -68,9 +68,9 @@ zh_url: /academy/power-electronics/high-side-driving-and-isolation-zh/
 
 ## 自举：下管导通时补充电荷
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d5-bootstrap-voltage.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d5-bootstrap-voltage.zh-CN.svg" alt="三个开关周期内的自举电压：每次开通时下跳一步，上管导通期间缓慢下降，下管导通时得到补充" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d5-bootstrap-voltage&quot;,&quot;id&quot;:&quot;on-share&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;上管导通时间占周期的比例&quot;,&quot;default&quot;:4,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d5-bootstrap-voltage.f01&quot;,&quot;value&quot;:&quot;20 %&quot;,&quot;alt&quot;:&quot;上管在每个周期的 20 % 内导通：电容补充电荷的时间为 79.6 μs，即 23.4 个时间常数。三个周期内自举电压最低降到 17.07 V，第三次补充之后为 17.20 V。&quot;,&quot;readouts&quot;:[[&quot;补充电荷的时间&quot;,&quot;79.6 μs&quot;],[&quot;最低电压&quot;,&quot;17.07 V&quot;],[&quot;第三次补充之后&quot;,&quot;17.20 V&quot;]]},{&quot;frame&quot;:&quot;d5-bootstrap-voltage.f02&quot;,&quot;value&quot;:&quot;40 %&quot;,&quot;alt&quot;:&quot;上管在每个周期的 40 % 内导通：电容补充电荷的时间为 59.7 μs，即 17.6 个时间常数。三个周期内自举电压最低降到 17.04 V，第三次补充之后为 17.20 V。&quot;,&quot;readouts&quot;:[[&quot;补充电荷的时间&quot;,&quot;59.7 μs&quot;],[&quot;最低电压&quot;,&quot;17.04 V&quot;],[&quot;第三次补充之后&quot;,&quot;17.20 V&quot;]]},{&quot;frame&quot;:&quot;d5-bootstrap-voltage.f03&quot;,&quot;value&quot;:&quot;60 %&quot;,&quot;alt&quot;:&quot;上管在每个周期的 60 % 内导通：电容补充电荷的时间为 39.8 μs，即 11.7 个时间常数。三个周期内自举电压最低降到 17.01 V，第三次补充之后为 17.20 V。&quot;,&quot;readouts&quot;:[[&quot;补充电荷的时间&quot;,&quot;39.8 μs&quot;],[&quot;最低电压&quot;,&quot;17.01 V&quot;],[&quot;第三次补充之后&quot;,&quot;17.20 V&quot;]]},{&quot;frame&quot;:&quot;d5-bootstrap-voltage.f04&quot;,&quot;value&quot;:&quot;80 %&quot;,&quot;alt&quot;:&quot;上管在每个周期的 80 % 内导通：电容补充电荷的时间为 19.9 μs，即 5.9 个时间常数。三个周期内自举电压最低降到 16.98 V，第三次补充之后为 17.20 V。&quot;,&quot;readouts&quot;:[[&quot;补充电荷的时间&quot;,&quot;19.9 μs&quot;],[&quot;最低电压&quot;,&quot;16.98 V&quot;],[&quot;第三次补充之后&quot;,&quot;17.20 V&quot;]]},{&quot;frame&quot;:&quot;d5-bootstrap-voltage&quot;,&quot;value&quot;:&quot;90 %&quot;,&quot;alt&quot;:&quot;上管在每个周期的 90 % 内导通：电容补充电荷的时间为 10.2 μs，即 3.0 个时间常数。三个周期内自举电压最低降到 16.96 V，第三次补充之后为 17.19 V。&quot;,&quot;readouts&quot;:[[&quot;补充电荷的时间&quot;,&quot;10.2 μs&quot;],[&quot;最低电压&quot;,&quot;16.96 V&quot;],[&quot;第三次补充之后&quot;,&quot;17.19 V&quot;]]},{&quot;frame&quot;:&quot;d5-bootstrap-voltage.f06&quot;,&quot;value&quot;:&quot;95 %&quot;,&quot;alt&quot;:&quot;上管在每个周期的 95 % 内导通：电容补充电荷的时间为 5.0 μs，即 1.5 个时间常数。三个周期内自举电压最低降到 16.89 V，第三次补充之后为 17.13 V。&quot;,&quot;readouts&quot;:[[&quot;补充电荷的时间&quot;,&quot;5.0 μs&quot;],[&quot;最低电压&quot;,&quot;16.89 V&quot;],[&quot;第三次补充之后&quot;,&quot;17.13 V&quot;]]},{&quot;frame&quot;:&quot;d5-bootstrap-voltage.f07&quot;,&quot;value&quot;:&quot;98 %&quot;,&quot;alt&quot;:&quot;上管在每个周期的 98 % 内导通：电容补充电荷的时间为 2.0 μs，即 0.6 个时间常数。三个周期内自举电压最低降到 16.75 V，第三次补充之后为 16.95 V。&quot;,&quot;readouts&quot;:[[&quot;补充电荷的时间&quot;,&quot;2.0 μs&quot;],[&quot;最低电压&quot;,&quot;16.75 V&quot;],[&quot;第三次补充之后&quot;,&quot;16.95 V&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d5-bootstrap-voltage.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d5-bootstrap-voltage.zh-CN.svg" alt="三个开关周期内的自举电压：每次开通时下跳一步，上管导通期间缓慢下降，下管导通时得到补充" loading="lazy"></picture></figure>
 
-*图 3　上管在每个周期的大部分时间导通时的自举电压。*
+*图 3　上管在每个周期的大部分时间导通时的自举电压。在 AIPE 网站上可以改变上管的导通时间。*
 
 下管导通时，开关节点位于负母线，下管侧电源 $$V_{CC}$$ 经二极管给自举电容充电。节点跳到高电位后，二极管截止，上管驱动器只靠这个电容供电。
 

@@ -21,18 +21,20 @@ level: undergraduate
 math: true
 module: pe.topologies
 next_links:
-- title: The ideal switch and the devices that approximate it
-  url: /academy/power-electronics/the-ideal-switch-and-real-devices/
+- title: 'The steady-state equivalent circuit: conversion ratio with losses'
+  url: /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/
 permalink: /academy/power-electronics/switching-cells-and-steady-state-balance/
 prerequisite_links:
 - title: Capacitors, inductors and RC/RL transients
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 - title: 'Periodic waveforms: average, RMS and harmonics'
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
+- title: Diodes and transistors as switches
+  url: /academy/foundations/diodes-and-transistors-as-switches/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 63ef41add2269535c69dca69be140beb418f3dbd572b5464987b9711b88f58e5
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 72b246f250b868525c7eb48aa9fda578d7f06bff00dd771f42b6752adf53e3d9
 title: 'The switching cell: buck, boost and the half-bridge'
 track: dc-dc-conversion
 translation_status: original
@@ -60,7 +62,7 @@ A resistor can lower a voltage, but it turns the difference into heat. A switch 
 
 ## Two states
 
-<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;c1-states&quot;,&quot;id&quot;:&quot;state&quot;,&quot;kind&quot;:&quot;steps&quot;,&quot;label&quot;:&quot;State of the cell&quot;,&quot;default&quot;:0,&quot;steps&quot;:[{&quot;frame&quot;:&quot;c1-states&quot;,&quot;value&quot;:&quot;Upper switch on&quot;,&quot;alt&quot;:&quot;The upper switch is closed. A thick line runs from the source through the upper switch and the inductor to the load and back: the switch node is at the upper rail and the inductor current rises.&quot;,&quot;readouts&quot;:[[&quot;Switch node&quot;,&quot;24 V&quot;],[&quot;Inductor voltage&quot;,&quot;+12 V&quot;],[&quot;Inductor current&quot;,&quot;rising&quot;]]},{&quot;frame&quot;:&quot;c1-states.f02&quot;,&quot;value&quot;:&quot;Lower switch on&quot;,&quot;alt&quot;:&quot;The lower switch is closed. A thick line runs round the lower switch, the inductor and the load: the switch node is at the lower rail, the source is disconnected and the inductor current falls.&quot;,&quot;readouts&quot;:[[&quot;Switch node&quot;,&quot;0 V&quot;],[&quot;Inductor voltage&quot;,&quot;−12 V&quot;],[&quot;Inductor current&quot;,&quot;falling&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/switching-cell/c1-states.narrow.svg"><img src="/assets/academy/power-electronics/switching-cell/c1-states.svg" alt="The cell with the upper switch closed: a thick line runs from the source through the upper switch and the inductor to the load and back" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;c1-states&quot;,&quot;id&quot;:&quot;state&quot;,&quot;kind&quot;:&quot;steps&quot;,&quot;label&quot;:&quot;State of the cell&quot;,&quot;default&quot;:0,&quot;steps&quot;:[{&quot;frame&quot;:&quot;c1-states&quot;,&quot;value&quot;:&quot;Upper switch on&quot;,&quot;alt&quot;:&quot;The upper switch is closed. A thick line runs from the source through the upper switch and the inductor to the load and back: the switch node is at the upper rail and the inductor current rises.&quot;,&quot;readouts&quot;:[[&quot;Switch node&quot;,&quot;24 V&quot;],[&quot;Inductor voltage&quot;,&quot;+12 V&quot;],[&quot;Inductor current&quot;,&quot;rises&quot;]]},{&quot;frame&quot;:&quot;c1-states.f02&quot;,&quot;value&quot;:&quot;Lower switch on&quot;,&quot;alt&quot;:&quot;The lower switch is closed. A thick line runs round the lower switch, the inductor and the load: the switch node is at the lower rail, the source is disconnected and the inductor current falls.&quot;,&quot;readouts&quot;:[[&quot;Switch node&quot;,&quot;0 V&quot;],[&quot;Inductor voltage&quot;,&quot;−12 V&quot;],[&quot;Inductor current&quot;,&quot;falls&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/switching-cell/c1-states.narrow.svg"><img src="/assets/academy/power-electronics/switching-cell/c1-states.svg" alt="The cell with the upper switch closed: a thick line runs from the source through the upper switch and the inductor to the load and back" loading="lazy"></picture></figure>
 
 *Figure 2. The two states of the cell; shown here with the upper switch on. On the AIPE website the figure steps between the two.*
 
@@ -183,7 +185,7 @@ The script needs only Python and uses no AIPE tool. It compares its balances wit
 
 ## Where AIPE uses this
 
-The three legs of the inverter that [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) models are three such cells, and the 334.7 V of step 6 is the bridge voltage of [Sine-triangle PWM](/academy/power-electronics/sine-triangle-pwm/). No AIPE tool computes a single buck or boost stage today, so the lab of this lesson stands on its own and is checked against the repository's switched simulation.
+The three legs of the inverter that [AIPE Electrical Design](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/docs/three-phase-inverter.md) models are three such cells, and the 334.7 V of step 6 is the bridge voltage of [Sine-triangle PWM](/academy/power-electronics/sine-triangle-pwm/). The same package sizes single buck and boost stages in continuous conduction (`aipe_electrical.analysis.dcdc`), which the lab of [the boost converter](/academy/power-electronics/boost-converter-fundamentals/) compares itself with. The lab of this lesson uses no AIPE tool and is checked against the repository's switched simulation.
 
 ## Sources
 
@@ -195,4 +197,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Phasors, impedance and AC power](/academy/foundations/phasors-impedance-and-ac-power/). Next written lesson: [The ideal switch and the devices that approximate it](/academy/power-electronics/the-ideal-switch-and-real-devices/).
+Previous: [Feedback, loop gain and stability margins](/academy/foundations/feedback-loop-gain-and-stability-margins/). Next: [The steady-state equivalent circuit: conversion ratio with losses](/academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/).

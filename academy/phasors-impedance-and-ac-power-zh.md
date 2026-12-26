@@ -22,16 +22,18 @@ level: beginner
 math: true
 module: f.ac
 next_links:
-- title: 开关单元：Buck、Boost 与半桥
-  url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
+- title: 用 Python 做工程计算
+  url: /academy/foundations/python-for-engineering-calculations-zh/
 permalink: /academy/foundations/phasors-impedance-and-ac-power-zh/
 prerequisite_links:
 - title: 周期波形：平均值、有效值与谐波
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
+- title: 交流电路用到的复数
+  url: /academy/foundations/complex-numbers-for-ac-circuits-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 0d74b1ad9cd42fe8c1d9eabe1db4ae8285c72069b5725cff0d2f96f73c3ac3f8
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 78755c27df766f291919fe5024c6a195750cea64bb71eadca405eb92f9242d4f
 title: 相量、阻抗与交流功率
 track: circuits
 translation_status: machine-translation
@@ -41,7 +43,7 @@ translations:
 zh_url: /academy/foundations/phasors-impedance-and-ac-power-zh/
 ---
 
-<p class="academy-lesson-position">第 2 课（共 2 课）· 周期波形与交流</p>
+<p class="academy-lesson-position">第 3 课（共 3 课）· 周期波形与交流</p>
 
 由一个正弦源驱动的电路里，每个电压、每个电流都是同一频率的正弦量。它们之间只可能有两点不同：大小和时间上的先后，而一根箭头正好能同时表示这两点。
 
@@ -63,7 +65,7 @@ zh_url: /academy/foundations/phasors-impedance-and-ac-power-zh/
 
 *图 2　旋转箭头顶端的高度随角度的变化。*
 
-让一根长度为 $$\hat{X}$$ 的箭头沿逆时针方向匀速旋转，每个周期转一圈。它顶端的高度画出来就是正弦曲线：
+让一根长度为 $$\hat{X}$$ 的箭头沿逆时针方向匀速旋转，每个周期转一圈。它顶端的高度，也就是上一课的垂直分量（虚部），画出来就是正弦曲线：
 
 $$
 x(t) = \hat{X}\,\sin(\omega t + \varphi), \qquad \omega = 2\pi f
@@ -87,9 +89,9 @@ $$
 
 ## 电压相加
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a4-adding.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a4-adding.zh-CN.svg" alt="左边是电源电压、电流和电感在变换器一侧的电压；右边是箭头顶端的放大图：一根 12.6 V、与电流垂直的短箭头把两个电压的顶端连起来" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a4-adding&quot;,&quot;id&quot;:&quot;lag&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;电流滞后的角度&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a4-adding.f01&quot;,&quot;value&quot;:&quot;8.1°（功率因数 0.99）&quot;,&quot;alt&quot;:&quot;14.58 A 的电流比 230.9 V 的电源电压 E 滞后 8.1°。11.5 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 232.8 V，比 E 超前 2.79°。&quot;,&quot;readouts&quot;:[[&quot;电流&quot;,&quot;14.58 A&quot;],[&quot;电感上的电压&quot;,&quot;11.5 V&quot;],[&quot;变换器一侧的电压 U&quot;,&quot;232.8 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f02&quot;,&quot;value&quot;:&quot;18.2°（功率因数 0.95）&quot;,&quot;alt&quot;:&quot;15.19 A 的电流比 230.9 V 的电源电压 E 滞后 18.2°。11.9 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 234.9 V，比 E 超前 2.77°。&quot;,&quot;readouts&quot;:[[&quot;电流&quot;,&quot;15.19 A&quot;],[&quot;电感上的电压&quot;,&quot;11.9 V&quot;],[&quot;变换器一侧的电压 U&quot;,&quot;234.9 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding&quot;,&quot;value&quot;:&quot;25.8°（功率因数 0.9）&quot;,&quot;alt&quot;:&quot;16.04 A 的电流比 230.9 V 的电源电压 E 滞后 25.8°。12.6 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 236.7 V，比 E 超前 2.75°。&quot;,&quot;readouts&quot;:[[&quot;电流&quot;,&quot;16.04 A&quot;],[&quot;电感上的电压&quot;,&quot;12.6 V&quot;],[&quot;变换器一侧的电压 U&quot;,&quot;236.7 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f04&quot;,&quot;value&quot;:&quot;36.9°（功率因数 0.8）&quot;,&quot;alt&quot;:&quot;18.04 A 的电流比 230.9 V 的电源电压 E 滞后 36.9°。14.2 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 239.7 V，比 E 超前 2.71°。&quot;,&quot;readouts&quot;:[[&quot;电流&quot;,&quot;18.04 A&quot;],[&quot;电感上的电压&quot;,&quot;14.2 V&quot;],[&quot;变换器一侧的电压 U&quot;,&quot;239.7 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f05&quot;,&quot;value&quot;:&quot;45.6°（功率因数 0.7）&quot;,&quot;alt&quot;:&quot;20.62 A 的电流比 230.9 V 的电源电压 E 滞后 45.6°。16.2 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 242.8 V，比 E 超前 2.68°。&quot;,&quot;readouts&quot;:[[&quot;电流&quot;,&quot;20.62 A&quot;],[&quot;电感上的电压&quot;,&quot;16.2 V&quot;],[&quot;变换器一侧的电压 U&quot;,&quot;242.8 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f06&quot;,&quot;value&quot;:&quot;53.1°（功率因数 0.6）&quot;,&quot;alt&quot;:&quot;24.06 A 的电流比 230.9 V 的电源电压 E 滞后 53.1°。18.9 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 246.3 V，比 E 超前 2.64°。&quot;,&quot;readouts&quot;:[[&quot;电流&quot;,&quot;24.06 A&quot;],[&quot;电感上的电压&quot;,&quot;18.9 V&quot;],[&quot;变换器一侧的电压 U&quot;,&quot;246.3 V&quot;]]},{&quot;frame&quot;:&quot;a4-adding.f07&quot;,&quot;value&quot;:&quot;60.0°（功率因数 0.5）&quot;,&quot;alt&quot;:&quot;28.87 A 的电流比 230.9 V 的电源电压 E 滞后 60.0°。22.7 V 的电感电压与电流垂直，从 E 的顶端指向 U 的顶端：U 为 250.8 V，比 E 超前 2.59°。&quot;,&quot;readouts&quot;:[[&quot;电流&quot;,&quot;28.87 A&quot;],[&quot;电感上的电压&quot;,&quot;22.7 V&quot;],[&quot;变换器一侧的电压 U&quot;,&quot;250.8 V&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a4-adding.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a4-adding.zh-CN.svg" alt="左边是电源电压、电流和电感在变换器一侧的电压；右边是箭头顶端的放大图：一根 12.6 V、与电流垂直的短箭头把两个电压的顶端连起来" loading="lazy"></picture></figure>
 
-*图 4　用箭头表示的基尔霍夫电压定律。*
+*图 4　用箭头表示的基尔霍夫电压定律。在 AIPE 网站上可以改变电流滞后的角度。*
 
 基尔霍夫定律对相量同样成立，就像对直流量一样，只是求和变成了箭头相加。串联的阻抗也这样相加，实部和虚部分别相加。两个不同相的电压相加，结果小于它们大小之和。
 
@@ -177,4 +179,4 @@ python labs/foundations/phasors_ac_power.py --inductance 10e-3
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[周期波形：平均值、有效值与谐波](/academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/)。下一课：[开关单元：Buck、Boost 与半桥](/academy/power-electronics/switching-cells-and-steady-state-balance-zh/)。
+上一课：[交流电路用到的复数](/academy/foundations/complex-numbers-for-ac-circuits-zh/)。下一课：[用 Python 做工程计算](/academy/foundations/python-for-engineering-calculations-zh/)。

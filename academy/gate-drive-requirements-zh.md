@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/gate-drive-requirements.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 940dd5f6b8f6de21dcc03ed559887c45af5b6d03c4b3aa46fd228aae8561badf
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: 7e6532ca81bbf6c43196106164108064302e52cb69b4ac5eaabb0e0bf63b1f92
 title: 栅极驱动必须做到什么
 track: practical-design
 translation_status: machine-translation
@@ -72,9 +72,9 @@ $$
 
 ## 峰值电流
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d4-gate-current.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d4-gate-current.zh-CN.svg" alt="开通过程中栅极电流随时间的变化：先跳到 1.83 A，随后衰减，漏极电压下降期间保持在约 0.7 A，最后衰减到零" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d4-gate-current&quot;,&quot;id&quot;:&quot;gate-resistance&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;外部栅极电阻&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d4-gate-current.f01&quot;,&quot;value&quot;:&quot;5 Ω&quot;,&quot;alt&quot;:&quot;器件外部电阻 5 Ω、总电阻 7 Ω 时一次开通的栅极电流：先跳到 3.14 A，随后衰减；在 12 ns 到 30 ns 漏极电压下降期间保持在约 1.17 A。&quot;,&quot;readouts&quot;:[[&quot;栅极总电阻&quot;,&quot;7 Ω&quot;],[&quot;栅极电流峰值&quot;,&quot;3.14 A&quot;],[&quot;电压下降期间&quot;,&quot;1.17 A&quot;]]},{&quot;frame&quot;:&quot;d4-gate-current.f02&quot;,&quot;value&quot;:&quot;7.5 Ω&quot;,&quot;alt&quot;:&quot;器件外部电阻 7.5 Ω、总电阻 9.5 Ω 时一次开通的栅极电流：先跳到 2.32 A，随后衰减；在 16 ns 到 39 ns 漏极电压下降期间保持在约 0.91 A。&quot;,&quot;readouts&quot;:[[&quot;栅极总电阻&quot;,&quot;9.5 Ω&quot;],[&quot;栅极电流峰值&quot;,&quot;2.32 A&quot;],[&quot;电压下降期间&quot;,&quot;0.91 A&quot;]]},{&quot;frame&quot;:&quot;d4-gate-current&quot;,&quot;value&quot;:&quot;10 Ω&quot;,&quot;alt&quot;:&quot;器件外部电阻 10 Ω、总电阻 12 Ω 时一次开通的栅极电流：先跳到 1.83 A，随后衰减；在 20 ns 到 48 ns 漏极电压下降期间保持在约 0.74 A。&quot;,&quot;readouts&quot;:[[&quot;栅极总电阻&quot;,&quot;12 Ω&quot;],[&quot;栅极电流峰值&quot;,&quot;1.83 A&quot;],[&quot;电压下降期间&quot;,&quot;0.74 A&quot;]]},{&quot;frame&quot;:&quot;d4-gate-current.f04&quot;,&quot;value&quot;:&quot;13 Ω&quot;,&quot;alt&quot;:&quot;器件外部电阻 13 Ω、总电阻 15 Ω 时一次开通的栅极电流：先跳到 1.47 A，随后衰减；在 24 ns 到 59 ns 漏极电压下降期间保持在约 0.60 A。&quot;,&quot;readouts&quot;:[[&quot;栅极总电阻&quot;,&quot;15 Ω&quot;],[&quot;栅极电流峰值&quot;,&quot;1.47 A&quot;],[&quot;电压下降期间&quot;,&quot;0.60 A&quot;]]},{&quot;frame&quot;:&quot;d4-gate-current.f05&quot;,&quot;value&quot;:&quot;17.3 Ω&quot;,&quot;alt&quot;:&quot;器件外部电阻 17.3 Ω、总电阻 19.3 Ω 时一次开通的栅极电流：先跳到 1.14 A，随后衰减；在 31 ns 到 75 ns 漏极电压下降期间保持在约 0.48 A。&quot;,&quot;readouts&quot;:[[&quot;栅极总电阻&quot;,&quot;19.3 Ω&quot;],[&quot;栅极电流峰值&quot;,&quot;1.14 A&quot;],[&quot;电压下降期间&quot;,&quot;0.48 A&quot;]]},{&quot;frame&quot;:&quot;d4-gate-current.f06&quot;,&quot;value&quot;:&quot;23 Ω&quot;,&quot;alt&quot;:&quot;器件外部电阻 23 Ω、总电阻 25 Ω 时一次开通的栅极电流：先跳到 0.88 A，随后衰减；在 40 ns 到 96 ns 漏极电压下降期间保持在约 0.37 A。&quot;,&quot;readouts&quot;:[[&quot;栅极总电阻&quot;,&quot;25 Ω&quot;],[&quot;栅极电流峰值&quot;,&quot;0.88 A&quot;],[&quot;电压下降期间&quot;,&quot;0.37 A&quot;]]},{&quot;frame&quot;:&quot;d4-gate-current.f07&quot;,&quot;value&quot;:&quot;30 Ω&quot;,&quot;alt&quot;:&quot;器件外部电阻 30 Ω、总电阻 32 Ω 时一次开通的栅极电流：先跳到 0.69 A，随后衰减；在 50 ns 到 121 ns 漏极电压下降期间保持在约 0.29 A。&quot;,&quot;readouts&quot;:[[&quot;栅极总电阻&quot;,&quot;32 Ω&quot;],[&quot;栅极电流峰值&quot;,&quot;0.69 A&quot;],[&quot;电压下降期间&quot;,&quot;0.29 A&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d4-gate-current.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d4-gate-current.zh-CN.svg" alt="开通过程中栅极电流随时间的变化：先跳到 1.83 A，随后衰减，漏极电压下降期间保持在约 0.7 A，最后衰减到零" loading="lazy"></picture></figure>
 
-*图 3　外部电阻 10 Ω 时一次开通的栅极电流，由电路模型算出。*
+*图 3　外部电阻 10 Ω 时一次开通的栅极电流，由电路模型算出。在 AIPE 网站上可以改变这个电阻。*
 
 驱动器翻转的瞬间，全部摆幅都加在栅极电阻上。驱动器必须能输出这个峰值电流：
 
@@ -173,4 +173,4 @@ python labs/power-electronics/gate_drive_sizing.py --f-sw 50000
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一节已写成的课：[Buck converter fundamentals](/academy/power-electronics/buck-converter-fundamentals/)（仅有英文版）。这里驱动的器件见 [MOSFET 与 IGBT 的导通和开关行为](/academy/power-electronics/conduction-and-switching-behaviour-zh/)。下一课：[上管驱动、自举与隔离](/academy/power-electronics/high-side-driving-and-isolation-zh/)。
+上一课：[Buck-Boost 变换器基础](/academy/power-electronics/buck-boost-converter-fundamentals-zh/)。这里驱动的器件见 [MOSFET 与 IGBT 的导通和开关行为](/academy/power-electronics/conduction-and-switching-behaviour-zh/)。下一课：[上管驱动、自举与隔离](/academy/power-electronics/high-side-driving-and-isolation-zh/)。

@@ -26,12 +26,12 @@ next_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 permalink: /academy/foundations/rates-areas-and-first-order-equations-zh/
 prerequisite_links:
-- title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
-  url: /academy/foundations/dc-circuit-fundamentals/
+- title: 直流电路基础：电压、电流、功率与电路定律
+  url: /academy/foundations/dc-circuit-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/mathematics/rates-areas-and-first-order-equations.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: a152782165e5b8f65f5f385e54ebddc0dbda32e317875d6c46633a81bc0fabbb
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: d09b7d3fc411461dee053bf8e3a376990c3d6eaee0ba44d3a7ccc790d228c587
 title: 变化率、面积与一阶方程
 track: mathematics
 translation_status: machine-translation
@@ -119,11 +119,11 @@ $$
 
 ## 用逐步推进来求解
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a1-stepping.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a1-stepping.zh-CN.svg" alt="冷却过程的前 120 秒：精确曲线，以及由十段直线连成、略低于它的折线" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;a1-stepping&quot;,&quot;id&quot;:&quot;steps&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;步数&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;a1-stepping.f01&quot;,&quot;value&quot;:&quot;2 步&quot;,&quot;alt&quot;:&quot;每步 60 秒、共 2 步：折线的末端在 41.2 °C，精确曲线在 48.9 °C，折线低了 7.7 K。&quot;,&quot;readouts&quot;:[[&quot;逐步计算&quot;,&quot;41.2 °C&quot;],[&quot;精确解&quot;,&quot;48.9 °C&quot;],[&quot;偏差&quot;,&quot;−7.7 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f02&quot;,&quot;value&quot;:&quot;5 步&quot;,&quot;alt&quot;:&quot;每步 24 秒、共 5 步：折线的末端在 46.3 °C，精确曲线在 48.9 °C，折线低了 2.6 K。&quot;,&quot;readouts&quot;:[[&quot;逐步计算&quot;,&quot;46.3 °C&quot;],[&quot;精确解&quot;,&quot;48.9 °C&quot;],[&quot;偏差&quot;,&quot;−2.6 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping&quot;,&quot;value&quot;:&quot;10 步&quot;,&quot;alt&quot;:&quot;每步 12 秒、共 10 步：折线的末端在 47.7 °C，精确曲线在 48.9 °C，折线低了 1.2 K。&quot;,&quot;readouts&quot;:[[&quot;逐步计算&quot;,&quot;47.7 °C&quot;],[&quot;精确解&quot;,&quot;48.9 °C&quot;],[&quot;偏差&quot;,&quot;−1.2 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f04&quot;,&quot;value&quot;:&quot;20 步&quot;,&quot;alt&quot;:&quot;每步 6 秒、共 20 步：折线的末端在 48.3 °C，精确曲线在 48.9 °C，折线低了 0.6 K。&quot;,&quot;readouts&quot;:[[&quot;逐步计算&quot;,&quot;48.3 °C&quot;],[&quot;精确解&quot;,&quot;48.9 °C&quot;],[&quot;偏差&quot;,&quot;−0.6 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f05&quot;,&quot;value&quot;:&quot;50 步&quot;,&quot;alt&quot;:&quot;每步 2.4 秒、共 50 步：折线的末端在 48.7 °C，精确曲线在 48.9 °C，折线低了 0.2 K。&quot;,&quot;readouts&quot;:[[&quot;逐步计算&quot;,&quot;48.7 °C&quot;],[&quot;精确解&quot;,&quot;48.9 °C&quot;],[&quot;偏差&quot;,&quot;−0.2 K&quot;]]},{&quot;frame&quot;:&quot;a1-stepping.f06&quot;,&quot;value&quot;:&quot;100 步&quot;,&quot;alt&quot;:&quot;每步 1.2 秒、共 100 步：折线的末端在 48.8 °C，精确曲线在 48.9 °C，折线低了 0.1 K。&quot;,&quot;readouts&quot;:[[&quot;逐步计算&quot;,&quot;48.8 °C&quot;],[&quot;精确解&quot;,&quot;48.9 °C&quot;],[&quot;偏差&quot;,&quot;−0.1 K&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/foundations/storage-and-waveforms/a1-stepping.zh-CN.narrow.svg"><img src="/assets/academy/foundations/storage-and-waveforms/a1-stepping.zh-CN.svg" alt="冷却过程的前 120 秒：精确曲线，以及由十段直线连成、略低于它的折线" loading="lazy"></picture></figure>
 
-*图 6　十步的结果与精确曲线的对比。*
+*图 6　十步的结果与精确曲线的对比。在 AIPE 网站上可以改变步数。*
 
-这个方程也可以照字面去做：算出此刻的斜率，沿着它走一小步，然后重复。步长越短，折线就越接近精确曲线；电路仿真器就是这样工作的。
+这个方程也可以照字面去做：算出此刻的斜率，沿着它走一小步，然后重复。步长越短，折线就越接近精确曲线；每一种电路仿真器背后都是这个思路。
 
 ## 算例
 
@@ -182,4 +182,4 @@ AIPE 中做时域仿真的实验脚本，都按图 6 的方式把电路或热网
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[DC circuit fundamentals](/academy/foundations/dc-circuit-fundamentals/)（仅有英文版）。下一课：[电容、电感与 RC/RL 暂态](/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/)。
+上一课：[节点法、网孔法与等效电路](/academy/foundations/circuit-analysis-methods-zh/)。下一课：[电容、电感与 RC/RL 暂态](/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/)。

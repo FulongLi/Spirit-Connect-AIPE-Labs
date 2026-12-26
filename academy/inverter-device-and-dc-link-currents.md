@@ -22,16 +22,16 @@ level: undergraduate
 math: true
 module: pe.inverters
 next_links:
-- title: Estimating conduction and switching loss
-  url: /academy/power-electronics/conduction-and-switching-loss-estimation/
+- title: Single-phase half- and full-bridge inverter
+  url: /academy/power-electronics/single-phase-inverter-and-pwm/
 permalink: /academy/power-electronics/inverter-device-and-dc-link-currents/
 prerequisite_links:
 - title: 'More from the same DC bus: third-harmonic injection and space-vector modulation'
   url: /academy/power-electronics/third-harmonic-injection-and-svm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: dd6ca84e880cec13f4ec0a838ca6aa6fce91e79abb91b461ea9f54b3a3e09e6a
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: c50a7328f0750184a05b6a3802f086670829b725d2af0461d9eac1fa8b60ff1a
 title: What the switches and the DC link carry
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -53,9 +53,9 @@ A device is not chosen on the output current but on the share of it that the dev
 
 ## The key picture
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.svg" alt="The phase current over one period and the part of it carried by the upper position of leg a: the switch while the current is positive, the diode while it is negative" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;l4-who-conducts&quot;,&quot;id&quot;:&quot;lag-angle&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;Angle by which the current lags the source voltage&quot;,&quot;default&quot;:1,&quot;steps&quot;:[{&quot;frame&quot;:&quot;l4-who-conducts.f01&quot;,&quot;value&quot;:&quot;0°&quot;,&quot;alt&quot;:&quot;The phase current lags the source voltage by 0°. The upper switch carries 5.9 A on average and the upper diode 1.3 A; M cos φ at the bridge is 0.82.&quot;,&quot;readouts&quot;:[[&quot;Upper switch, average&quot;,&quot;5.9 A&quot;],[&quot;Upper diode, average&quot;,&quot;1.3 A&quot;],[&quot;M cos φ at the bridge&quot;,&quot;0.82&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts&quot;,&quot;value&quot;:&quot;25.8°&quot;,&quot;alt&quot;:&quot;The phase current lags the source voltage by 25.8°. The upper switch carries 5.7 A on average and the upper diode 1.5 A; M cos φ at the bridge is 0.73.&quot;,&quot;readouts&quot;:[[&quot;Upper switch, average&quot;,&quot;5.7 A&quot;],[&quot;Upper diode, average&quot;,&quot;1.5 A&quot;],[&quot;M cos φ at the bridge&quot;,&quot;0.73&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f03&quot;,&quot;value&quot;:&quot;45°&quot;,&quot;alt&quot;:&quot;The phase current lags the source voltage by 45°. The upper switch carries 5.2 A on average and the upper diode 2.0 A; M cos φ at the bridge is 0.58.&quot;,&quot;readouts&quot;:[[&quot;Upper switch, average&quot;,&quot;5.2 A&quot;],[&quot;Upper diode, average&quot;,&quot;2.0 A&quot;],[&quot;M cos φ at the bridge&quot;,&quot;0.58&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f04&quot;,&quot;value&quot;:&quot;60°&quot;,&quot;alt&quot;:&quot;The phase current lags the source voltage by 60°. The upper switch carries 4.8 A on average and the upper diode 2.5 A; M cos φ at the bridge is 0.41.&quot;,&quot;readouts&quot;:[[&quot;Upper switch, average&quot;,&quot;4.8 A&quot;],[&quot;Upper diode, average&quot;,&quot;2.5 A&quot;],[&quot;M cos φ at the bridge&quot;,&quot;0.41&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f05&quot;,&quot;value&quot;:&quot;75°&quot;,&quot;alt&quot;:&quot;The phase current lags the source voltage by 75°. The upper switch carries 4.2 A on average and the upper diode 3.0 A; M cos φ at the bridge is 0.21.&quot;,&quot;readouts&quot;:[[&quot;Upper switch, average&quot;,&quot;4.2 A&quot;],[&quot;Upper diode, average&quot;,&quot;3.0 A&quot;],[&quot;M cos φ at the bridge&quot;,&quot;0.21&quot;]]},{&quot;frame&quot;:&quot;l4-who-conducts.f06&quot;,&quot;value&quot;:&quot;85°&quot;,&quot;alt&quot;:&quot;The phase current lags the source voltage by 85°. The upper switch carries 3.8 A on average and the upper diode 3.4 A; M cos φ at the bridge is 0.07.&quot;,&quot;readouts&quot;:[[&quot;Upper switch, average&quot;,&quot;3.8 A&quot;],[&quot;Upper diode, average&quot;,&quot;3.4 A&quot;],[&quot;M cos φ at the bridge&quot;,&quot;0.07&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.narrow.svg"><img src="/assets/academy/power-electronics/three-phase-inverter/l4-who-conducts.svg" alt="The phase current over one period and the part of it carried by the upper position of leg a: the switch while the current is positive, the diode while it is negative" loading="lazy"></picture></figure>
 
-*Figure 1. Phase current (dashed) and what the upper position of leg a carries, averaged over each carrier period, at the 10 kW point.*
+*Figure 1. Phase current (dashed) and what the upper position of leg a carries, averaged over each carrier period, at the 10 kW point. On the AIPE website the angle by which the current lags can be changed.*
 
 ## The current direction decides
 
@@ -177,4 +177,4 @@ Further reading; nothing below is reproduced here. The bibliographic details hav
 
 This lesson has been independently developed by AIPE Academy with reference to the academic scope of the above course. MIT OpenCourseWare is an external educational resource released under its own licence (generally CC BY-NC-SA 4.0). AIPE Academy is not affiliated with or endorsed by MIT.
 
-Previous: [Third-harmonic injection and space-vector modulation](/academy/power-electronics/third-harmonic-injection-and-svm/). Next module: [Estimating conduction and switching loss](/academy/power-electronics/conduction-and-switching-loss-estimation/).
+Previous: [Third-harmonic injection and space-vector modulation](/academy/power-electronics/third-harmonic-injection-and-svm/). Next: [Single-phase half- and full-bridge inverter](/academy/power-electronics/single-phase-inverter-and-pwm/).

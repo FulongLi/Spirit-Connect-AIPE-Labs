@@ -20,15 +20,13 @@ level: beginner
 math: true
 module: f.dc-circuits
 next_links:
-- title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
-  url: /academy/foundations/dc-circuit-fundamentals/
-- title: Devices and switching models
-  url: /academy/power-electronics/components/
+- title: 直流电路基础：电压、电流、功率与电路定律
+  url: /academy/foundations/dc-circuit-fundamentals-zh/
 permalink: /academy/foundations/first-circuit-zh/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/01-foundations/first-lesson.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
 source_sha256: 4d386288d6f351affa22386ec3dcd59a80544673116e8bffdedc0c550847dbef
 title: 一个简单电路用了多少电？
 track: circuits

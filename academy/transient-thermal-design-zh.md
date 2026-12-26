@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/thermal-networks-and-heatsink-selection-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/transient-thermal-design.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: a02600b7dc2f012b58f8c9ef60fef5113f2980b135b6a94695d3b8937975bd80
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: e18411b76530b13115fd5ad40e830b8a9d02ba926fb57e49654951d0f72c6ad5
 title: 瞬态热设计
 track: losses-and-thermal
 translation_status: machine-translation
@@ -108,9 +108,9 @@ $$
 
 ## 过载
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t4-overload.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t4-overload.zh-CN.svg" alt="125% 过载期间结温的平均值和峰值随时间的变化（对数时间轴）：10 s 后峰值为 129.6 °C，159 s 后峰值到达 150 °C 的设计上限" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;t4-overload&quot;,&quot;id&quot;:&quot;overload-duration&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;过载持续时间&quot;,&quot;default&quot;:2,&quot;steps&quot;:[{&quot;frame&quot;:&quot;t4-overload.f01&quot;,&quot;value&quot;:&quot;1 s&quot;,&quot;alt&quot;:&quot;过载 1 s 后，结温的平均值为 123.4 °C，波动峰值为 126.8 °C，比 150 °C 的设计上限低 23.2 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;123.4 °C&quot;],[&quot;波动峰值&quot;,&quot;126.8 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;低 23.2 K&quot;]]},{&quot;frame&quot;:&quot;t4-overload.f02&quot;,&quot;value&quot;:&quot;3 s&quot;,&quot;alt&quot;:&quot;过载 3 s 后，结温的平均值为 124.4 °C，波动峰值为 127.8 °C，比 150 °C 的设计上限低 22.2 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;124.4 °C&quot;],[&quot;波动峰值&quot;,&quot;127.8 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;低 22.2 K&quot;]]},{&quot;frame&quot;:&quot;t4-overload&quot;,&quot;value&quot;:&quot;10 s&quot;,&quot;alt&quot;:&quot;过载 10 s 后，结温的平均值为 126.2 °C，波动峰值为 129.6 °C，比 150 °C 的设计上限低 20.4 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;126.2 °C&quot;],[&quot;波动峰值&quot;,&quot;129.6 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;低 20.4 K&quot;]]},{&quot;frame&quot;:&quot;t4-overload.f04&quot;,&quot;value&quot;:&quot;30 s&quot;,&quot;alt&quot;:&quot;过载 30 s 后，结温的平均值为 130.2 °C，波动峰值为 133.7 °C，比 150 °C 的设计上限低 16.3 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;130.2 °C&quot;],[&quot;波动峰值&quot;,&quot;133.7 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;低 16.3 K&quot;]]},{&quot;frame&quot;:&quot;t4-overload.f05&quot;,&quot;value&quot;:&quot;60 s&quot;,&quot;alt&quot;:&quot;过载 60 s 后，结温的平均值为 135.4 °C，波动峰值为 138.8 °C，比 150 °C 的设计上限低 11.2 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;135.4 °C&quot;],[&quot;波动峰值&quot;,&quot;138.8 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;低 11.2 K&quot;]]},{&quot;frame&quot;:&quot;t4-overload.f06&quot;,&quot;value&quot;:&quot;100 s&quot;,&quot;alt&quot;:&quot;过载 100 s 后，结温的平均值为 140.8 °C，波动峰值为 144.2 °C，比 150 °C 的设计上限低 5.8 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;140.8 °C&quot;],[&quot;波动峰值&quot;,&quot;144.2 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;低 5.8 K&quot;]]},{&quot;frame&quot;:&quot;t4-overload.f07&quot;,&quot;value&quot;:&quot;300 s&quot;,&quot;alt&quot;:&quot;过载 300 s 后，结温的平均值为 153.9 °C，波动峰值为 157.4 °C，比 150 °C 的设计上限高 7.4 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;153.9 °C&quot;],[&quot;波动峰值&quot;,&quot;157.4 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;高 7.4 K&quot;]]},{&quot;frame&quot;:&quot;t4-overload.f08&quot;,&quot;value&quot;:&quot;1000 s&quot;,&quot;alt&quot;:&quot;过载 1000 s 后，结温的平均值为 158.6 °C，波动峰值为 162.0 °C，比 150 °C 的设计上限高 12.0 K。峰值在 159 s 后到达上限。&quot;,&quot;readouts&quot;:[[&quot;结温平均值&quot;,&quot;158.6 °C&quot;],[&quot;波动峰值&quot;,&quot;162.0 °C&quot;],[&quot;峰值相对设计上限&quot;,&quot;高 12.0 K&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/losses-and-thermal/t4-overload.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/losses-and-thermal/t4-overload.zh-CN.svg" alt="125% 过载期间结温的平均值和峰值随时间的变化（对数时间轴）：10 s 后峰值为 129.6 °C，159 s 后峰值到达 150 °C 的设计上限" loading="lazy"></picture></figure>
 
-*图 6　负载从额定值阶跃到 125 % 之后的结温。*
+*图 6　负载从额定值阶跃到 125 % 之后的结温。在 AIPE 网站上可以改变过载的持续时间。*
 
 短时过载相当于在稳态之上叠加一个损耗阶跃。多出的损耗 $$\Delta P$$ 使结温升高
 

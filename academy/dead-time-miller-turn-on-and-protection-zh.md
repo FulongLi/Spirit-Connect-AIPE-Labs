@@ -21,16 +21,16 @@ level: undergraduate
 math: true
 module: pe.gate-driving
 next_links:
-- title: 从直流到三相交流：两电平逆变桥
-  url: /academy/power-electronics/two-level-inverter-switching-states-zh/
+- title: 换流回路与 PCB 布局
+  url: /academy/power-electronics/switching-loops-and-pcb-layout-zh/
 permalink: /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
 prerequisite_links:
 - title: 上管驱动、自举与隔离
   url: /academy/power-electronics/high-side-driving-and-isolation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md
-source_revision: d1d993d542b2abb4ff8c81b0127cc9977405ae8d
-source_sha256: 24f562bccf25917e5e2184d2361c9de92b7ba5fbd2929d12966ddfd9ec8a4e9a
+source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_sha256: a0a42d162b6744c7c5838e8340dd777848c12ea865a623bbfc19d6cb8bef69cc
 title: 死区、米勒误导通与保护
 track: practical-design
 translation_status: machine-translation
@@ -52,9 +52,9 @@ zh_url: /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.zh-CN.svg" alt="一个周期内上管和下管的栅极指令，中间有两段死区，以及两种电流方向下的输出电压" loading="lazy"></picture></figure>
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;d6-dead-time&quot;,&quot;id&quot;:&quot;dead-time&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;死区时间&quot;,&quot;default&quot;:0,&quot;steps&quot;:[{&quot;frame&quot;:&quot;d6-dead-time&quot;,&quot;value&quot;:&quot;150 ns&quot;,&quot;alt&quot;:&quot;死区为 150 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.15 %。输出脉冲缩短或加长一个死区，相当于平均电压 1.206 V；基波偏差 0.46 %。&quot;,&quot;readouts&quot;:[[&quot;占周期的比例&quot;,&quot;0.15 %&quot;],[&quot;平均电压偏差&quot;,&quot;1.206 V&quot;],[&quot;基波偏差&quot;,&quot;0.46 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f02&quot;,&quot;value&quot;:&quot;200 ns&quot;,&quot;alt&quot;:&quot;死区为 200 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.20 %。输出脉冲缩短或加长一个死区，相当于平均电压 1.608 V；基波偏差 0.61 %。&quot;,&quot;readouts&quot;:[[&quot;占周期的比例&quot;,&quot;0.20 %&quot;],[&quot;平均电压偏差&quot;,&quot;1.608 V&quot;],[&quot;基波偏差&quot;,&quot;0.61 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f03&quot;,&quot;value&quot;:&quot;300 ns&quot;,&quot;alt&quot;:&quot;死区为 300 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.30 %。输出脉冲缩短或加长一个死区，相当于平均电压 2.412 V；基波偏差 0.92 %。&quot;,&quot;readouts&quot;:[[&quot;占周期的比例&quot;,&quot;0.30 %&quot;],[&quot;平均电压偏差&quot;,&quot;2.412 V&quot;],[&quot;基波偏差&quot;,&quot;0.92 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f04&quot;,&quot;value&quot;:&quot;400 ns&quot;,&quot;alt&quot;:&quot;死区为 400 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.40 %。输出脉冲缩短或加长一个死区，相当于平均电压 3.216 V；基波偏差 1.22 %。&quot;,&quot;readouts&quot;:[[&quot;占周期的比例&quot;,&quot;0.40 %&quot;],[&quot;平均电压偏差&quot;,&quot;3.216 V&quot;],[&quot;基波偏差&quot;,&quot;1.22 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f05&quot;,&quot;value&quot;:&quot;500 ns&quot;,&quot;alt&quot;:&quot;死区为 500 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.50 %。输出脉冲缩短或加长一个死区，相当于平均电压 4.020 V；基波偏差 1.53 %。&quot;,&quot;readouts&quot;:[[&quot;占周期的比例&quot;,&quot;0.50 %&quot;],[&quot;平均电压偏差&quot;,&quot;4.020 V&quot;],[&quot;基波偏差&quot;,&quot;1.53 %&quot;]]},{&quot;frame&quot;:&quot;d6-dead-time.f06&quot;,&quot;value&quot;:&quot;600 ns&quot;,&quot;alt&quot;:&quot;死区为 600 ns 时一个桥臂的栅极指令与输出电压，死区画得远比实际长：实际只占周期的 0.60 %。输出脉冲缩短或加长一个死区，相当于平均电压 4.824 V；基波偏差 1.83 %。&quot;,&quot;readouts&quot;:[[&quot;占周期的比例&quot;,&quot;0.60 %&quot;],[&quot;平均电压偏差&quot;,&quot;4.824 V&quot;],[&quot;基波偏差&quot;,&quot;1.83 %&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.zh-CN.narrow.svg"><img src="/assets/academy/power-electronics/devices-and-gate-driving/d6-dead-time.zh-CN.svg" alt="一个周期内上管和下管的栅极指令，中间有两段死区，以及两种电流方向下的输出电压" loading="lazy"></picture></figure>
 
-*图 1　一个桥臂的栅极指令及其输出电压。死区画得远比实际长。*
+*图 1　一个桥臂的栅极指令及其输出电压。死区画得远比实际长。在 AIPE 网站上可以改变死区时间。*
 
 ## 死区要多长
 
@@ -173,4 +173,4 @@ python labs/power-electronics/gate_drive_dead_time.py --blanking 3e-6
 
 本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
 
-上一课：[上管驱动、自举与隔离](/academy/power-electronics/high-side-driving-and-isolation-zh/)。下一节已写成的课：[两电平逆变桥](/academy/power-electronics/two-level-inverter-switching-states-zh/)。
+上一课：[上管驱动、自举与隔离](/academy/power-electronics/high-side-driving-and-isolation-zh/)。下一课：[换流回路与 PCB 布局](/academy/power-electronics/switching-loops-and-pcb-layout-zh/)。
