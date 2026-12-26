@@ -19,7 +19,6 @@ updated: 2026-12-25
 featured: false
 schema: 2
 finding: "For the 10 kW reference transformer the tool's core-loss model is adequate when the core is hot; on a cold core it reads 38 % high, and it has no term for DC bias."
-done: "Compared the design tool's Steinmetz and iGSE loss with about 143 thousand measured rows for N87 and nine more ferrites; held out the 85 to 120 kHz band; reran the 10 kW transformer design with measured loss; fitted and tested one DC-bias correction; an independent checker recomputed the headline numbers; wrote five hardware predictions, three of them shown here."
 limits: "One small toroid per material: nothing here is agreement with a built E-core transformer. No data above 90 °C; the published design is at 100 °C. Three-slope flux is not covered. DC bias is covered at the design flux only up to 15 A/m. Copper loss and temperature rise are the tool's unvalidated estimates. Not reviewed by a person."
 ai_disclosure: "Planned, computed, checked and written by AI agents: a builder and a separate checker that recomputed the headline numbers with its own code, supervised by a planning agent that rebuilt the results. No person has reviewed the code, the numbers or this text. Nothing was built or measured by AIPE."
 evidence:
@@ -117,6 +116,24 @@ learn:
 figures:
   - "efig-core-loss-dab-temperature.html"
   - "efig-core-loss-dab-bias.html"
+intro: "Every transformer core turns part of the power it carries into heat. This core loss decides how large the core must be and how hot it runs, and since nobody can measure every operating point, a design tool predicts it from a formula: here iGSE, the loss model the design tool uses, fitted to measurements with sine-shaped flux. A dual active bridge, a common isolated DC-DC converter, drives the core with triangular flux instead. This work compared the formula with open measurements under such flux and asked whether the difference would change the transformer of a 10 kW reference design."
+done_items:
+  - text: "Error of the tool's loss model at the design point against measured N87 rows: +38 % at 25 °C, +21 % at 50 °C, +10 % at 70 °C, -3 % at 90 °C."
+    check: "Recomputed by the checker with its own code and by the planning agent: same medians."
+  - text: "Design rerun with measured loss at 90 °C: same core and turns, total loss within 3.7 %, hot-spot rise -0.8 K."
+    check: "Tool runs repeated by the checker; the hot-spot rise was not checked independently."
+  - text: "DC bias: 15 A/m raises the measured loss at the design point to 1.13 to 1.23 times; the model has no term for it."
+    check: "Ratio recomputed by the checker and by the planning agent with other interpolations."
+  - text: "A two-parameter DC-bias correction passes on held-out rows (16.7 % against 29.2 %) and fails at the design point (14.4 % against 11.5 %)."
+    check: "Fit and held-out errors recomputed by the checker for N87 only."
+  - text: "The tool's shipped parameter sets and the published design are reproduced; one command rebuilds every number."
+    check: "Sets refitted by the checker; the whole run rebuilt by the planning agent."
+open_software:
+  - "Flux with three slopes (uneven leakage split, voltage ratio away from 1): the open table holds no such waveform."
+  - "The comparison at the published design temperature of 100 °C: the open data end at 90 °C."
+  - "DC bias above 15 A/m at the design flux amplitude: the table does not reach it at 100 kHz."
+  - "The DC-bias correction for the nine other materials is computed here but was not recomputed by the checker."
+  - "The first hypothesis stays inconclusive: 17 to 18 rows in the design cell where 20 were required."
 ---
 
 ## Research question

@@ -19,7 +19,6 @@ updated: 2026-12-25
 featured: false
 schema: 2
 finding: "With its 200 ns dead time the reference bridge hard-switches below about 5 kW at 400 V; the current-direction rule the tools use calls it soft down to no load."
-done: "Registered three criteria and thresholds first; solved the dead-time interval in time with voltage-dependent output capacitance over the plane of power and port-2 voltage; ran sensitivities to dead time, inductance and turns ratio; a separate checker confirmed the turn-on voltages with its own ngspice circuit and recomputed the headline numbers; wrote ten hardware predictions, three shown here."
 limits: "The result hinges on the effective dead time at the devices, which no source states: 20 ns moves the 400 V boundary by about 0.7 kW. Model and circuits leave out the same parasitics (loop inductance, gate-drive spread, winding capacitance, reverse recovery). Capacitance law fitted to four datasheet scalars per part. Loss is the capacitive energy only. Not reviewed by a person."
 ai_disclosure: "Planned, computed, checked and written by AI agents: a builder and a separate checker that wrote its own circuit and recomputed the headline numbers, supervised by a planning agent that rebuilt the results. No person has reviewed the code, the numbers or this text. Nothing was built or measured by AIPE."
 evidence:
@@ -112,6 +111,24 @@ learn:
 figures:
   - "efig-dab-soft-switching-boundary.html"
   - "efig-dab-soft-switching-dead-time.html"
+intro: "A transistor that turns on while voltage still stands across it burns the energy stored in its own capacitance, every cycle. Soft switching (zero-voltage switching) lets the circuit's current empty that capacitance first, in the short dead time when both transistors of a leg are off. Design tools call a switch soft when that current flows in the right direction. This work also counts how much charge must move and how long the dead time lasts, for a 10 kW dual active bridge, an isolated direct-current converter with two transistor bridges: the soft region is about half what the rule shows."
+done_items:
+  - text: "Map over power and port-2 voltage under three criteria: all eight switches soft over 38 % of the plane, 74 % by the current-direction rule."
+    check: "Checker's independent circuit on 36 points and recomputation; planning agent's rebuild"
+  - text: "Mechanism: the current reverses inside the dead time and the voltage falls back; boundary at 400 V 5.2 kW with 200 ns, 2.2 kW with 100 ns."
+    check: "Checker's circuit at 100, 150, 200 and 300 ns; planning agent's own small model"
+  - text: "Design levers: 50 µH lowers the 400 V boundary to 3.3 kW; the turns ratio only moves the hard region; no setting holds the plane."
+    check: "Not checked independently; planning agent's rebuild from the same code"
+  - text: "Turn-on loss from the charge and energy balance at 400 V: 19.7 W at 1 kW, 27.2 W at 2 kW, where the tools assume none."
+    check: "Loss recomputed by the checker; the efficiency chain not checked independently"
+  - text: "Uncertainty band of the 400 V boundary, 3.3 to 6.5 kW, dominated by 20 ns of dead time."
+    check: "Not checked independently"
+open_software:
+  - "Other modulation schemes (extended, dual, triple phase shift) on the same plane: the next topic."
+  - "The reverse power direction beyond the three points the checker ran: no sensitivities or loss table yet."
+  - "Parasitics left out that a circuit can carry: loop and common-source inductance, winding capacitance, reverse recovery."
+  - "A dead time that follows the current, instead of one fixed value."
+  - "Manufacturer device models in the circuit, in place of a capacitance law fitted to four datasheet values."
 ---
 
 ## Research question

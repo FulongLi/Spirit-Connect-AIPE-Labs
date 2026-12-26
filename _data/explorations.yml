@@ -137,11 +137,11 @@ sections:
     - "人工评审与验证"
     - "开放贡献"
 
-# Topics written to the second form of the template (front matter `schema: 2`) are short pages: the finding, the
-# figures, `done` and `limits` (two or three sentences each), then the hardware stage from the front-matter list
-# `hardware_stage`: what the software stage predicts and what a laboratory must measure to confirm or refute it.
-# The eight sections stay required and are shown folded as the full record. A topic that records model,
-# simulation, open-data or experiment evidence must use this form.
+# Every topic page has one form (front matter `schema: 2`): an introduction in plain language, the result (or
+# the sentence that there is none yet), "Where it stands" in three blocks (done and checked; still to do in
+# software; to be validated on hardware), the figures, the limits, the hardware cards from `hardware_stage`, the
+# evidence record, and the eight sections folded as the full record. Lengths are limited so that a page cannot
+# grow into a report.
 hardware_section:
   en: "Hardware stage (to be validated)"
   zh: "硬件阶段（待验证）"
@@ -150,6 +150,10 @@ second_form:
   # Length limits in characters, so that a page cannot grow into a report; detail belongs in the full record
   # or behind `hardware_stage_link`.
   limits_chars:
+    intro: 600
+    done_text: 140
+    done_check: 90
+    open_software: 140
     finding: 200
     prediction: 160
     quantity: 140
@@ -161,6 +165,33 @@ second_form:
     instrument_requirement: 160
     criterion: 100
   max_hardware_rows: 3
+  done_items: [2, 6]          # rows of `done_items`: what is done, and how each item was checked
+  open_software_max: 5        # rows of `open_software`; must not be empty while the software stage is open
+  no_result_status: concept   # the one status whose page may have no `finding`
+  labels:
+    intro: {en: "Introduction", zh: "简介"}
+    result: {en: "Result", zh: "结果"}
+    no_result: {en: "No result yet: this is an open question.", zh: "尚无结果：这是一个待研究的问题。"}
+    stands: {en: "Where it stands", zh: "进展一览"}
+    done_checked: {en: "Done and checked", zh: "已完成并核对"}
+    checked: {en: "Check", zh: "核对"}
+    open_software: {en: "Still to do in software", zh: "软件部分尚待完成"}
+    next_software: {en: "Next in software (beyond this topic's question)", zh: "软件方面的后续工作（超出本课题的问题）"}
+    nothing_planned: {en: "Nothing planned.", zh: "暂无。"}
+    question: {en: "The question:", zh: "研究问题："}
+    hardware: {en: "To be validated on hardware", zh: "有待硬件验证"}
+    hardware_later: {en: "To be defined when the software stage is complete.", zh: "待软件阶段完成后确定。"}
+    band: {en: "band", zh: "区间"}
+    chip_software: {en: "Software", zh: "软件"}
+    chip_hardware: {en: "Hardware", zh: "硬件"}
+    software_complete: {en: "complete", zh: "已完成"}
+    software_in_progress: {en: "in progress", zh: "进行中"}
+    software_not_started: {en: "not started", zh: "未开始"}
+    hardware_open: {en: "%n predictions open", zh: "%n 条预测待验证"}
+    hardware_open_one: {en: "1 prediction open", zh: "1 条预测待验证"}
+    hardware_undefined: {en: "not defined yet", zh: "尚未确定"}
+    hardware_not_needed: {en: "not needed", zh: "不需要"}
+    hardware_validated: {en: "validated", zh: "已验证"}
   test_plan: {en: "Full test plan", zh: "完整测试方案"}
   done: {en: "What was done", zh: "做了什么"}
   limits: {en: "Limits", zh: "局限"}

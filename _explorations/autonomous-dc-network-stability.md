@@ -27,6 +27,21 @@ learn:
   - title: "Small-Signal Modelling from First Principles: A Boost Converter Derivation"
     url: /resources/blog/small-signal-modelling-boost-converter/
     kind: "Engineering article"
+schema: 2
+intro: "When several DC-DC converters share one bus, in a data centre, a ship, a charging hub or a microgrid, someone normally checks stability for the whole system, with every converter's model in hand. That does not work for a network that grows and mixes suppliers. This topic asks whether each converter could instead be checked on its own, against a local rule, so that any network built from converters that pass is stable. It is written for engineers who design or connect DC converters."
+done_items:
+  - text: "The question and a falsifiable hypothesis are stated, with what would refute it."
+    check: "not checked independently"
+  - text: "The established results the question starts from are listed, with six references."
+    check: "references not verified one by one; no independent review"
+  - text: "A method is proposed: derivation, comparison on random networks, switched simulation."
+    check: "not carried out; not checked independently"
+open_software:
+  - "Derive local sufficient conditions from averaged models of droop sources, constant-power loads and RLC lines."
+  - "Compare the rule with exact eigenvalues on random networks: how conservative it is, and whether it ever accepts an unstable one."
+  - "Check boundary cases with switched converter models (ripple, digital delay, current limits)."
+limits: "Small-signal only: nothing is said about large disturbances. Averaged models leave out switching ripple and sampling delay; current limits and mode changes alter the terminal behaviour when it matters. A guaranteed rule may be too conservative to be useful, and a result for one class of network may not transfer to another."
+hardware_stage: []
 ---
 
 ## Research question

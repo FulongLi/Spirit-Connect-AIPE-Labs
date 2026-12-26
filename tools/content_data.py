@@ -5,10 +5,10 @@
 Explorations (_explorations/*.md, _explorations/zh/*.md) must:
   - use a status, evidence kinds and domains defined in the shared data files;
   - record the evidence their status claims (a status is never self-asserted);
-  - contain the eight required sections, in order, in their own language; a topic of the second form
-    (schema: 2, required once it records model, simulation, open-data or experiment evidence) also carries a
-    finding, a short `done` and `limits`, and the hardware stage, whose rows each carry a number, an instrument
-    and an acceptance criterion;
+  - contain the eight required sections, in order, in their own language;
+  - carry the fields of the one page form (schema: 2): an introduction, the finding (a concept may have none),
+    what is done and how each item was checked, what is still open in software, the limits, and the hardware
+    stage, whose rows each carry a number, an instrument and an acceptance criterion;
   - pin every evidence link into a git host to a commit (tools/check_evidence_urls.py, a separate step of the build job
     because it needs the network, then checks that each link opens without credentials);
   - link only Hub artifacts that exist and pages that resolve in their language;
@@ -85,9 +85,7 @@ def validate_hardware_stage(meta, where, errors, form):
     if not isinstance(rows, list):
         errors.append(f"{where}: schema 2 needs hardware_stage (a list; empty when nothing needs hardware)")
         return False
-    if not rows:
-        if not note:
-            errors.append(f"{where}: an empty hardware_stage needs hardware_stage_note, one sentence saying that nothing needs hardware and why")
+    if not rows:        # no rows yet (the page says they are to be defined), or a note that nothing needs hardware
         return bool(note)
     number = lambda v: type(v) in (int, float)
     filled = lambda v: isinstance(v, str) and bool(v.strip())
@@ -220,35 +218,58 @@ def validate_explorations(root, hub, errors):
         if meta.get("featured") and not recorded:
             errors.append(f"{where}: only explorations with recorded evidence can be featured")
 
-        # The second form of the template: a short page with the hardware stage, backed by front matter.
-        schema = meta.get("schema", 1)
-        if schema not in (1, 2):
-            errors.append(f"{where}: schema must be 1 or 2")
-        needs_hardware = recorded & {"model", "simulation", "open-data-comparison", "experiment"}
-        if needs_hardware and schema != 2:
-            errors.append(f"{where}: a topic with {', '.join(sorted(needs_hardware))} evidence must use schema: 2, which carries the hardware stage")
-        hardware_filled = False
-        if schema == 2:
-            form = data["second_form"]
-            hardware_filled = validate_hardware_stage(meta, where, errors, form)
-            if "hardware_stage_link" in meta:
-                if not pinned_git_link(meta["hardware_stage_link"]):
-                    errors.append(f"{where}: hardware_stage_link must be a link into GitHub at a full commit (40 characters)")
-                if not meta.get("hardware_stage"):
-                    errors.append(f"{where}: hardware_stage_link needs hardware rows")
-            if len(str(meta.get("finding") or "").strip()) > form["limits_chars"]["finding"]:
-                errors.append(f"{where}: finding is {len(str(meta['finding']).strip())} characters (at most {form['limits_chars']['finding']})")
-            limit = data["second_form"]["summary_limit"]
-            for field in ("finding", "done", "limits"):
-                text = str(meta.get(field) or "").strip()
-                if not text:
-                    errors.append(f"{where}: schema 2 needs {field}")
-                elif field != "finding" and len(text) > limit:
-                    errors.append(f"{where}: {field} is {len(text)} characters; keep it to two or three sentences (at most {limit})")
-            if data["hardware_section"][lang] in re.findall(r"^## (.+)$", body, flags=re.M):
-                errors.append(f"{where}: the hardware stage is shown by the page from hardware_stage; remove the section from the body")
-        elif "hardware_stage" in meta or "hardware_stage_note" in meta or "hardware_stage_link" in meta:
-            errors.append(f"{where}: hardware_stage belongs to schema: 2")
+        # One form for every topic (schema: 2): introduction, result, where it stands, limits, hardware stage.
+        form = data["second_form"]
+        chars = form["limits_chars"]
+        if meta.get("schema") != 2:
+            errors.append(f"{where}: every topic uses schema: 2")
+        hardware_filled = validate_hardware_stage(meta, where, errors, form)
+        if "hardware_stage_link" in meta:
+            if not pinned_git_link(meta["hardware_stage_link"]):
+                errors.append(f"{where}: hardware_stage_link must be a link into GitHub at a full commit (40 characters)")
+            if not meta.get("hardware_stage"):
+                errors.append(f"{where}: hardware_stage_link needs hardware rows")
+
+        def text_field(name, limit, required=True):
+            text = meta.get(name)
+            if not isinstance(text, str) or not text.strip():
+                if required:
+                    errors.append(f"{where}: {name} is missing")
+            elif len(text.strip()) > limit:
+                errors.append(f"{where}: {name} is {len(text.strip())} characters (at most {limit})")
+
+        text_field("intro", chars["intro"])
+        text_field("limits", form["summary_limit"])
+        text_field("finding", chars["finding"], required=meta["status"] != form["no_result_status"])
+        if "done" in meta:
+            errors.append(f"{where}: done is replaced by done_items")
+        items = meta.get("done_items")
+        low, high = form["done_items"]
+        if not isinstance(items, list) or not low <= len(items) <= high:
+            errors.append(f"{where}: done_items needs {low} to {high} rows")
+        else:
+            for index, item in enumerate(items):
+                item = item if isinstance(item, dict) else {}
+                for name, limit in (("text", chars["done_text"]), ("check", chars["done_check"])):
+                    value = item.get(name)
+                    if not isinstance(value, str) or not value.strip():
+                        errors.append(f"{where}: done_items[{index}]: {name} is missing (say how it was checked, or that it was not)")
+                    elif len(value.strip()) > limit:
+                        errors.append(f"{where}: done_items[{index}]: {name} is {len(value.strip())} characters (at most {limit})")
+        todo = meta.get("open_software")
+        complete = meta.get("software_stage_complete") is True
+        if not isinstance(todo, list) or len(todo) > form["open_software_max"]:
+            errors.append(f"{where}: open_software must be a list of at most {form['open_software_max']} rows")
+        else:
+            for index, row in enumerate(todo):
+                if not isinstance(row, str) or not row.strip():
+                    errors.append(f"{where}: open_software[{index}] is empty")
+                elif len(row.strip()) > chars["open_software"]:
+                    errors.append(f"{where}: open_software[{index}] is {len(row.strip())} characters (at most {chars['open_software']})")
+            if not todo and not complete:
+                errors.append(f"{where}: open_software is empty although the software stage is not complete; list what is still to do")
+        if data["hardware_section"][lang] in re.findall(r"^## (.+)$", body, flags=re.M):
+            errors.append(f"{where}: the hardware stage is shown by the page from hardware_stage; remove the section from the body")
         if meta.get("software_stage_complete") not in (None, True, False):
             errors.append(f"{where}: software_stage_complete must be true or false")
         if meta.get("software_stage_complete") is True:
@@ -259,8 +280,6 @@ def validate_explorations(root, hub, errors):
         for name in meta.get("figures") or []:
             if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.html", name) or not (root/"_includes"/name).is_file():
                 errors.append(f"{where}: figure {name} is not a file in _includes/")
-        if "finding" in meta and not str(meta["finding"] or "").strip():
-            errors.append(f"{where}: finding is empty")
 
         # Body: the eight sections, in order, in the entry's language.
         headings = [h.strip() for h in re.findall(r"^## (.+)$", body, flags=re.M)]

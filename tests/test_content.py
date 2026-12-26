@@ -85,7 +85,7 @@ class ContentDataTests(unittest.TestCase):
     def test_supported_status_passes_when_translations_agree(self):
         item = {"kind": "literature", "summary": "Mapped prior impedance criteria", "date": TODAY}
         for relative in (ENTRY, ENTRY_ZH):
-            self.edit_entry(relative, lambda m: m.update(status="under-investigation", evidence=[item]))
+            self.edit_entry(relative, lambda m: m.update(status="under-investigation", evidence=[item], finding="Prior criteria apply at one interface only."))
         self.assertEqual(self.errors(), "")
 
     def test_translations_must_agree_on_status(self):
@@ -120,7 +120,7 @@ class ContentDataTests(unittest.TestCase):
         import copy
         def apply(meta):
             meta.update(schema=2, status="compared-with-open-data", evidence=[dict(self.COMPARISON)], finding="The model is 12 % low.",
-                        done="The loss model was compared with published measurements.", limits="Sinusoidal flux only.",
+                        limits="Sinusoidal flux only.", open_software=["Repeat the comparison at a second temperature."],
                         hardware_stage=copy.deepcopy([self.ROW] if rows is None else rows))
             change(meta)
         self.edit_entry(ENTRY, apply)
@@ -128,7 +128,7 @@ class ContentDataTests(unittest.TestCase):
             self.edit_entry(ENTRY_ZH, apply)
 
     def test_second_form_passes_with_a_complete_hardware_stage(self):
-        self.second_form(lambda m: m.update(software_stage_complete=True), zh=True)
+        self.second_form(lambda m: m.update(software_stage_complete=True, open_software=[]), zh=True)
         self.assertEqual(self.errors(), "")
 
     def test_open_data_comparison_names_its_data_set_and_links_its_files(self):
@@ -143,9 +143,49 @@ class ContentDataTests(unittest.TestCase):
         self.second_form(lambda m: m.update(evidence=[sim]))
         self.assertIn("status compared-with-open-data needs recorded open-data-comparison evidence", self.errors())
 
-    def test_evidence_beyond_reasoning_needs_the_second_form(self):
-        self.edit_entry(ENTRY, lambda m: m.update(status="compared-with-open-data", evidence=[dict(self.COMPARISON)]))
-        self.assertIn("must use schema: 2, which carries the hardware stage", self.errors())
+    def test_every_topic_has_the_one_form(self):
+        self.edit_entry(ENTRY, lambda m: m.pop("schema"))
+        self.assertIn("every topic uses schema: 2", self.errors())
+        for field in ("intro", "limits"):
+            self.fresh()
+            self.edit_entry(ENTRY, lambda m: m.pop(field))
+            self.assertIn(f"{field} is missing", self.errors())
+        self.fresh()
+        self.edit_entry(ENTRY, lambda m: m.update(intro="I" * 601))
+        self.assertIn("intro is 601 characters (at most 600)", self.errors())
+        self.fresh()
+        self.edit_entry(ENTRY, lambda m: m.update(done="What was done."))
+        self.assertIn("done is replaced by done_items", self.errors())
+
+    def test_only_a_concept_may_have_no_result(self):
+        meta, _ = content_data.split_front_matter(ROOT/ENTRY)
+        self.assertEqual((meta["status"], "finding" in meta), ("concept", False))
+        self.second_form(lambda m: m.pop("finding"))
+        self.assertIn("finding is missing", self.errors())
+
+    def test_done_items_say_how_each_was_checked(self):
+        item = {"text": "Compared the model with the data.", "check": "recomputed by a separate checker"}
+        for rows, message in (([item], "done_items needs 2 to 6 rows"), ([item] * 7, "done_items needs 2 to 6 rows"),
+                              ([item, {"text": "Fitted a correction."}], "done_items[1]: check is missing"),
+                              ([item, dict(item, text="T" * 141)], "done_items[1]: text is 141 characters (at most 140)"),
+                              ([item, dict(item, check="C" * 91)], "done_items[1]: check is 91 characters (at most 90)")):
+            self.edit_entry(ENTRY, lambda m: m.update(done_items=rows))
+            self.assertIn(message, self.errors())
+            self.fresh()
+        self.edit_entry(ENTRY, lambda m: m.update(done_items=[item, item]))
+        self.assertEqual(self.errors(), "")
+
+    def test_open_software_must_not_be_empty_while_the_software_stage_is_open(self):
+        self.edit_entry(ENTRY, lambda m: m.update(open_software=[]))
+        self.assertIn("open_software is empty although the software stage is not complete", self.errors())
+        for complete_rows in ([], ["Other modulation schemes: the next topic."]):     # complete: rows are what comes next, or none
+            self.fresh()
+            self.second_form(lambda m: m.update(software_stage_complete=True, open_software=complete_rows))
+            self.assertNotIn("open_software", self.errors())
+        for rows, message in ((["x"] * 6, "at most 5 rows"), (["R" * 141], "open_software[0] is 141 characters (at most 140)"), (None, "open_software must be a list")):
+            self.fresh()
+            self.edit_entry(ENTRY, lambda m: m.update(open_software=rows))
+            self.assertIn(message, self.errors())
 
     def test_hardware_row_needs_a_number_an_instrument_and_a_criterion(self):
         import copy
@@ -167,13 +207,9 @@ class ContentDataTests(unittest.TestCase):
         self.second_form(rows=[row])
         self.assertIn("criterion needs confirmed, refuted and inconclusive", self.errors())
 
-    def test_second_form_is_short_and_the_page_owns_the_hardware_section(self):
-        for field in ("finding", "done", "limits"):
-            self.second_form(lambda m: m.pop(field))
-            self.assertIn(f"schema 2 needs {field}", self.errors())
-            self.fresh()
-        self.second_form(lambda m: m.update(done="Long. " * 80))
-        self.assertIn("done is 479 characters; keep it to two or three sentences", self.errors())
+    def test_limits_are_short_and_the_page_owns_the_hardware_section(self):
+        self.second_form(lambda m: m.update(limits="Long. " * 80))
+        self.assertIn("limits is 479 characters (at most 400)", self.errors())
         self.fresh()
         self.second_form()
         self.edit_entry(ENTRY, lambda m: None, body=lambda t: t + "\n## Hardware stage (to be validated)\n\nText.\n")
@@ -186,12 +222,17 @@ class ContentDataTests(unittest.TestCase):
         self.second_form(lambda m: m["evidence"][0].update(link=self.COMPARISON_PINNED))
         self.assertNotIn("must name a commit", self.errors())
 
-    def test_topic_with_nothing_for_hardware_says_so(self):
-        self.second_form(rows=[])
-        self.assertIn("an empty hardware_stage needs hardware_stage_note", self.errors())
+    def test_hardware_rows_may_be_undefined_until_the_software_stage_is_complete(self):
+        self.second_form(rows=[])                      # no rows yet: the page says they are to be defined
+        self.assertNotIn("hardware_stage", self.errors())
         self.fresh()
-        self.second_form(lambda m: m.update(hardware_stage_note="Nothing here needs hardware: the question is about a data format."), rows=[])
-        self.assertEqual(self.errors().replace("exploration autonomous-dc-network-stability: translations disagree on status ['compared-with-open-data', 'concept']", ""), "")
+        self.second_form(lambda m: m.update(software_stage_complete=True, open_software=[]), rows=[])
+        self.assertIn("software_stage_complete needs the hardware stage filled in", self.errors())
+        self.fresh()
+        self.second_form(lambda m: m.update(software_stage_complete=True, open_software=[],
+                                            hardware_stage_note="Nothing here needs hardware: the question is about a data format."), rows=[])
+        self.assertEqual(self.errors().replace("exploration autonomous-dc-network-stability: translations disagree on status ['compared-with-open-data', 'concept']", "")
+                         .replace("exploration autonomous-dc-network-stability: translations disagree on software_stage_complete [False, True]", "").strip(), "")
 
     def test_second_form_cannot_grow_into_a_report(self):
         import copy
@@ -273,8 +314,7 @@ class ContentDataTests(unittest.TestCase):
         self.assertIn("status closed-inconclusive needs one of", self.errors())
         for name in (ENTRY, "_explorations/semiconductor-ageing-from-operational-data.md"):
             meta, _ = content_data.split_front_matter(ROOT/name)
-            self.assertNotIn("schema", meta, name)
-            self.assertEqual(meta["status"], "concept", name)
+            self.assertEqual((meta["status"], meta["evidence"], meta["hardware_stage"]), ("concept", [], []), name)
 
     def test_hub_links_must_resolve(self):
         self.edit_entry(ENTRY, lambda m: m["hub"].update(produces=["site.invented-model"]))
