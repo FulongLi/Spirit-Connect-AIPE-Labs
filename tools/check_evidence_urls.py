@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Refuse a research topic whose evidence cannot be opened by the public.
 
-Every evidence link of every topic in `_explorations/` that points outside this site is requested
+Every evidence link (and the test-plan link, `hardware_stage_link`) of every topic in `_explorations/` that
+points outside this site is requested
 without credentials. A link that does not answer with a success status fails the check: a file in a
 private repository answers "not found" to an anonymous reader, so it is not evidence a reader can
 inspect. Links inside this site are checked by `tools/content_data.py`.
@@ -33,6 +34,9 @@ def evidence_urls(root):
     for path in content_data.exploration_files(Path(root)):
         meta, _ = content_data.split_front_matter(path)
         name = path.relative_to(root).as_posix()
+        plan = str((meta or {}).get("hardware_stage_link") or "")
+        if plan.startswith("https://"):
+            found.setdefault(plan, []).append(f"{name}: hardware_stage_link")
         for index, item in enumerate((meta or {}).get("evidence") or []):
             link = str(item.get("link") or "")
             if link.startswith("http://"):

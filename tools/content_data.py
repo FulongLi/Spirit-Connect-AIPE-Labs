@@ -71,7 +71,12 @@ def pinned(link):
     return not link.startswith(GIT_HOSTS) or bool(re.search(r"/[0-9a-f]{40}(/|$)", link))
 
 
-def validate_hardware_stage(meta, where, errors):
+def pinned_git_link(link):
+    """A link into GitHub at a full commit."""
+    return isinstance(link, str) and link.startswith(GIT_HOSTS) and pinned(link)
+
+
+def validate_hardware_stage(meta, where, errors, form):
     """The hardware stage of a schema 2 topic: either rows, each a prediction a laboratory can confirm or refute,
     or one sentence saying that nothing needs hardware. A row without a number, an instrument and a criterion is
     refused, so the page cannot hand over a wish. Returns whether the stage is filled in."""
@@ -86,6 +91,14 @@ def validate_hardware_stage(meta, where, errors):
         return bool(note)
     number = lambda v: type(v) in (int, float)
     filled = lambda v: isinstance(v, str) and bool(v.strip())
+    chars = form["limits_chars"]
+
+    def short(label, name, value, limit):
+        if isinstance(value, str) and len(value.strip()) > limit:
+            errors.append(f"{label}: {name} is {len(value.strip())} characters (at most {limit}); put the detail in the full record or the test plan")
+
+    if len(rows) > form["max_hardware_rows"]:
+        errors.append(f"{where}: hardware_stage has {len(rows)} rows (at most {form['max_hardware_rows']}); the rest belongs in the test plan")
     ids = []
     for index, row in enumerate(rows):
         label = f"{where}: hardware_stage[{index}]"
@@ -98,19 +111,28 @@ def validate_hardware_stage(meta, where, errors):
         for field in ("prediction", "quantity", "operating_point", "build", "measurement"):
             if not filled(row.get(field)):
                 errors.append(f"{label}: {field} is missing")
+            short(label, field, row.get(field), chars[field])
         predicted = row.get("predicted") if isinstance(row.get("predicted"), dict) else {}
-        if not all(number(predicted.get(f)) for f in ("value", "low", "high")) or not filled(predicted.get("unit")):
-            errors.append(f"{label}: predicted needs a number: value, low, high and unit")
+        unit = predicted.get("unit")
+        if not all(number(predicted.get(f)) for f in ("value", "low", "high")) or "unit" not in predicted or not isinstance(unit, str):
+            errors.append(f"{label}: predicted needs a number: value, low, high and unit (an empty unit for a ratio)")
+        elif unit.strip() == "1":
+            errors.append(f"{label}: a ratio has an empty unit, not \"1\"")
         elif not predicted["low"] <= predicted["value"] <= predicted["high"] or predicted["low"] == predicted["high"]:
             errors.append(f"{label}: predicted needs low <= value <= high and a band wider than zero")
         if not filled(predicted.get("dominated_by")):
             errors.append(f"{label}: predicted.dominated_by must say what dominates the band")
+        short(label, "predicted.dominated_by", predicted.get("dominated_by"), chars["dominated_by"])
         instrument = row.get("instrument") if isinstance(row.get("instrument"), dict) else {}
         if not filled(instrument.get("class")) or not filled(instrument.get("requirement")):
             errors.append(f"{label}: instrument needs its class and the accuracy or bandwidth required")
+        short(label, "instrument.class", instrument.get("class"), chars["instrument_class"])
+        short(label, "instrument.requirement", instrument.get("requirement"), chars["instrument_requirement"])
         criterion = row.get("criterion") if isinstance(row.get("criterion"), dict) else {}
         if not all(filled(criterion.get(f)) for f in ("confirmed", "refuted", "inconclusive")):
             errors.append(f"{label}: criterion needs confirmed, refuted and inconclusive, written now")
+        for name in ("confirmed", "refuted", "inconclusive"):
+            short(label, f"criterion.{name}", criterion.get(name), chars["criterion"])
     if len(set(ids)) != len(ids):
         errors.append(f"{where}: hardware_stage ids must be unique")
     if note:
@@ -207,7 +229,15 @@ def validate_explorations(root, hub, errors):
             errors.append(f"{where}: a topic with {', '.join(sorted(needs_hardware))} evidence must use schema: 2, which carries the hardware stage")
         hardware_filled = False
         if schema == 2:
-            hardware_filled = validate_hardware_stage(meta, where, errors)
+            form = data["second_form"]
+            hardware_filled = validate_hardware_stage(meta, where, errors, form)
+            if "hardware_stage_link" in meta:
+                if not pinned_git_link(meta["hardware_stage_link"]):
+                    errors.append(f"{where}: hardware_stage_link must be a link into GitHub at a full commit (40 characters)")
+                if not meta.get("hardware_stage"):
+                    errors.append(f"{where}: hardware_stage_link needs hardware rows")
+            if len(str(meta.get("finding") or "").strip()) > form["limits_chars"]["finding"]:
+                errors.append(f"{where}: finding is {len(str(meta['finding']).strip())} characters (at most {form['limits_chars']['finding']})")
             limit = data["second_form"]["summary_limit"]
             for field in ("finding", "done", "limits"):
                 text = str(meta.get(field) or "").strip()
@@ -217,7 +247,7 @@ def validate_explorations(root, hub, errors):
                     errors.append(f"{where}: {field} is {len(text)} characters; keep it to two or three sentences (at most {limit})")
             if data["hardware_section"][lang] in re.findall(r"^## (.+)$", body, flags=re.M):
                 errors.append(f"{where}: the hardware stage is shown by the page from hardware_stage; remove the section from the body")
-        elif "hardware_stage" in meta or "hardware_stage_note" in meta:
+        elif "hardware_stage" in meta or "hardware_stage_note" in meta or "hardware_stage_link" in meta:
             errors.append(f"{where}: hardware_stage belongs to schema: 2")
         if meta.get("software_stage_complete") not in (None, True, False):
             errors.append(f"{where}: software_stage_complete must be true or false")
