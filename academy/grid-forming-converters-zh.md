@@ -1,0 +1,190 @@
+---
+academic_references: []
+academy_page: true
+canonical_source_url: https://github.com/FulongLi/AIPE-Academy/blob/main/curriculum/power-systems/modern-grids/grid-forming-converters.zh-CN.md
+concept: grid-forming-converters
+covers: []
+domain: power-systems
+en_url: /academy/power-systems/grid-forming-converters/
+estimated_time: 55
+lab_urls:
+- https://github.com/FulongLi/AIPE-Academy/blob/main/labs/power-systems/ps_grid_forming.py
+labs:
+- labs/power-systems/ps_grid_forming.py
+lang: zh
+layout: academy
+lesson_format: aipe-lesson-v3
+lesson_status: draft
+lesson_type: lesson
+level: undergraduate
+math: true
+module: ps.grid-converters
+next_links:
+- title: 变换器主导的电网：惯量更小，短路电流更小
+  url: /academy/power-systems/low-inertia-systems-zh/
+permalink: /academy/power-systems/grid-forming-converters-zh/
+prerequisite_links:
+- title: 弱电网与短路比
+  url: /academy/power-systems/weak-grids-and-short-circuit-ratio-zh/
+- title: 频率控制：惯量、下垂与频率恢复
+  url: /academy/power-systems/frequency-control-and-droop-zh/
+render_with_liquid: false
+source_path: curriculum/power-systems/modern-grids/grid-forming-converters.zh-CN.md
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_sha256: 436ea4b246dc2d9b087cafca98cba5c4d183c5e0e87d0dfc78c6da0368e78969
+title: 构网型变换器：下垂与虚拟惯量
+track: modern-grids
+translation_status: machine-translation
+translations:
+  en: /academy/power-systems/grid-forming-converters/
+  zh: /academy/power-systems/grid-forming-converters-zh/
+zh_url: /academy/power-systems/grid-forming-converters-zh/
+---
+
+<p class="academy-lesson-position">第 4 课（共 4 课）· 并网变换器</p>
+
+跟网型变换器需要有一个电压可跟。本课给同一台变换器换一种控制，让它自己建立电压，并计算负载变化时它所带的孤岛的频率怎样变化。
+
+## 学完能做什么
+
+- 在负载阶跃和故障两种情况下，对比表现为电压源的变换器与表现为电流源的变换器
+- 由功角特性推导频率对功率的下垂
+- 加入虚拟惯量，算出阶跃后的初始频率变化率和最低点，并说出变换器达到电流限值时怎么办
+
+## 核心图
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/modern-grids/ps17-sources.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/modern-grids/ps17-sources.zh-CN.svg" alt="并排的两个小电路：左边是一个交流电压源经过一个电感向负载电阻供电；右边是一个电流源接到两个开放的端子上，端子上的电压由别的电源维持" loading="lazy"></picture></figure>
+
+*图 1　同一台变换器：作为电抗后面的电压源，以及作为电流源。*
+
+[跟网型变换器及其锁相环](/academy/power-systems/grid-following-converter-and-pll-zh/)一课把课程中的逆变器变成一个电流源。换一种控制，同一个逆变桥就维持一个电压 $$E$$（单位 V，线电压有效值），它的相角 $$\theta$$（单位 rad）由变换器自己决定。这个电压与端口之间隔着电感的电抗 $$x$$：逆变器各课中的电感是 2.5 mH，在 50 Hz 下为 0.785 Ω。
+
+这样的变换器构成电网，可以单独给孤岛供电。全部参数都是有代表性的假设值，这里的每个结果都是模型结果，不是测量值。
+
+## 负载阶跃与故障
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/modern-grids/ps17-characteristic.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/modern-grids/ps17-characteristic.zh-CN.svg" alt="一幅端电压随电流变化的图：电压源是一条几乎水平的线，在电流限值处垂直向下；电流源是一条竖线；从原点出发的两条射线是阶跃前后的负载" loading="lazy"></picture></figure>
+
+*图 2　两种电源的端电压与电流的关系，以及阶跃前后的负载。$$E$$ 相对端口的相角从 1.41° 变到 2.25°。*
+
+变换器单独带 5 kW，负载取为电阻，阶跃增加 3 kW。电压源把 $$E$$ 维持在额定值，端电压随之而定，阶跃后为 0.999 pu，所以负载立刻取得新的电流：从 7.2 A 变为 11.5 A（有效值）。
+
+电流源保持它的 7.2 A。负载变大之后，这只能留下 0.625 pu 的电压，除非有别的电源来维持电压。
+
+端口短路时，电压源本来会给出相电压除以 $$x$$，即 $$E/(\sqrt{3}\,x)$$：294 A，是额定电流的 18.3 倍。
+
+它于是限制电流，这里取[并网导则、无功支撑与故障穿越](/academy/power-systems/grid-codes-and-fault-ride-through-zh/)一课假设的 1.2 pu，即 19.2 A。限流期间，它不再是电压源：此时会怎样，取决于它的控制，本课不计算。
+
+## 由功角特性得到下垂
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/modern-grids/ps17-control.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/modern-grids/ps17-control.zh-CN.svg" alt="一幅框图：功率给定值进入求和点，表示下垂的方框和表示虚拟惯量的方框给出频率偏差，积分器给出相角；在返回的通道上，具有这个相角的电压源和对它的功率的测量回到求和点" loading="lazy"></picture></figure>
+
+*图 3　构网型控制：测得的功率决定频率，频率积分成电压源的相角。*
+
+[电网中的同步发电机](/academy/power-systems/synchronous-generator-in-the-network-zh/)一课给出了电抗后面的电压所送出的功率 $$P$$（单位 W）。设它面对电压 $$V$$（单位 V，线电压，这样 $$P$$ 就是三相功率），并超前一个很小的角度 $$\delta$$（单位 rad）：
+
+$$
+P = \frac{E V}{x}\sin\delta \approx \frac{E V}{x}\,\delta
+$$
+
+功率跟着相角走，而相角是频率差的积分。设 $$f$$ 是这个电源的频率，$$f_g$$ 是它所面对的电压的频率，单位都是 Hz：
+
+$$
+\frac{d\delta}{dt} = 2\pi\,(f - f_g)
+$$
+
+转得快的电源，相角增大，送出的功率也增大。现在让它的频率随功率成比例下降，功率等于给定值 $$P_{set}$$ 时为额定频率 $$f_0$$：
+
+$$
+f = f_0 - \frac{P - P_{set}}{K}, \qquad K = \frac{P_r}{R\,f_0}
+$$
+
+于是送得太多的电源会慢下来，相角减小，送出的功率也减小。环路最后停在所有电源频率相同的地方：每个电源承担自己的给定值加上 $$K$$（单位 W/Hz）乘以频率的下降量，所以它们按各自的增益分担负载的变化量。$$K$$ 中是[频率控制](/academy/power-systems/frequency-control-and-droop-zh/)一课中的下垂 $$R$$ 和额定功率 $$P_r$$，而且这个环路不需要锁相环。
+
+功角关系要求电源与端口之间有一条感性通路，这里就是变换器自己的 2.5 mH 滤波电感。下垂规律是设计者选定的；功角关系说明的是，遵循它的电源为什么会稳定在同一个频率上。
+
+## 虚拟惯量
+
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;ps17-inertia&quot;,&quot;id&quot;:&quot;virtual-inertia-constant&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;虚拟惯性常数&quot;,&quot;default&quot;:3,&quot;steps&quot;:[{&quot;frame&quot;:&quot;ps17-inertia.f01&quot;,&quot;value&quot;:&quot;0.0 s&quot;,&quot;alt&quot;:&quot;虚拟惯性常数 0.0 s：负载阶跃之后，频率直接跳到 49.40 Hz 并停在那里。&quot;,&quot;readouts&quot;:[[&quot;初始斜率&quot;,&quot;没有：直接阶跃&quot;],[&quot;时间常数&quot;,&quot;0 ms&quot;],[&quot;最低频率&quot;,&quot;49.40 Hz&quot;]]},{&quot;frame&quot;:&quot;ps17-inertia.f02&quot;,&quot;value&quot;:&quot;0.5 s&quot;,&quot;alt&quot;:&quot;虚拟惯性常数 0.5 s：负载阶跃之后，频率起初以 −13.50 Hz/s 的速率下降，时间常数为 44 ms，最后稳定在 49.40 Hz，不会更低。&quot;,&quot;readouts&quot;:[[&quot;初始斜率&quot;,&quot;−13.50 Hz/s&quot;],[&quot;时间常数&quot;,&quot;44 ms&quot;],[&quot;最低频率&quot;,&quot;49.40 Hz&quot;]]},{&quot;frame&quot;:&quot;ps17-inertia.f03&quot;,&quot;value&quot;:&quot;1.0 s&quot;,&quot;alt&quot;:&quot;虚拟惯性常数 1.0 s：负载阶跃之后，频率起初以 −6.75 Hz/s 的速率下降，时间常数为 89 ms，最后稳定在 49.40 Hz，不会更低。&quot;,&quot;readouts&quot;:[[&quot;初始斜率&quot;,&quot;−6.75 Hz/s&quot;],[&quot;时间常数&quot;,&quot;89 ms&quot;],[&quot;最低频率&quot;,&quot;49.40 Hz&quot;]]},{&quot;frame&quot;:&quot;ps17-inertia&quot;,&quot;value&quot;:&quot;2.0 s&quot;,&quot;alt&quot;:&quot;虚拟惯性常数 2.0 s：负载阶跃之后，频率起初以 −3.38 Hz/s 的速率下降，时间常数为 178 ms，最后稳定在 49.40 Hz，不会更低。&quot;,&quot;readouts&quot;:[[&quot;初始斜率&quot;,&quot;−3.38 Hz/s&quot;],[&quot;时间常数&quot;,&quot;178 ms&quot;],[&quot;最低频率&quot;,&quot;49.40 Hz&quot;]]},{&quot;frame&quot;:&quot;ps17-inertia.f05&quot;,&quot;value&quot;:&quot;3.0 s&quot;,&quot;alt&quot;:&quot;虚拟惯性常数 3.0 s：负载阶跃之后，频率起初以 −2.25 Hz/s 的速率下降，时间常数为 267 ms，最后稳定在 49.40 Hz，不会更低。&quot;,&quot;readouts&quot;:[[&quot;初始斜率&quot;,&quot;−2.25 Hz/s&quot;],[&quot;时间常数&quot;,&quot;267 ms&quot;],[&quot;最低频率&quot;,&quot;49.40 Hz&quot;]]},{&quot;frame&quot;:&quot;ps17-inertia.f06&quot;,&quot;value&quot;:&quot;4.0 s&quot;,&quot;alt&quot;:&quot;虚拟惯性常数 4.0 s：负载阶跃之后，频率起初以 −1.69 Hz/s 的速率下降，时间常数为 356 ms，最后稳定在 49.40 Hz，不会更低。&quot;,&quot;readouts&quot;:[[&quot;初始斜率&quot;,&quot;−1.69 Hz/s&quot;],[&quot;时间常数&quot;,&quot;356 ms&quot;],[&quot;最低频率&quot;,&quot;49.40 Hz&quot;]]},{&quot;frame&quot;:&quot;ps17-inertia.f07&quot;,&quot;value&quot;:&quot;5.0 s&quot;,&quot;alt&quot;:&quot;虚拟惯性常数 5.0 s：负载阶跃之后，频率起初以 −1.35 Hz/s 的速率下降，时间常数为 444 ms，最后稳定在 49.40 Hz，不会更低。&quot;,&quot;readouts&quot;:[[&quot;初始斜率&quot;,&quot;−1.35 Hz/s&quot;],[&quot;时间常数&quot;,&quot;444 ms&quot;],[&quot;最低频率&quot;,&quot;49.40 Hz&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/modern-grids/ps17-inertia.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/modern-grids/ps17-inertia.zh-CN.svg" alt="某一个虚拟惯性常数下负载阶跃之后的频率：它从 50 赫兹沿一条逐渐变平的曲线下降，落到表示稳态值的虚线上，从阶跃时刻画出一条直线表示初始斜率" loading="lazy"></picture></figure>
+
+*图 4　负载阶跃之后孤岛的频率。取 0.5 s 时，频率以 −13.50 Hz/s 开始下降，$$\tau$$ 为 44 ms；取 5 s 时，为 −1.35 Hz/s 和 444 ms。在 AIPE 网站上可以改变虚拟惯性常数。*
+
+只有下垂时，频率随负载一起跳变。控制可以改用转子的方程来决定频率，惯性常数为 $$H$$（单位 s），以额定容量 $$S_r$$（单位 VA）为基准：
+
+$$
+\frac{2 H S_r}{f_0}\,\frac{df}{dt} = P_{set} - K\,(f - f_0) - P
+$$
+
+单独带孤岛时，$$P$$ 就是负载，$$P_{set}$$ 是阶跃前孤岛所带的 5 kW：此时频率为 50 Hz，与频率控制一课相同。阶跃 $$\Delta P$$（单位 W）之后，频率以 $$-\Delta P\,f_0/(2 H S_r)$$ 的速率开始下降，时间常数为 $$\tau$$（单位 s）：
+
+$$
+\tau = \frac{2 H S_r}{f_0 K}, \qquad f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
+$$
+
+这是一阶的下降，所以最低点就是稳态值。这里让 $$H$$ 从 0 变到 5 s；课程设计取 2 s。
+
+单独运行时，不管 $$H$$ 是多少，变换器都立刻供出阶跃的功率：惯量只改变它的频率怎样变化。
+
+## 与发电机组相比
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/modern-grids/ps17-against-set.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/modern-grids/ps17-against-set.zh-CN.svg" alt="两条频率偏差随时间变化的曲线，以稳态偏差的倍数表示：变换器的曲线平滑地降到负一并停在那里；发电机组的曲线降到大约负二点五，回摆之后稳定在负一" loading="lazy"></picture></figure>
+
+*图 5　变换器与发电机组的频率下降，各以自己稳态偏差的倍数表示。频率控制一课中的发电机组，在 10 kW 的阶跃之后，0.41 s 后最低到 48.97 Hz，最后稳定在 49.58 Hz。*
+
+发电机组最低点的深度是它稳态偏差的 2.48 倍，因为它的调速器的响应有 0.5 s 的滞后。
+
+课程设计没有给变换器的下垂设置滞后，所以它的频率不会降到稳态值以下。这个模型只在额定电流以内成立。
+
+## 算例
+
+课程中的逆变器单独带孤岛运行；全部数值都是假设值。
+
+1. 变换器：11.11 kVA，额定功率 10 kW，下垂 4 %，虚拟惯性常数 2 s，频率 50 Hz。它原来带 5 kW，这也是它的给定值，负载阶跃增加 3 kW。
+2. 下垂增益：50 Hz 的 4 % 是 2 Hz，10 kW 除以 2 Hz 得 5 kW/Hz。
+3. 稳态偏差，3 kW 除以 5 kW/Hz：−0.60 Hz。频率稳定在 49.40 Hz。
+4. 初始变化率，3 kW × 50 Hz 除以 2 × 2 s × 11.11 kVA：−3.38 Hz/s。
+5. 时间常数，2 × 2 s × 11.11 kVA 除以 50 Hz × 5 kW/Hz：178 ms。最低点就是稳态的 49.40 Hz。
+6. 阶跃之后的电流，8 kW、额定电压、功率因数为 1：11.5 A（有效值），在额定的 16.04 A 以内。
+7. 端口短路：在 0.785 Ω 后面，电压源本来会给出 294 A；假设的 1.2 pu 限值只允许 19.2 A。
+
+由假设数据得到的模型结果，不是测量值。
+
+## 动手试试
+
+```sh
+python labs/power-systems/ps_grid_forming.py
+python labs/power-systems/ps_grid_forming.py --inertia-constant 0 --no-sweep
+python labs/power-systems/ps_grid_forming.py --droop 0.02 --no-sweep
+```
+
+脚本只需要 Python。
+
+先预测：第三条命令把下垂设为 2 %。算例中的哪些数会变？
+
+## 自测
+
+1. 负载阶跃是 4 kW 而不是 3 kW。求稳态偏差和初始频率变化率。
+2. 虚拟惯性常数是 4 s 而不是 2 s。算例中的哪些数会变，变成多少？
+3. 一个电流源给 5 kW 的电阻负载供电，没有别的电源维持电压。负载阶跃到 8 kW。负载得到多大的电压和功率？
+4. 假设变换器的电感是 5 mH 而不是 2.5 mH。端口短路时电压源本来会给出多大的电流？限值允许多大？
+5. 发电机组的频率为什么会跌到稳态值以下，而变换器的不会？
+
+<details markdown="1"><summary>答案</summary>
+
+1. 4 kW 除以 5 kW/Hz 得 −0.80 Hz，$$-4 \times 50/(2 \times 2 \times 11.11)$$ = −4.50 Hz/s。
+2. 初始变化率变为 −1.69 Hz/s，时间常数变为 356 ms。稳态值仍是 49.40 Hz。
+3. 电流不变，而电阻降到原来的八分之五：电压为 0.625 pu，功率为 3.125 kW。
+4. 电抗加倍到 1.571 Ω，所以电压源本来会给出 147 A。限值仍是 19.2 A：它取决于开关器件。
+5. 发电机组的调速器要滞后一段时间才响应，在它响应之前，转子不断放出能量，继续减速。变换器的下垂没有滞后。
+
+</details>
+
+## AIPE 中的应用
+
+目前还没有 AIPE 工具设计构网型控制。`labs/power-systems/network_design.py` 记录本设计。
+
+## 参考资料
+
+本课由它所依据的各课推导而来；没有转载任何外部资料，学习本课也不需要外部资料。
+
+上一课：[弱电网与短路比](/academy/power-systems/weak-grids-and-short-circuit-ratio-zh/)。下一课：[变换器主导的电网：惯量更小，短路电流更小](/academy/power-systems/low-inertia-systems-zh/)。

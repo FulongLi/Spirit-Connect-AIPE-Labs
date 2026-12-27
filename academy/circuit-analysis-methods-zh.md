@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/foundations/dc-circuit-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/circuit-analysis-methods.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 4c923b6e4ed707a2ba602f0777fc39181d0471c279d3d5fa6e12d384d49c71f7
 title: 节点法、网孔法与等效电路
 track: circuits

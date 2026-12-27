@@ -23,7 +23,9 @@ lesson_type: lesson
 level: undergraduate
 math: true
 module: re.pv
-next_links: []
+next_links:
+- title: Modules, strings and shade
+  url: /academy/renewable-energy/pv-modules-strings-and-partial-shading/
 permalink: /academy/renewable-energy/solar-pv-fundamentals/
 prerequisite_links:
 - title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
@@ -33,7 +35,7 @@ prerequisite_links:
   url: /academy/power-electronics/buck-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/solar-pv-fundamentals.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 2d4d77ce00b8f1071ea0506b9845b19e6b06889f966c93a9ae23ce34be53f60e
 title: 'Solar PV fundamentals: from photons to the maximum power point'
 track: solar-photovoltaics

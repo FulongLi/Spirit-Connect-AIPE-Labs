@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: da3a9a0f8e4f0e8b21d2b2af484be1d77f1f8981378d6e01a8ac828d853c675a
 title: Diode rectifiers, single- and three-phase
 track: ac-dc-and-dc-ac

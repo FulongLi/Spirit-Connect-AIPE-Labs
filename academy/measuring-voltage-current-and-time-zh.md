@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/electronics/measuring-voltage-current-and-time.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 0d40a55ef681df8d8fde83a5aad99617405cdae74f20d4f419ee128e28aceb39
 title: 电压、电流和时间的测量
 track: electronics

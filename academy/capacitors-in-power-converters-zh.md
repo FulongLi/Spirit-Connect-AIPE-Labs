@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 95676a0568a6b81063343d7fc13d2a741227373d101f05d36fed4906250d94b6
 title: 功率变换器中的电容
 track: devices-and-components

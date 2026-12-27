@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/output-filters-l-lc-lcl-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/multilevel-inverters.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 95611f190d537b1ebccb5a50a182fbce1027a4c41fecf98b9e914f07546d7b28
 title: 多电平逆变器：中点钳位、飞跨电容与级联 H 桥
 track: ac-dc-and-dc-ac

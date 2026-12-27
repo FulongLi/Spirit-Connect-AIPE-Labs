@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches/
 render_with_liquid: false
 source_path: curriculum/foundations/electronics/measuring-voltage-current-and-time.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 074100dafc6edb1be576839e2bea4ed6c4f72d8c6dfdfeea91d1a8ea08707c42
 title: Measuring voltage, current and time
 track: electronics

@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/conducted-emi-and-filter-design-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 2db0cd66a3a6ff38a0be8f3363723b97ad5d63c049859951d5ffea4a479b5804
 title: 输入滤波器设计及其与控制环的相互作用
 track: modelling-and-control

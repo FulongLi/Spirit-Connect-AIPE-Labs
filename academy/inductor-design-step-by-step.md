@@ -34,7 +34,7 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 9d6017e8a17f535a657137b29bbcb8312676ecd9a98aa381952abef83edf5623
 title: Inductor design step by step
 track: magnetics-design

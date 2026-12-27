@@ -14,6 +14,7 @@ jobs:
       - run: python tools/sync_ecosystem.py --check
       - run: python tools/sync_community.py --check
       - run: python tools/hub_data.py --check
+      - run: python tools/academy_stages.py --check
       - run: python tools/content_data.py --check
       # Needs the network: every evidence link of a research topic must open without credentials.
       - run: python tools/check_evidence_urls.py

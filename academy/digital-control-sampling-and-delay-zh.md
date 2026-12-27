@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/current-mode-control-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 9628d58db604cda4a52125d4afc384cf2e5942070fcc520b82b9a501c5259bbe
 title: 数字控制：采样、延迟与离散补偿器
 track: modelling-and-control

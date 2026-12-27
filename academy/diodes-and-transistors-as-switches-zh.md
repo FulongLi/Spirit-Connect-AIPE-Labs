@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/electronics/diodes-and-transistors-as-switches.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 82ee69b9fe9d54f2267f54cd64b8b16d43e48cfde7437518efb08d0d67e5ec4b
 title: 用作开关的二极管与晶体管
 track: electronics

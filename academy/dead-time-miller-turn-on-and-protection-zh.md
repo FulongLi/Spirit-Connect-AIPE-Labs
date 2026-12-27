@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/high-side-driving-and-isolation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: a0a42d162b6744c7c5838e8340dd777848c12ea865a623bbfc19d6cb8bef69cc
 title: 死区、米勒误导通与保护
 track: practical-design

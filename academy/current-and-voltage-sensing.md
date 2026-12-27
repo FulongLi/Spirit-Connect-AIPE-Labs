@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/from-schematic-to-prototype/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/current-and-voltage-sensing.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 49c99bab4236d2ecf410a977b75f56cc318b091e6b7d5a634f983e37b74d9ed8
 title: Current and voltage sensing
 track: practical-design

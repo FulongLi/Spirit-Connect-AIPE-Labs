@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/feedback-loop-gain-and-stability-margins/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: c456bc25e0db163a8e21e86c0cb4a29ee32f659de3c2d9bd1d55834550dd6c5b
 title: Voltage-mode control and compensator design
 track: modelling-and-control

@@ -23,15 +23,15 @@ level: undergraduate
 math: true
 module: ps.three-phase
 next_links:
-- title: 'Solar PV fundamentals: from photons to the maximum power point'
-  url: /academy/renewable-energy/solar-pv-fundamentals/
+- title: 'The network in per unit: from single-line diagram to impedance diagram'
+  url: /academy/power-systems/per-unit-network-and-single-line-diagram/
 permalink: /academy/power-systems/three-phase-fundamentals/
 prerequisite_links:
 - title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
   url: /academy/foundations/dc-circuit-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/three-phase-fundamentals.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 0b2d467559891b7cab445549c541abf6814a589f637d9390096147b51e993537
 title: 'Three-phase system fundamentals: balanced operation, power and the per-unit
   system'

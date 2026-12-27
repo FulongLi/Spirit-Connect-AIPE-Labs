@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 907270559552785b51f8f82276d1bcdd93bca14d267dcc964553dc815a2bc3f8
 title: Switching loops and PCB layout
 track: practical-design

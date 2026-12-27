@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/foundations/transfer-functions-and-bode-plots/
 render_with_liquid: false
 source_path: curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 87f9344748b403dbd6094f34919e9471fb1c125c7c4ba87403947fc263abf25f
 title: Feedback, loop gain and stability margins
 track: signals-and-control

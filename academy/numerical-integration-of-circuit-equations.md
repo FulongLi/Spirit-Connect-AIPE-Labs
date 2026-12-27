@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations/
 render_with_liquid: false
 source_path: curriculum/foundations/computation/numerical-integration-of-circuit-equations.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: f1996aacd4d0efaf667601307e328e991636fedde3d1d33bcb9f8bd87949fd3d
 title: Numerical integration of circuit equations
 track: computation

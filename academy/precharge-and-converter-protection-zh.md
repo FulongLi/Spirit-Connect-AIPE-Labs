@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/precharge-and-converter-protection.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 6529744cb2a0f40186d124ef7e1a34fe5bcc387c66261c7233190d835a13e64d
 title: 预充电与变换器保护
 track: practical-design

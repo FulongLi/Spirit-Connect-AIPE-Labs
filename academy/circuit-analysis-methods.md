@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/foundations/dc-circuit-fundamentals/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/circuit-analysis-methods.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 18251a0a716e21d13e02405e8158fbf4bd50ab5b3c0ed4fff3f36c041ab44c96
 title: Node, mesh and equivalent-circuit methods
 track: circuits

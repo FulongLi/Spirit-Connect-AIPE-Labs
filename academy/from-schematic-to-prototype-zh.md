@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/practical-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/from-schematic-to-prototype.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: c162c822b1790c087696f7ce10878c7ca65da34ac49374c4269b025aec02f8af
 title: 从原理图到样机：首次上电计划
 track: practical-design

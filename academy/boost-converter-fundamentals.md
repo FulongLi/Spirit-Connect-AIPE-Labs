@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: c291527879c1260a98fa7c121d94f06559f69840f734fd7ff3ae338824d029cd
 title: 'The boost converter: a higher voltage from a lower one'
 track: dc-dc-conversion

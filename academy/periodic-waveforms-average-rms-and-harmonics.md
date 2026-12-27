@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/periodic-waveforms-average-rms-and-harmonics.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 03a9cdaa663362bf0b8d6423b056f1bf9db6b74d42788764aed6dd12398be8ad
 title: 'Periodic waveforms: average, RMS and harmonics'
 track: circuits

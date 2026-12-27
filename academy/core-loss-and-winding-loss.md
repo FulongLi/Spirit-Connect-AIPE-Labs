@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/inductor-design-step-by-step/
 render_with_liquid: false
 source_path: curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 5777c27df469b262338e252f853288676e11faf03d7a99b2322a2d7d674c0308
 title: Core loss and winding loss
 track: magnetics-design

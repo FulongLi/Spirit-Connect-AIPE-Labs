@@ -26,7 +26,7 @@ prerequisite_links:
   url: /academy/power-electronics/systems-applications/
 render_with_liquid: false
 source_path: curriculum/power-electronics/systems-integration/converter-specification-to-design-review.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 0b6286079b814e0fc11907ca691d330af2de5507987b74efa750f6b2efcb4a6a
 title: 从规格到设计评审
 track: systems-integration

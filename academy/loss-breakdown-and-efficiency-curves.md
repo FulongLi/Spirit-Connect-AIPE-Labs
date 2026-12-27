@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-loss-estimation/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 6aeafc38cadfbb028ed5bb61ed9775b593a38365794f84779d6525667b7f92ca
 title: Loss budget and the efficiency curve
 track: losses-and-thermal

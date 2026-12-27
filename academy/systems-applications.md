@@ -24,7 +24,7 @@ prerequisite_links:
   url: /academy/power-electronics/practical-design/
 render_with_liquid: false
 source_path: curriculum/06-systems-and-applications/README.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: de56721c378e55839fcde9e97c539e099a101dbb5b8c71ec4ef5bbf944401537
 title: Systems and applications
 track: systems-integration

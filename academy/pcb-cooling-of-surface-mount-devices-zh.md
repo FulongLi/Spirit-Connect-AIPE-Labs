@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/thermal-networks-and-heatsink-selection-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 4738d22377bbd8a0a13b38014710670b134419cb46a4b997a0265781de190f3d
 title: 通过电路板为贴片器件散热
 track: losses-and-thermal

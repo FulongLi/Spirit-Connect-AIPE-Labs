@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/computation/python-for-engineering-calculations.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 7a0d86dab8c812c9cfcdad520144fa164cd3217ad93089513b47a3917ac713c1
 title: Python for engineering calculations
 track: computation

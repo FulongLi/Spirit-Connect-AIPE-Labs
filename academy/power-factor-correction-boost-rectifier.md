@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: f09f7bbdaa0a92a93c8c4c4d61e16859a34131753c93d18d730ab43162a800c6
 title: Power factor correction with a boost rectifier
 track: ac-dc-and-dc-ac

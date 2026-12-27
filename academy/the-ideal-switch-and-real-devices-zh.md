@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 6607f6d55f01a7d4e269228b0474f12a8f3d52eb40a701ebf2a65b28b0f561e3
 title: 理想开关与逼近它的实际器件
 track: devices-and-components

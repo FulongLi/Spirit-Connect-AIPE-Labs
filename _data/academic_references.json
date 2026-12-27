@@ -84,7 +84,14 @@
         "Exams",
         "Exam Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
+        "battery-models-and-state-of-charge",
+        "battery-models-and-state-of-charge-zh",
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh"
+      ],
       "level": [
         "Graduate"
       ],
@@ -245,7 +252,12 @@
         "Written Assignments",
         "Instructor Insights"
       ],
-      "lessons": [],
+      "lessons": [
+        "renewable-system-design-study",
+        "renewable-system-design-study-zh",
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -1364,7 +1376,11 @@
         "Problem Set Solutions"
       ],
       "lessons": [
-        "solar-pv-fundamentals"
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
+        "solar-pv-fundamentals",
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
       ],
       "level": [
         "Undergraduate"
@@ -1539,7 +1555,24 @@
         "Written Assignments",
         "Problem Sets"
       ],
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh",
+        "hosting-capacity-and-voltage-rise",
+        "hosting-capacity-and-voltage-rise-zh",
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh",
+        "renewable-system-design-study",
+        "renewable-system-design-study-zh",
+        "storage-technologies-and-sizing",
+        "storage-technologies-and-sizing-zh",
+        "variability-ramps-and-smoothing",
+        "variability-ramps-and-smoothing-zh",
+        "wind-generator-and-converter-concepts",
+        "wind-generator-and-converter-concepts-zh",
+        "wind-turbine-power-and-control-regions",
+        "wind-turbine-power-and-control-regions-zh"
+      ],
       "level": [
         "Undergraduate",
         "Graduate"
@@ -2646,11 +2679,41 @@
         "Open Textbooks"
       ],
       "lessons": [
+        "hosting-capacity-and-voltage-rise",
+        "hosting-capacity-and-voltage-rise-zh",
+        "hvdc-and-dc-distribution",
+        "hvdc-and-dc-distribution-zh",
+        "lines-and-cables",
+        "lines-and-cables-zh",
         "magnetic-circuits-and-inductance",
         "magnetic-circuits-and-inductance-zh",
+        "newton-raphson-power-flow",
+        "newton-raphson-power-flow-zh",
+        "overcurrent-protection-and-coordination",
+        "overcurrent-protection-and-coordination-zh",
+        "per-unit-network-and-single-line-diagram",
+        "per-unit-network-and-single-line-diagram-zh",
         "phasors-impedance-and-ac-power",
         "phasors-impedance-and-ac-power-zh",
-        "three-phase-fundamentals"
+        "power-flow-problem-and-bus-admittance",
+        "power-flow-problem-and-bus-admittance-zh",
+        "pv-storage-hybrid-system",
+        "pv-storage-hybrid-system-zh",
+        "rule-based-and-optimal-dispatch",
+        "rule-based-and-optimal-dispatch-zh",
+        "symmetrical-components",
+        "symmetrical-components-zh",
+        "symmetrical-fault-currents",
+        "symmetrical-fault-currents-zh",
+        "synchronous-generator-in-the-network",
+        "synchronous-generator-in-the-network-zh",
+        "three-phase-fundamentals",
+        "three-phase-transformer-connections",
+        "three-phase-transformer-connections-zh",
+        "unbalanced-faults",
+        "unbalanced-faults-zh",
+        "variability-ramps-and-smoothing",
+        "variability-ramps-and-smoothing-zh"
       ],
       "level": [
         "Undergraduate"
@@ -3533,6 +3596,8 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "battery-management-and-charging",
+        "battery-management-and-charging-zh",
         "boost-converter-fundamentals",
         "boost-converter-fundamentals-zh",
         "buck-boost-converter-fundamentals",
@@ -3576,6 +3641,8 @@
         "llc-gain-curve-fundamentals-zh",
         "loss-breakdown-and-efficiency-curves",
         "loss-breakdown-and-efficiency-curves-zh",
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
         "mosfet-and-igbt-structure",
         "mosfet-and-igbt-structure-zh",
         "multilevel-inverters",
@@ -3586,6 +3653,8 @@
         "power-diodes-and-reverse-recovery-zh",
         "power-factor-correction-boost-rectifier",
         "power-factor-correction-boost-rectifier-zh",
+        "pv-inverter-architectures",
+        "pv-inverter-architectures-zh",
         "reading-a-power-device-datasheet",
         "reading-a-power-device-datasheet-zh",
         "safe-operating-area",
@@ -3957,8 +4026,20 @@
         "Exam Solutions"
       ],
       "lessons": [
+        "dc-machine-model-and-torque-speed-curve",
+        "dc-machine-model-and-torque-speed-curve-zh",
         "dq-frame-and-current-loop",
-        "dq-frame-and-current-loop-zh"
+        "dq-frame-and-current-loop-zh",
+        "force-torque-and-back-emf",
+        "force-torque-and-back-emf-zh",
+        "losses-efficiency-and-ratings-of-machines",
+        "losses-efficiency-and-ratings-of-machines-zh",
+        "pmsm-construction-flux-and-back-emf",
+        "pmsm-construction-flux-and-back-emf-zh",
+        "wind-generator-and-converter-concepts",
+        "wind-generator-and-converter-concepts-zh",
+        "windings-mmf-and-the-rotating-field",
+        "windings-mmf-and-the-rotating-field-zh"
       ],
       "level": [
         "Graduate"
@@ -4168,7 +4249,14 @@
         "Problem Sets",
         "Problem Set Solutions"
       ],
-      "lessons": [],
+      "lessons": [
+        "frequency-control-and-droop",
+        "frequency-control-and-droop-zh",
+        "swing-equation-and-equal-area-criterion",
+        "swing-equation-and-equal-area-criterion-zh",
+        "voltage-stability-and-the-pv-curve",
+        "voltage-stability-and-the-pv-curve-zh"
+      ],
       "level": [
         "Graduate"
       ],
@@ -4592,7 +4680,12 @@
       "learning_resource_types": [
         "Lecture Notes"
       ],
-      "lessons": [],
+      "lessons": [
+        "energy-power-and-conversion-efficiency",
+        "energy-power-and-conversion-efficiency-zh",
+        "wind-turbine-power-and-control-regions",
+        "wind-turbine-power-and-control-regions-zh"
+      ],
       "level": [
         "Undergraduate"
       ],
@@ -4781,7 +4874,15 @@
         "Activity Assignments"
       ],
       "lessons": [
-        "solar-pv-fundamentals"
+        "maximum-power-point-tracking",
+        "maximum-power-point-tracking-zh",
+        "pv-inverter-architectures",
+        "pv-inverter-architectures-zh",
+        "pv-modules-strings-and-partial-shading",
+        "pv-modules-strings-and-partial-shading-zh",
+        "solar-pv-fundamentals",
+        "solar-resource-and-array-yield",
+        "solar-resource-and-array-yield-zh"
       ],
       "level": [
         "Undergraduate"

@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/transfer-functions-and-bode-plots-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/averaging-and-the-buck-small-signal-model.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 6646b800c79d1687ed92709d854cce2a39fbfbae69fc23f2de78ba81f6a15796
 title: 平均法与 Buck 变换器的小信号模型
 track: modelling-and-control

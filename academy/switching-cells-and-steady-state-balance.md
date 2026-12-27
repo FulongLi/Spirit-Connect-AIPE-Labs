@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 72b246f250b868525c7eb48aa9fda578d7f06bff00dd771f42b6752adf53e3d9
 title: 'The switching cell: buck, boost and the half-bridge'
 track: dc-dc-conversion

@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/complex-numbers-for-ac-circuits.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 99b37a5e4e5103010e5fa378f96f0324efbddb52edb2b5727e9fc8e8b2f6aba9
 title: Complex numbers for AC circuits
 track: circuits

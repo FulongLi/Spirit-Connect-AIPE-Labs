@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 182233b2d5d8d5000e03813559a18ead02df52d3d12c4242eb2decd2ca00e05a
 title: Buck-Boost 变换器基础
 track: dc-dc-conversion

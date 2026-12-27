@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/reading-a-power-device-datasheet/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 18e7a4197338d98611948c7f127f885126469178bed54a31a5c2e09edead1999
 title: Conduction and switching behaviour of MOSFETs and IGBTs
 track: devices-and-components

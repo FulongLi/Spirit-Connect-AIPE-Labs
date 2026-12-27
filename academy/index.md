@@ -61,6 +61,38 @@ Start with orientation and the foundation bridge. Outlines describe planned cove
 | [反馈、环路增益与稳定裕度](/academy/foundations/feedback-loop-gain-and-stability-margins-zh/) | lesson | draft | 60 |
 | [Transfer functions and Bode plots](/academy/foundations/transfer-functions-and-bode-plots/) | lesson | draft | 60 |
 | [传递函数与波特图](/academy/foundations/transfer-functions-and-bode-plots-zh/) | lesson | draft | 60 |
+| [The DC machine: armature circuit and torque-speed line](/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/) | lesson | draft | 50 |
+| [直流电机：电枢回路与机械特性](/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/) | lesson | draft | 50 |
+| [The induction machine: slip and the equivalent circuit](/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/) | lesson | draft | 45 |
+| [感应电机：转差率与等效电路](/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/) | lesson | draft | 45 |
+| [The torque-speed curve, starting and the two tests](/academy/machines-and-drives/induction-machine-torque-speed-and-starting/) | lesson | draft | 50 |
+| [机械特性、起动与两项试验](/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/) | lesson | draft | 50 |
+| [The permanent-magnet machine: magnets, flux linkage and back-EMF](/academy/machines-and-drives/pmsm-construction-flux-and-back-emf/) | lesson | draft | 45 |
+| [永磁同步电机：磁体、磁链与反电动势](/academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/) | lesson | draft | 45 |
+| [The synchronous machine: a rotor locked to the field](/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/) | lesson | draft | 50 |
+| [同步电机：与旋转磁场同步的转子](/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/) | lesson | draft | 50 |
+| [The DC drive: a current loop inside a speed loop](/academy/machines-and-drives/dc-drive-with-cascaded-control/) | lesson | draft | 50 |
+| [直流调速系统：电流内环与转速外环](/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/) | lesson | draft | 50 |
+| [Field-oriented control of the induction machine](/academy/machines-and-drives/field-oriented-control-of-induction-machines/) | lesson | draft | 50 |
+| [感应电机的磁场定向控制](/academy/machines-and-drives/field-oriented-control-of-induction-machines-zh/) | lesson | draft | 50 |
+| [Field-oriented control of the permanent-magnet machine](/academy/machines-and-drives/field-oriented-control-of-pmsm/) | lesson | draft | 55 |
+| [永磁同步电机的磁场定向控制](/academy/machines-and-drives/field-oriented-control-of-pmsm-zh/) | lesson | draft | 55 |
+| [The mechanical side: load, inertia and four quadrants](/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/) | lesson | draft | 45 |
+| [机械侧：负载、转动惯量与四象限运行](/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/) | lesson | draft | 45 |
+| [More torque per ampere, more speed per volt: MTPA and field weakening](/academy/machines-and-drives/mtpa-and-field-weakening/) | lesson | draft | 50 |
+| [最大转矩电流比与弱磁控制](/academy/machines-and-drives/mtpa-and-field-weakening-zh/) | lesson | draft | 50 |
+| [dq models of AC machines: the machine as two DC circuits](/academy/machines-and-drives/space-vectors-and-machine-dq-equations/) | lesson | draft | 50 |
+| [交流电机的 dq 模型：把电机看成两个直流回路](/academy/machines-and-drives/space-vectors-and-machine-dq-equations-zh/) | lesson | draft | 50 |
+| [Volts-per-hertz control: changing the speed and keeping the flux](/academy/machines-and-drives/volts-per-hertz-control/) | lesson | draft | 50 |
+| [恒压频比控制：变速而保持磁通](/academy/machines-and-drives/volts-per-hertz-control-zh/) | lesson | draft | 50 |
+| [Force, torque and back-EMF: one coil in a field](/academy/machines-and-drives/force-torque-and-back-emf/) | lesson | draft | 45 |
+| [力、转矩与反电动势：磁场中的一个线圈](/academy/machines-and-drives/force-torque-and-back-emf-zh/) | lesson | draft | 45 |
+| [Losses, efficiency and ratings: what a nameplate promises](/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/) | lesson | draft | 45 |
+| [损耗、效率与额定值：铭牌承诺了什么](/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/) | lesson | draft | 45 |
+| [The power transformer: tests, losses and regulation](/academy/machines-and-drives/transformer-tests-losses-and-regulation/) | lesson | draft | 45 |
+| [电力变压器：试验、损耗与电压调整率](/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/) | lesson | draft | 45 |
+| [Windings and the rotating field](/academy/machines-and-drives/windings-mmf-and-the-rotating-field/) | lesson | draft | 45 |
+| [绕组与旋转磁场](/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/) | lesson | draft | 45 |
 | [Diode rectifiers, single- and three-phase](/academy/power-electronics/diode-rectifiers-single-and-three-phase/) | lesson | draft | 50 |
 | [二极管整流：单相与三相](/academy/power-electronics/diode-rectifiers-single-and-three-phase-zh/) | lesson | draft | 50 |
 | [The dq frame and the current loop](/academy/power-electronics/dq-frame-and-current-loop/) | lesson | draft | 50 |
@@ -172,7 +204,77 @@ Start with orientation and the foundation bridge. Outlines describe planned cove
 | [换流回路与 PCB 布局](/academy/power-electronics/switching-loops-and-pcb-layout-zh/) | lesson | draft | 50 |
 | [From specification to design review](/academy/power-electronics/converter-specification-to-design-review/) | lesson | draft | 50 |
 | [从规格到设计评审](/academy/power-electronics/converter-specification-to-design-review-zh/) | lesson | draft | 50 |
+| [Lines and cables: resistance, reactance and voltage drop](/academy/power-systems/lines-and-cables/) | lesson | draft | 50 |
+| [线路与电缆：电阻、电抗与电压降落](/academy/power-systems/lines-and-cables-zh/) | lesson | draft | 50 |
+| [The network in per unit: from single-line diagram to impedance diagram](/academy/power-systems/per-unit-network-and-single-line-diagram/) | lesson | draft | 50 |
+| [标幺制下的电网：从单线图到阻抗图](/academy/power-systems/per-unit-network-and-single-line-diagram-zh/) | lesson | draft | 50 |
 | [Three-phase system fundamentals: balanced operation, power and the per-unit system](/academy/power-systems/three-phase-fundamentals/) | lesson | available | 120 |
+| [Frequency control: inertia, droop and bringing the frequency back](/academy/power-systems/frequency-control-and-droop/) | lesson | draft | 55 |
+| [频率控制：惯量、下垂与频率恢复](/academy/power-systems/frequency-control-and-droop-zh/) | lesson | draft | 55 |
+| [The swing equation and the equal-area criterion](/academy/power-systems/swing-equation-and-equal-area-criterion/) | lesson | draft | 60 |
+| [摇摆方程与等面积定则](/academy/power-systems/swing-equation-and-equal-area-criterion-zh/) | lesson | draft | 60 |
+| [Voltage stability: how much power a feeder can deliver](/academy/power-systems/voltage-stability-and-the-pv-curve/) | lesson | draft | 55 |
+| [电压稳定：一条馈线能输送多少功率](/academy/power-systems/voltage-stability-and-the-pv-curve-zh/) | lesson | draft | 55 |
+| [The synchronous generator in the network: a voltage behind a reactance](/academy/power-systems/synchronous-generator-in-the-network/) | lesson | draft | 55 |
+| [电网中的同步发电机：电抗后的电动势](/academy/power-systems/synchronous-generator-in-the-network-zh/) | lesson | draft | 55 |
+| [Transformers in the network: connections, vector groups and taps](/academy/power-systems/three-phase-transformer-connections/) | lesson | draft | 55 |
+| [电网中的变压器：联结方式、联结组别与分接头](/academy/power-systems/three-phase-transformer-connections-zh/) | lesson | draft | 55 |
+| [Grid codes, reactive support and fault ride-through](/academy/power-systems/grid-codes-and-fault-ride-through/) | lesson | draft | 55 |
+| [并网导则、无功支撑与故障穿越](/academy/power-systems/grid-codes-and-fault-ride-through-zh/) | lesson | draft | 55 |
+| [The grid-following converter and its PLL](/academy/power-systems/grid-following-converter-and-pll/) | lesson | draft | 55 |
+| [跟网型变换器及其锁相环](/academy/power-systems/grid-following-converter-and-pll-zh/) | lesson | draft | 55 |
+| [Grid-forming converters: droop and virtual inertia](/academy/power-systems/grid-forming-converters/) | lesson | draft | 55 |
+| [构网型变换器：下垂与虚拟惯量](/academy/power-systems/grid-forming-converters-zh/) | lesson | draft | 55 |
+| [DC networks: from the DC link to HVDC](/academy/power-systems/hvdc-and-dc-distribution/) | lesson | draft | 55 |
+| [直流网络：从直流母线到高压直流输电](/academy/power-systems/hvdc-and-dc-distribution-zh/) | lesson | draft | 55 |
+| [Converter-dominated grids: less inertia, less fault current](/academy/power-systems/low-inertia-systems/) | lesson | draft | 55 |
+| [变换器主导的电网：惯量更小，短路电流更小](/academy/power-systems/low-inertia-systems-zh/) | lesson | draft | 55 |
+| [Microgrids: islanding, sharing and coming back](/academy/power-systems/microgrid-structure-and-droop-control/) | lesson | draft | 55 |
+| [微电网：孤岛运行、功率分担与重新并网](/academy/power-systems/microgrid-structure-and-droop-control-zh/) | lesson | draft | 55 |
+| [Weak grids and the short-circuit ratio](/academy/power-systems/weak-grids-and-short-circuit-ratio/) | lesson | draft | 55 |
+| [弱电网与短路比](/academy/power-systems/weak-grids-and-short-circuit-ratio-zh/) | lesson | draft | 55 |
+| [Newton-Raphson power flow: voltages, flows and losses](/academy/power-systems/newton-raphson-power-flow/) | lesson | draft | 60 |
+| [牛顿-拉夫逊潮流：电压、潮流与损耗](/academy/power-systems/newton-raphson-power-flow-zh/) | lesson | draft | 60 |
+| [Overcurrent protection: seeing a fault and clearing it in order](/academy/power-systems/overcurrent-protection-and-coordination/) | lesson | draft | 55 |
+| [过电流保护：发现故障并按顺序切除](/academy/power-systems/overcurrent-protection-and-coordination-zh/) | lesson | draft | 55 |
+| [The power-flow problem and the bus admittance matrix](/academy/power-systems/power-flow-problem-and-bus-admittance/) | lesson | draft | 55 |
+| [潮流问题与节点导纳矩阵](/academy/power-systems/power-flow-problem-and-bus-admittance-zh/) | lesson | draft | 55 |
+| [Symmetrical components: three balanced sets for one unbalanced one](/academy/power-systems/symmetrical-components/) | lesson | draft | 55 |
+| [对称分量法：把一组不对称量分解为三组对称量](/academy/power-systems/symmetrical-components-zh/) | lesson | draft | 55 |
+| [Three-phase faults and the short-circuit level](/academy/power-systems/symmetrical-fault-currents/) | lesson | draft | 55 |
+| [三相短路与短路容量](/academy/power-systems/symmetrical-fault-currents-zh/) | lesson | draft | 55 |
+| [Unbalanced faults: one phase to earth, two phases, two phases to earth](/academy/power-systems/unbalanced-faults/) | lesson | draft | 55 |
+| [不对称故障：单相接地、两相短路与两相接地](/academy/power-systems/unbalanced-faults-zh/) | lesson | draft | 55 |
+| [Energy, power and efficiency: counting what a source delivers](/academy/renewable-energy/energy-power-and-conversion-efficiency/) | lesson | draft | 40 |
+| [能量、功率与效率：衡量一个电源能提供多少](/academy/renewable-energy/energy-power-and-conversion-efficiency-zh/) | lesson | draft | 40 |
+| [Battery management: limits, balancing and charging](/academy/renewable-energy/battery-management-and-charging/) | lesson | draft | 45 |
+| [电池管理：限值、均衡与充电](/academy/renewable-energy/battery-management-and-charging-zh/) | lesson | draft | 45 |
+| [The battery as a circuit: open-circuit voltage, resistance and state of charge](/academy/renewable-energy/battery-models-and-state-of-charge/) | lesson | draft | 50 |
+| [把电池看成电路：开路电压、内阻与荷电状态](/academy/renewable-energy/battery-models-and-state-of-charge-zh/) | lesson | draft | 50 |
+| [Storage: energy, power and how often](/academy/renewable-energy/storage-technologies-and-sizing/) | lesson | draft | 45 |
+| [储能：能量、功率与循环次数](/academy/renewable-energy/storage-technologies-and-sizing-zh/) | lesson | draft | 45 |
+| [Voltage rise and hosting capacity: how much a feeder can take](/academy/renewable-energy/hosting-capacity-and-voltage-rise/) | lesson | draft | 45 |
+| [电压抬升与承载力：一条馈线能接纳多少](/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/) | lesson | draft | 45 |
+| [A hybrid plant: array, turbine and battery on one DC bus](/academy/renewable-energy/pv-storage-hybrid-system/) | lesson | draft | 50 |
+| [混合电站：光伏、风电与电池共用一条直流母线](/academy/renewable-energy/pv-storage-hybrid-system-zh/) | lesson | draft | 50 |
+| [A design study: sizing array, battery and inverter for a site](/academy/renewable-energy/renewable-system-design-study/) | lesson | draft | 55 |
+| [设计研究：为一个场址确定光伏、电池与逆变器容量](/academy/renewable-energy/renewable-system-design-study-zh/) | lesson | draft | 55 |
+| [Energy management: a rule, and something better than a rule](/academy/renewable-energy/rule-based-and-optimal-dispatch/) | lesson | draft | 50 |
+| [能量管理：规则调度与优化调度](/academy/renewable-energy/rule-based-and-optimal-dispatch-zh/) | lesson | draft | 50 |
+| [Variability: ramps, smoothing and curtailment](/academy/renewable-energy/variability-ramps-and-smoothing/) | lesson | draft | 45 |
+| [波动性：功率爬坡、平滑与限电](/academy/renewable-energy/variability-ramps-and-smoothing-zh/) | lesson | draft | 45 |
+| [Maximum power point tracking: how the converter finds the point and stays on it](/academy/renewable-energy/maximum-power-point-tracking/) | lesson | draft | 50 |
+| [最大功率点跟踪：变换器如何找到并守住最大功率点](/academy/renewable-energy/maximum-power-point-tracking-zh/) | lesson | draft | 50 |
+| [From array to grid: system architectures and the DC link](/academy/renewable-energy/pv-inverter-architectures/) | lesson | draft | 50 |
+| [从阵列到电网：系统结构与直流母线](/academy/renewable-energy/pv-inverter-architectures-zh/) | lesson | draft | 50 |
+| [Modules, strings and shade](/academy/renewable-energy/pv-modules-strings-and-partial-shading/) | lesson | draft | 50 |
+| [组件、组串与遮挡](/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/) | lesson | draft | 50 |
 | [Solar PV fundamentals: from photons to the maximum power point](/academy/renewable-energy/solar-pv-fundamentals/) | lesson | available | 120 |
+| [Sun on the array: resource, temperature and yield](/academy/renewable-energy/solar-resource-and-array-yield/) | lesson | draft | 45 |
+| [阵列上的阳光：资源、温度与发电量](/academy/renewable-energy/solar-resource-and-array-yield-zh/) | lesson | draft | 45 |
+| [Wind generators and their converters](/academy/renewable-energy/wind-generator-and-converter-concepts/) | lesson | draft | 50 |
+| [风力发电机及其变换器](/academy/renewable-energy/wind-generator-and-converter-concepts-zh/) | lesson | draft | 50 |
+| [Wind turbines: the power in the wind and the power curve](/academy/renewable-energy/wind-turbine-power-and-control-regions/) | lesson | draft | 50 |
+| [风力机：风中的功率与功率曲线](/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/) | lesson | draft | 50 |
 
 Core practice uses open tools. Commercial variants are optional. [Discover AIPE capabilities](/aipe.md).

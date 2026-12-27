@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 0e377ef247128ff5fcc72a80b3b714871efee393efb24344c544e0768b421fe5
 title: Boost 变换器：从低电压得到高电压
 track: dc-dc-conversion

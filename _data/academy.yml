@@ -218,8 +218,6 @@ stages:
     hub: [devices, converters, magnetics, control]
     examples: [site.converter-netlists, site.ccm-analysis-scripts, site.llc-fha-gain]
     planned_labs: true
-  # Power Systems and Renewable Energy each have one complete English lesson in
-  # v0.2; their Chinese entry points still show a planned state.
   - number: "03"
     key: power-systems
     url: /academy/power-systems/
@@ -233,21 +231,93 @@ stages:
       zh: [电网接口, 微电网, 固态变压器, 稳定性]
     lessons:
       - /academy/power-systems/three-phase-fundamentals/
+      - /academy/power-systems/per-unit-network-and-single-line-diagram/
+      - /academy/power-systems/per-unit-network-and-single-line-diagram-zh/
+      - /academy/power-systems/lines-and-cables/
+      - /academy/power-systems/lines-and-cables-zh/
+      - /academy/power-systems/three-phase-transformer-connections/
+      - /academy/power-systems/three-phase-transformer-connections-zh/
+      - /academy/power-systems/synchronous-generator-in-the-network/
+      - /academy/power-systems/synchronous-generator-in-the-network-zh/
+      - /academy/power-systems/power-flow-problem-and-bus-admittance/
+      - /academy/power-systems/power-flow-problem-and-bus-admittance-zh/
+      - /academy/power-systems/newton-raphson-power-flow/
+      - /academy/power-systems/newton-raphson-power-flow-zh/
+      - /academy/power-systems/symmetrical-fault-currents/
+      - /academy/power-systems/symmetrical-fault-currents-zh/
+      - /academy/power-systems/symmetrical-components/
+      - /academy/power-systems/symmetrical-components-zh/
+      - /academy/power-systems/unbalanced-faults/
+      - /academy/power-systems/unbalanced-faults-zh/
+      - /academy/power-systems/overcurrent-protection-and-coordination/
+      - /academy/power-systems/overcurrent-protection-and-coordination-zh/
+      - /academy/power-systems/swing-equation-and-equal-area-criterion/
+      - /academy/power-systems/swing-equation-and-equal-area-criterion-zh/
+      - /academy/power-systems/voltage-stability-and-the-pv-curve/
+      - /academy/power-systems/voltage-stability-and-the-pv-curve-zh/
+      - /academy/power-systems/frequency-control-and-droop/
+      - /academy/power-systems/frequency-control-and-droop-zh/
+      - /academy/power-systems/grid-following-converter-and-pll/
+      - /academy/power-systems/grid-following-converter-and-pll-zh/
+      - /academy/power-systems/grid-codes-and-fault-ride-through/
+      - /academy/power-systems/grid-codes-and-fault-ride-through-zh/
+      - /academy/power-systems/weak-grids-and-short-circuit-ratio/
+      - /academy/power-systems/weak-grids-and-short-circuit-ratio-zh/
+      - /academy/power-systems/grid-forming-converters/
+      - /academy/power-systems/grid-forming-converters-zh/
+      - /academy/power-systems/low-inertia-systems/
+      - /academy/power-systems/low-inertia-systems-zh/
+      - /academy/power-systems/hvdc-and-dc-distribution/
+      - /academy/power-systems/hvdc-and-dc-distribution-zh/
+      - /academy/power-systems/microgrid-structure-and-droop-control/
+      - /academy/power-systems/microgrid-structure-and-droop-control-zh/
     hub: [microgrids, systems]
-  # Electric Machines and Drives is a subject of the Academy curriculum since the curriculum map; all of its
-  # lessons are planned, so both entry points show a planned state. Its colour is the orange of the figure style.
+  # Electric Machines and Drives is a subject of the Academy curriculum since the curriculum map. Its colour is
+  # the orange of the figure style.
   - number: "04"
     key: machines-and-drives
     url: /academy/machines-and-drives/
     color: "#c8641e"
     title: {en: "Electric Machines and Drives", zh: "电机与驱动"}
     summary:
-      en: "From electromechanical energy conversion to the machines and the drives that control them. Every lesson is still planned."
-      zh: "从机电能量转换，到各类电机及其驱动控制。目前所有课程都还在计划中。"
+      en: "From electromechanical energy conversion to the machines and the drives that control them."
+      zh: "从机电能量转换，到各类电机及其驱动控制。"
     topics:
       en: [Energy Conversion, DC Machines, Induction Machines, Synchronous Machines, Drives]
       zh: [机电能量转换, 直流电机, 感应电机, 同步电机, 驱动]
-    lessons: []
+    lessons:
+      - /academy/machines-and-drives/force-torque-and-back-emf/
+      - /academy/machines-and-drives/force-torque-and-back-emf-zh/
+      - /academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/
+      - /academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/
+      - /academy/machines-and-drives/transformer-tests-losses-and-regulation/
+      - /academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/
+      - /academy/machines-and-drives/windings-mmf-and-the-rotating-field/
+      - /academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/
+      - /academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/
+      - /academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/
+      - /academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/
+      - /academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/
+      - /academy/machines-and-drives/dc-drive-with-cascaded-control/
+      - /academy/machines-and-drives/dc-drive-with-cascaded-control-zh/
+      - /academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/
+      - /academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/
+      - /academy/machines-and-drives/induction-machine-torque-speed-and-starting/
+      - /academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/
+      - /academy/machines-and-drives/volts-per-hertz-control/
+      - /academy/machines-and-drives/volts-per-hertz-control-zh/
+      - /academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/
+      - /academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/
+      - /academy/machines-and-drives/pmsm-construction-flux-and-back-emf/
+      - /academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/
+      - /academy/machines-and-drives/space-vectors-and-machine-dq-equations/
+      - /academy/machines-and-drives/space-vectors-and-machine-dq-equations-zh/
+      - /academy/machines-and-drives/field-oriented-control-of-pmsm/
+      - /academy/machines-and-drives/field-oriented-control-of-pmsm-zh/
+      - /academy/machines-and-drives/mtpa-and-field-weakening/
+      - /academy/machines-and-drives/mtpa-and-field-weakening-zh/
+      - /academy/machines-and-drives/field-oriented-control-of-induction-machines/
+      - /academy/machines-and-drives/field-oriented-control-of-induction-machines-zh/
     hub: []
   - number: "05"
     key: renewable-energy
@@ -261,7 +331,37 @@ stages:
       en: [Solar PV, Wind, Energy Storage, Energy Conversion, Grid Integration]
       zh: [光伏, 风电, 储能, 能量转换, 并网]
     lessons:
+      - /academy/renewable-energy/energy-power-and-conversion-efficiency/
+      - /academy/renewable-energy/energy-power-and-conversion-efficiency-zh/
       - /academy/renewable-energy/solar-pv-fundamentals/
+      - /academy/renewable-energy/pv-modules-strings-and-partial-shading/
+      - /academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/
+      - /academy/renewable-energy/maximum-power-point-tracking/
+      - /academy/renewable-energy/maximum-power-point-tracking-zh/
+      - /academy/renewable-energy/solar-resource-and-array-yield/
+      - /academy/renewable-energy/solar-resource-and-array-yield-zh/
+      - /academy/renewable-energy/pv-inverter-architectures/
+      - /academy/renewable-energy/pv-inverter-architectures-zh/
+      - /academy/renewable-energy/storage-technologies-and-sizing/
+      - /academy/renewable-energy/storage-technologies-and-sizing-zh/
+      - /academy/renewable-energy/battery-models-and-state-of-charge/
+      - /academy/renewable-energy/battery-models-and-state-of-charge-zh/
+      - /academy/renewable-energy/battery-management-and-charging/
+      - /academy/renewable-energy/battery-management-and-charging-zh/
+      - /academy/renewable-energy/wind-turbine-power-and-control-regions/
+      - /academy/renewable-energy/wind-turbine-power-and-control-regions-zh/
+      - /academy/renewable-energy/wind-generator-and-converter-concepts/
+      - /academy/renewable-energy/wind-generator-and-converter-concepts-zh/
+      - /academy/renewable-energy/hosting-capacity-and-voltage-rise/
+      - /academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/
+      - /academy/renewable-energy/variability-ramps-and-smoothing/
+      - /academy/renewable-energy/variability-ramps-and-smoothing-zh/
+      - /academy/renewable-energy/pv-storage-hybrid-system/
+      - /academy/renewable-energy/pv-storage-hybrid-system-zh/
+      - /academy/renewable-energy/rule-based-and-optimal-dispatch/
+      - /academy/renewable-energy/rule-based-and-optimal-dispatch-zh/
+      - /academy/renewable-energy/renewable-system-design-study/
+      - /academy/renewable-energy/renewable-system-design-study-zh/
     hub: [storage]
     resources:
       - url: /power/microgrids/

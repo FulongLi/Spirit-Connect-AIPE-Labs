@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/foundations/rlc-circuits-and-resonance-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/mathematics/vectors-matrices-and-state-space.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
 source_sha256: 867b78d8595c76b6cbf57bb356afe92a3a67cc4dc9c2b53ffd00278aff773eed
 title: 向量、矩阵与状态空间
 track: mathematics
