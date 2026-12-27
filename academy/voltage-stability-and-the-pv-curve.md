@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-systems/symmetrical-fault-currents/
 render_with_liquid: false
 source_path: curriculum/power-systems/dynamics-and-stability/voltage-stability-and-the-pv-curve.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 9e1c42239b8178a441525a304e6cc9d0687a18abf09aa742e2f9e3b797dce29f
 title: 'Voltage stability: how much power a feeder can deliver'
 track: dynamics-and-stability

@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-systems/symmetrical-fault-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/dynamics-and-stability/voltage-stability-and-the-pv-curve.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 31fbfad2416c1480bdc7bb649fe7dfb3876d5ead3017bbd3b9b525e14c367d05
 title: 电压稳定：一条馈线能输送多少功率
 track: dynamics-and-stability

@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: fd9c4b09723411a6112ab55a442512a55be85a3475666fc66250e6145518d456
 title: 'Force, torque and back-EMF: one coil in a field'
 track: machine-fundamentals

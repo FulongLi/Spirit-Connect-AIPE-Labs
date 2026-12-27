@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/dc-drive-with-cascaded-control-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-pmsm.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 847df0a64a9f83954231dd3b347a05b108bb8f40503d857bb5ba6cd33ad1c590
 title: 永磁同步电机的磁场定向控制
 track: drives-and-control

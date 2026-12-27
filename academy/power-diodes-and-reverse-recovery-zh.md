@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: a294d54290ef1ddd80513ba0e04235490471de63ece3c474792191db535f7ddf
 title: 功率二极管与反向恢复
 track: devices-and-components

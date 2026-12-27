@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/foundations/vectors-matrices-and-state-space-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/power-flow-problem-and-bus-admittance.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 210935adcea443685cb691e77d800014cea8aac5c4388cbdcc609291e422edf3
 title: 潮流问题与节点导纳矩阵
 track: network-analysis

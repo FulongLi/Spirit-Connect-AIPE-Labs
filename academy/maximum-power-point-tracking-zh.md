@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: eff5bee7549811e57625c8b8e34fe70f929163966d110244f2ad9053d979927e
 title: 最大功率点跟踪：变换器如何找到并守住最大功率点
 track: solar-photovoltaics

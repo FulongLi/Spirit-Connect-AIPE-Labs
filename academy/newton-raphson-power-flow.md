@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/foundations/python-for-engineering-calculations/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/newton-raphson-power-flow.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1ac05a3fe3c41fe3542d5ba88af0302e476542f83563ed7f5b4d81e664b0c809
 title: 'Newton-Raphson power flow: voltages, flows and losses'
 track: network-analysis

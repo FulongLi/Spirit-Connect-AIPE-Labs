@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/phasors-impedance-and-ac-power-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 3ad17038a2081098ff6360d0bfcc5d19911386c9a7c3d637d18c2627586d3cf8
 title: 电网中的同步发电机：电抗后的电动势
 track: machines-and-transformers

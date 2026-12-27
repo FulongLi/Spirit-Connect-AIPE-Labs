@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/transformer-design-for-converters-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: b29417680cbf73da09a0ae4a02a9274681549607d641b9f3cc89f0d73f63e8e3
 title: 电网中的变压器：联结方式、联结组别与分接头
 track: machines-and-transformers

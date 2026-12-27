@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 6df164929f45994deeb90ffb11f1bfcf19efddbf56a73861e62d9745f2e5d3c4
 title: 感应电机：转差率与等效电路
 track: dc-and-ac-machines

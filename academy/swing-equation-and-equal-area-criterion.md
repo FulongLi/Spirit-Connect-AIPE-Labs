@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/numerical-integration-of-circuit-equations/
 render_with_liquid: false
 source_path: curriculum/power-systems/dynamics-and-stability/swing-equation-and-equal-area-criterion.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: ac382e266c7a79ea9d190dbd107c0d4425ad963a1c3a16c21815a385fa405de6
 title: The swing equation and the equal-area criterion
 track: dynamics-and-stability

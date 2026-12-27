@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-systems/symmetrical-fault-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/unbalanced-faults.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 9389c556f86b5241f33fe75e750e9ff6412f3311b1ce2d01b2bd37c5605ced5c
 title: 不对称故障：单相接地、两相短路与两相接地
 track: network-analysis

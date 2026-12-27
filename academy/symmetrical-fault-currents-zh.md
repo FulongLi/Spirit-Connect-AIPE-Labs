@@ -35,7 +35,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/symmetrical-fault-currents.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: c3d56293f17a5781381ef1f816211db36762bb95d4d5358811505c45c0204fcc
 title: 三相短路与短路容量
 track: network-analysis

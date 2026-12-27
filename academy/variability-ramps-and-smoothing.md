@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/renewable-energy/storage-technologies-and-sizing/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/variability-ramps-and-smoothing.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: d23dc183aa362542652188bbeea5843569193e4c0d46de010f3dcdea6aadebf0
 title: 'Variability: ramps, smoothing and curtailment'
 track: grid-integration-and-systems

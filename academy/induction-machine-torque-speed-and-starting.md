@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/circuit-analysis-methods/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 7c34e8f151499b0238cdce81e7922e2daf5f029ff8ad254c9234d577b9087af9
 title: The torque-speed curve, starting and the two tests
 track: dc-and-ac-machines

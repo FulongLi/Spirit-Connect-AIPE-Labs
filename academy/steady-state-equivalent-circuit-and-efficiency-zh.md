@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 12c14b34ead01197dae8d2234146deb1a99631e5eded51afc0e67c7a875799ba
 title: 稳态等效电路：计入损耗的变比
 track: dc-dc-conversion

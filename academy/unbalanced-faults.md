@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-systems/symmetrical-fault-currents/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/unbalanced-faults.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: a339b3b3c9fead9a023383141d3421730f76c68466a5f95a9441b31f73c36d20
 title: 'Unbalanced faults: one phase to earth, two phases, two phases to earth'
 track: network-analysis

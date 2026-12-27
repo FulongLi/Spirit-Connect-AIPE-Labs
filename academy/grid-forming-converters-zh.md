@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-systems/frequency-control-and-droop-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-forming-converters.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 436ea4b246dc2d9b087cafca98cba5c4d183c5e0e87d0dfc78c6da0368e78969
 title: 构网型变换器：下垂与虚拟惯量
 track: modern-grids

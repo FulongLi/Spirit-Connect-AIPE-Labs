@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/04-modeling-and-control/README.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 558e6d1cb6338cc57dc586c766401bc65f3c6d9fcd37789476b8b4be7a00e012
 title: Dynamics, transfer functions and control
 track: modelling-and-control

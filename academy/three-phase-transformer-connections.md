@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/transformer-design-for-converters/
 render_with_liquid: false
 source_path: curriculum/power-systems/machines-and-transformers/three-phase-transformer-connections.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: edb7aff14ef1041a63ccf59cd58429395687e8d094b8b806ea90a362c9773d32
 title: 'Transformers in the network: connections, vector groups and taps'
 track: machines-and-transformers

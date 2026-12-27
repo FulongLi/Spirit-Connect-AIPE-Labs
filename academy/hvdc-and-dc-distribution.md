@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/power-electronics/multilevel-inverters/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/hvdc-and-dc-distribution.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1f3e992e33b6751c81b2f1ab8a3fe729371521d9c828df412a44c55ca94283cf
 title: 'DC networks: from the DC link to HVDC'
 track: modern-grids

@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/quantities-units-and-estimation-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: bafd3ca74f95a9a185ed8631246f07339b44a87ee83492512ba3a5bfc8086b0c
 title: 直流电路基础：电压、电流、功率与电路定律
 track: circuits

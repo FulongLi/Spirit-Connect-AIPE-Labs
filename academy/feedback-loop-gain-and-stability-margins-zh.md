@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/foundations/transfer-functions-and-bode-plots-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 2cb19e159e632bba42333f7edbae9b40bc8f06e4d80b70cd09335c73bfc8b9f5
 title: 反馈、环路增益与稳定裕度
 track: signals-and-control

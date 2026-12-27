@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/volts-per-hertz-control/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-induction-machines.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: cf328140c82625303bed6fe33cec544b9335e2a3215791e2c79754a5b08eb443
 title: Field-oriented control of the induction machine
 track: drives-and-control

@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-storage/battery-management-and-charging.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: aae325e4b5b3718e02738bb4d0812163f76b027cc9193309ca6038865bf672dd
 title: 电池管理：限值、均衡与充电
 track: energy-storage

@@ -36,7 +36,7 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 4546590104b580593c4b50b291e50cbab31e9efaf534f6bd97b04b0ece490007
 title: Windings and the rotating field
 track: machine-fundamentals

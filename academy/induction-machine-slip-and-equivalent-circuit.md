@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/transformer-tests-losses-and-regulation/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: eac3b141bb612e3dab3b029899944e31faf28ec97e4ceb466d001eb132248de9
 title: 'The induction machine: slip and the equivalent circuit'
 track: dc-and-ac-machines

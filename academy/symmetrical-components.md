@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/complex-numbers-for-ac-circuits/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/symmetrical-components.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 453b75acb35cd7b4c6295f42a632b291d3849d6308e065d7ff55c4ae83e91502
 title: 'Symmetrical components: three balanced sets for one unbalanced one'
 track: network-analysis

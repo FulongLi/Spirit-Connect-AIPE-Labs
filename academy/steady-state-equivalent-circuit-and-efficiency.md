@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 5e7d114a946d992423bb6763cefd4c003a58e91ab4785f5997a4c6a6b4634a83
 title: 'The steady-state equivalent circuit: conversion ratio with losses'
 track: dc-dc-conversion

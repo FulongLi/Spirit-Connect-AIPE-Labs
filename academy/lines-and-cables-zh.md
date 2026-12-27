@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-systems/per-unit-network-and-single-line-diagram-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/lines-and-cables.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: f06fd43e1d0f6eb484427198a4b31ae7276c7b6b8d23f917422be9f1d3b3f3c7
 title: 线路与电缆：电阻、电抗与电压降落
 track: ac-power-networks

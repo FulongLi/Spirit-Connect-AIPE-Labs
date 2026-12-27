@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/high-side-driving-and-isolation/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: c0c3470f343c253659b02ead2200c727bc209f342d0b2aa89a94aa1e49a0f7e7
 title: Insulation, creepage and clearance
 track: practical-design

@@ -34,7 +34,7 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: a3c3db2a92c29e14ed0d09e39982609e07fe499d02bbc35729edf25c1123a8b8
 title: 电感设计：一步一步来
 track: magnetics-design

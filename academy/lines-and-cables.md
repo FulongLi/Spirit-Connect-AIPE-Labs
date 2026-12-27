@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-systems/per-unit-network-and-single-line-diagram/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/lines-and-cables.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: de3ab1d817927553ed60e4ea3ca751426246773e268f57ef3e24a9968160894b
 title: 'Lines and cables: resistance, reactance and voltage drop'
 track: ac-power-networks

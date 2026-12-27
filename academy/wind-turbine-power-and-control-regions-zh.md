@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/renewable-energy/energy-power-and-conversion-efficiency-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 602ef3d6a3e9c64ac1fe0a4c4ebf00c3861b7efa84dfc981075a9364ab4dc917
 title: 风力机：风中的功率与功率曲线
 track: wind-energy

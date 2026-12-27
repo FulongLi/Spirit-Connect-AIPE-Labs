@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/input-filter-design-and-loop-interaction/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/low-inertia-systems.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 3679fb2be13ec13cdd3181b3721aee4362365aba56c4b8b60c8170399166c6fc
 title: 'Converter-dominated grids: less inertia, less fault current'
 track: modern-grids

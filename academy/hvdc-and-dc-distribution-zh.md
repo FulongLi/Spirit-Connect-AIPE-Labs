@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/power-electronics/multilevel-inverters-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/hvdc-and-dc-distribution.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 91ec1c5494960f111bfcff8027d1868b29cfc3a1d3dcf3a1002824989bc324a8
 title: 直流网络：从直流母线到高压直流输电
 track: modern-grids

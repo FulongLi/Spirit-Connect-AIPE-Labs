@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/complex-numbers-for-ac-circuits-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/symmetrical-components.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1f1a0a0da0a84dd45dcd4cd6e683d521c1c05ea8bcbb840fbddd37ed54c9ab9b
 title: 对称分量法：把一组不对称量分解为三组对称量
 track: network-analysis

@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 8c317e0b066b234967b564babe865d318689d8fc4378364d3dd1c0c66fe01741
 title: 向同一条直流母线多要一点：三次谐波注入与空间矢量调制
 track: ac-dc-and-dc-ac

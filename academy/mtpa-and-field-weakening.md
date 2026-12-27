@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/field-oriented-control-of-pmsm/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/mtpa-and-field-weakening.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 3868cad780c16f11e29da2bf77b9e92149e5798c4916d2cb32e0102ad6271546
 title: 'More torque per ampere, more speed per volt: MTPA and field weakening'
 track: drives-and-control

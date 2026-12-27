@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/rlc-circuits-and-resonance.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 6816648fca9e4d7a219ecb8134c0307e53289f68578e07d7d9d1e79a95ec8e9c
 title: RLC circuits and resonance
 track: circuits

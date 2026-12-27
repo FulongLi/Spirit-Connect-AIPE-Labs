@@ -34,7 +34,7 @@ prerequisite_links:
   url: /academy/renewable-energy/wind-turbine-power-and-control-regions-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 64238aa88f050e89b20f5d2fad2f678d5850d96ba1a1d719c1cf65ad8248c37d
 title: 混合电站：光伏、风电与电池共用一条直流母线
 track: grid-integration-and-systems

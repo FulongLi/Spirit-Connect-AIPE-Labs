@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/phasors-impedance-and-ac-power/
 render_with_liquid: false
 source_path: curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: f1a4c81f18d7f663024a5dd9dbad31f7ad0b180f8a77fdc34b68115847652713
 title: 'The synchronous generator in the network: a voltage behind a reactance'
 track: machines-and-transformers

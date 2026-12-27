@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/power-electronics/dq-frame-and-current-loop/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 74697b17286fc7586efc09e488a8196fc38d037989ecf9b270ce161ec6c69c8e
 title: 'The permanent-magnet machine: magnets, flux linkage and back-EMF'
 track: dc-and-ac-machines

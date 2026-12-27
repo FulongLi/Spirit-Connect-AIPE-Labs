@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 84c69167f90e52d649db33cee9781e737f3a8a68c8845e07bccfbbf4b3197d49
 title: 'From DC to three-phase AC: the two-level bridge'
 track: ac-dc-and-dc-ac

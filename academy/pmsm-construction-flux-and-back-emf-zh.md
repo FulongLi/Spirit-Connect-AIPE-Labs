@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/power-electronics/dq-frame-and-current-loop-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: c386cbdb6720dfd4ea69ff37fb655c419878ea5e136918dee048e1fefd87914f
 title: 永磁同步电机：磁体、磁链与反电动势
 track: dc-and-ac-machines

@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-systems/symmetrical-fault-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-codes-and-fault-ride-through.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 86437b56e4dcf58c6030811b3d04757b78b1ff22d3a3e2ee7cbc4f0b6aa981b5
 title: 并网导则、无功支撑与故障穿越
 track: modern-grids

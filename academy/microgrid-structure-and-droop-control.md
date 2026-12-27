@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-systems/newton-raphson-power-flow/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/microgrid-structure-and-droop-control.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 3d80392ae5414f68205edc147edd081a17afeb36b1d1a6a16c46a28a5173e6e2
 title: 'Microgrids: islanding, sharing and coming back'
 track: modern-grids

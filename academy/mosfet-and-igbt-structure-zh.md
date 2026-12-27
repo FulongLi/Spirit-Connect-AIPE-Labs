@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/power-diodes-and-reverse-recovery-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/mosfet-and-igbt-structure.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: ea0ececf3a406a9dfecb4467af4a5876fa03f7bfb1957789e22b85434616294d
 title: 功率 MOSFET 与 IGBT 的内部结构
 track: devices-and-components

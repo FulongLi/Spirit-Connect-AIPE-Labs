@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/space-vectors-and-machine-dq-equations.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 09a5c4ccef8a961ec4b7a006caf93854adfe6325f24a5abe46eeec488c4f19e1
 title: 'dq models of AC machines: the machine as two DC circuits'
 track: drives-and-control

@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/foundations/python-for-engineering-calculations-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/newton-raphson-power-flow.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: e10a62b4211665bab7c3ebf1af030a9a969dac55c7d6e068339c4b454eb07d64
 title: 牛顿-拉夫逊潮流：电压、潮流与损耗
 track: network-analysis

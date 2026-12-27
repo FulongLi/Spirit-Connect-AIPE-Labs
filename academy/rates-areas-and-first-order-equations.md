@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/dc-circuit-fundamentals/
 render_with_liquid: false
 source_path: curriculum/foundations/mathematics/rates-areas-and-first-order-equations.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 20de017426936aa1112bcb8e3c3f2db916852f93c162de1de730137aa1d44f66
 title: Rates, areas and first-order equations
 track: mathematics

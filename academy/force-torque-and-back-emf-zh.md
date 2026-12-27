@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 83f2e1faaa6a01e5144925e121527c296599be3c23164a092290bad6ed92c059
 title: 力、转矩与反电动势：磁场中的一个线圈
 track: machine-fundamentals

@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/electronics/diodes-and-transistors-as-switches.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 98167bd0c0aa2283f43f9a3d536fd3a92fbec62aa831169859f1471300a4d917
 title: Diodes and transistors as switches
 track: electronics

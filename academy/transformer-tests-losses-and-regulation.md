@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/phasors-impedance-and-ac-power/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 9ed52d45a57699235ca8ea79323dc81fdf1ea060b690fab405f57704dc869641
 title: 'The power transformer: tests, losses and regulation'
 track: machine-fundamentals

@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/complex-numbers-for-ac-circuits.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 5f68c356845b608af0a9ecb6fee051e036ab9826b246aa000816948444c03b93
 title: 交流电路用到的复数
 track: circuits

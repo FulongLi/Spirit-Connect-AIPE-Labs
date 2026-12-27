@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/reading-a-power-device-datasheet-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1a3d45ac191da81b01beed26b9c8a4d91a28aa570ffb52c4d5e1f0207e78e60f
 title: MOSFET 与 IGBT 的导通和开关行为
 track: devices-and-components

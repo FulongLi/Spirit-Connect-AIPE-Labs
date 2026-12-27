@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/numerical-integration-of-circuit-equations-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/dynamics-and-stability/swing-equation-and-equal-area-criterion.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 28f98e3e36e6fe5aa76bfcef213c8bb5930132e7cb3dd7a99245e2f6952b2596
 title: 摇摆方程与等面积定则
 track: dynamics-and-stability

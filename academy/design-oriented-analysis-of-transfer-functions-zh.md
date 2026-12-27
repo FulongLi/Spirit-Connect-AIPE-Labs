@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/averaging-and-the-buck-small-signal-model-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 17d6a13257cdb82366e697fe8bd2ae47970bc9a0ee0b274a56c17fb46752a67a
 title: 面向设计的传递函数分析
 track: modelling-and-control

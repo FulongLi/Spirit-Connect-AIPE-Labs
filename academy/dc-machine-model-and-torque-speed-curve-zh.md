@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/dc-machine-model-and-torque-speed-curve.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: fbeead78135dab6bd12c713023ff8a05711ff62b368de65de19a1c3e44488c0c
 title: 直流电机：电枢回路与机械特性
 track: dc-and-ac-machines

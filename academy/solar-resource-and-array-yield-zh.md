@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/renewable-energy/energy-power-and-conversion-efficiency-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: dda03ecbe5091daf215f84d06c1f8f28b10dd36c20db505a60d391dd72f0c1d5
 title: 阵列上的阳光：资源、温度与发电量
 track: solar-photovoltaics

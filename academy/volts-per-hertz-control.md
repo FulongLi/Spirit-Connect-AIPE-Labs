@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/third-harmonic-injection-and-svm/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/volts-per-hertz-control.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: ac467cad1ee1cb84eee9c6fa5db523ae6929a8aa20bc3098a53adf52087f86f5
 title: 'Volts-per-hertz control: changing the speed and keeping the flux'
 track: drives-and-control

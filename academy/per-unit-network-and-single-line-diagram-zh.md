@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-systems/three-phase-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
-source_sha256: 7c96568974cc334b0a4a643048f1dae7b53d7bff8fb2d2ac68ac361edb49f08c
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_sha256: 73da9ae505c705cbba3ca20855dddb2b59bb066705e4717402e8733071d0dd15
 title: 标幺制下的电网：从单线图到阻抗图
 track: ac-power-networks
 translation_status: machine-translation
@@ -53,7 +53,7 @@ zh_url: /academy/power-systems/per-unit-network-and-single-line-diagram-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/ac-power-networks/ps01-single-line.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/ac-power-networks/ps01-single-line.zh-CN.svg" alt="一幅自上而下的单线图：电网接到 11 kV 的母线 1；经断路器和变压器 T1 接到 400 V 的母线 2；母线 2 下面挂着经断路器接入的发电机组、通向母线 3 和负载的电缆 A，以及通向母线 4 和变换器的电缆 B" loading="lazy"></picture></figure>
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/ac-power-networks/ps01-single-line.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/ac-power-networks/ps01-single-line.zh-CN.svg" alt="一幅自上而下的单线图：电网接到 11 kV 的母线 1；经断路器和变压器 T1 接到 400 V 的母线 2；母线 2 下面挂着经一台断开的断路器接入的发电机组、通向母线 3 和负载的电缆 A，以及通向母线 4 和变换器的电缆 B" loading="lazy"></picture></figure>
 
 *图 1　课程网络的单线图：电力系统课程的每一课都用它计算。*
 

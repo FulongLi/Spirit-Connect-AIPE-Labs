@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-systems/synchronous-generator-in-the-network-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/synchronous-machine-field-and-reluctance-torque.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: b3929a4530132cffe49a7032b48984f80850cce44d8fd4bab3af25486df2fb15
 title: 同步电机：与旋转磁场同步的转子
 track: dc-and-ac-machines

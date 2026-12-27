@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 26457ff475626caeba3f34659e41eec56f82691a6e4686f2a4d56cf7c9d1ffbf
 title: 储能：能量、功率与循环次数
 track: energy-storage

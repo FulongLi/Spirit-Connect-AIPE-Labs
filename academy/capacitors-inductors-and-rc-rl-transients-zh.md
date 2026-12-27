@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/capacitors-inductors-and-rc-rl-transients.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: a03d82461e402d1801c3f313264b05e1dcd1824f92e02f876da8c0fe0221a883
 title: 电容、电感与 RC/RL 暂态
 track: circuits

@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-systems/frequency-control-and-droop/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-forming-converters.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 8b3ea860f3338ce249ddb47c5c1dc416b5897bdf53f26fece66a59149beceb51
 title: 'Grid-forming converters: droop and virtual inertia'
 track: modern-grids

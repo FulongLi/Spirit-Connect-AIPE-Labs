@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/converter-specification-to-design-review/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: d43a2edb53ff56288241b9bfbebed1171a1724ca6b2c7f489a087de2547145bd
 title: 'A design study: sizing array, battery and inverter for a site'
 track: grid-integration-and-systems

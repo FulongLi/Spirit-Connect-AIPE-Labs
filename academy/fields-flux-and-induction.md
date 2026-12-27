@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/electromagnetism/fields-flux-and-induction.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 2c96a31f746721441c0a1e8bddd7d77b13758110c53d813cf9d9a89222555801
 title: Electric and magnetic fields, flux and induction
 track: physics

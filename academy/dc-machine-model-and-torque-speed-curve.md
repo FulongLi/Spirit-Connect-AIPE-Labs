@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/dc-machine-model-and-torque-speed-curve.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 4c8b9ce3df29ceac121d34b35453614ba99f879a72017b91fe44e03fac4b02c0
 title: 'The DC machine: armature circuit and torque-speed line'
 track: dc-and-ac-machines

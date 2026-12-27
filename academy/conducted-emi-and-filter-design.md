@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-loops-and-pcb-layout/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 202c1feeab1e2dd4073670917e64b714fcca6744ee043b1fb2f411a8a93060c2
 title: Conducted EMI and filter design
 track: practical-design

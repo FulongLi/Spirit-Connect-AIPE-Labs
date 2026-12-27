@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-systems/voltage-stability-and-the-pv-curve/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/weak-grids-and-short-circuit-ratio.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 6d2fc28a57737ae8eeedff42eae18cebfc2f09b8b53958a7945d09246af5bd8a
 title: Weak grids and the short-circuit ratio
 track: modern-grids

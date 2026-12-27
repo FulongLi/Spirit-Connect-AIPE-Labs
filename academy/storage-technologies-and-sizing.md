@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/power-electronics/steady-state-equivalent-circuit-and-efficiency/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-storage/storage-technologies-and-sizing.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 98e8d6d97dbdcb84647e8bb0b4d848477f753d3d6747d0694d2358424e9f89c1
 title: 'Storage: energy, power and how often'
 track: energy-storage

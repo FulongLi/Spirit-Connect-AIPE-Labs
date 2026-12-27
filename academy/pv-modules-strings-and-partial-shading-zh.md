@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 62dbe8da4836736b39729563291b3564e756f62d03c6adde18f2f7d318b99240
 title: 组件、组串与遮挡
 track: solar-photovoltaics

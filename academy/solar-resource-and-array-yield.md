@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/renewable-energy/energy-power-and-conversion-efficiency/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/solar-resource-and-array-yield.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 3a10c90608c756393ac1a4c8c4f6fd9857bb0e9655b2a8ed1cfb312d6a185d9a
 title: 'Sun on the array: resource, temperature and yield'
 track: solar-photovoltaics

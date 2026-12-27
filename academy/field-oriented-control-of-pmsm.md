@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/dc-drive-with-cascaded-control/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-pmsm.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 5c63c20ef82e1fdaec7cf6432e0b68eb0e94f7ec7f79a9ff70a48dd69bb4fba7
 title: Field-oriented control of the permanent-magnet machine
 track: drives-and-control

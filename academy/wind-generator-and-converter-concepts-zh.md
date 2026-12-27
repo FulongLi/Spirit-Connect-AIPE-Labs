@@ -36,8 +36,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
-source_sha256: b6958837fca832ed84e7a7f091e348e120bc64e6ac487717a52bb05cab526d5f
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_sha256: 8f8b07095fc389ae7e9f565ba0c5ca6fb341324c7217aff8537cb610d9b32ee9
 title: 风力发电机及其变换器
 track: wind-energy
 translation_status: machine-translation
@@ -59,7 +59,7 @@ zh_url: /academy/renewable-energy/wind-generator-and-converter-concepts-zh/
 
 ## 核心图
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/renewable-energy/wind-energy/re10-concepts.zh-CN.narrow.svg"><img src="/assets/academy/renewable-energy/wind-energy/re10-concepts.zh-CN.svg" alt="同一条电网母线上的三幅单线图：风力机和发电机直接接电网；发电机定子接电网、转子端子经两台变换器接电网；发电机接在两台变换器后面" loading="lazy"></picture></figure>
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/renewable-energy/wind-energy/re10-concepts.zh-CN.narrow.svg"><img src="/assets/academy/renewable-energy/wind-energy/re10-concepts.zh-CN.svg" alt="同一条电网母线上的三幅单线图：风力机和发电机直接接电网；发电机定子接电网、转子绕组（发电机里面的圆）经两台变换器接电网；发电机接在两台变换器后面" loading="lazy"></picture></figure>
 
 *图 1　三种发电机方案：定速、双馈、全功率变换器。*
 

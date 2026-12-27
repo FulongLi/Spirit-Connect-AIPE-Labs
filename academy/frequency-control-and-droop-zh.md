@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/feedback-loop-gain-and-stability-margins-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/dynamics-and-stability/frequency-control-and-droop.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 37cd18c5afeb673b322cdc9b4e67550d58e569fe5c7a25997be9f386fe21c050
 title: 频率控制：惯量、下垂与频率恢复
 track: dynamics-and-stability

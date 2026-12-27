@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-systems/lines-and-cables/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 6bd028fa5b9f330f1ee4c2219efc13a30d82a1b92fed70316416f6a2791c7258
 title: 'Voltage rise and hosting capacity: how much a feeder can take'
 track: grid-integration-and-systems

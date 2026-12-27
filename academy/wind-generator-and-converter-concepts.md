@@ -36,8 +36,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
-source_sha256: 9c0b89ec7c695bf313c76337d0a83c46f559beb0907332d69fc0cda9fbef4336
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_sha256: 3605fbb557c563ea2b35f9700c1d230dc8197b2a7e341909cf59555c5a148d9b
 title: Wind generators and their converters
 track: wind-energy
 translation_status: original
@@ -59,7 +59,7 @@ A rotor wants to turn with the wind, slowly in a breeze and fast in a gale. The 
 
 ## The key picture
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/renewable-energy/wind-energy/re10-concepts.narrow.svg"><img src="/assets/academy/renewable-energy/wind-energy/re10-concepts.svg" alt="Three single-line diagrams on one network bus: a turbine and generator straight on the network; a generator whose stator goes to the network and whose rotor terminal leads through two converters to the network; a generator behind two converters" loading="lazy"></picture></figure>
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/renewable-energy/wind-energy/re10-concepts.narrow.svg"><img src="/assets/academy/renewable-energy/wind-energy/re10-concepts.svg" alt="Three single-line diagrams on one network bus: a turbine and generator straight on the network; a generator whose stator goes to the network and whose rotor winding, a circle inside the generator, leads through two converters to the network; a generator behind two converters" loading="lazy"></picture></figure>
 
 *Figure 1. Three generator concepts: fixed speed, doubly fed, full converter.*
 

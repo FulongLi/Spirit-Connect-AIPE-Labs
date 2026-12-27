@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-systems/newton-raphson-power-flow-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/microgrid-structure-and-droop-control.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: a4fb6a7a2380b37103e53ccb25559a5ddf356efa3a7f27d0762b1e0a8a4406f4
 title: 微电网：孤岛运行、功率分担与重新并网
 track: modern-grids

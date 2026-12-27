@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-systems/three-phase-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
-source_sha256: 4bec1d265fee57b22785526a32161e5d8606a01d1c76bb87e3d49e4230974e29
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_sha256: d8ca8a120c7a916f290b226e330b642067c1ebb027a5dc8efd85f6d682c43c19
 title: 'The network in per unit: from single-line diagram to impedance diagram'
 track: ac-power-networks
 translation_status: original
@@ -53,7 +53,7 @@ A network has more than one voltage level, and its elements arrive with data of 
 
 ## The key picture
 
-<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/ac-power-networks/ps01-single-line.narrow.svg"><img src="/assets/academy/power-systems/ac-power-networks/ps01-single-line.svg" alt="A single-line diagram from top to bottom: the grid feeds bus 1 at 11 kV; through a breaker and the transformer T1 it feeds bus 2 at 400 V; from bus 2 hang a generator set behind a breaker, cable A to bus 3 with a load, and cable B to bus 4 with a converter" loading="lazy"></picture></figure>
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/ac-power-networks/ps01-single-line.narrow.svg"><img src="/assets/academy/power-systems/ac-power-networks/ps01-single-line.svg" alt="A single-line diagram from top to bottom: the grid feeds bus 1 at 11 kV; through a breaker and the transformer T1 it feeds bus 2 at 400 V; from bus 2 hang a generator set behind an open breaker, cable A to bus 3 with a load, and cable B to bus 4 with a converter" loading="lazy"></picture></figure>
 
 *Figure 1. The course network as a single-line diagram: every lesson of Power Systems computes with it.*
 

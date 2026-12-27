@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-loss-estimation/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/soft-switching-zvs-and-zcs.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: fd34814b5bc714ad0888de2e9f297abc5d912495f7a28ff7dad829f2b2eb8238
 title: 'Soft switching: ZVS and ZCS'
 track: isolated-and-resonant

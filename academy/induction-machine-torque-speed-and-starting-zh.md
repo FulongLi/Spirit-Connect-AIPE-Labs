@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/circuit-analysis-methods-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 3431112204f485e693cb2d74745ab0530b118c8bca6a282132ab3892a821df3a
 title: 机械特性、起动与两项试验
 track: dc-and-ac-machines

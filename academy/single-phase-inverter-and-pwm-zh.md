@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/single-phase-inverter-and-pwm.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 2f5501ad8653482d60424be29c5d0385188a711a9d851f0cc2900cd21f9c700b
 title: 单相半桥与全桥逆变器
 track: ac-dc-and-dc-ac

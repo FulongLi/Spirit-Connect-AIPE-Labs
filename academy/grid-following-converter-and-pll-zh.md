@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/feedback-loop-gain-and-stability-margins-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-following-converter-and-pll.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 77e021a89b6f8fc567ba600df0c8db030eb45e4b7fe745dca559d46726c2c7f2
 title: 跟网型变换器及其锁相环
 track: modern-grids

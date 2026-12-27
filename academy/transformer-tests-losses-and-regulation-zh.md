@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/foundations/phasors-impedance-and-ac-power-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/transformer-tests-losses-and-regulation.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 0fe19d92bf7f510ca1848cddf820f233ecb233a79af8ff72852f7abb44d9af99
 title: 电力变压器：试验、损耗与电压调整率
 track: machine-fundamentals

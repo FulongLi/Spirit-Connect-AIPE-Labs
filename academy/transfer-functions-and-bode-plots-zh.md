@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/rlc-circuits-and-resonance-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/signals/transfer-functions-and-bode-plots.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 15764bca958b4657de0220c8520d60b836f7a74c808fb00cf8e1f4bb82e30811
 title: 传递函数与波特图
 track: signals-and-control

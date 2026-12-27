@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/complex-numbers-for-ac-circuits/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/phasors-impedance-and-ac-power.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 7bd26e1d5f80e990d60c053570b4c144502b264452925ab749778f0c8844b30a
 title: Phasors, impedance and AC power
 track: circuits

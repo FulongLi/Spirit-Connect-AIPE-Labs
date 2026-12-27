@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/converter-specification-to-design-review-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/renewable-system-design-study.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: b28236df66379c7662ee42a8f6ae9151b635a08dc18281010b7062baced4e02b
 title: 设计研究：为一个场址确定光伏、电池与逆变器容量
 track: grid-integration-and-systems

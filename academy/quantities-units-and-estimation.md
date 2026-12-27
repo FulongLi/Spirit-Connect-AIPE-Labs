@@ -26,7 +26,7 @@ permalink: /academy/foundations/quantities-units-and-estimation/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/foundations/mathematics/quantities-units-and-estimation.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: a84c93b371ab74e067d2b22fcf2998dd43f3f74ce41b03864537a7ce528d552a
 title: Quantities, units and engineering estimation
 track: mathematics

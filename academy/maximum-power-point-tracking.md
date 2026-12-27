@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 8ab01073e8f8c75c7fde3746020894c01688776bb21fd2a306ee7348710da39c
 title: 'Maximum power point tracking: how the converter finds the point and stays
   on it'

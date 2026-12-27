@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/buck-open-lab/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/switching-simulation-with-ngspice.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: ef9dce52c7e6f2aca6ccc51c25bf8b291a2e07c6971a166bbc2f0049d73a5ef4
 title: Switching simulation with ngspice
 track: modelling-and-control

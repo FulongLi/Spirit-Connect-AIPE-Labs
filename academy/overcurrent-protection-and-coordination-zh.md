@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-systems/unbalanced-faults-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/overcurrent-protection-and-coordination.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: a1d23bda15668651c1b8a60d727e6a84141ec3be4c48db5c6c74d26ccbe03244
 title: 过电流保护：发现故障并按顺序切除
 track: network-analysis

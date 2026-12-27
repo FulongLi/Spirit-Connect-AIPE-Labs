@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 52de6b3aeab7c3b03f747d52686f99730d83f694a16df942d76206491e017db3
 title: 把电池看成电路：开路电压、内阻与荷电状态
 track: energy-storage

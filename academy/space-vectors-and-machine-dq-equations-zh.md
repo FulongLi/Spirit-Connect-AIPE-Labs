@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/space-vectors-and-machine-dq-equations.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: e648cd8cdb15d46ec71f4db88ae4da59f3c1ad14fe0006b903c9cf01831074cf
 title: 交流电机的 dq 模型：把电机看成两个直流回路
 track: drives-and-control

@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/high-side-driving-and-isolation/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/dead-time-miller-turn-on-and-protection.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1df601bc7890d8f2abe7e5d29404e680357bda5a4c23177a143312aab89ff9c3
 title: Dead time, Miller turn-on and protection
 track: practical-design

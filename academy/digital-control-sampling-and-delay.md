@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/current-mode-control/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/digital-control-sampling-and-delay.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 74595e1c7c288948ada89854a3b5ca93404fe073a1d9758ae17be11f0a13abee
 title: 'Digital control: sampling, delay and discrete compensators'
 track: modelling-and-control

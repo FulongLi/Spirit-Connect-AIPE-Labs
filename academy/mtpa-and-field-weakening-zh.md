@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/machines-and-drives/field-oriented-control-of-pmsm-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/mtpa-and-field-weakening.zh-CN.md
-source_revision: 3e7d2ce374f51a185b99087f741dae169391d450
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1330deb76911a93804387a2d3dd922097e0a62fe1fc82ed6a37a907c015510da
 title: 最大转矩电流比与弱磁控制
 track: drives-and-control
