@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/dynamics-and-control/
 render_with_liquid: false
 source_path: curriculum/05-practical-design/README.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: bc92a913564ace3bb65b7b7724e1c586d30a2e122d893c27328691d678e538ca
 title: Magnetics and practical design
 track: practical-design

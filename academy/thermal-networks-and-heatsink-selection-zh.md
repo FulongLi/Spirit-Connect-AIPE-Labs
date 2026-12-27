@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/thermal-networks-and-heatsink-selection.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 04a1157a2052c62185f275b1d74c418e8a1407cf52d16602630853f3e6f1a8bd
 title: 热网络与散热器选型
 track: losses-and-thermal

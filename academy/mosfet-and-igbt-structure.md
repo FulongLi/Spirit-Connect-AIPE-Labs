@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/power-diodes-and-reverse-recovery/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/mosfet-and-igbt-structure.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 80fed4b0047ef20eeaceede46cff71d5cbd0b2d31f092febb73815790152fceb
 title: Inside a power MOSFET and an IGBT
 track: devices-and-components

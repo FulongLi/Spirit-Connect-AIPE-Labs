@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/gate-drive-requirements/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/high-side-driving-and-isolation.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 3e45822ca820c546920d587f91fb3c7761571e01b7c0b9275e3f1dddddc19b62
 title: High-side driving, bootstrap and isolation
 track: practical-design

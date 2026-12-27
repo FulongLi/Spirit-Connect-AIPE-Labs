@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/current-mode-control-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 6b8240eea5b4153c38c3a6a19c0bbfd8f3ce5a1d59524c02dcad8f1caba3b2db
 title: 级联环路、限幅与抗积分饱和
 track: modelling-and-control

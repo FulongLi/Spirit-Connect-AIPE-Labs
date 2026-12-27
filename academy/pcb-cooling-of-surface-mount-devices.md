@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/thermal-networks-and-heatsink-selection/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/pcb-cooling-of-surface-mount-devices.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 7eeb0f61354361f842dd9f9552155a37832f39c6359c1b277592a704389a4288
 title: Cooling surface-mount devices through the board
 track: losses-and-thermal

@@ -1,0 +1,188 @@
+---
+academic_references:
+- mit-6-061-2011
+academy_page: true
+canonical_source_url: https://github.com/FulongLi/AIPE-Academy/blob/main/curriculum/power-systems/network-analysis/symmetrical-fault-currents.zh-CN.md
+concept: symmetrical-fault-currents
+covers: []
+domain: power-systems
+en_url: /academy/power-systems/symmetrical-fault-currents/
+estimated_time: 55
+lab_urls:
+- https://github.com/FulongLi/AIPE-Academy/blob/main/labs/power-systems/ps_faults.py
+labs:
+- labs/power-systems/ps_faults.py
+lang: zh
+layout: academy
+lesson_format: aipe-lesson-v3
+lesson_status: draft
+lesson_type: lesson
+level: undergraduate
+math: true
+module: ps.faults
+next_links:
+- title: 对称分量法：把一组不对称量分解为三组对称量
+  url: /academy/power-systems/symmetrical-components-zh/
+permalink: /academy/power-systems/symmetrical-fault-currents-zh/
+prerequisite_links:
+- title: 线路与电缆：电阻、电抗与电压降落
+  url: /academy/power-systems/lines-and-cables-zh/
+- title: 电网中的变压器：联结方式、联结组别与分接头
+  url: /academy/power-systems/three-phase-transformer-connections-zh/
+- title: 电网中的同步发电机：电抗后的电动势
+  url: /academy/power-systems/synchronous-generator-in-the-network-zh/
+- title: 电容、电感与 RC/RL 暂态
+  url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
+render_with_liquid: false
+source_path: curriculum/power-systems/network-analysis/symmetrical-fault-currents.zh-CN.md
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_sha256: c3d56293f17a5781381ef1f816211db36762bb95d4d5358811505c45c0204fcc
+title: 三相短路与短路容量
+track: network-analysis
+translation_status: machine-translation
+translations:
+  en: /academy/power-systems/symmetrical-fault-currents/
+  zh: /academy/power-systems/symmetrical-fault-currents-zh/
+zh_url: /academy/power-systems/symmetrical-fault-currents-zh/
+---
+
+<p class="academy-lesson-position">第 1 课（共 3 课）· 故障分析与对称分量</p>
+
+短路把本应彼此隔开的导体接在一起。本课计算课程网络各母线上三相短路的电流，并说明它随时间如何变化。
+
+## 学完能做什么
+
+- 把从故障点看进去的电网化简为一个阻抗后面的一个电源，并计算短路电流。
+- 用短路容量表示母线的强弱，并加上发电机经次暂态电抗、变换器按其电流限值提供的部分。
+- 画出短路电流随时间的变化：衰减的直流分量，以及决定其时间常数的因素。
+
+## 核心图
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/network-analysis/ps07-equivalent.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/network-analysis/ps07-equivalent.zh-CN.svg" alt="左右并排的两个电路。左边，1 标幺值的电源依次经过串联的电网电抗、变压器阻抗和电缆 A 的阻抗，短路把母线 3 接到参考点。右边，同一个电源经过一个等于三者之和的阻抗，接到同一个短路点。" loading="lazy"></picture></figure>
+
+*图 1　母线 3 三相短路：从电源到故障点的路径，以及把它化简成一个阻抗后面的一个电源。*
+
+三相短路把三相全部接在一起。它是对称的，所以用星形等效的一相就能描述，在这个电路里短路就是从母线到参考点的一根导线。
+
+故障前每条母线的电压都接近额定值，负载电流与随后出现的电流相比很小。忽略负载：每个电源都是 1 pu，电源与故障点之间只剩一串阻抗，[标幺制下的电网](/academy/power-systems/per-unit-network-and-single-line-diagram-zh/)一课已经沿着各条路径把它们加了起来。
+
+从故障点看进去，电网就是一个阻抗 $$z = r + jx$$（标幺值）后面的一个电源，即它的戴维南等效电路。全部参数都是有代表性的假设值，所有结果都是模型结果，不是测量值。
+
+## 短路电流与短路容量
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/network-analysis/ps07-buses.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/network-analysis/ps07-buses.zh-CN.svg" alt="三条水平条形，带两条刻度：下方是千安，上方是兆伏安。母线 2 的短路电流和短路容量最大，母线 4 较小，位于较长电缆末端的母线 3 最小。" loading="lazy"></picture></figure>
+
+*图 2　三条 400 V 母线上由电网提供的短路电流，以及同一个量表示成的短路容量。*
+
+短路电流 $$I_{sc}$$（单位 A，有效值，周期分量）等于故障前的电压除以这个阻抗的模。它的标幺值记为 $$i_{sc}$$：
+
+$$
+i_{sc} = \frac{1}{\lvert z \rvert}, \qquad I_{sc} = i_{sc}\,I_b
+$$
+
+$$I_b$$ 是基准电流，在 400 V、100 kVA 下为 144.34 A。母线的强弱用短路容量 $$S_{sc}$$（单位 VA）表示：短路电流乘以故障前该处的额定线电压 $$V_n$$。设基准功率为 $$S_b$$：
+
+$$
+S_{sc} = \sqrt{3}\,V_n I_{sc} = \frac{S_b}{\lvert z \rvert}
+$$
+
+并没有这样大的功率在流动：故障点的电压为零，$$S_{sc}$$ 只是把母线后面的阻抗表示成了功率。强母线的 $$S_{sc}$$ 大：负载对它的电压影响小，短路电流大。
+
+## 发电机组和变换器增加了什么
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/network-analysis/ps07-sources.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/network-analysis/ps07-sources.zh-CN.svg" alt="一个电路：竖直的母线 2，以及从它到参考点的短路。三条支路接到母线上：电网和变压器，是阻抗后面的电源；发电机组，是次暂态电抗后面的电源；电缆 B 后面的变换器，是处于限值的电流源。" loading="lazy"></picture></figure>
+
+*图 3　母线 2 短路，以及向它供电的三个电源。*
+
+运行中的发电机组是母线 2 上的第二个电源。[电网中的同步发电机](/academy/power-systems/synchronous-generator-in-the-network-zh/)一课给出了它的三个电抗。在最初几个周波里，次暂态电抗 $$x_d''$$ 后面的电压仍接近故障前的端电压，所以发电机组相当于 $$x_d''$$ 后面的 1 pu：以它自身的 60 kVA 为基准是 0.15 pu，换到公共基准是 0.25 pu。
+
+随后它的电流衰减，先降到暂态电抗 $$x_d'$$ 对应的水平，最后降到同步电抗 $$x_d$$ 对应的水平；课程设计中没有相应的时间常数，所以不画曲线。
+
+变换器不是阻抗后面的电压源：它的控制为了保护开关器件而限制电流，所以它向短路点提供的电流只比额定电流略大。这里的限值假设为额定电流 16.04 A 的 1.2 倍（400 V 下 11.11 kVA，来自逆变器各课）。
+
+## 短路电流随时间的变化
+
+<figure class="afig academy-figure"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/network-analysis/ps07-offset.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/network-analysis/ps07-offset.zh-CN.svg" alt="两幅覆盖三个周波的曲线图。每幅图中有一条正弦波、一条从正 1 开始衰减的虚线（非周期分量），以及两者之和，即从零开始的短路电流。母线 2 短路时非周期分量持续一个多周波，把第一个峰值抬高到大约一倍半；母线 3 短路时它在半个周波内就消失了。" loading="lazy"></picture></figure>
+
+*图 4　非周期分量最大的短路时刻下，母线 2 和母线 3 短路时一相的短路电流。*
+
+这条路径是串联的电阻和电感，而电感中的电流不能突变：这就是[电容、电感与 RC/RL 暂态](/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/)中的 R-L 暂态。不管正弦量在那一瞬间要求什么值，电流都从故障前的值（这里是零）开始。两者之差由一个衰减的非周期分量（直流分量）补上：
+
+$$
+i(t) = \sqrt{2}\,I_{sc}\left[\sin(\omega t + \theta) - \sin\theta\,e^{-t/\tau}\right], \qquad \tau = \frac{x}{\omega r}
+$$
+
+$$\omega$$ 等于 $$2\pi$$ 乘以 50 Hz，$$\theta$$ 是短路瞬间周期分量 $$\sqrt{2}\,I_{sc}\sin(\omega t + \theta)$$ 的相位。时间常数 $$\tau$$（单位 s）等于路径的电感除以电阻。$$\theta = \pm 90°$$ 时非周期分量的绝对值最大，$$\theta = 0$$ 时没有非周期分量，而且三相各不相同。
+
+变压器后面的路径以电抗为主，非周期分量持续得久：非周期分量最大时，母线 2 的第一个峰值是 $$\sqrt{2}\,I_{sc}$$ 的 1.494 倍。电缆末端的路径以电阻为主，非周期分量的时间常数只有 2.3 ms，在半个周波内就消失了。
+
+## 故障点在电缆上的位置
+
+<figure class="afig academy-figure" data-interactive="{&quot;version&quot;:&quot;1.0&quot;,&quot;figure&quot;:&quot;ps07-place&quot;,&quot;id&quot;:&quot;fault-place&quot;,&quot;kind&quot;:&quot;range&quot;,&quot;label&quot;:&quot;故障点在电缆 A 上的位置（距母线 2）&quot;,&quot;default&quot;:8,&quot;steps&quot;:[{&quot;frame&quot;:&quot;ps07-place.f01&quot;,&quot;value&quot;:&quot;0 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 0 m 处三相短路：电网经 0.0449 pu 的阻抗提供 3.22 kA，母线 2 的残余电压为 0.000 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;3.22 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.000 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.0449 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place.f02&quot;,&quot;value&quot;:&quot;50 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 50 m 处三相短路：电网经 0.0504 pu 的阻抗提供 2.87 kA，母线 2 的残余电压为 0.205 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;2.87 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.205 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.0504 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place.f03&quot;,&quot;value&quot;:&quot;100 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 100 m 处三相短路：电网经 0.0572 pu 的阻抗提供 2.52 kA，母线 2 的残余电压为 0.360 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;2.52 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.360 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.0572 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place.f04&quot;,&quot;value&quot;:&quot;150 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 150 m 处三相短路：电网经 0.0650 pu 的阻抗提供 2.22 kA，母线 2 的残余电压为 0.476 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;2.22 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.476 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.0650 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place.f05&quot;,&quot;value&quot;:&quot;200 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 200 m 处三相短路：电网经 0.0734 pu 的阻抗提供 1.97 kA，母线 2 的残余电压为 0.562 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;1.97 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.562 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.0734 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place.f06&quot;,&quot;value&quot;:&quot;250 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 250 m 处三相短路：电网经 0.0822 pu 的阻抗提供 1.76 kA，母线 2 的残余电压为 0.627 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;1.76 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.627 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.0822 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place.f07&quot;,&quot;value&quot;:&quot;300 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 300 m 处三相短路：电网经 0.0914 pu 的阻抗提供 1.58 kA，母线 2 的残余电压为 0.677 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;1.58 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.677 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.0914 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place.f08&quot;,&quot;value&quot;:&quot;350 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 350 m 处三相短路：电网经 0.1007 pu 的阻抗提供 1.43 kA，母线 2 的残余电压为 0.716 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;1.43 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.716 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.1007 pu&quot;]]},{&quot;frame&quot;:&quot;ps07-place&quot;,&quot;value&quot;:&quot;400 m&quot;,&quot;alt&quot;:&quot;电缆 A 上距母线 2 400 m 处三相短路：电网经 0.1103 pu 的阻抗提供 1.31 kA，母线 2 的残余电压为 0.748 pu。&quot;,&quot;readouts&quot;:[[&quot;电网提供的短路电流&quot;,&quot;1.31 kA&quot;],[&quot;母线 2 的残余电压&quot;,&quot;0.748 pu&quot;],[&quot;到故障点的阻抗&quot;,&quot;0.1103 pu&quot;]]}]}"><picture><source media="(max-width: 600px)" srcset="/assets/academy/power-systems/network-analysis/ps07-place.zh-CN.narrow.svg"><img src="/assets/academy/power-systems/network-analysis/ps07-place.zh-CN.svg" alt="电缆 A 全长 400 米上的两条曲线，从母线 2 到母线 3：短路电流从 3.22 千安降到 1.31 千安，母线 2 的残余电压从零升到额定值的大约四分之三。标记点位于末端。" loading="lazy"></picture></figure>
+
+*图 5　沿电缆 A 移动的故障点：电网提供的电流和母线 2 的残余电压，图示为母线 3 短路。在 AIPE 网站上可以改变故障点的位置。*
+
+沿电缆 A 每多一米就多一份阻抗，所以短路电流下降。母线 2 是分压器的抽头：那里的残余电压 $$v_2$$（标幺值）等于母线 2 与故障点之间的电缆阻抗 $$z_c$$ 所占的份额。
+
+$$
+v_2 = \frac{\lvert z_c \rvert}{\lvert z \rvert}
+$$
+
+母线 2 短路使它的电压和各条馈线的电压都降到零。母线 3 短路时母线 2 还剩 0.748 pu：另一条馈线上的变换器看到的是电压跌落，而不是断电。这条馈线的继电器仍然必须对最小的电流动作：三相短路中是末端短路的电流，而最小的是那里的[不对称短路](/academy/power-systems/unbalanced-faults-zh/)电流（见[过电流保护](/academy/power-systems/overcurrent-protection-and-coordination-zh/)）。
+
+## 算例
+
+课程网络中的三相短路，以公共基准的标幺值计算。故障前：额定电压，不计负载；除另有说明外发电机组断开；电流为有效值、周期分量。
+
+1. 母线 2，电网和变压器串联：0.01 + j0.0437 pu，模为 0.04486 pu。基准电流除以它：3.22 kA。
+2. 基准功率除以它，即短路容量：2.229 MVA。
+3. 母线 3，加上电缆 A：0.09 + j0.0637 pu，1.31 kA 和 0.907 MVA。母线 4，加上电缆 B：0.05 + j0.0537 pu，1.97 kA 和 1.362 MVA。
+4. 发电机组运行、母线 2 短路：发电机组提供 577 A；相量和增加 565 A。
+5. 变换器处于假设的限值，提供 19 A。
+6. 母线 2 的非周期分量：时间常数 13.9 ms；在非周期分量最大的短路时刻，第一个峰值为 6.80 kA。
+
+这是由假设数据得到的模型结果，不是测量值。
+
+## 动手试试
+
+```sh
+python labs/power-systems/ps_faults.py
+python labs/power-systems/ps_faults.py --generator
+python labs/power-systems/ps_faults.py --place 200 --no-sweep
+```
+
+脚本只需要 Python，它把算出的结果与 `labs/power-systems/network_design.py` 中的课程设计对照。
+
+先预测：发电机组运行时（第二条命令），母线 2 的短路电流增加 565 A。母线 3 的短路电流增加得比这多还是少？
+
+## 自测
+
+1. 一条 400 V 母线的短路容量为 5 MVA。短路电流是多少？以 100 kVA 为基准，母线后面的阻抗是多少标幺值？
+2. 在母线 2，发电机组提供 577 A，变换器提供 19 A。它们各相当于电网提供的 3.22 kA 的百分之几？发电机组使总电流增加多少？变换器的部分为什么这么小？
+3. 换到公共基准后，发电机组的三个电抗是 0.25 pu、0.4167 pu 和 3.0 pu。各个电抗后面的 1 pu 分别给出多大的电流？最后一个与发电机组的额定电流相比如何？
+4. 求母线 4 短路时非周期分量的时间常数。它为什么比母线 2 的短得多？
+5. 故障点在电缆 A 上 200 m 处，到故障点的这段电缆为 0.04 + j0.01 pu。求短路电流和母线 2 的残余电压。
+
+<details markdown="1"><summary>答案</summary>
+
+1. $$5\,000\,000/(\sqrt{3} \times 400)$$ = 7.22 kA，$$100/5000$$ = 0.02 pu。
+2. $$577/3218$$ = 17.9 %，$$19/3218$$ = 0.6 %。电流按相量相加：电网和发电机组合起来是 3.78 kA，比电网单独提供的大 565 A，即 17.6 %，因为电网一侧的路径有一些电阻，而发电机组的路径没有。发电机组是小电抗后面的电压源，能提供数倍于额定值的电流。变换器是电流源，被限制在额定电流的 1.2 倍，而它的额定容量只有基准功率的九分之一。
+3. $$144.34/0.25$$ = 577 A，$$144.34/0.4167$$ = 346 A，$$144.34/3.0$$ = 48 A。这台 60 kVA 发电机组的额定电流是 86.6 A：到最后它提供的电流比额定电流还小。
+4. $$0.0537/(2\pi \times 50 \times 0.05)$$ s = 3.4 ms，而母线 2 是 13.9 ms。电缆 B 增加的电阻是电抗的四倍，所以到母线 4 的路径比只有变压器时的电阻成分大得多。
+5. 到故障点的阻抗与母线 4 相同，为 0.05 + j0.0537 pu，模为 0.07340 pu：1.97 kA。电缆部分的模为 0.04123 pu，所以母线 2 还剩 0.562 pu。
+
+</details>
+
+## AIPE 中的应用
+
+目前还没有 AIPE 工具计算短路电流。电力系统课程贯穿始终的设计保存在 `labs/power-systems/network_design.py` 中。
+
+## 参考资料
+
+延伸阅读；本课没有转载以下任何内容。
+
+- MIT 6.061 — Introduction to Electric Power Systems (Spring 2011), https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/
+
+本课由 AIPE Academy 参照上述课程的学术范围独立编写。MIT OpenCourseWare 是外部教育资源，按其自身许可发布（一般为 CC BY-NC-SA 4.0）。AIPE Academy 与 MIT 没有隶属关系，也未获其背书。
+
+上一课：[牛顿-拉夫逊潮流：电压、潮流与损耗](/academy/power-systems/newton-raphson-power-flow-zh/)。下一课：[对称分量法：把一组不对称量分解为三组对称量](/academy/power-systems/symmetrical-components-zh/)。

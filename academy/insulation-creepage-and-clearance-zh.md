@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/high-side-driving-and-isolation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/insulation-creepage-and-clearance.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: e37ba1cbbaaf3d3733ceaa6203798f0d825ae2f7f65dc9b94c5daed46eb29c3f
 title: 绝缘、爬电距离与电气间隙
 track: practical-design

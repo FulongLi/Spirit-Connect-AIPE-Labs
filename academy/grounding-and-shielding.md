@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/conducted-emi-and-filter-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/grounding-and-shielding.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1902ad32d10e734865d0b94cfa739e006c3e401d8bc9ca1d2d4ea8b94a826fb3
 title: Grounding and shielding
 track: practical-design

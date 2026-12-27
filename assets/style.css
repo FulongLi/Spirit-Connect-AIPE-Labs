@@ -680,6 +680,7 @@ a:hover { opacity: .7; }
   width: 100% !important; min-width: 0 !important; max-width: 100%;
   box-sizing: border-box; overflow-x: auto; overflow-y: hidden; padding: .5rem 0;
 }
+mjx-container.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
 .post-article table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; }
 .post-article th, .post-article td { padding: .7rem .85rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .post-article th { color: var(--fg); }

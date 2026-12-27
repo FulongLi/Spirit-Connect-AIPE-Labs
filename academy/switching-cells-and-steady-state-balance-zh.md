@@ -33,7 +33,7 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 02c57398d7d13887138cb2c10540e58a9fa8390f9399c153f7312f6e6b3e6d31
 title: 开关单元：Buck、Boost 与半桥
 track: dc-dc-conversion

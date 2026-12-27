@@ -732,7 +732,7 @@ nodes:
   track: ac-power-networks
   title:
     en: Per-unit system
-    zh: 标幺值系统
+    zh: 标幺制
   summary:
     en: Base quantities, per-unit impedances and how they simplify multi-voltage networks.
     zh: 基准值、标幺阻抗，以及它们如何简化多电压等级网络。
@@ -742,6 +742,8 @@ nodes:
   related:
   - ps.transformers
   lessons:
+  - /academy/power-systems/per-unit-network-and-single-line-diagram/
+  - /academy/power-systems/per-unit-network-and-single-line-diagram-zh/
   - /academy/power-systems/three-phase-fundamentals/
 - id: ps.components
   subject: power-systems
@@ -752,11 +754,14 @@ nodes:
   summary:
     en: Lines, cables, buses and loads; transmission and distribution structure and line models.
     zh: 线路、电缆、母线与负荷；输配电结构与线路模型。
-  status: planned
+  status: draft
   requires:
   - ps.three-phase
   related:
   - ps.transformers
+  lessons:
+  - /academy/power-systems/lines-and-cables/
+  - /academy/power-systems/lines-and-cables-zh/
 - id: ps.transformers
   subject: power-systems
   track: machines-and-transformers
@@ -766,13 +771,17 @@ nodes:
   summary:
     en: 'Power transformers as network components: three-phase connections and vector groups, per-unit equivalent circuits, tap changers.'
     zh: 作为网络元件的电力变压器：三相接法与联结组别、标幺值等效电路、分接开关。
-  status: planned
+  status: draft
   requires:
   - ps.three-phase
-  - f.magnetism
-  - md.transformers
-  related:
   - ps.per-unit
+  - f.magnetism
+  - pe.isolated
+  related:
+  - md.transformers
+  lessons:
+  - /academy/power-systems/three-phase-transformer-connections/
+  - /academy/power-systems/three-phase-transformer-connections-zh/
 - id: ps.machines
   subject: power-systems
   track: machines-and-transformers
@@ -782,13 +791,16 @@ nodes:
   summary:
     en: 'Synchronous generators and induction machines as seen by the network: machine models for power-flow, fault and stability studies.'
     zh: 从电网角度看同步发电机与感应电机：用于潮流、故障与稳定性研究的电机模型。
-  status: planned
+  status: draft
   requires:
   - ps.transformers
   - f.magnetism
-  - md.synchronous-machines
   related:
   - re.wind
+  - md.synchronous-machines
+  lessons:
+  - /academy/power-systems/synchronous-generator-in-the-network/
+  - /academy/power-systems/synchronous-generator-in-the-network-zh/
 - id: ps.power-flow
   subject: power-systems
   track: network-analysis
@@ -798,12 +810,17 @@ nodes:
   summary:
     en: 'Network models and the power-flow problem: bus voltages, line flows and losses in a grid.'
     zh: 电网模型与潮流问题：母线电压、线路潮流与网络损耗。
-  status: planned
+  status: draft
   requires:
   - ps.three-phase
   - ps.per-unit
   - f.computation
   - f.linear-algebra
+  lessons:
+  - /academy/power-systems/newton-raphson-power-flow/
+  - /academy/power-systems/newton-raphson-power-flow-zh/
+  - /academy/power-systems/power-flow-problem-and-bus-admittance/
+  - /academy/power-systems/power-flow-problem-and-bus-admittance-zh/
 - id: ps.faults
   subject: power-systems
   track: network-analysis
@@ -813,11 +830,18 @@ nodes:
   summary:
     en: Balanced and unbalanced faults, sequence networks and fault currents.
     zh: 对称与不对称故障、序网络与故障电流。
-  status: planned
+  status: draft
   requires:
   - ps.power-flow
   related:
   - ps.protection
+  lessons:
+  - /academy/power-systems/symmetrical-components/
+  - /academy/power-systems/symmetrical-components-zh/
+  - /academy/power-systems/symmetrical-fault-currents/
+  - /academy/power-systems/symmetrical-fault-currents-zh/
+  - /academy/power-systems/unbalanced-faults/
+  - /academy/power-systems/unbalanced-faults-zh/
 - id: ps.protection
   subject: power-systems
   track: network-analysis
@@ -827,9 +851,12 @@ nodes:
   summary:
     en: Protection principles, relays, coordination and the challenges of converter-fed faults.
     zh: 保护原理、继电器、配合，以及变换器馈电故障带来的挑战。
-  status: planned
+  status: draft
   requires:
   - ps.faults
+  lessons:
+  - /academy/power-systems/overcurrent-protection-and-coordination/
+  - /academy/power-systems/overcurrent-protection-and-coordination-zh/
 - id: ps.stability
   subject: power-systems
   track: dynamics-and-stability
@@ -839,13 +866,18 @@ nodes:
   summary:
     en: Rotor-angle, frequency and voltage stability; small-signal stability of grids with many converters.
     zh: 功角、频率与电压稳定性；含大量变换器的电网小信号稳定性。
-  status: planned
+  status: draft
   requires:
   - ps.power-flow
   - pe.modelling
   related:
   - ps.grid-converters
   - ps.machines
+  lessons:
+  - /academy/power-systems/swing-equation-and-equal-area-criterion/
+  - /academy/power-systems/swing-equation-and-equal-area-criterion-zh/
+  - /academy/power-systems/voltage-stability-and-the-pv-curve/
+  - /academy/power-systems/voltage-stability-and-the-pv-curve-zh/
 - id: ps.grid-control
   subject: power-systems
   track: dynamics-and-stability
@@ -855,11 +887,14 @@ nodes:
   summary:
     en: Frequency and voltage control, reserves, dispatch and the operation of interconnected systems.
     zh: 频率与电压控制、备用、调度以及互联系统的运行。
-  status: planned
+  status: draft
   requires:
   - ps.stability
   related:
   - re.energy-management
+  lessons:
+  - /academy/power-systems/frequency-control-and-droop/
+  - /academy/power-systems/frequency-control-and-droop-zh/
 - id: ps.grid-converters
   subject: power-systems
   track: modern-grids
@@ -878,6 +913,14 @@ nodes:
   lessons:
   - /academy/power-electronics/dq-frame-and-current-loop/
   - /academy/power-electronics/dq-frame-and-current-loop-zh/
+  - /academy/power-systems/grid-codes-and-fault-ride-through/
+  - /academy/power-systems/grid-codes-and-fault-ride-through-zh/
+  - /academy/power-systems/grid-following-converter-and-pll/
+  - /academy/power-systems/grid-following-converter-and-pll-zh/
+  - /academy/power-systems/grid-forming-converters/
+  - /academy/power-systems/grid-forming-converters-zh/
+  - /academy/power-systems/weak-grids-and-short-circuit-ratio/
+  - /academy/power-systems/weak-grids-and-short-circuit-ratio-zh/
 - id: ps.converter-dominated
   subject: power-systems
   track: modern-grids
@@ -887,12 +930,15 @@ nodes:
   summary:
     en: Inverter-dominated grids, grid-forming converters, converter interaction and stability.
     zh: 逆变器主导电网、构网型变换器、变换器交互与稳定性。
-  status: planned
+  status: draft
   requires:
   - ps.grid-converters
   - ps.stability
   related:
   - re.integration
+  lessons:
+  - /academy/power-systems/low-inertia-systems/
+  - /academy/power-systems/low-inertia-systems-zh/
 - id: ps.dc-grids
   subject: power-systems
   track: modern-grids
@@ -902,11 +948,14 @@ nodes:
   summary:
     en: DC distribution, DC grids and the comparison of AC and DC networks.
     zh: 直流配电、直流电网，以及交直流网络的比较。
-  status: planned
+  status: draft
   requires:
   - ps.grid-converters
   related:
   - ps.microgrids
+  lessons:
+  - /academy/power-systems/hvdc-and-dc-distribution/
+  - /academy/power-systems/hvdc-and-dc-distribution-zh/
 - id: ps.microgrids
   subject: power-systems
   track: modern-grids
@@ -916,12 +965,15 @@ nodes:
   summary:
     en: 'DC, AC and hybrid microgrids: droop control, power sharing and energy management.'
     zh: 直流、交流与交直流混合微电网：下垂控制、功率分配与能量管理。
-  status: planned
+  status: draft
   requires:
   - ps.grid-converters
   - ps.power-flow
   related:
   - re.hybrid-systems
+  lessons:
+  - /academy/power-systems/microgrid-structure-and-droop-control/
+  - /academy/power-systems/microgrid-structure-and-droop-control-zh/
   resources:
   - url: /power/microgrids/
     localised: true
@@ -968,6 +1020,8 @@ nodes:
   related:
   - re.conversion
   lessons:
+  - /academy/renewable-energy/pv-modules-strings-and-partial-shading/
+  - /academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/
   - /academy/renewable-energy/solar-pv-fundamentals/
 - id: re.mppt
   subject: renewable-energy
@@ -986,6 +1040,8 @@ nodes:
   related:
   - pe.control
   lessons:
+  - /academy/renewable-energy/maximum-power-point-tracking/
+  - /academy/renewable-energy/maximum-power-point-tracking-zh/
   - /academy/renewable-energy/solar-pv-fundamentals/
 - id: re.pv-systems
   subject: renewable-energy
@@ -996,13 +1052,20 @@ nodes:
   summary:
     en: Arrays, string and central inverters, grid-connected and off-grid PV systems.
     zh: 阵列、组串式与集中式逆变器、并网与离网光伏系统。
-  status: planned
+  status: draft
   requires:
   - re.pv
+  - re.mppt
   - pe.inverters
-  - ps.grid-converters
+  - pe.control
   related:
   - re.system-design
+  - ps.grid-converters
+  lessons:
+  - /academy/renewable-energy/pv-inverter-architectures/
+  - /academy/renewable-energy/pv-inverter-architectures-zh/
+  - /academy/renewable-energy/solar-resource-and-array-yield/
+  - /academy/renewable-energy/solar-resource-and-array-yield-zh/
 - id: re.wind
   subject: renewable-energy
   track: wind-energy
@@ -1012,12 +1075,19 @@ nodes:
   summary:
     en: Wind resource and power in the wind, turbine aerodynamics, generators and the back-to-back converters that connect them to the grid.
     zh: 风资源与风能、风机空气动力学、发电机及其连接电网的背靠背变换器。
-  status: planned
+  status: draft
   requires:
-  - f.magnetism
-  - ps.grid-converters
+  - re.conversion
+  - md.induction-machines
+  - pe.rectifiers
   related:
   - ps.machines
+  - ps.grid-converters
+  lessons:
+  - /academy/renewable-energy/wind-generator-and-converter-concepts/
+  - /academy/renewable-energy/wind-generator-and-converter-concepts-zh/
+  - /academy/renewable-energy/wind-turbine-power-and-control-regions/
+  - /academy/renewable-energy/wind-turbine-power-and-control-regions-zh/
 - id: re.storage
   subject: renewable-energy
   track: energy-storage
@@ -1026,10 +1096,13 @@ nodes:
     zh: 储能
   summary:
     en: Storage technologies and their roles, energy and power ratings, round-trip efficiency, and bidirectional converter interfaces.
-    zh: 储能技术及其作用、能量与功率额定值、循环效率，以及双向变换器接口。
-  status: planned
+    zh: 储能技术及其作用、能量与功率额定值、充放电效率，以及双向变换器接口。
+  status: draft
   requires:
   - pe.topologies
+  lessons:
+  - /academy/renewable-energy/storage-technologies-and-sizing/
+  - /academy/renewable-energy/storage-technologies-and-sizing-zh/
 - id: re.batteries
   subject: renewable-energy
   track: energy-storage
@@ -1040,9 +1113,14 @@ nodes:
   summary:
     en: Electrochemical cells, battery chemistries, state of charge, ageing and battery management systems.
     zh: 电化学电池、电池体系、荷电状态、老化与电池管理系统。
-  status: planned
+  status: draft
   requires:
   - re.storage
+  lessons:
+  - /academy/renewable-energy/battery-management-and-charging/
+  - /academy/renewable-energy/battery-management-and-charging-zh/
+  - /academy/renewable-energy/battery-models-and-state-of-charge/
+  - /academy/renewable-energy/battery-models-and-state-of-charge-zh/
 - id: re.conversion
   subject: renewable-energy
   track: energy-conversion
@@ -1052,7 +1130,7 @@ nodes:
   summary:
     en: Energy, power and efficiency across physical conversion processes; the resources and limits of renewable energy.
     zh: 各类物理转换过程中的能量、功率与效率；可再生能源的资源与极限。
-  status: planned
+  status: draft
   requires:
   - f.quantities
   - f.calculus
@@ -1060,6 +1138,9 @@ nodes:
   - re.pv
   - re.wind
   - re.storage
+  lessons:
+  - /academy/renewable-energy/energy-power-and-conversion-efficiency/
+  - /academy/renewable-energy/energy-power-and-conversion-efficiency-zh/
 - id: re.integration
   subject: renewable-energy
   track: grid-integration-and-systems
@@ -1068,16 +1149,24 @@ nodes:
     zh: 并网集成与稳定性
   summary:
     en: 'Connecting variable renewable generation and storage to the grid: grid codes, hosting capacity and stability.'
-    zh: 把波动性可再生能源与储能接入电网：并网规范、承载能力与稳定性。
-  status: planned
+    zh: 把波动性可再生能源与储能接入电网：并网导则、承载力与稳定性。
+  status: draft
   requires:
-  - ps.grid-converters
-  - ps.stability
+  - re.pv-systems
+  - re.storage
+  - ps.components
   related:
   - re.pv-systems
   - re.wind
   - re.storage
   - ps.converter-dominated
+  - ps.grid-converters
+  - ps.stability
+  lessons:
+  - /academy/renewable-energy/hosting-capacity-and-voltage-rise/
+  - /academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/
+  - /academy/renewable-energy/variability-ramps-and-smoothing/
+  - /academy/renewable-energy/variability-ramps-and-smoothing-zh/
 - id: re.hybrid-systems
   subject: renewable-energy
   track: grid-integration-and-systems
@@ -1087,10 +1176,16 @@ nodes:
   summary:
     en: Combining solar, wind, storage and conventional sources in microgrids and hybrid systems.
     zh: 在微电网与混合系统中组合光伏、风电、储能与常规电源。
-  status: planned
+  status: draft
   requires:
   - re.integration
+  - re.batteries
+  - re.wind
+  related:
   - ps.microgrids
+  lessons:
+  - /academy/renewable-energy/pv-storage-hybrid-system/
+  - /academy/renewable-energy/pv-storage-hybrid-system-zh/
 - id: re.energy-management
   subject: renewable-energy
   track: grid-integration-and-systems
@@ -1100,12 +1195,15 @@ nodes:
   summary:
     en: Forecasting, scheduling and control of energy flows in renewable and storage systems.
     zh: 可再生能源与储能系统中能量流的预测、调度与控制。
-  status: planned
+  status: draft
   requires:
   - re.hybrid-systems
   - f.computation
   related:
   - ps.grid-control
+  lessons:
+  - /academy/renewable-energy/rule-based-and-optimal-dispatch/
+  - /academy/renewable-energy/rule-based-and-optimal-dispatch-zh/
 - id: re.system-design
   subject: renewable-energy
   track: grid-integration-and-systems
@@ -1115,11 +1213,14 @@ nodes:
   summary:
     en: Sizing, component selection, economics and verification of a renewable energy system.
     zh: 可再生能源系统的容量配置、元件选型、经济性与验证。
-  status: planned
+  status: draft
   requires:
   - re.pv-systems
   - re.storage
   - re.integration
+  lessons:
+  - /academy/renewable-energy/renewable-system-design-study/
+  - /academy/renewable-energy/renewable-system-design-study-zh/
 - id: pe.wireless-power
   subject: power-electronics
   track: isolated-and-resonant
@@ -1171,11 +1272,16 @@ nodes:
   summary:
     en: Force and torque from magnetic fields, back-EMF, energy and co-energy, losses and efficiency of an electromechanical converter.
     zh: 磁场产生的力与转矩、反电动势、能量与磁共能，机电变换的损耗与效率。
-  status: planned
+  status: draft
   requires:
   - f.magnetism
   related:
   - f.electromagnetism
+  lessons:
+  - /academy/machines-and-drives/force-torque-and-back-emf/
+  - /academy/machines-and-drives/force-torque-and-back-emf-zh/
+  - /academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/
+  - /academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/
 - id: md.transformers
   subject: machines-and-drives
   track: machine-fundamentals
@@ -1185,13 +1291,16 @@ nodes:
   summary:
     en: Ideal transformer, magnetising and leakage inductance, equivalent circuit, open- and short-circuit tests, losses and regulation.
     zh: 理想变压器、励磁电感与漏感、等效电路、空载与短路试验、损耗与电压调整率。
-  status: planned
+  status: draft
   requires:
   - f.magnetism
   - f.ac
   related:
   - ps.transformers
   - pe.magnetics
+  lessons:
+  - /academy/machines-and-drives/transformer-tests-losses-and-regulation/
+  - /academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/
 - id: md.rotating-fields
   subject: machines-and-drives
   track: machine-fundamentals
@@ -1201,10 +1310,13 @@ nodes:
   summary:
     en: Distributed windings, MMF waves, the rotating field of a three-phase winding, pole pairs and synchronous speed.
     zh: 分布绕组、磁动势波、三相绕组的旋转磁场、极对数与同步转速。
-  status: planned
+  status: draft
   requires:
   - md.electromechanics
   - ps.three-phase
+  lessons:
+  - /academy/machines-and-drives/windings-mmf-and-the-rotating-field/
+  - /academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/
 - id: md.dc-machines
   subject: machines-and-drives
   track: dc-and-ac-machines
@@ -1214,9 +1326,12 @@ nodes:
   summary:
     en: Commutator machine, torque and back-EMF constants, separately excited and series behaviour, torque-speed curves.
     zh: 换向器电机、转矩常数与反电动势常数、他励与串励特性、转矩-转速曲线。
-  status: planned
+  status: draft
   requires:
   - md.electromechanics
+  lessons:
+  - /academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/
+  - /academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/
 - id: md.induction-machines
   subject: machines-and-drives
   track: dc-and-ac-machines
@@ -1226,10 +1341,15 @@ nodes:
   summary:
     en: Slip, the per-phase equivalent circuit, torque-speed curve, starting, efficiency and parameter tests.
     zh: 转差率、单相等效电路、转矩-转速曲线、起动、效率与参数试验。
-  status: planned
+  status: draft
   requires:
   - md.rotating-fields
   - md.transformers
+  lessons:
+  - /academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/
+  - /academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/
+  - /academy/machines-and-drives/induction-machine-torque-speed-and-starting/
+  - /academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/
 - id: md.synchronous-machines
   subject: machines-and-drives
   track: dc-and-ac-machines
@@ -1239,11 +1359,13 @@ nodes:
   summary:
     en: Round-rotor and salient-pole machines, the phasor diagram, power angle, excitation and reactive power.
     zh: 隐极与凸极电机、相量图、功角、励磁与无功功率。
-  status: planned
+  status: draft
   requires:
   - md.rotating-fields
-  related:
   - ps.machines
+  lessons:
+  - /academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/
+  - /academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/
 - id: md.pmsm
   subject: machines-and-drives
   track: dc-and-ac-machines
@@ -1253,9 +1375,12 @@ nodes:
   summary:
     en: Surface and interior magnet rotors, flux linkage and back-EMF, torque production, voltage and current limits, field weakening.
     zh: 表贴式与内置式转子、磁链与反电动势、转矩的产生、电压与电流极限、弱磁。
-  status: planned
+  status: draft
   requires:
   - md.synchronous-machines
+  lessons:
+  - /academy/machines-and-drives/pmsm-construction-flux-and-back-emf/
+  - /academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/
 - id: md.drive-systems
   subject: machines-and-drives
   track: drives-and-control
@@ -1265,12 +1390,17 @@ nodes:
   summary:
     en: Load torque and inertia, four-quadrant operation, the converter-fed DC drive with cascaded current and speed loops.
     zh: 负载转矩与转动惯量、四象限运行、带电流环与转速环级联控制的变换器供电直流驱动。
-  status: planned
+  status: draft
   requires:
   - md.dc-machines
   - pe.buck
   related:
   - pe.control
+  lessons:
+  - /academy/machines-and-drives/dc-drive-with-cascaded-control/
+  - /academy/machines-and-drives/dc-drive-with-cascaded-control-zh/
+  - /academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/
+  - /academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/
 - id: md.scalar-control
   subject: machines-and-drives
   track: drives-and-control
@@ -1280,10 +1410,13 @@ nodes:
   summary:
     en: Constant volts-per-hertz operation, slip compensation, limits of open-loop control.
     zh: 恒压频比运行、转差补偿、开环控制的局限。
-  status: planned
+  status: draft
   requires:
   - md.induction-machines
   - pe.inverters
+  lessons:
+  - /academy/machines-and-drives/volts-per-hertz-control/
+  - /academy/machines-and-drives/volts-per-hertz-control-zh/
 - id: md.machine-dq-models
   subject: machines-and-drives
   track: drives-and-control
@@ -1293,11 +1426,14 @@ nodes:
   summary:
     en: Space vectors, Clarke and Park transforms applied to machines, the dq voltage and torque equations of PMSM and induction machines.
     zh: 空间矢量、应用于电机的 Clarke 与 Park 变换、永磁同步电机与感应电机的 dq 电压方程与转矩方程。
-  status: planned
+  status: draft
   requires:
   - md.pmsm
   - md.induction-machines
   - pe.inverters
+  lessons:
+  - /academy/machines-and-drives/space-vectors-and-machine-dq-equations/
+  - /academy/machines-and-drives/space-vectors-and-machine-dq-equations-zh/
 - id: md.foc
   subject: machines-and-drives
   track: drives-and-control
@@ -1307,9 +1443,16 @@ nodes:
   summary:
     en: Rotor-flux orientation, decoupled current control, speed loop, MTPA and field weakening, position sensing and estimation.
     zh: 转子磁场定向、解耦电流控制、转速环、MTPA 与弱磁、位置检测与估计。
-  status: planned
+  status: draft
   requires:
   - md.machine-dq-models
   - pe.control
   related:
   - md.scalar-control
+  lessons:
+  - /academy/machines-and-drives/field-oriented-control-of-induction-machines/
+  - /academy/machines-and-drives/field-oriented-control-of-induction-machines-zh/
+  - /academy/machines-and-drives/field-oriented-control-of-pmsm/
+  - /academy/machines-and-drives/field-oriented-control-of-pmsm-zh/
+  - /academy/machines-and-drives/mtpa-and-field-weakening/
+  - /academy/machines-and-drives/mtpa-and-field-weakening-zh/

@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/quantities-units-and-estimation/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/dc-circuit-fundamentals.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 69cf2e6effdb8687b365fd8015bc0f539eafce47958c59b6dd58335988f15c8b
 title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
 track: circuits

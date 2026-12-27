@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: d7799179805f106810e53ad50948b072e4178f1f78390ab86067472fc5e8ac34
 title: 磁路、电感与饱和
 track: magnetism-and-measurement

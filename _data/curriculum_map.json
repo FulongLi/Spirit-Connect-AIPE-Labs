@@ -7,10 +7,9 @@
   },
   "counts": {
     "available": 5,
-    "draft": 147,
+    "draft": 249,
     "external": 34,
-    "outline": 8,
-    "planned": 4
+    "outline": 8
   },
   "schema_version": "0.1.0",
   "subjects": [
@@ -2030,8 +2029,8 @@
       "article_count": 4,
       "counts": {
         "available": 1,
-        "external": 4,
-        "planned": 4
+        "draft": 40,
+        "external": 4
       },
       "domain": "power-systems",
       "modules": [
@@ -2069,20 +2068,34 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.per-unit",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The network in per unit: from single-line diagram to impedance diagram",
+                "url": "/academy/power-systems/per-unit-network-and-single-line-diagram/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "标幺制下的电网：从单线图到阻抗图",
+                "url": "/academy/power-systems/per-unit-network-and-single-line-diagram-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
           "title": {
             "en": "Per-unit system",
-            "zh": "标幺值系统"
+            "zh": "标幺制"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2090,11 +2103,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.components",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Lines and cables: resistance, reactance and voltage drop",
+                "url": "/academy/power-systems/lines-and-cables/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "线路与电缆：电阻、电抗与电压降落",
+                "url": "/academy/power-systems/lines-and-cables-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2102,8 +2129,8 @@
             "en": "Power system components, transmission and distribution",
             "zh": "电力系统元件、输电与配电"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2111,11 +2138,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.transformers",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Transformers in the network: connections, vector groups and taps",
+                "url": "/academy/power-systems/three-phase-transformer-connections/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电网中的变压器：联结方式、联结组别与分接头",
+                "url": "/academy/power-systems/three-phase-transformer-connections-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2123,8 +2164,8 @@
             "en": "Transformers in power networks",
             "zh": "电力网络中的变压器"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2132,11 +2173,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.machines",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The synchronous generator in the network: a voltage behind a reactance",
+                "url": "/academy/power-systems/synchronous-generator-in-the-network/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电网中的同步发电机：电抗后的电动势",
+                "url": "/academy/power-systems/synchronous-generator-in-the-network-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2144,8 +2199,8 @@
             "en": "Machines in power systems",
             "zh": "电力系统中的电机"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2153,11 +2208,37 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.power-flow",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The power-flow problem and the bus admittance matrix",
+                "url": "/academy/power-systems/power-flow-problem-and-bus-admittance/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Newton-Raphson power flow: voltages, flows and losses",
+                "url": "/academy/power-systems/newton-raphson-power-flow/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "潮流问题与节点导纳矩阵",
+                "url": "/academy/power-systems/power-flow-problem-and-bus-admittance-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "牛顿-拉夫逊潮流：电压、潮流与损耗",
+                "url": "/academy/power-systems/newton-raphson-power-flow-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2165,8 +2246,8 @@
             "en": "Power flow",
             "zh": "潮流计算"
           },
-          "total": 0,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -2174,11 +2255,49 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.faults",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Three-phase faults and the short-circuit level",
+                "url": "/academy/power-systems/symmetrical-fault-currents/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Symmetrical components: three balanced sets for one unbalanced one",
+                "url": "/academy/power-systems/symmetrical-components/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Unbalanced faults: one phase to earth, two phases, two phases to earth",
+                "url": "/academy/power-systems/unbalanced-faults/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "三相短路与短路容量",
+                "url": "/academy/power-systems/symmetrical-fault-currents-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "对称分量法：把一组不对称量分解为三组对称量",
+                "url": "/academy/power-systems/symmetrical-components-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "不对称故障：单相接地、两相短路与两相接地",
+                "url": "/academy/power-systems/unbalanced-faults-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2186,8 +2305,8 @@
             "en": "Fault analysis and symmetrical components",
             "zh": "故障分析与对称分量"
           },
-          "total": 0,
-          "written": 0
+          "total": 3,
+          "written": 3
         },
         {
           "article_count": 0,
@@ -2195,11 +2314,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.protection",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Overcurrent protection: seeing a fault and clearing it in order",
+                "url": "/academy/power-systems/overcurrent-protection-and-coordination/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "过电流保护：发现故障并按顺序切除",
+                "url": "/academy/power-systems/overcurrent-protection-and-coordination-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2207,8 +2340,8 @@
             "en": "Protection and relaying",
             "zh": "保护与继电"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2216,11 +2349,37 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.stability",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The swing equation and the equal-area criterion",
+                "url": "/academy/power-systems/swing-equation-and-equal-area-criterion/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Voltage stability: how much power a feeder can deliver",
+                "url": "/academy/power-systems/voltage-stability-and-the-pv-curve/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "摇摆方程与等面积定则",
+                "url": "/academy/power-systems/swing-equation-and-equal-area-criterion-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电压稳定：一条馈线能输送多少功率",
+                "url": "/academy/power-systems/voltage-stability-and-the-pv-curve-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2228,8 +2387,8 @@
             "en": "Power system stability and dynamics",
             "zh": "电力系统稳定性与动态"
           },
-          "total": 0,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -2237,11 +2396,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.grid-control",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Frequency control: inertia, droop and bringing the frequency back",
+                "url": "/academy/power-systems/frequency-control-and-droop/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "频率控制：惯量、下垂与频率恢复",
+                "url": "/academy/power-systems/frequency-control-and-droop-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2249,8 +2422,8 @@
             "en": "Grid operation and control",
             "zh": "电网运行与控制"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 1,
@@ -2271,22 +2444,67 @@
           "deferred": false,
           "id": "ps.grid-converters",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The grid-following converter and its PLL",
+                "url": "/academy/power-systems/grid-following-converter-and-pll/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Grid codes, reactive support and fault ride-through",
+                "url": "/academy/power-systems/grid-codes-and-fault-ride-through/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Weak grids and the short-circuit ratio",
+                "url": "/academy/power-systems/weak-grids-and-short-circuit-ratio/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Grid-forming converters: droop and virtual inertia",
+                "url": "/academy/power-systems/grid-forming-converters/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "跟网型变换器及其锁相环",
+                "url": "/academy/power-systems/grid-following-converter-and-pll-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "并网导则、无功支撑与故障穿越",
+                "url": "/academy/power-systems/grid-codes-and-fault-ride-through-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "弱电网与短路比",
+                "url": "/academy/power-systems/weak-grids-and-short-circuit-ratio-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "构网型变换器：下垂与虚拟惯量",
+                "url": "/academy/power-systems/grid-forming-converters-zh/"
+              }
+            ]
           },
-          "planned": [
-            "The grid-following converter and its PLL",
-            "Grid codes, reactive support and fault ride-through",
-            "Weak grids and short-circuit ratio",
-            "Grid-forming converters"
-          ],
-          "planned_count": 4,
+          "planned": [],
+          "planned_count": 0,
           "title": {
             "en": "Grid-connected converters",
             "zh": "并网变换器"
           },
           "total": 4,
-          "written": 0
+          "written": 4
         },
         {
           "article_count": 0,
@@ -2294,11 +2512,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.converter-dominated",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Converter-dominated grids: less inertia, less fault current",
+                "url": "/academy/power-systems/low-inertia-systems/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "变换器主导的电网：惯量更小，短路电流更小",
+                "url": "/academy/power-systems/low-inertia-systems-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2306,8 +2538,8 @@
             "en": "Converter-dominated power systems",
             "zh": "变换器主导的电力系统"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2315,11 +2547,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.dc-grids",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "DC networks: from the DC link to HVDC",
+                "url": "/academy/power-systems/hvdc-and-dc-distribution/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "直流网络：从直流母线到高压直流输电",
+                "url": "/academy/power-systems/hvdc-and-dc-distribution-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2327,8 +2573,8 @@
             "en": "AC and DC power networks",
             "zh": "交流与直流电力网络"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2336,11 +2582,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "ps.microgrids",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Microgrids: islanding, sharing and coming back",
+                "url": "/academy/power-systems/microgrid-structure-and-droop-control/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "微电网：孤岛运行、功率分担与重新并网",
+                "url": "/academy/power-systems/microgrid-structure-and-droop-control-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2348,8 +2608,8 @@
             "en": "Microgrids",
             "zh": "微电网"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 3,
@@ -2399,19 +2659,21 @@
           "written": 0
         }
       ],
-      "modules_deferred": 12,
+      "modules_deferred": 0,
       "order": 3,
-      "plan": "partly-deferred",
-      "planned_count": 4,
+      "plan": "active",
+      "planned_count": 0,
       "title": {
         "en": "Power Systems",
         "zh": "电力系统"
       },
-      "written": 1
+      "written": 21
     },
     {
       "article_count": 0,
-      "counts": {},
+      "counts": {
+        "draft": 32
+      },
       "domain": "machines-and-drives",
       "modules": [
         {
@@ -2420,11 +2682,37 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.electromechanics",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Force, torque and back-EMF: one coil in a field",
+                "url": "/academy/machines-and-drives/force-torque-and-back-emf/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Losses, efficiency and ratings: what a nameplate promises",
+                "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "力、转矩与反电动势：磁场中的一个线圈",
+                "url": "/academy/machines-and-drives/force-torque-and-back-emf-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "损耗、效率与额定值：铭牌承诺了什么",
+                "url": "/academy/machines-and-drives/losses-efficiency-and-ratings-of-machines-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2432,8 +2720,8 @@
             "en": "Electromechanical energy conversion",
             "zh": "机电能量转换"
           },
-          "total": 0,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -2441,11 +2729,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.transformers",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The power transformer: tests, losses and regulation",
+                "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电力变压器：试验、损耗与电压调整率",
+                "url": "/academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2453,8 +2755,8 @@
             "en": "Transformer principles",
             "zh": "变压器原理"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2462,11 +2764,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.rotating-fields",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Windings and the rotating field",
+                "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "绕组与旋转磁场",
+                "url": "/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2474,8 +2790,8 @@
             "en": "Windings and rotating fields",
             "zh": "绕组与旋转磁场"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2483,11 +2799,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.dc-machines",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The DC machine: armature circuit and torque-speed line",
+                "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "直流电机：电枢回路与机械特性",
+                "url": "/academy/machines-and-drives/dc-machine-model-and-torque-speed-curve-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2495,8 +2825,8 @@
             "en": "DC machines",
             "zh": "直流电机"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2504,11 +2834,37 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.drive-systems",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The mechanical side: load, inertia and four quadrants",
+                "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The DC drive: a current loop inside a speed loop",
+                "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "机械侧：负载、转动惯量与四象限运行",
+                "url": "/academy/machines-and-drives/mechanical-load-and-four-quadrant-operation-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "直流调速系统：电流内环与转速外环",
+                "url": "/academy/machines-and-drives/dc-drive-with-cascaded-control-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2516,8 +2872,8 @@
             "en": "Drive systems",
             "zh": "驱动系统"
           },
-          "total": 0,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -2525,11 +2881,37 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.induction-machines",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The induction machine: slip and the equivalent circuit",
+                "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The torque-speed curve, starting and the two tests",
+                "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "感应电机：转差率与等效电路",
+                "url": "/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "机械特性、起动与两项试验",
+                "url": "/academy/machines-and-drives/induction-machine-torque-speed-and-starting-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2537,8 +2919,8 @@
             "en": "Induction machines",
             "zh": "感应电机"
           },
-          "total": 0,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -2546,11 +2928,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.scalar-control",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Volts-per-hertz control: changing the speed and keeping the flux",
+                "url": "/academy/machines-and-drives/volts-per-hertz-control/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "恒压频比控制：变速而保持磁通",
+                "url": "/academy/machines-and-drives/volts-per-hertz-control-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2558,8 +2954,8 @@
             "en": "Scalar control of induction machines",
             "zh": "感应电机标量控制"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2567,11 +2963,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.synchronous-machines",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The synchronous machine: a rotor locked to the field",
+                "url": "/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "同步电机：与旋转磁场同步的转子",
+                "url": "/academy/machines-and-drives/synchronous-machine-field-and-reluctance-torque-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2579,8 +2989,8 @@
             "en": "Synchronous machines",
             "zh": "同步电机"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2588,11 +2998,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.pmsm",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The permanent-magnet machine: magnets, flux linkage and back-EMF",
+                "url": "/academy/machines-and-drives/pmsm-construction-flux-and-back-emf/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "永磁同步电机：磁体、磁链与反电动势",
+                "url": "/academy/machines-and-drives/pmsm-construction-flux-and-back-emf-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2600,8 +3024,8 @@
             "en": "Permanent-magnet synchronous machines",
             "zh": "永磁同步电机"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2609,11 +3033,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.machine-dq-models",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "dq models of AC machines: the machine as two DC circuits",
+                "url": "/academy/machines-and-drives/space-vectors-and-machine-dq-equations/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "交流电机的 dq 模型：把电机看成两个直流回路",
+                "url": "/academy/machines-and-drives/space-vectors-and-machine-dq-equations-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2621,8 +3059,8 @@
             "en": "dq models of AC machines",
             "zh": "交流电机的 dq 模型"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2630,11 +3068,49 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "md.foc",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Field-oriented control of the permanent-magnet machine",
+                "url": "/academy/machines-and-drives/field-oriented-control-of-pmsm/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "More torque per ampere, more speed per volt: MTPA and field weakening",
+                "url": "/academy/machines-and-drives/mtpa-and-field-weakening/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Field-oriented control of the induction machine",
+                "url": "/academy/machines-and-drives/field-oriented-control-of-induction-machines/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "永磁同步电机的磁场定向控制",
+                "url": "/academy/machines-and-drives/field-oriented-control-of-pmsm-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "最大转矩电流比与弱磁控制",
+                "url": "/academy/machines-and-drives/mtpa-and-field-weakening-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "感应电机的磁场定向控制",
+                "url": "/academy/machines-and-drives/field-oriented-control-of-induction-machines-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2642,24 +3118,25 @@
             "en": "Field-oriented control",
             "zh": "磁场定向控制"
           },
-          "total": 0,
-          "written": 0
+          "total": 3,
+          "written": 3
         }
       ],
-      "modules_deferred": 11,
+      "modules_deferred": 0,
       "order": 4,
-      "plan": "deferred",
+      "plan": "active",
       "planned_count": 0,
       "title": {
         "en": "Electric Machines and Drives",
         "zh": "电机与驱动"
       },
-      "written": 0
+      "written": 16
     },
     {
       "article_count": 0,
       "counts": {
-        "available": 1
+        "available": 1,
+        "draft": 30
       },
       "domain": "renewable-energy",
       "modules": [
@@ -2669,11 +3146,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "re.conversion",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Energy, power and efficiency: counting what a source delivers",
+                "url": "/academy/renewable-energy/energy-power-and-conversion-efficiency/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "能量、功率与效率：衡量一个电源能提供多少",
+                "url": "/academy/renewable-energy/energy-power-and-conversion-efficiency-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2681,8 +3172,8 @@
             "en": "Energy conversion fundamentals",
             "zh": "能量转换基础"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2699,15 +3190,63 @@
                 "kind": "lesson",
                 "title": "Solar PV fundamentals: from photons to the maximum power point",
                 "url": "/academy/renewable-energy/solar-pv-fundamentals/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Modules, strings and shade",
+                "url": "/academy/renewable-energy/pv-modules-strings-and-partial-shading/"
               }
             ],
-            "zh": []
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "组件、组串与遮挡",
+                "url": "/academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
           "title": {
             "en": "Solar PV fundamentals",
             "zh": "光伏基础"
+          },
+          "total": 2,
+          "written": 2
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "deferred": false,
+          "id": "re.mppt",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Maximum power point tracking: how the converter finds the point and stays on it",
+                "url": "/academy/renewable-energy/maximum-power-point-tracking/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "最大功率点跟踪：变换器如何找到并守住最大功率点",
+                "url": "/academy/renewable-energy/maximum-power-point-tracking-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Maximum power point tracking",
+            "zh": "最大功率点跟踪"
           },
           "total": 1,
           "written": 1
@@ -2718,95 +3257,37 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
-          "id": "re.mppt",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [],
-          "planned_count": 0,
-          "title": {
-            "en": "Maximum power point tracking",
-            "zh": "最大功率点跟踪"
-          },
-          "total": 0,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "deferred": true,
-          "id": "re.storage",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [],
-          "planned_count": 0,
-          "title": {
-            "en": "Energy storage",
-            "zh": "储能"
-          },
-          "total": 0,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "deferred": true,
-          "id": "re.batteries",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [],
-          "planned_count": 0,
-          "title": {
-            "en": "Battery technologies and management",
-            "zh": "电池技术与管理"
-          },
-          "total": 0,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "deferred": true,
-          "id": "re.wind",
-          "lessons": {
-            "en": [],
-            "zh": []
-          },
-          "planned": [],
-          "planned_count": 0,
-          "title": {
-            "en": "Wind energy",
-            "zh": "风力发电"
-          },
-          "total": 0,
-          "written": 0
-        },
-        {
-          "article_count": 0,
-          "articles": {
-            "en": [],
-            "zh": []
-          },
-          "deferred": true,
+          "deferred": false,
           "id": "re.pv-systems",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Sun on the array: resource, temperature and yield",
+                "url": "/academy/renewable-energy/solar-resource-and-array-yield/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "From array to grid: system architectures and the DC link",
+                "url": "/academy/renewable-energy/pv-inverter-architectures/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "阵列上的阳光：资源、温度与发电量",
+                "url": "/academy/renewable-energy/solar-resource-and-array-yield-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "从阵列到电网：系统结构与直流母线",
+                "url": "/academy/renewable-energy/pv-inverter-architectures-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2814,8 +3295,8 @@
             "en": "PV systems, inverters and grid interfaces",
             "zh": "光伏系统、逆变器与并网接口"
           },
-          "total": 0,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -2823,11 +3304,166 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
-          "id": "re.integration",
+          "deferred": false,
+          "id": "re.storage",
           "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Storage: energy, power and how often",
+                "url": "/academy/renewable-energy/storage-technologies-and-sizing/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "储能：能量、功率与循环次数",
+                "url": "/academy/renewable-energy/storage-technologies-and-sizing-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Energy storage",
+            "zh": "储能"
+          },
+          "total": 1,
+          "written": 1
+        },
+        {
+          "article_count": 0,
+          "articles": {
             "en": [],
             "zh": []
+          },
+          "deferred": false,
+          "id": "re.batteries",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "The battery as a circuit: open-circuit voltage, resistance and state of charge",
+                "url": "/academy/renewable-energy/battery-models-and-state-of-charge/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Battery management: limits, balancing and charging",
+                "url": "/academy/renewable-energy/battery-management-and-charging/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "把电池看成电路：开路电压、内阻与荷电状态",
+                "url": "/academy/renewable-energy/battery-models-and-state-of-charge-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电池管理：限值、均衡与充电",
+                "url": "/academy/renewable-energy/battery-management-and-charging-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Battery technologies and management",
+            "zh": "电池技术与管理"
+          },
+          "total": 2,
+          "written": 2
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "deferred": false,
+          "id": "re.wind",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Wind turbines: the power in the wind and the power curve",
+                "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Wind generators and their converters",
+                "url": "/academy/renewable-energy/wind-generator-and-converter-concepts/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "风力机：风中的功率与功率曲线",
+                "url": "/academy/renewable-energy/wind-turbine-power-and-control-regions-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "风力发电机及其变换器",
+                "url": "/academy/renewable-energy/wind-generator-and-converter-concepts-zh/"
+              }
+            ]
+          },
+          "planned": [],
+          "planned_count": 0,
+          "title": {
+            "en": "Wind energy",
+            "zh": "风力发电"
+          },
+          "total": 2,
+          "written": 2
+        },
+        {
+          "article_count": 0,
+          "articles": {
+            "en": [],
+            "zh": []
+          },
+          "deferred": false,
+          "id": "re.integration",
+          "lessons": {
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Voltage rise and hosting capacity: how much a feeder can take",
+                "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Variability: ramps, smoothing and curtailment",
+                "url": "/academy/renewable-energy/variability-ramps-and-smoothing/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "电压抬升与承载力：一条馈线能接纳多少",
+                "url": "/academy/renewable-energy/hosting-capacity-and-voltage-rise-zh/"
+              },
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "波动性：功率爬坡、平滑与限电",
+                "url": "/academy/renewable-energy/variability-ramps-and-smoothing-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2835,8 +3471,8 @@
             "en": "Grid integration and stability",
             "zh": "并网集成与稳定性"
           },
-          "total": 0,
-          "written": 0
+          "total": 2,
+          "written": 2
         },
         {
           "article_count": 0,
@@ -2844,11 +3480,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "re.hybrid-systems",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "A hybrid plant: array, turbine and battery on one DC bus",
+                "url": "/academy/renewable-energy/pv-storage-hybrid-system/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "混合电站：光伏、风电与电池共用一条直流母线",
+                "url": "/academy/renewable-energy/pv-storage-hybrid-system-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2856,8 +3506,8 @@
             "en": "Microgrids and hybrid energy systems",
             "zh": "微电网与混合能源系统"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2865,11 +3515,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "re.energy-management",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "Energy management: a rule, and something better than a rule",
+                "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "能量管理：规则调度与优化调度",
+                "url": "/academy/renewable-energy/rule-based-and-optimal-dispatch-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2877,8 +3541,8 @@
             "en": "Energy management",
             "zh": "能量管理"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         },
         {
           "article_count": 0,
@@ -2886,11 +3550,25 @@
             "en": [],
             "zh": []
           },
-          "deferred": true,
+          "deferred": false,
           "id": "re.system-design",
           "lessons": {
-            "en": [],
-            "zh": []
+            "en": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "A design study: sizing array, battery and inverter for a site",
+                "url": "/academy/renewable-energy/renewable-system-design-study/"
+              }
+            ],
+            "zh": [
+              {
+                "availability": "draft",
+                "kind": "lesson",
+                "title": "设计研究：为一个场址确定光伏、电池与逆变器容量",
+                "url": "/academy/renewable-energy/renewable-system-design-study-zh/"
+              }
+            ]
           },
           "planned": [],
           "planned_count": 0,
@@ -2898,19 +3576,19 @@
             "en": "Renewable energy system design",
             "zh": "可再生能源系统设计"
           },
-          "total": 0,
-          "written": 0
+          "total": 1,
+          "written": 1
         }
       ],
-      "modules_deferred": 10,
+      "modules_deferred": 0,
       "order": 5,
-      "plan": "partly-deferred",
+      "plan": "active",
       "planned_count": 0,
       "title": {
         "en": "Renewable Energy",
         "zh": "可再生能源"
       },
-      "written": 1
+      "written": 16
     }
   ]
 }

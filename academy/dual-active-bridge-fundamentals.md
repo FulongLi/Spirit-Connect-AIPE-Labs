@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/flyback-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: d9850a4ac426d2603c877652971fa6af4d4ba140c6263f4ceef2b32d3d8cf4fb
 title: Dual active bridge fundamentals
 track: isolated-and-resonant

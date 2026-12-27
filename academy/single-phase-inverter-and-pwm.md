@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/single-phase-inverter-and-pwm.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 73ce73be992002b237955b9dab92ba8d083041edd0108e350839a48b2c528cd3
 title: Single-phase half- and full-bridge inverter
 track: ac-dc-and-dc-ac

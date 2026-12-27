@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: cd263fdff66ee17594c292477415ac5af2c7a447552c445a338290f5f2095b22
 title: 用 Boost 整流器校正功率因数
 track: ac-dc-and-dc-ac

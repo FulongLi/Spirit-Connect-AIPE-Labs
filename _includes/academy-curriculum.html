@@ -25,7 +25,7 @@
         {%- if m.article_count > 0 %}{% if m.written > 0 or m.planned_count > 0 %} · {% endif %}{{ m.article_count }} 篇文章{% endif -%}
         {%- if m.written > 0 and m.planned_count > 0 %} · {{ m.planned_count }} 节计划中{% endif -%}
       {%- else -%}
-        {%- if m.written > 0 %}{{ m.written }} of {{ m.total }} lessons written{% elsif m.planned_count == 1 %}1 lesson planned{% elsif m.planned_count > 1 %}{{ m.planned_count }} lessons planned{% endif -%}
+        {%- if m.written > 0 %}{{ m.written }} of {{ m.total }} {% if m.total == 1 %}lesson{% else %}lessons{% endif %} written{% elsif m.planned_count == 1 %}1 lesson planned{% elsif m.planned_count > 1 %}{{ m.planned_count }} lessons planned{% endif -%}
         {%- if m.article_count > 0 %}{% if m.written > 0 or m.planned_count > 0 %} · {% endif %}{{ m.article_count }} {% if m.article_count == 1 %}article{% else %}articles{% endif %}{% endif -%}
         {%- if m.written > 0 and m.planned_count > 0 %} · {{ m.planned_count }} planned{% endif -%}
       {%- endif -%}

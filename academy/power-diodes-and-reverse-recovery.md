@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 9368780b58747a599fc2103db54e72534411ce2264e1cce48a5cf877c65ab709
 title: Power diodes and reverse recovery
 track: devices-and-components

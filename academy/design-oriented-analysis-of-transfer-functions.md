@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/averaging-and-the-buck-small-signal-model/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/design-oriented-analysis-of-transfer-functions.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 57c98fdbfb5ab6de7896f12aaff2d4a4692b57f9a53d1f561926965228a7aaf2
 title: Design-oriented analysis of transfer functions
 track: modelling-and-control

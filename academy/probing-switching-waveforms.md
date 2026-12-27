@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/dead-time-miller-turn-on-and-protection/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/probing-switching-waveforms.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: c8f97b7b47766587691082e3e5017a87c80898dd118361acc2a0b91ad91348d1
 title: Probing switching waveforms
 track: practical-design

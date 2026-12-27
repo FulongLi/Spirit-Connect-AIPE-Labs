@@ -12,7 +12,22 @@ document.querySelectorAll('.post-article script[type^="math/tex"]').forEach(sour
 window.MathJax = {
   tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
   options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
-  svg: { fontCache: 'global' }
+  svg: { fontCache: 'global' },
+  // An inline formula cannot break. One that is wider than its line (on a phone) is marked, and the style
+  // sheet lets it scroll inside itself instead of widening the page.
+  startup: {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(() => {
+        const mark = () => document.querySelectorAll('mjx-container:not([display="true"])').forEach(formula => {
+          formula.classList.remove('math-wide');
+          const line = formula.parentElement && formula.parentElement.clientWidth;
+          if (line && formula.getBoundingClientRect().width > line) formula.classList.add('math-wide');
+        });
+        mark();
+        window.addEventListener('resize', mark);
+      });
+    }
+  }
 };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>

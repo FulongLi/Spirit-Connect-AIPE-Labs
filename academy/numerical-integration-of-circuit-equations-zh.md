@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/computation/numerical-integration-of-circuit-equations.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: ab66664b1b1e01a404010beb363801458d411112d2e26257a9eca63d3021340b
 title: 电路方程的数值积分
 track: computation

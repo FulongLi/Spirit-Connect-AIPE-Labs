@@ -240,12 +240,11 @@ class HubDataTests(unittest.TestCase):
         a partly deferred subject are counted in one line and never listed."""
         import json
         subjects={s["domain"]:s for s in json.loads((ROOT/"_data/curriculum_map.json").read_text(encoding="utf-8"))["subjects"]}
-        self.assertEqual({d:s["plan"] for d,s in subjects.items()},
-                         {"foundations":"active","power-electronics":"active","power-systems":"partly-deferred",
-                          "machines-and-drives":"deferred","renewable-energy":"partly-deferred"})
-        for s in subjects.values():
+        for d,s in subjects.items():       # whatever the plans are at the pinned revision, they agree with the modules
+            self.assertIn(s["plan"],{"active","partly-deferred","deferred"},d)
             self.assertEqual(s["modules_deferred"],sum(m["deferred"] for m in s["modules"]))
             if s["plan"]=="deferred": self.assertTrue(all(m["deferred"] for m in s["modules"]))
+            if s["plan"]=="active": self.assertEqual(s["modules_deferred"],0,d)
         include=(ROOT/"_includes/academy-curriculum.html").read_text(encoding="utf-8")
         self.assertLess(include.index("{%- if m.deferred -%}{%- continue -%}"),include.index("cm_empty | push: m"))
         layout=(ROOT/"_layouts/academy-subject.html").read_text(encoding="utf-8")
@@ -280,7 +279,7 @@ class HubDataTests(unittest.TestCase):
                 for title in module["planned"]:
                     self.assertIsInstance(title, str)
         self.assertEqual(articles, curriculum["counts"]["external"])
-        self.assertEqual(planned, curriculum["counts"]["planned"])
+        self.assertEqual(planned, curriculum["counts"].get("planned", 0))     # the key is absent when nothing is planned
 
     def test_academy_subject_needs_its_page(self):
         self.edit_yaml("_data/academy.yml", lambda d: next(s for s in d["stages"] if s["key"] == "renewable-energy").update(url="/academy/renewables/"))

@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/mosfet-and-igbt-structure-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/safe-operating-area.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 1fb31714f1ea5b7b7749e5cfcca4af3f7fc41e8a532171c1852aee15c53fd4d2
 title: 安全工作区
 track: devices-and-components

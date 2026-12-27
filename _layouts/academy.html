@@ -21,11 +21,9 @@ layout: default
 {%- if lang == 'zh' -%}{%- assign lp = '/zh' -%}{%- else -%}{%- assign lp = '' -%}{%- endif -%}
 {%- assign t = site.data.i18n[lang] -%}
 {%- assign academy = site.data.academy -%}
-{%- assign all_lessons = "" | split: "" -%}
-{%- for candidate in site.pages -%}
-  {%- if candidate.academy_page and candidate.lesson_status -%}{%- assign all_lessons = all_lessons | push: candidate -%}{%- endif -%}
-{%- endfor -%}
-{%- assign all_lessons = all_lessons | sort: "source_path" -%}
+{%- comment -%} Filters, not a loop with push: the loop cost every lesson page a pass over all pages and made
+  the build grow with the square of the number of lessons. {%- endcomment -%}
+{%- assign all_lessons = site.pages | where: "academy_page", true | where_exp: "candidate", "candidate.lesson_status" | sort: "source_path" -%}
 {%- assign lessons = all_lessons | where: "lang", lang -%}
 {%- assign lab_items = site.data.hub.artifacts | where_exp: "item", "item.academy" -%}
 {%- assign lang_labs = "" | split: "" -%}

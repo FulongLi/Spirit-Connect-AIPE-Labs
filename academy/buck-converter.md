@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/03-converters/buck-converter.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 5d30e67000ff970c9e22dcb2ab5681e5cfc9361b420939605cf8d853594edfec
 title: 'Buck converter: from principles to design'
 track: dc-dc-conversion

@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/soft-switching-zvs-and-zcs-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: f79928571c2a55e1e5b15562e49bc84ca364deab94d7222dbb854cf0ebabcb38
 title: LLC 增益曲线基础
 track: isolated-and-resonant

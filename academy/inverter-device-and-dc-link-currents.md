@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-electronics/third-harmonic-injection-and-svm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: c50a7328f0750184a05b6a3802f086670829b725d2af0461d9eac1fa8b60ff1a
 title: What the switches and the DC link carry
 track: ac-dc-and-dc-ac

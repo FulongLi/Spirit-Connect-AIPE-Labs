@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/current-mode-control/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md
-source_revision: 45ca1305ec66f18f6447c28272db4ed5fc50dc19
+source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
 source_sha256: 90721b182e2c86dd11119a4b82bf7f853425848a218938dc642faaa53d2f71a8
 title: Cascaded loops, limits and anti-windup
 track: modelling-and-control
