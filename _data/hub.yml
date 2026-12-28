@@ -150,7 +150,7 @@ status_labels:
 # `pending_repository: true` marks Registry entries whose canonical GitHub
 # repository is still empty; remove the flag once the repository is published.
 # Card statuses were checked against each repository on 2026-10-19; Registry
-# data refreshed from AIPE-Registry v0.4.1 on 2026-12-23.
+# data refreshed from AIPE-Registry v0.4.2 on 2026-12-28.
 artifacts:
   # ── Data & Models ──
   - registry: aipe.semiconductor-database

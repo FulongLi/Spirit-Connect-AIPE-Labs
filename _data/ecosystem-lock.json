@@ -268,8 +268,8 @@
     "academy/wind-turbine-power-and-control-regions.md": "98ac60302779edb7203da3b5b11c4a39fb94f3f35252b03f033897d025a8ed2e",
     "academy/windings-mmf-and-the-rotating-field-zh.md": "c74d1bc11cdf90a339a16643977e4830adf0bbb6884fdbac5647f96129815cd1",
     "academy/windings-mmf-and-the-rotating-field.md": "0a97ccec4d0085b53175aee5348493eaa8f75aaba650fec8c2e6cd2e93dac8b9",
-    "aipe.json": "e6797669fe138fafd4092917854cb420e0122f8af1ee202ec2f7ec2ab38ef5cf",
-    "aipe.md": "b7ffb564b72e3d12bea65e130ffcf6ef6dfa9105a674b76fbf9653c31c50b1fa",
+    "aipe.json": "74ecb25b1dfeb208b924dbc53e74dcc966933db31b48379c47afbac106afc59a",
+    "aipe.md": "f8e46c8de0fbc91ba0a973d6161161c1d081a8ed2ecc6dfc644f4f8b0b4a55de",
     "assets/academy/foundations/complex-numbers/k1-adding.narrow.svg": "692ccc9b92d80b39c4185de2b72a2118301e54989725580f7b8ca27ec836b7b9",
     "assets/academy/foundations/complex-numbers/k1-adding.svg": "495f5fcdffcaede3217460133f3a5c56507b61057c986b0bf2231453b9b9e33d",
     "assets/academy/foundations/complex-numbers/k1-adding.zh-CN.narrow.svg": "d97c4d1f6ebd64a76e83d541917987c95a554f89831ffec9877185da2e6d6f49",
@@ -6646,11 +6646,11 @@
     "capabilities/aipe.registry.md": "9db4ed51f7567a105d1cea56e48de3a9db5473722fbf037d8e315c9200c95e36",
     "capabilities/aipe.semiconductor-database.md": "f76f232a6be7ad7b2db801aca1def81e3679f27b2c44998e55b8c5cbceef6467",
     "capabilities/aipe.simulation-skills.md": "90af57aa2f397ff4c323f0b2ebb49698ebd1e5bbae82bdb47d308d406d63d41a",
-    "capabilities/aipe.sketch.md": "4f649fd02f79c9a7b6ec23697b3674f6be64e7cee4474db0f5b156635d2b0dfb",
+    "capabilities/aipe.sketch.md": "ffb8888662053bb52f6dbe09d9055ef455196806819474436cd2aa7fb3be107e",
     "capabilities/aipe.thermal-design.md": "55ec6d44fc408155dd1bcb257f2b9fe09a759357cc35eedff64b5150f2914f28",
     "capabilities/aipe.workflows.md": "35682eee8a596c40db439b087cb9300a971d4c80c7ba21bc6fafc79a1cc57a05",
     "flow.svg": "c7d51e2b8eb23dd8ae29bb5f395ac60e86101108c6f9f77a19834af5d0012bb1",
-    "graduation.json": "dc3e5b6e694f20f8fabb5b62c73c5ee427a4cc48e43f9e6a08a8e6c678cc3213",
+    "graduation.json": "54ab2858dd229538d0e239b02e050c4c9d00bfa92cdf86b5e485d1f27c7aa190",
     "llms.txt": "0fdce27ae423b495bcfeb0b9cfdeb7b29b046b7b2828aa62da0d46b69eb4caed"
   },
   "schema_version": "0.1.0",
@@ -13292,12 +13292,12 @@
       "revision": "1138cef2107fec11c1fd70a790a4bed8ea9b878a"
     },
     "registry": {
-      "aipe_json_sha256": "e6797669fe138fafd4092917854cb420e0122f8af1ee202ec2f7ec2ab38ef5cf",
+      "aipe_json_sha256": "74ecb25b1dfeb208b924dbc53e74dcc966933db31b48379c47afbac106afc59a",
       "checkout_repository": "AIPE-Labs/AIPE-Registry",
       "dirty": false,
       "repository": "AIPE-Labs/AIPE-Registry",
-      "revision": "6117678404e4c46db910cd413f0ba8e4c803175b",
-      "tag": "v0.4.1"
+      "revision": "6c441a2ba2899361a707382fc67c02f39309a1dc",
+      "tag": "v0.4.2"
     }
   }
 }
