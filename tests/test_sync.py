@@ -422,6 +422,14 @@ class PinnedRegistry(unittest.TestCase):
         lock=json.loads((ROOT/"_data/ecosystem-lock.json").read_text(encoding="utf-8"))["sources"]["registry"]
         self.assertEqual((lock["tag"],lock["revision"],lock["checkout_repository"],lock["dirty"]),(pin["tag"],pin["commit"],pin["repository"],False))
 
+    def test_every_sketcher_example_passed_the_read_back(self):
+        """The project page says so of all of them, beside one number."""
+        import yaml
+        values=yaml.safe_load((ROOT/"_data/project_figures.yml").read_text(encoding="utf-8"))["pfig-sketcher-readback"]["values"]
+        self.assertEqual(values["examples"],values["examples_read_back"])
+        self.assertEqual(values["examples"],sum(values["examples_by_kind"].values()))
+        self.assertEqual(values["kinds_of_drawing"],len(values["examples_by_kind"]))
+
     def test_start_status_cell_is_one_of_the_three_agreed_forms(self):
         names={"aipe.b":"B","aipe.core":"Core"}
         def read(cell):

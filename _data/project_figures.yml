@@ -692,20 +692,6 @@ pfig-sketcher-buck:
   origin:
     en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
     zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
-pfig-sketcher-llc-resonant:
-  capability: aipe.sketch
-  release: v0.4.0
-  commit: 21b393ed5216a3c366598681efb5471d06997a68
-  kind: computed
-  script: tools/figures/sketcher.py
-  command: aipe-sketcher examples llc_resonant --ir-only -o ir; aipe-sketcher render ir/llc_resonant.json -o out --style light; aipe-sketcher render ir/llc_resonant.json -o narrow --style light --width-px 284
-  file: assets/project-figures/sketcher/llc_resonant.svg
-  sha256: 2216ddbb9a3966a2d95064ec840333ea28b91ece7901dcc6f3bbc37d7e27be58
-  narrow_file: assets/project-figures/sketcher/llc_resonant.narrow.svg
-  narrow_sha256: c1cd7cdf0b79360f979a7098c963e6638efdd99e43aa8e014bbf93646b331b7a
-  origin:
-    en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
-    zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
 pfig-sketcher-phasor-line-voltage-drop:
   capability: aipe.sketch
   release: v0.4.0
@@ -774,6 +760,20 @@ pfig-sketcher-start:
       commands:
       - codex plugin marketplace add FulongLi/AIPE-Sketcher
       - codex plugin add aipe-sketcher@aipe-sketcher
+pfig-sketcher-three-phase-source-load:
+  capability: aipe.sketch
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples three_phase_source_load --ir-only -o ir; aipe-sketcher render ir/three_phase_source_load.json -o out --style light; aipe-sketcher render ir/three_phase_source_load.json -o narrow --style light --width-px 284
+  file: assets/project-figures/sketcher/three_phase_source_load.svg
+  sha256: 24b1460edb7a8e9a515e057b4bdd0e2813bdc0056c1cfa2682a23bb78b42f00e
+  narrow_file: assets/project-figures/sketcher/three_phase_source_load.narrow.svg
+  narrow_sha256: 24b1460edb7a8e9a515e057b4bdd0e2813bdc0056c1cfa2682a23bb78b42f00e
+  origin:
+    en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
+    zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
 pfig-skills-access:
   capability: aipe.simulation-skills
   release: v0.3.1
