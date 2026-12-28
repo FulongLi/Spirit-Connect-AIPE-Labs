@@ -1,11 +1,11 @@
-{%- comment -%}Figures a released run produced, shown unchanged in one frame and caption form; a click opens the full-size image. Params: items (figure, title, text, alt), lang.{%- endcomment -%}
+{%- comment -%}Figures a released run produced, shown unchanged in one frame and caption form; a click opens the full-size image. A record with a narrow_file (the tool's own edition for a narrow column) shows that on a phone. Params: items (figure, title, text, alt, wide for a drawing that needs the whole row, tall for one that needs more height), lang.{%- endcomment -%}
 <div class="pj-pair">
   {%- for g in include.items %}
   {%- assign rec = site.data.project_figures[g.figure] %}
-  <figure class="afig pj-shot">
+  <figure class="afig pj-shot{% if g.wide %} is-wide{% endif %}{% if g.tall %} is-tall{% endif %}">
     <h3>{{ g.title[include.lang] }}</h3>
     <p class="afig-sub">{{ g.text[include.lang] }}</p>
-    <a href="{{ rec.file | prepend: '/' | relative_url }}"><img src="{{ rec.file | prepend: '/' | relative_url }}" alt="{{ g.alt[include.lang] }}" loading="lazy"></a>
+    <a href="{{ rec.file | prepend: '/' | relative_url }}">{% if rec.narrow_file %}<picture><source media="(max-width: 480px)" srcset="{{ rec.narrow_file | prepend: '/' | relative_url }}">{% endif %}<img src="{{ rec.file | prepend: '/' | relative_url }}" alt="{{ g.alt[include.lang] }}" loading="lazy">{% if rec.narrow_file %}</picture>{% endif %}</a>
     <figcaption>{% if rec.origin %}{{ rec.origin[include.lang] }}{% else %}{% if include.lang == 'zh' %}模型结果，不是实测。原样取自 AIPE-Workflows {{ rec.release }} 的参考运行；点击看原图。{% else %}Model result, not a measurement. Unchanged from the reference run of AIPE-Workflows {{ rec.release }}; click for full size.{% endif %}{% endif %}</figcaption>
   </figure>
   {%- endfor %}

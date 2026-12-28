@@ -422,6 +422,27 @@ class PinnedRegistry(unittest.TestCase):
         lock=json.loads((ROOT/"_data/ecosystem-lock.json").read_text(encoding="utf-8"))["sources"]["registry"]
         self.assertEqual((lock["tag"],lock["revision"],lock["checkout_repository"],lock["dirty"]),(pin["tag"],pin["commit"],pin["repository"],False))
 
+    def test_every_sketcher_example_passed_the_read_back(self):
+        """The project page says so of all of them, beside one number."""
+        import yaml
+        values=yaml.safe_load((ROOT/"_data/project_figures.yml").read_text(encoding="utf-8"))["pfig-sketcher-readback"]["values"]
+        self.assertEqual(values["examples"],values["examples_read_back"])
+        self.assertEqual(values["examples"],sum(values["examples_by_kind"].values()))
+        self.assertEqual(values["kinds_of_drawing"],len(values["examples_by_kind"]))
+
+    def test_start_status_cell_is_one_of_the_three_agreed_forms(self):
+        names={"aipe.b":"B","aipe.core":"Core"}
+        def read(cell):
+            return sync.parse_llms(LLMS.replace("verified 2026-12-09",cell),names)["start"][1]
+        for cell,date in (("verified 2026-12-09","2026-12-09"),("not verified",None),("missing: self_test",None),("missing: install, self_test",None)):
+            for note in ("","; data rights: see card"):
+                row=read(cell+note)
+                self.assertEqual((row["status"],row["verified"]),(cell+note,date))
+        for cell in ("","verified","verified 9 December","Verified 2026-12-09","unverified","missing:","missing: install self_test",
+                     "verified 2026-12-09 data rights","verified 2026-12-09;","verified 2026-12-09; a; b","failed 2026-12-09"):
+            with self.subTest(cell=cell),self.assertRaisesRegex(ValueError,"aipe.core: unknown Status"):
+                read(cell)
+
     def test_start_data_is_exactly_what_llms_txt_says(self):
         names={c["id"]:c["name"] for c in json.loads((ROOT/"aipe.json").read_text(encoding="utf-8"))["capabilities"]}
         text=(ROOT/"llms.txt").read_text(encoding="utf-8")
@@ -429,8 +450,7 @@ class PinnedRegistry(unittest.TestCase):
         self.assertEqual(data,sync.parse_llms(text,names))
         self.assertEqual(len(data["tasks"]),text.split("## How to start")[0].count("](capabilities/"))
         for row in data["start"]:
-            self.assertTrue(row["verified"] or row["status"].startswith("missing: "),row)
-            self.assertEqual(bool(row["install"] and row["self_test"]),bool(row["verified"]),row)
+            self.assertEqual(not (row["install"] and row["self_test"]),row["status"].startswith("missing: "),row)
 
     def test_every_link_in_llms_txt_is_a_served_file(self):
         import re
@@ -558,6 +578,8 @@ class PinnedRegistry(unittest.TestCase):
             self.assertRegex(rec["commit"],r"^[0-9a-f]{40}$",name)
             if "file" in rec:
                 self.assertEqual(hashlib.sha256((ROOT/rec["file"]).read_bytes()).hexdigest(),rec["sha256"],name)
+                if "narrow_file" in rec:
+                    self.assertEqual(hashlib.sha256((ROOT/rec["narrow_file"]).read_bytes()).hexdigest(),rec["narrow_sha256"],name)
             elif (ROOT/"_includes"/f"{name}.html").is_file():
                 include=(ROOT/"_includes"/f"{name}.html").read_text(encoding="utf-8")
                 self.assertIn(rec["release"] or rec["commit"][:7],include,name)

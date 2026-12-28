@@ -2,7 +2,8 @@
   Minimal Hub project card: name, a one- or two-sentence summary, a status
   badge and its links. A Registry artifact shows the Registry's maturity and,
   when the Registry pins one, its release; nothing about its status is written
-  by hand. A website-owned artifact shows `card.status` while it is still
+  by hand. Outside the Registry's start table the release is the one the thumbnail
+  was made at, which tests/test_sync.py holds equal to graduation.json. A website-owned artifact shows `card.status` while it is still
   being developed.
   Params: item (an entry of site.data.hub.artifacts with a `card`), lang.
 
@@ -21,7 +22,8 @@
   {%- assign pc_repo = pc_rec.repository -%}
   {%- assign pc_status = pc_rec.maturity -%}
   {%- assign pc_start = site.data.registry_start.start | where: "capability", pc_item.registry | first -%}
-  {%- assign pc_release = pc_start.release -%}
+  {%- assign pc_thumb = pc_item.card.thumb | remove: ".html" -%}
+  {%- assign pc_release = pc_start.release | default: site.data.project_figures[pc_thumb].release -%}
 {%- else -%}
   {%- assign pc_name = pc_item.title[pc_lang] -%}
   {%- assign pc_repo = pc_item.url -%}

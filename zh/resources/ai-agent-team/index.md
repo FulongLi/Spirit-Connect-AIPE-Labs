@@ -23,11 +23,11 @@ description: 认识 AIPE Labs 生态中的专业 Agent 与工具，了解各自�
         <div class="agent-team-status"><span></span>现已开放 · {{ sketcher.licence.label.zh }}</div>
         <p class="agent-team-index">Agent 工具 01</p>
         <h2>{{ sketcher.name }}</h2>
-        <p class="lead">把电路描述转换为清晰、经过电气检查的 SVG 原理图。{{ sketcher.name }} 可作为 Codex 或 Claude Code 插件安装，自动排列符号与连线，并检查图纸是否与所描述的电路一致。</p>
+        <p class="lead">把描述画成电路原理图、单线图、控制框图或相量图。{{ sketcher.name }} 可作为 Codex 或 Claude Code 插件安装，自己安排版面，并检查图纸是否与描述一致。</p>
         <div class="agent-team-tags" aria-label="{{ sketcher.name }} 主要能力">
-          <span>Codex 与 Claude Code 插件</span><span>SVG + JSON 报告</span><span>电气验证</span>
+          <span>Codex 与 Claude Code 插件</span><span>SVG + JSON 报告</span><span>每张图都回读核对</span>
         </div>
-        <strong class="agent-team-link">认识 {{ sketcher.name }}，开始绘制原理图 →</strong>
+        <strong class="agent-team-link">认识 {{ sketcher.name }}，开始绘图 →</strong>
       </div>
       <div class="agent-team-feature-visual">
         <div class="agent-tool-window">

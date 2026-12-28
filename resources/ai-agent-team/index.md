@@ -22,9 +22,9 @@ description: Meet the specialist agents and tools in the AIPE Labs ecosystem, di
         <div class="agent-team-status"><span></span>Available now · {{ sketcher.licence.label.en }}</div>
         <p class="agent-team-index">Agent tool 01</p>
         <h2>{{ sketcher.name }}</h2>
-        <p class="lead">Turn circuit descriptions into clear, electrically checked SVG schematics. {{ sketcher.name }} installs as a Codex or Claude Code plugin, arranges symbols and wires, and checks that the drawing matches the circuit you described.</p>
+        <p class="lead">Turn a description into a circuit schematic, a single-line diagram, a control block diagram or a phasor diagram. {{ sketcher.name }} installs as a Codex or Claude Code plugin, places everything itself, and checks that the drawing matches what you described.</p>
         <div class="agent-team-tags" aria-label="{{ sketcher.name }} capabilities">
-          <span>Codex &amp; Claude Code plugin</span><span>SVG + JSON report</span><span>Electrical validation</span>
+          <span>Codex &amp; Claude Code plugin</span><span>SVG + JSON report</span><span>Every drawing read back</span>
         </div>
         <strong class="agent-team-link">Meet {{ sketcher.name }} and start drawing →</strong>
       </div>

@@ -1,11 +1,11 @@
 ---
 layout: project
 project: sketcher
-title: "AIPE Sketcher — AI-Powered Electrical Schematic Generation"
+title: "AIPE Sketcher — Schematics, Single-Line, Block and Phasor Diagrams"
 permalink: /resources/ai-agent-team/aipe-sketch/
-description: "Install AIPE Sketcher as a Codex or Claude Code plugin, describe a circuit in plain English, and get an electrically checked SVG schematic with a JSON validation report."
-role: Schematic generation
-intro: Turn circuit descriptions into clear, electrically checked SVG schematics with AIPE Sketcher.
+description: "Install AIPE Sketcher as a Codex or Claude Code plugin, and turn a description into an SVG schematic, single-line diagram, control block diagram or phasor diagram, read back and checked, with a JSON report."
+role: Electrical drawings
+intro: Turn a description into a schematic, single-line, control block or phasor diagram with AIPE Sketcher.
 agent: sketch
 start: install-codex
 video_alt: "AIPE Sketcher Quick Start tutorial (99 seconds, captions, no sound): install the plugin, describe a circuit, get a schematic"
@@ -23,16 +23,17 @@ sections:
 ## Describe it. Generate it. Validate it.
 {: #overview }
 
-**AIPE Sketcher turns a circuit description into a clean SVG schematic and checks that the
-drawing is electrically faithful to it.** Describe the circuit to Codex or Claude Code in
-plain English, or name a reference converter, and AIPE Sketcher draws it with a standard
-symbol library and reports what it checked.
+**AIPE Sketcher turns a description into an SVG drawing and checks that the drawing is
+faithful to it.** It draws circuit schematics, single-line diagrams, control block diagrams
+and phasor diagrams. Describe what you want to Codex or Claude Code in plain English, or name
+one of its examples; AIPE Sketcher places everything and reports what it checked.
 
 It installs as a native plugin in Codex and Claude Code. Drawing and validation run locally
 on your computer: it needs Python 3.9 or newer, and no API key, cloud service or extra
 package installation.
 
-The 99-second Quick Start video above shows the installation and a first schematic. It has
+The 99-second Quick Start video above shows the installation and a first schematic, with
+version 0.2.0, which drew circuit schematics only. It has
 captions and no sound. Its Codex and Claude Code windows are simplified reconstructions of
 the apps, not screen recordings; the agent replies and the schematic come from a real run.
 
@@ -90,26 +91,26 @@ filename. For example:
 ## What it can do
 {: #capabilities }
 
-- **Generate electrical schematics from circuit descriptions** given in plain language
-  through your AI agent.
+- **Draw four kinds of diagram from a description** given in plain language through your AI
+  agent: circuit schematics, single-line diagrams, control block diagrams, phasor diagrams.
 - **Draw common power-electronics reference topologies** by name, including buck, boost,
   half and full bridge, dual active bridge, LLC resonant and three-phase inverter circuits.
-- **Arrange symbols and connections automatically**: component placement, wire routing
-  and labels.
-- **Validate the drawing against the electrical circuit**: it reads the connections back
-  from the drawn wires and refuses to save a drawing that differs from the circuit.
-- **Export SVG schematics and JSON validation reports.**
+- **Arrange everything automatically**: placement, routing and labels. A description says
+  what is connected, never where it goes.
+- **Check the drawing against the description**: it reads connections, signals and signs, or
+  complex values back from the drawing and does not write one that differs.
+- **Make an edition for a phone**, or refuse a drawing that would be too small to read there.
+- **Export SVG drawings and JSON reports.**
 - **Run locally** through Codex, Claude Code or the standalone Python command line.
 
 ## What files you get
 {: #outputs }
 
-- **SVG schematic (`.svg`):** open it in a browser or edit it in a vector tool such as
+- **SVG drawing (`.svg`):** open it in a browser or edit it in a vector tool such as
   Inkscape.
-- **Validation report (`.report.json`):** electrical validation, drawing connectivity, layout
-  quality, and the assumptions and limitations of that drawing.
-- **Circuit description (`.json`):** the components, ports and connections that were
-  drawn, so the schematic can be revised and regenerated.
+- **Report (`.report.json`):** validation, read-back, layout, and the limitations of that
+  drawing.
+- **Description (`.json`):** what was drawn, so the drawing can be revised and regenerated.
 
 Developers can use the same engine without an agent through the `aipe-sketcher` command
 line or the Python API; see the [command-line guide](https://github.com/FulongLi/AIPE-Sketcher/blob/main/docs/cli.md).
@@ -118,8 +119,8 @@ AIPE Sketcher does not export SPICE, simulation models or PCB files.
 ## Before you use the result
 {: #limits }
 
-Validation confirms that the drawing matches the circuit it was given. It does not
-establish component ratings, hardware safety or circuit performance. Review component
+The checks confirm that the drawing matches its description. They do not establish that the
+design is right, component ratings, hardware safety or performance. Review component
 orientation, values, labels, the assumptions in the report and every warning before using
 the drawing in engineering work.
 
