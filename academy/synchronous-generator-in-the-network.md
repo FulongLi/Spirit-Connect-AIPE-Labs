@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/phasors-impedance-and-ac-power/
 render_with_liquid: false
 source_path: curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: f1a4c81f18d7f663024a5dd9dbad31f7ad0b180f8a77fdc34b68115847652713
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 536b3d8c79ef6d17b2a2385802b84a34587a5ceaf0b40182ceae56e0d2bcde53
 title: 'The synchronous generator in the network: a voltage behind a reactance'
 track: machines-and-transformers
 translation_status: original
@@ -89,7 +89,11 @@ At 1.50 pu the angle is 73.7°, and the machine absorbs 19.3 kvar where it suppl
 The height of the tip of $$E$$ is $$E\sin\delta$$, and its distance along the axis is $$E\cos\delta$$. They give the active power $$P$$ and the reactive power $$Q$$ at the terminals:
 
 $$
-P = \frac{E V}{x_d}\sin\delta, \qquad Q = \frac{E V\cos\delta - V^2}{x_d}
+P = \frac{E V}{x_d}\sin\delta
+$$
+
+$$
+Q = \frac{E V\cos\delta - V^2}{x_d}
 $$
 
 The prime mover decides $$P$$: more torque pushes the rotor ahead, and $$\delta$$ grows until the electrical power balances it. The excitation decides $$E$$ and with it $$Q$$.

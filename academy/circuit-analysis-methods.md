@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/foundations/dc-circuit-fundamentals/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/circuit-analysis-methods.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 18251a0a716e21d13e02405e8158fbf4bd50ab5b3c0ed4fff3f36c041ab44c96
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: e3b8f477d4edd2fccf15e77e8a9d5bd7e9003d74b0cb9155d306998238fe2288
 title: Node, mesh and equivalent-circuit methods
 track: circuits
 translation_status: original
@@ -67,7 +67,11 @@ Choose one node as the reference and call its voltage zero; here it is the lower
 Write Kirchhoff's current law at each, every current counted as leaving the node through a resistor:
 
 $$
-\frac{v_\mathrm{A} - V}{R_1} + \frac{v_\mathrm{A}}{R_2} + \frac{v_\mathrm{A} - v_\mathrm{B}}{R_3} = 0, \qquad \frac{v_\mathrm{B} - v_\mathrm{A}}{R_3} + \frac{v_\mathrm{B}}{R_\mathrm{L}} = 0
+\frac{v_\mathrm{A} - V}{R_1} + \frac{v_\mathrm{A}}{R_2} + \frac{v_\mathrm{A} - v_\mathrm{B}}{R_3} = 0
+$$
+
+$$
+\frac{v_\mathrm{B} - v_\mathrm{A}}{R_3} + \frac{v_\mathrm{B}}{R_\mathrm{L}} = 0
 $$
 
 The second equation gives $$v_\mathrm{A} = 1.25\,v_\mathrm{B}$$; put into the first, it leaves $$v_\mathrm{B}$$ = 8 V and so $$v_\mathrm{A}$$ = 10 V.
@@ -83,7 +87,11 @@ Mesh analysis takes currents as the unknowns. A mesh is a window of the drawing;
 Write Kirchhoff's voltage law round each mesh:
 
 $$
-R_1 i_1 + R_2 (i_1 - i_2) = V, \qquad R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
+R_1 i_1 + R_2 (i_1 - i_2) = V
+$$
+
+$$
+R_2 (i_2 - i_1) + R_3 i_2 + R_\mathrm{L} i_2 = 0
 $$
 
 The solution is $$i_1$$ = 5.83 A and $$i_2$$ = 1.67 A. So $$R_2$$ carries $$i_1 - i_2$$ = 4.17 A downwards, and $$R_\mathrm{L} i_2$$ is the same 8 V at B.
@@ -149,7 +157,7 @@ The divider of Figure 1 with the load of 4.8 Ω.
 3. Check: the short-circuit current is 24 V/2.4 Ω = 10 A, and 12 V/10 A = 1.2 Ω.
 4. Load voltage: $$v$$ = 12 V × 4.8 Ω/(1.2 Ω + 4.8 Ω) = 9.6 V, a sag of 2.4 V.
 5. Load current and power: 2 A and 19.2 W.
-6. By node analysis: $$(v - V)/R_1 + v/R_2 + v/R_\mathrm{L} = 0$$ gives the same 9.6 V.
+6. By node analysis: $$(v - V)/R_1 + v/R_2$$ $${} + v/R_\mathrm{L} = 0$$ gives the same 9.6 V.
 7. Inside: the equivalent resistor would turn 4.8 W into heat, the real divider 124.8 W. An equivalent holds at the terminals only.
 
 A calculation on ideal elements, not a measurement.

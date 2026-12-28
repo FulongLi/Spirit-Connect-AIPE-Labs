@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/machines-and-drives/volts-per-hertz-control-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-induction-machines.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 37d40f0dd40dc1f062968516798051727faaf78d56f792b314a3b58c55aa515a
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: de7d5715bd24c6079beae9fbf6cc89011b7ddaf584337309dcb3a05b14e349f4
 title: 感应电机的磁场定向控制
 track: drives-and-control
 translation_status: machine-translation
@@ -98,7 +98,11 @@ $$
 转速环和两个电流环与永磁同步电机的传动系统相同；电流环面对的是定子的瞬态电感。不同之处有三点。磁链给定决定 $$i_d^*$$，转差计算把两个电流给定变成转差频率，它的积分再与测得的转子角度 $$\theta_r$$ 相加：
 
 $$
-\theta = \theta_r + \int \omega_\text{sl}^*\,dt, \qquad \omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
+\theta = \theta_r + \int \omega_\text{sl}^*\,dt
+$$
+
+$$
+\omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
 $$
 
 两者之和 $$\theta$$ 就是坐标变换所用的角度（[dq 坐标系与电流环](/academy/power-electronics/dq-frame-and-current-loop-zh/)）。这就是间接定向：它需要位置传感器和 $$\tau_r^*$$，即控制器认定的转子时间常数，在静止时也能工作。

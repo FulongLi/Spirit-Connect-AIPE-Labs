@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: f09f7bbdaa0a92a93c8c4c4d61e16859a34131753c93d18d730ab43162a800c6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 99d5c55f8c96243d8763be265d399185311a4ab3e311aab6e2ea2b899c3f0c23
 title: Power factor correction with a boost rectifier
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -85,7 +85,11 @@ The current loop finds this duty cycle by itself: it compares the inductor curre
 Within each switching period the inductor current rises and falls, as in any boost converter. With the inductance $$L$$ and the switching frequency $$f_{sw}$$ its ripple is
 
 $$
-\Delta i_L = \frac{v_{in}\,d}{L\,f_{sw}}, \qquad \Delta i_{L,max} = \frac{V_{out}}{4\,L\,f_{sw}}
+\Delta i_L = \frac{v_{in}\,d}{L\,f_{sw}}
+$$
+
+$$
+\Delta i_{L,max} = \frac{V_{out}}{4\,L\,f_{sw}}
 $$
 
 The largest value occurs where the line voltage is half the output voltage, if its peak reaches that far. At light load the sine is smaller than the ripple near the zero crossings, and the current becomes discontinuous there. It stays continuous everywhere only while the peak of the sine is at least $$\hat{V}/(2\,L\,f_{sw})$$.

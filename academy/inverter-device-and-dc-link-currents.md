@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/third-harmonic-injection-and-svm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/inverter-device-and-dc-link-currents.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: c50a7328f0750184a05b6a3802f086670829b725d2af0461d9eac1fa8b60ff1a
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 85aa07866833709f65f7395809ed923c3b7a9786752b888599487c9e193d95cd
 title: What the switches and the DC link carry
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -76,7 +76,10 @@ While $$i_a < 0$$ it alternates between the lower switch S2 and the upper diode 
 Averaging $$d \cdot i_a$$, and $$d \cdot i_a^2$$ for the RMS value, over the half period with positive current gives the switch; the other half gives the diode:
 
 $$
-I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right), \qquad
+I_{S,avg} = \hat I\left(\frac{1}{2\pi} + \frac{M\cos\varphi}{8}\right)
+$$
+
+$$
 I_{S,rms} = \hat I\sqrt{\frac18 + \frac{M\cos\varphi}{3\pi}}
 $$
 
@@ -107,7 +110,11 @@ Everything else alternates at the switching frequency and above. The model lets 
 The RMS value of that alternating part is the current rating of the DC-link capacitor:
 
 $$
-I_{C,rms} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
+I_{C,rms}
+$$
+
+$$
+{} = I_{rms}\sqrt{2M\left[\frac{\sqrt 3}{4\pi} + \cos^2\varphi\left(\frac{\sqrt 3}{\pi} - \frac{9M}{16}\right)\right]}
 $$
 
 with $$I_{rms}$$ the phase RMS current. It never exceeds about 0.65 $$I_{rms}$$. At unity displacement factor the maximum lies near $$M$$ = 0.6, not at full voltage; at lower displacement factor it moves to higher $$M$$.

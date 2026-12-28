@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/probing-switching-waveforms.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 54db0d19857f58e3c0646d079b8fe674eba7015de57872180414695038349af7
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 1a51f532f3bbbbecf632b38119b1dbce969c8df2845bdf4009a80a7cbd8476da
 title: 开关波形的探测
 track: practical-design
 translation_status: machine-translation
@@ -74,7 +74,11 @@ $$
 所以上升时间为 $$t_r$$（s）的开关沿，其频率成分大约到 $$0.35/t_r$$。串联各级的上升时间大致按平方相加：
 
 $$
-t_{r,shown} \approx \sqrt{t_{r,true}^2 + t_{r,probe}^2 + t_{r,inst}^2}
+t_{r,shown}
+$$
+
+$$
+{} \approx \sqrt{t_{r,true}^2 + t_{r,probe}^2 + t_{r,inst}^2}
 $$
 
 这里的开关沿用时 32.0 ns，只需要 10.9 MHz，但它以 109 MHz 振荡。在模型中，50 MHz 的测量链显示的上升时间是 32.5 ns，比这条规则略小，却只显示出 42 % 的振荡。

@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/foundations/rlc-circuits-and-resonance/
 render_with_liquid: false
 source_path: curriculum/foundations/mathematics/vectors-matrices-and-state-space.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 2e3b2636491ae0acb05c9652299f3809f998e213a0d8a8bb3e5be1c15a0fb172
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 809b0cb6f937649e287048d095093e24a646c8f97715382a0ff93f50d555766b
 title: Vectors, matrices and state space
 track: mathematics
 translation_status: original
@@ -81,7 +81,15 @@ At the first voltage peak, 0.388 ms, the state is the point (4.17 A, 20.0 V) of 
 The two storage laws of the previous lesson are $$L\,\mathrm{d}i/\mathrm{d}t = u - v$$ and $$C\,\mathrm{d}v/\mathrm{d}t = i - v/R$$, with $$u$$ the source voltage. Divided by $$L$$ and by $$C$$, and stacked:
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix} + \begin{pmatrix} 1/L \\ 0 \end{pmatrix} u
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} = \begin{pmatrix} 0 & -1/L \\ 1/C & -1/(RC) \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} + \begin{pmatrix} 1/L \\ 0 \end{pmatrix} u
 $$
 
 In short, $$\mathrm{d}x/\mathrm{d}t = Ax + Bu$$. The block $$A$$ is a matrix: a rule that turns one vector into another. To multiply, take a row, multiply its two entries by $$i$$ and by $$v$$, and add; each row gives one component.
@@ -157,7 +165,11 @@ A switching converter has one matrix $$A$$ for each position of its switch; aver
 The circuit of the previous lesson: 150 μH, 100 μF, 4.8 Ω and a step to 12 V. Time is in milliseconds, which keeps the entries readable.
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -6.67 \\ 10 & -2.08 \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix} + \begin{pmatrix} 6.67 \\ 0 \end{pmatrix} u
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} i \\ v \end{pmatrix} = \begin{pmatrix} 0 & -6.67 \\ 10 & -2.08 \end{pmatrix}\begin{pmatrix} i \\ v \end{pmatrix}
+$$
+
+$$
+{} + \begin{pmatrix} 6.67 \\ 0 \end{pmatrix} u
 $$
 
 1. Entries: $$-1/L$$ = −6.67 A/(V·ms), $$1/C$$ = 10 V/(A·ms), $$-1/(RC)$$ = −2.08 /ms; in $$B$$, $$1/L$$ = 6.67 A/(V·ms).

@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/flyback-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: d9850a4ac426d2603c877652971fa6af4d4ba140c6263f4ceef2b32d3d8cf4fb
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 649f43e43165893ef3089d1d57c7741a0976d57716a3659fe900038b1e9da4f6
 title: Dual active bridge fundamentals
 track: isolated-and-resonant
 translation_status: original
@@ -107,7 +107,11 @@ When $$V_2'$$ differs from $$V_1$$, the inductor sees a voltage even while both 
 A switch turns on softly if the voltage across it is already zero: zero-voltage switching, which the next lesson treats. The inductor current must first empty the output capacitance of that switch. Counted from bridge 1 to bridge 2, it must still be negative when the voltage of bridge 1 steps positive, and already positive when that of bridge 2 does: the two dots in Figure 2. In the direction that counts these two currents are
 
 $$
-I_1 = \frac{\pi V_1 + (2\varphi-\pi)\,V_2'}{4\pi\,f_{sw}\,L}, \qquad I_2 = \frac{\pi V_2' + (2\varphi-\pi)\,V_1}{4\pi\,f_{sw}\,L}
+I_1 = \frac{\pi V_1 + (2\varphi-\pi)\,V_2'}{4\pi\,f_{sw}\,L}
+$$
+
+$$
+I_2 = \frac{\pi V_2' + (2\varphi-\pi)\,V_1}{4\pi\,f_{sw}\,L}
 $$
 
 Both must be positive. With matched voltages they are, at any phase shift above zero; with unequal voltages one of them changes sign at light load. The direction is only a necessary condition: the inductor must also hold the energy that [Soft switching: ZVS and ZCS](/academy/power-electronics/soft-switching-zvs-and-zcs/) asks for.

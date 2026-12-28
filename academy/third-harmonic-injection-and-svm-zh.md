@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 8c317e0b066b234967b564babe865d318689d8fc4378364d3dd1c0c66fe01741
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 88f91e988ca7848f429ed536563c85bb05c63937d35fa624fb8e5551443b56ea
 title: 向同一条直流母线多要一点：三次谐波注入与空间矢量调制
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -75,13 +75,29 @@ zh_url: /academy/power-electronics/third-harmonic-injection-and-svm-zh/
 有用的 $$z$$ 要把三相调制波的峰都往下压，所以这里用到的对称信号每个周期重复三次：
 
 $$
-z_{thi} = -\frac{M}{6}\cos 3\theta, \qquad z_{mm} = -\frac{\max(m_a, m_b, m_c) + \min(m_a, m_b, m_c)}{2}
+z_{thi} = -\frac{M}{6}\cos 3\theta
+$$
+
+$$
+z_{mm}
+$$
+
+$$
+{} = -\tfrac12\bigl[\max(m_a, m_b, m_c)
+$$
+
+$$
+{} + \min(m_a, m_b, m_c)\bigr]
 $$
 
 两者都把调制波的峰值从 $$M$$ 降到 $$\tfrac{\sqrt 3}{2}M$$，峰的位置也从 0° 移到 ±30°。于是调制波在下面的范围内不会超出载波：
 
 $$
-M_{max} = \frac{2}{\sqrt 3} \approx 1.155, \qquad V_{ll,1,max} = \frac{V_{dc}}{\sqrt 2}
+M_{max} = \frac{2}{\sqrt 3} \approx 1.155
+$$
+
+$$
+V_{ll,1,max} = \frac{V_{dc}}{\sqrt 2}
 $$
 
 同一条母线多出 15.5 % 的电压；或者说，同样的电压可以用更低的母线。
@@ -105,7 +121,15 @@ $$
 空间矢量调制用参考矢量两侧相邻的两个有效矢量来合成它。设 $$\gamma$$ 为参考矢量沿旋转方向离开其中第一个矢量的角度；在 0° 到 60° 之间，这两个矢量是 100 和 110。它们占载波周期的比例 $$d_1$$、$$d_2$$ 为
 
 $$
-d_1 = \frac{\sqrt 3}{2}M\sin(60^\circ - \gamma), \qquad d_2 = \frac{\sqrt 3}{2}M\sin\gamma, \qquad d_0 = 1 - d_1 - d_2
+d_1 = \frac{\sqrt 3}{2}M\sin(60^\circ - \gamma)
+$$
+
+$$
+d_2 = \frac{\sqrt 3}{2}M\sin\gamma
+$$
+
+$$
+d_0 = 1 - d_1 - d_2
 $$
 
 剩下的时间 $$d_0$$ 分给零矢量。把它在 000 和 111 之间平分，得到的正是 min-max 注入的开关序列，如图 5 所示。这两种方法是同一个调制器的两种说法。

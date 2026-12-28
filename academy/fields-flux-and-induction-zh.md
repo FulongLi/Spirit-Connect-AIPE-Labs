@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/electromagnetism/fields-flux-and-induction.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: d04a1d21ccb50e85811a845dc112e5f79dcce88a81033446f078e40a2bf01e59
 title: 电场、磁场、磁通与电磁感应
 track: physics

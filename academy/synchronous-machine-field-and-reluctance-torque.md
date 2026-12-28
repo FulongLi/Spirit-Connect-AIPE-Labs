@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-systems/synchronous-generator-in-the-network/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/synchronous-machine-field-and-reluctance-torque.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 233861572233379dbf1db77ce0240300e927f63bf4a90827096fa4fcf593c399
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 8e8fd6b37f69c2453863849a8ef723d3fb6973f9e540fa7ccf01624aba851b65
 title: 'The synchronous machine: a rotor locked to the field'
 track: dc-and-ac-machines
 translation_status: original
@@ -108,7 +108,11 @@ The terminal voltage $$V$$ belongs to the sum of the two fields, the EMF to the 
 With $$p$$ pole pairs, a voltage of fixed size and no winding resistance, the torque is
 
 $$
-T = \frac{3p}{2\omega}\left[\frac{E V}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\right]
+T = \frac{3p}{2\omega}\Bigl[\frac{E V}{X_d}\sin\delta
+$$
+
+$$
+{} + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\Bigr]
 $$
 
 The first term is the torque of the excitation: the power-angle curve of the network model. The second needs no rotor field: it is the reluctance torque of [Force, torque and back-EMF: one coil in a field](/academy/machines-and-drives/force-torque-and-back-emf/).

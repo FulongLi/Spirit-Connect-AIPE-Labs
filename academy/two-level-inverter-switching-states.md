@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 84c69167f90e52d649db33cee9781e737f3a8a68c8845e07bccfbbf4b3197d49
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 2167f172d2da5a5b311027b3919bfdab10928cac551ea6cfe912269be2427d10
 title: 'From DC to three-phase AC: the two-level bridge'
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -113,7 +113,11 @@ The star point itself moves against O by $$v_{nO} = (v_{aO} + v_{bO} + v_{cO})/3
 If each switch simply turns on once per period, for 180°, the phase voltage is a six-step staircase. Its fundamental is the largest that any modulation can obtain from this DC link for a balanced three-phase output:
 
 $$
-\hat V_{an,1} = \frac{2}{\pi}\,V_{dc}, \qquad V_{ll,1} = \frac{\sqrt 6}{\pi}\,V_{dc} \;\;\text{(RMS)}
+\hat V_{an,1} = \frac{2}{\pi}\,V_{dc}
+$$
+
+$$
+V_{ll,1} = \frac{\sqrt 6}{\pi}\,V_{dc} \;\;\text{(RMS)}
 $$
 
 Note the mix: the first is a phase peak value, the second a line RMS value. The price is low-order harmonics: every order 6k ± 1 (5, 7, 11, 13, …) appears with 1/5, 1/7, 1/11, 1/13, … of the fundamental. Pulse-width modulation, the next lesson, gives up some voltage to move the harmonics far away from the fundamental.

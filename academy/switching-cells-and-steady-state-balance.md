@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 72b246f250b868525c7eb48aa9fda578d7f06bff00dd771f42b6752adf53e3d9
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 32597323e24f9a8f0e8e2ed4ef41550e150faeb6f8949b4d36f7c09cc7a7f08e
 title: 'The switching cell: buck, boost and the half-bridge'
 track: dc-dc-conversion
 translation_status: original
@@ -93,7 +93,15 @@ Inductor and capacitor form a low-pass filter. It lets the average through and h
 In steady state the inductor current repeats, so the volt-seconds of the two states cancel. With the output voltage taken as constant:
 
 $$
-(V_{high} - V_{low})\,D\,T = V_{low}\,(1 - D)\,T \quad\Rightarrow\quad V_{low} = D\,V_{high}
+(V_{high} - V_{low})\,D\,T
+$$
+
+$$
+{} = V_{low}\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{low} = D\,V_{high}
 $$
 
 The first state alone gives the ripple of the current, peak to peak:

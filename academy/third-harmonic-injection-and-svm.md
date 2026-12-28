@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/sine-triangle-pwm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/third-harmonic-injection-and-svm.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 937357c807e8d06431bf24c07527bfeacfee16f0b79ab199df84f14d48e73ab6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 874a6eaf6676b6488e4f49a93e2a5a06a6e21eb6abaffb45ea76252e4832619e
 title: 'More from the same DC bus: third-harmonic injection and space-vector modulation'
 track: ac-dc-and-dc-ac
 translation_status: original
@@ -75,13 +75,29 @@ Every line voltage is a difference of two pole voltages, so $$z$$ drops out. The
 A useful $$z$$ pulls the peaks of all three references down. The symmetric signals used here therefore repeat three times per period:
 
 $$
-z_{thi} = -\frac{M}{6}\cos 3\theta, \qquad z_{mm} = -\frac{\max(m_a, m_b, m_c) + \min(m_a, m_b, m_c)}{2}
+z_{thi} = -\frac{M}{6}\cos 3\theta
+$$
+
+$$
+z_{mm}
+$$
+
+$$
+{} = -\tfrac12\bigl[\max(m_a, m_b, m_c)
+$$
+
+$$
+{} + \min(m_a, m_b, m_c)\bigr]
 $$
 
 Both lower the peak of the reference from $$M$$ to $$\tfrac{\sqrt 3}{2}M$$, now at ±30° instead of 0°. The reference then stays inside the carrier up to
 
 $$
-M_{max} = \frac{2}{\sqrt 3} \approx 1.155, \qquad V_{ll,1,max} = \frac{V_{dc}}{\sqrt 2}
+M_{max} = \frac{2}{\sqrt 3} \approx 1.155
+$$
+
+$$
+V_{ll,1,max} = \frac{V_{dc}}{\sqrt 2}
 $$
 
 That is 15.5 % more voltage from the same DC link, or the same voltage from a lower one.
@@ -105,7 +121,15 @@ A circle fits inside the hexagon up to the radius $$V_{dc}/\sqrt 3$$, which is t
 Space-vector modulation builds the wanted vector from the two active vectors next to it. Let $$\gamma$$ be the angle from the first of the two, in the direction of rotation; between 0° and 60° these are 100 and 110. Their shares $$d_1$$ and $$d_2$$ of the carrier period are
 
 $$
-d_1 = \frac{\sqrt 3}{2}M\sin(60^\circ - \gamma), \qquad d_2 = \frac{\sqrt 3}{2}M\sin\gamma, \qquad d_0 = 1 - d_1 - d_2
+d_1 = \frac{\sqrt 3}{2}M\sin(60^\circ - \gamma)
+$$
+
+$$
+d_2 = \frac{\sqrt 3}{2}M\sin\gamma
+$$
+
+$$
+d_0 = 1 - d_1 - d_2
 $$
 
 The remaining time $$d_0$$ goes to the zero vectors. Splitting it equally between 000 and 111 gives exactly the pattern of the min-max injection, as Figure 5 shows. The two methods are one modulator described in two ways.

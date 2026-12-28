@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/soft-switching-zvs-and-zcs-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/llc-gain-curve-fundamentals.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: f79928571c2a55e1e5b15562e49bc84ca364deab94d7222dbb854cf0ebabcb38
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 236c93669caab2c85ae2504028e06afaae1e63ada9eabfa6431cc4f72e23b8de
 title: LLC 增益曲线基础
 track: isolated-and-resonant
 translation_status: machine-translation
@@ -83,7 +83,11 @@ $$
 处，电容和串联电感相互抵消。串联支路上没有压降，无论负载多大，增益都是 1。频率 $$f_n$$ 以 $$f_r$$ 为单位，电感比 $$L_n = L_m/L_r$$，品质因数 $$Q = \sqrt{L_r/C_r}/R_{ac}$$，则增益为
 
 $$
-M = \frac{1}{\sqrt{\left(1 + \dfrac{1}{L_n} - \dfrac{1}{L_n\,f_n^2}\right)^2 + Q^2\left(f_n - \dfrac{1}{f_n}\right)^2}}, \qquad V_{out} = M\,\frac{V_{in}}{2\,n}
+M = \frac{1}{\sqrt{\left(1 + \dfrac{1}{L_n} - \dfrac{1}{L_n\,f_n^2}\right)^2 + Q^2\left(f_n - \dfrac{1}{f_n}\right)^2}}
+$$
+
+$$
+V_{out} = M\,\frac{V_{in}}{2\,n}
 $$
 
 在串联谐振频率以下，增益升到一个峰，因为 $$L_m$$ 也参与了谐振。轻载时 $$Q$$ 小，峰高；重载把峰压平。完全空载时，$$C_r$$ 与 $$L_r$$、$$L_m$$ 一起谐振，频率更低；负载加重，峰就从那里向 $$f_r$$ 移动。

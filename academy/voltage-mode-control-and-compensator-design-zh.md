@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/foundations/feedback-loop-gain-and-stability-margins-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/voltage-mode-control-and-compensator-design.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: f7a0e45c78d7062128b183c707319c225727931694dcc3b9440c83555f92aeac
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 0ad994b9e1eba5d52eeb60833143523b116714b9994b03fa57e9d0675d86ca44
 title: 电压模式控制与补偿器设计
 track: modelling-and-control
 translation_status: machine-translation
@@ -92,7 +92,11 @@ $$
 这里的每一种补偿器都从积分器开始，它消除稳态误差，但要付出 90° 的相位。零点和极点在此之上提升相位 $$\varphi_{boost}$$；相位裕度是环路相位在穿越频率处与 −180° 的距离：
 
 $$
-\varphi_m = 180^\circ - 90^\circ + \angle G_{vd}(j 2\pi f_c) + \varphi_{boost}
+\varphi_m = 180^\circ - 90^\circ
+$$
+
+$$
+{} + \angle G_{vd}(j 2\pi f_c) + \varphi_{boost}
 $$
 
 只用积分器，裕度是 −70.3°；要得到 60° 的裕度，需要提升 130.3°。一个零点配上频率更高的一个极点，提升不到 90°：2 型只有一对，3 型有两对。
@@ -104,7 +108,11 @@ $$
 *图 4　采用 3 型补偿器时的环路增益。在 AIPE 网站上可以把补偿器换成积分器或 2 型。*
 
 $$
-G_c(s) = \frac{\omega_i}{s}\,\frac{(1 + s/\omega_{zc})^2}{(1 + s/\omega_{p1})(1 + s/\omega_{p2})}
+G_c(s)
+$$
+
+$$
+{} = \frac{\omega_i}{s}\,\frac{(1 + s/\omega_{zc})^2}{(1 + s/\omega_{p1})(1 + s/\omega_{p2})}
 $$
 
 两个零点 $$\omega_{zc}$$ 都放在谐振频率处，抵消变换器那一对极点造成的相位下降。第一个极点放在电容支路的零点上，第二个放在开关频率的一半处，用来压低纹波。然后用增益 $$\omega_i$$（1/s）把环路增益在所要的穿越频率处定为 1。

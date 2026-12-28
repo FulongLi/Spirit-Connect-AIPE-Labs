@@ -36,8 +36,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/windings-mmf-and-the-rotating-field.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 4546590104b580593c4b50b291e50cbab31e9efaf534f6bd97b04b0ece490007
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: b0ffd1e9a16556dd1752ea22e6c4452b0d1e7ac49670cafb35f721e37c6f1ddc
 title: Windings and the rotating field
 track: machine-fundamentals
 translation_status: original
@@ -92,7 +92,15 @@ This wave stays at the axis of its winding and only changes size: one phase alon
 Windings b and c sit 120° and 240° further round, and their currents come 120° and 240° later, as in [Three-phase system fundamentals: balanced operation, power and the per-unit system](/academy/power-systems/three-phase-fundamentals/). Add the three waves:
 
 $$
-F(\theta, t) = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ) = \tfrac32 \cos(\theta - \omega t)
+F(\theta, t)
+$$
+
+$$
+{} = \sum_{k=0}^{2} \cos(\omega t - k\,120^\circ)\,\cos(\theta - k\,120^\circ)
+$$
+
+$$
+{} = \tfrac32 \cos(\theta - \omega t)
 $$
 
 The sum is one wave of the constant size 1.50, and its peak sits at $$\theta = \omega t$$. At the instant of the figure the currents are +0.50, +0.50 and −1.00 of their peak, and the peak of the field is at 60°. The lab finds the same at twelve instants 30° apart.
@@ -130,7 +138,11 @@ The sum becomes $$\tfrac32\cos(\theta + \omega t)$$: the same wave, travelling t
 Draw each contribution as an arrow along the axis of its winding, as long as its current, and add the arrows. With the currents +0.77, +0.17 and −0.94 the sum is an arrow of length 1.50 at 40°: it points at the peak of the field. [From DC to three-phase AC: the two-level bridge](/academy/power-electronics/two-level-inverter-switching-states/) built its space vector from three phase quantities in the same way, scaled by 2/3:
 
 $$
-x_\alpha = \frac{2x_a - x_b - x_c}{3}, \qquad x_\beta = \frac{x_b - x_c}{\sqrt 3}
+x_\alpha = \frac{2x_a - x_b - x_c}{3}
+$$
+
+$$
+x_\beta = \frac{x_b - x_c}{\sqrt 3}
 $$
 
 For these currents the vector has the length 1.00, the peak of the phase current, and the angle 40°. The space vector of the stator currents therefore says where their field points and how strong it is.

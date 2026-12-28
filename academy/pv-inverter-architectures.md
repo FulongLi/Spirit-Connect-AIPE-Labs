@@ -37,7 +37,7 @@ prerequisite_links:
   url: /academy/power-electronics/cascaded-loops-limits-and-anti-windup/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 0a1131011365782af98affc528b32e2c66a526841c8274f3c9c6731dcfd9c6a0
 title: 'From array to grid: system architectures and the DC link'
 track: solar-photovoltaics

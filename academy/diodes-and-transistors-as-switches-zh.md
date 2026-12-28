@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/electronics/diodes-and-transistors-as-switches.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 82ee69b9fe9d54f2267f54cd64b8b16d43e48cfde7437518efb08d0d67e5ec4b
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 196d22fddd55647cebb71ddc789eb2a2799142b892967c2160b9cb8b64f3abf9
 title: 用作开关的二极管与晶体管
 track: electronics
 translation_status: machine-translation
@@ -140,7 +140,11 @@ $$
 门槛电压造成的损耗与平均电流成正比，电阻造成的损耗与电流有效值的平方成正比：
 
 $$
-P_D = V_0\,I_{avg} + r_D\,I_{rms}^2 \qquad P_T = R_{on}\,I_{rms}^2
+P_D = V_0\,I_{avg} + r_D\,I_{rms}^2
+$$
+
+$$
+P_T = R_{on}\,I_{rms}^2
 $$
 
 占空比为 0.5 时，每个器件的电流平均值为 1.25 A，有效值为 1.77 A。二极管损耗 0.94 W，晶体管损耗 0.16 W：二极管损耗大，原因正是门槛电压。

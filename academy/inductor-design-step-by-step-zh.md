@@ -34,8 +34,8 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: a3c3db2a92c29e14ed0d09e39982609e07fe499d02bbc35729edf25c1123a8b8
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: d70b670e346acb6b4bb7488b1058f7e1b0896a11b8b3a2dcaeac2e6c954a0692
 title: 电感设计：一步一步来
 track: magnetics-design
 translation_status: machine-translation
@@ -64,7 +64,11 @@ zh_url: /academy/power-electronics/inductor-design-step-by-step-zh/
 $$N$$ 匝绕组中的电流 $$i$$ 在磁芯里驱动磁通 $$\Phi = N\,i/\mathcal{R}$$。磁阻 $$\mathcal{R}$$ 之于磁通，正如电阻之于电流。这里它由串联的两部分组成，即磁芯和气隙：
 
 $$
-\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}, \qquad L = \frac{N^2}{\mathcal{R}}
+\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}
+$$
+
+$$
+L = \frac{N^2}{\mathcal{R}}
 $$
 
 其中 $$A_e$$ 是磁芯截面积，$$l_e$$ 是磁芯中的磁路长度，$$l_g$$ 是气隙长度，$$\mu_r$$ 是材料的相对磁导率。假设的磁芯磁路长 80 mm，相对磁导率为 2000。[磁路、电感与饱和](/academy/foundations/magnetic-circuits-and-inductance-zh/)一课就是在这个磁芯上勾画出这只电感的；这里把它完整地设计出来。

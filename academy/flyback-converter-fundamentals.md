@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/transformer-design-for-converters/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: d10334d704fd5b54396179dfbd0d94e3f9d49ad226080be080a0f490247cc550
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: bd6ddfc64b6f9ed09fa1f68ba01deebba36939810ce16784a5bf541cc0d8d597
 title: Flyback converter fundamentals
 track: isolated-and-resonant
 translation_status: original
@@ -85,7 +85,11 @@ $$
 as long as the current never rests at zero: continuous conduction. The turns ratio is a free choice that puts the duty cycle where the designer wants it. Seen in the primary winding, with the load current $$I_{out}$$ and the switching frequency $$f_{sw}$$, the magnetising current then has the average and the ripple
 
 $$
-I_m = \frac{I_{out}}{n\,(1-D)}, \qquad \Delta I_m = \frac{V_{in}\,D}{L_m\,f_{sw}}
+I_m = \frac{I_{out}}{n\,(1-D)}
+$$
+
+$$
+\Delta I_m = \frac{V_{in}\,D}{L_m\,f_{sw}}
 $$
 
 At a light load the current reaches zero before the period ends: discontinuous conduction. The output voltage then depends on the load as well, and the control must shorten the on-time.
@@ -99,7 +103,11 @@ At a light load the current reaches zero before the period ends: discontinuous c
 While the diode conducts, the primary winding carries the reflected output voltage, which adds to the input voltage across the switch. While the switch conducts, the secondary winding carries $$V_{in}/n$$, which adds to the output voltage across the diode:
 
 $$
-V_{sw} = V_{in} + n\,V_{out}, \qquad V_D = V_{out} + \frac{V_{in}}{n}
+V_{sw} = V_{in} + n\,V_{out}
+$$
+
+$$
+V_D = V_{out} + \frac{V_{in}}{n}
 $$
 
 A larger turns ratio shifts the burden from the diode to the switch.

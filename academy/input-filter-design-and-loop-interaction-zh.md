@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/conducted-emi-and-filter-design-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 2db0cd66a3a6ff38a0be8f3363723b97ad5d63c049859951d5ffea4a479b5804
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 819f9988e43a9848b231d3048a077a0e26541fe823996fe9cbca96b4c16bb488
 title: 输入滤波器设计及其与控制环的相互作用
 track: modelling-and-control
 translation_status: machine-translation
@@ -85,7 +85,11 @@ $$
 占空比保持不变时，变换器是一个无源电路，即透过开关看到的电感和负载：$$Z_D(s)$$（Ω）。输出被理想稳住时，它就是负电阻 $$Z_N = -R/D^2$$。环路增益 $$T(s)$$ 决定这两者在电源看到的输入阻抗中各占多少：
 
 $$
-\frac{1}{Z_{in}(s)} = \frac{1}{Z_N}\,\frac{T(s)}{1+T(s)} + \frac{1}{Z_D(s)}\,\frac{1}{1+T(s)}
+\frac{1}{Z_{in}(s)} = \frac{1}{Z_N}\,\frac{T(s)}{1+T(s)}
+$$
+
+$$
+{} + \frac{1}{Z_D(s)}\,\frac{1}{1+T(s)}
 $$
 
 在环路增益很大的 500 Hz，开关电路给出 19.2 Ω、−173.7°。在穿越频率处，公式给出 36.9 Ω、−101.2°：环路逐渐失去调节作用，负电阻特性也随之消失。在 20 kHz，开关电路给出 75.4 Ω，而公式给出 63.7 Ω：平均模型只在远低于开关频率时成立。

@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/power-factor-correction-boost-rectifier.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: cd263fdff66ee17594c292477415ac5af2c7a447552c445a338290f5f2095b22
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 30134fd762454124eb51ce29a56b9468d811480c384e0586cf299eb13bac850c
 title: 用 Boost 整流器校正功率因数
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -85,7 +85,11 @@ $$
 在每个开关周期内，电感电流有升有降，与任何 Boost 变换器一样。电感为 $$L$$、开关频率为 $$f_{sw}$$ 时，纹波为
 
 $$
-\Delta i_L = \frac{v_{in}\,d}{L\,f_{sw}}, \qquad \Delta i_{L,max} = \frac{V_{out}}{4\,L\,f_{sw}}
+\Delta i_L = \frac{v_{in}\,d}{L\,f_{sw}}
+$$
+
+$$
+\Delta i_{L,max} = \frac{V_{out}}{4\,L\,f_{sw}}
 $$
 
 最大值出现在电网电压等于输出电压一半的地方，前提是电网电压的峰值够得到这个值。轻载时，过零点附近的正弦电流比纹波还小，电流在那里变为断续。只有正弦电流的峰值不小于 $$\hat{V}/(2\,L\,f_{sw})$$，电流才处处连续。

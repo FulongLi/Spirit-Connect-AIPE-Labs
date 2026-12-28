@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 6607f6d55f01a7d4e269228b0474f12a8f3d52eb40a701ebf2a65b28b0f561e3
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: d3e038749c8537891bd0dc6fb1830f8a1f4db2e79e3329fa2de9af4d0efd690d
 title: 理想开关与逼近它的实际器件
 track: devices-and-components
 translation_status: machine-translation
@@ -91,7 +91,11 @@ zh_url: /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
 没有哪种实际器件能真正落在图 2 的电流轴上。MOSFET 导通时相当于一个电阻 $$R_{DS(on)}$$，它随温度升高而增大。IGBT 和二极管一样，要先越过门槛电压 $$V_0$$ 才有电流，之后还有一个不大的斜率电阻 $$r$$：
 
 $$
-v_{MOSFET} = R_{DS(on)}\,i, \qquad v_{IGBT} = V_0 + r\,i
+v_{MOSFET} = R_{DS(on)}\,i
+$$
+
+$$
+v_{IGBT} = V_0 + r\,i
 $$
 
 在两条直线交点以下的电流范围内，MOSFET 的损耗更小；在交点以上，IGBT 更小：

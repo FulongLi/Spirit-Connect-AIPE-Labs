@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-systems/newton-raphson-power-flow/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/microgrid-structure-and-droop-control.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 3d80392ae5414f68205edc147edd081a17afeb36b1d1a6a16c46a28a5173e6e2
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: a4931a0e206ed294e21b56bbba98de6303669a718a4b3d6b4a20dd84a8de8340
 title: 'Microgrids: islanding, sharing and coming back'
 track: modern-grids
 translation_status: original
@@ -86,7 +86,11 @@ $$
 An island has one frequency, and the powers add up to the load $$P_L$$, in W:
 
 $$
-f = f_0 - \frac{P_L}{K_1 + K_2}, \qquad P_i = P_L\,\frac{K_i}{K_1 + K_2}
+f = f_0 - \frac{P_L}{K_1 + K_2}
+$$
+
+$$
+P_i = P_L\,\frac{K_i}{K_1 + K_2}
 $$
 
 Equal droops share as the ratings are, here 48 to 10.

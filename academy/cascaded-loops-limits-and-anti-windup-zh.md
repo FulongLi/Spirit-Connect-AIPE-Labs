@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/current-mode-control-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 6b8240eea5b4153c38c3a6a19c0bbfd8f3ce5a1d59524c02dcad8f1caba3b2db
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: b1b21417b574ba16edd7303b639fd980f67dd5fa22fe3c2dab36709c96aa6f87
 title: 级联环路、限幅与抗积分饱和
 track: modelling-and-control
 translation_status: machine-translation
@@ -116,7 +116,11 @@ $$
 停止积分（条件积分）是指：输出被限幅、且误差还在把它往限幅方向推时，不再积分；结果是超调 0.15 V，0.73 ms 后恢复。反计算则把限幅后的输出 $$i_{ref}$$ 与未限幅输出 $$u$$（A）之差除以跟踪时间常数 $$T_t$$（s）后送回积分器：
 
 $$
-\frac{dx}{dt} = K_{iv}\,e + \frac{i_{ref} - u}{T_t}, \qquad u = K_{pv}\,e + x
+\frac{dx}{dt} = K_{iv}\,e + \frac{i_{ref} - u}{T_t}
+$$
+
+$$
+u = K_{pv}\,e + x
 $$
 
 $$K_{pv}$$（A/V）和 $$K_{iv}$$（A/(V s)）是电压 PI 的增益。取 $$T_t$$ = 0.1 ms（假设值），小于 PI 的积分时间 0.40 ms，此时没有超调，输出在 0.88 ms 后回到 1 % 以内。取 4 ms 时积分器几乎不受约束：超调 5.41 V。

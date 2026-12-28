@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/complex-numbers-for-ac-circuits.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 99b37a5e4e5103010e5fa378f96f0324efbddb52edb2b5727e9fc8e8b2f6aba9
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 34536bb760e4a1756295890fa02d9ba772d167b8b4bceaa82033737a012857c8
 title: Complex numbers for AC circuits
 track: circuits
 translation_status: original
@@ -68,7 +68,15 @@ In rectangular form a complex number is written by its two parts, $$z = a + jb$$
 In polar form the same arrow is given by its length $$\lvert z \rvert$$, the magnitude, and its angle $$\theta$$, counted anticlockwise from the horizontal axis:
 
 $$
-\lvert z \rvert = \sqrt{a^2 + b^2}, \qquad a = \lvert z \rvert\cos\theta, \qquad b = \lvert z \rvert\sin\theta
+\lvert z \rvert = \sqrt{a^2 + b^2}
+$$
+
+$$
+a = \lvert z \rvert\cos\theta
+$$
+
+$$
+b = \lvert z \rvert\sin\theta
 $$
 
 The angle is the arctangent of $$b/a$$ only while $$a$$ is positive. For −3 + j4 the ratio gives −53.1°, the angle of the opposite arrow; the true angle is 180° away, 126.9°, added or subtracted so that the result stays between −180° and 180°. The function `atan2(b, a)` looks at both signs and does this by itself.
@@ -84,7 +92,11 @@ Take two RMS voltages of one frequency. $$\underline{V}_1$$ is 230.9 V at 0°, t
 To add two arrows, place the tail of the second at the head of the first. In numbers, the horizontal parts add and the vertical parts add:
 
 $$
-(a + jb) + (c + jd) = (a + c) + j(b + d)
+(a + jb) + (c + jd)
+$$
+
+$$
+{} = (a + c) + j(b + d)
 $$
 
 So addition is done in rectangular form. The sum here is 294 V long, less than the 330.9 V of the two lengths together.
@@ -98,7 +110,11 @@ So addition is done in rectangular form. The sum here is 294 V long, less than t
 In polar form, multiplying multiplies the magnitudes and adds the angles; dividing divides the magnitudes and subtracts the angles. With $$\angle z$$ for the angle of $$z$$:
 
 $$
-\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert, \qquad \angle(z\,w) = \angle z + \angle w
+\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert
+$$
+
+$$
+\angle(z\,w) = \angle z + \angle w
 $$
 
 The number $$j$$ is the arrow of length 1 at 90°, so multiplying by it turns any arrow by 90° anticlockwise and leaves its length alone: 100 V at 60° becomes 100 V at 150°. Two such turns reverse the arrow, which is multiplying by −1, so $$j \cdot j = -1$$. Dividing by $$j$$ turns an arrow 90° clockwise, so $$1/j = -j$$.

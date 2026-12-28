@@ -26,8 +26,8 @@ prerequisite_links:
   url: /academy/power-electronics/systems-applications/
 render_with_liquid: false
 source_path: curriculum/power-electronics/systems-integration/converter-specification-to-design-review.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 6ee7402af9cc6faff7e39546a654c4ebabe0ee25d72e03d49a1d1281202f339d
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 6a2bbb7f3fb1ba5d47b0e80db25cac3c723dd00485a7cfa33ce8e513083fc447
 title: From specification to design review
 track: systems-integration
 translation_status: original
@@ -74,7 +74,11 @@ Figure 2 shows why the condition belongs to the row. The same limit is met at ra
 A row compares a design value $$x$$ with its limit $$x_{lim}$$. The margin is what is left, in the unit of the quantity and as a share of the limit:
 
 $$
-m = x_{lim} - x, \qquad m_r = \frac{x_{lim} - x}{x_{lim} - x_0}
+m = x_{lim} - x
+$$
+
+$$
+m_r = \frac{x_{lim} - x}{x_{lim} - x_0}
 $$
 
 The reference $$x_0$$ is zero, except for a temperature, which is counted from the ambient. The row is met while $$m \ge 0$$, and the smallest $$m_r$$ is where the review spends its time. In Figure 1 that is the voltage peak at turn-off.

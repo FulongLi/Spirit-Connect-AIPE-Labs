@@ -34,8 +34,8 @@ prerequisite_links:
   url: /academy/renewable-energy/wind-turbine-power-and-control-regions-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/pv-storage-hybrid-system.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 64238aa88f050e89b20f5d2fad2f678d5850d96ba1a1d719c1cf65ad8248c37d
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 78946240c4715c7836d467ed9bced7ab36b447541ff563911f4eb0fc72c9c51b
 title: 混合电站：光伏、风电与电池共用一条直流母线
 track: grid-integration-and-systems
 translation_status: machine-translation
@@ -86,7 +86,11 @@ zh_url: /academy/renewable-energy/pv-storage-hybrid-system-zh/
 设 $$p_b$$ 为电池在母线处的功率，放电为正，$$\eta$$ 为逆变器的效率，母线和交流侧各有一个平衡式：
 
 $$
-p_{pv} + p_w + p_b = p_{inv}, \qquad \eta\,p_{inv} + p_{imp} = p_{load} + p_{exp}
+p_{pv} + p_w + p_b = p_{inv}
+$$
+
+$$
+\eta\,p_{inv} + p_{imp} = p_{load} + p_{exp}
 $$
 
 本课的规则是最简单的一种。有富余就给电池充电，有缺额就让电池放电；只有电池收不下或给不出的部分才与电网交换。电池本身就是[把电池看成电路：开路电压、内阻与荷电状态](/academy/renewable-energy/battery-models-and-state-of-charge-zh/)中的电路，荷电状态随通过的电荷变化。
@@ -114,7 +118,15 @@ $$
 描述这样的一天有两个比率。自给率是负载中由电站自己供给的份额。自发自用率是发电量中留在本地的份额，其中上网电量折算到直流母线：
 
 $$
-\text{self-sufficiency} = 1 - \frac{E_{imp}}{E_{load}}, \qquad \text{self-consumption} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
+\text{self-sufficiency} = 1 - \frac{E_{imp}}{E_{load}}
+$$
+
+$$
+\text{self-consumption}
+$$
+
+$$
+{} = 1 - \frac{E_{exp}/\eta}{E_{pv} + E_w}
 $$
 
 前者问的是本地还有多依赖电网，后者问的是自己的发电量用掉了多少。比负载大得多的电站，前者高而后者低。

@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 52de6b3aeab7c3b03f747d52686f99730d83f694a16df942d76206491e017db3
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: e9165454f1b7bbe75cbcbb20baf1a4512f4ef692f9c8904ed09a5e0315197afe
 title: 把电池看成电路：开路电压、内阻与荷电状态
 track: energy-storage
 translation_status: machine-translation
@@ -61,7 +61,11 @@ zh_url: /academy/renewable-energy/battery-models-and-state-of-charge-zh/
 电压源是开路电压 $$v_{oc}$$，即单体静置时的电压，它取决于荷电状态 $$s$$：单体中的电荷占容量 $$Q$$ 的份额。电阻 $$R_0$$ 代表一切瞬间响应的部分，即导体和电解液。$$R_1$$ 与 $$C_1$$ 组成的环节代表电极上较慢的过程。电流 $$i$$ 以放电为正，$$v_1$$ 是这个环节上的电压，则
 
 $$
-v = v_{oc}(s) - i\,R_0 - v_1, \qquad R_1 C_1\,\frac{dv_1}{dt} = i\,R_1 - v_1
+v = v_{oc}(s) - i\,R_0 - v_1
+$$
+
+$$
+R_1 C_1\,\frac{dv_1}{dt} = i\,R_1 - v_1
 $$
 
 电站的电池由 128 个这样的单体串联而成，所以电池组的电压和电阻都是单体的 128 倍。所有参数都是假设的，开路电压是一条数值为假设的典型曲线。

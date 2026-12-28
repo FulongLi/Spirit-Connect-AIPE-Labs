@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/output-filters-l-lc-lcl/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/multilevel-inverters.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 7ea1e49aca2b68536310d57b73ce7ae4e6c778f3b406942176b01a892e74b4f4
 title: 'Multilevel inverters: NPC, flying capacitor and cascaded H-bridge'
 track: ac-dc-and-dc-ac

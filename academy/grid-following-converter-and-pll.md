@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/foundations/feedback-loop-gain-and-stability-margins/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-following-converter-and-pll.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: c28199428879a4efe4c939f0aaf5b465b340583751cbe1168dcb25d9a592cb74
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 907d0766b00e83a48bef68eebd8a65a265804d2c2d604e7dee47e98f9eaed0ae
 title: The grid-following converter and its PLL
 track: modern-grids
 translation_status: original
@@ -72,7 +72,11 @@ All parameters are representative and assumed; every result is a model result, n
 The PLL transforms the measured voltage to dq with its own estimate $$\theta$$ of the angle, in rad. Let the grid voltage have the angle $$\theta_g$$ and the peak phase value $$V$$, in V. On the estimated axes it is
 
 $$
-v_d = V\cos(\theta_g - \theta), \qquad v_q = V\sin(\theta_g - \theta)
+v_d = V\cos(\theta_g - \theta)
+$$
+
+$$
+v_q = V\sin(\theta_g - \theta)
 $$
 
 With the estimate right, $$v_q$$ is zero and the d axis lies on the voltage. With the estimate behind, $$v_q$$ is positive; for a small error it is $$V$$ times the error.

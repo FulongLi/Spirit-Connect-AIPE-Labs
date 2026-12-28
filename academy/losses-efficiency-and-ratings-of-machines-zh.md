@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/thermal-networks-and-heatsink-selection-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 8ba08a7c974b6368fbd43f24c875565f80216fd72a1f94f5f59f63578e51a7f8
 title: 损耗、效率与额定值：铭牌承诺了什么
 track: machine-fundamentals

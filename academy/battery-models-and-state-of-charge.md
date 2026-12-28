@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-storage/battery-models-and-state-of-charge.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 3bda5ebfddc423fc6c59ad48c7f38b9a42867c7f4d05d2f24c086d7611f1ed4f
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 450f52b654664562c9f495282f682322779fd644e8e620a00f43f36e0347e99c
 title: 'The battery as a circuit: open-circuit voltage, resistance and state of charge'
 track: energy-storage
 translation_status: original
@@ -61,7 +61,11 @@ A converter does not see chemistry. It sees a voltage that sags under load and r
 The source is the open-circuit voltage $$v_{oc}$$, the voltage of the cell at rest, which depends on the state of charge $$s$$: the share of the capacity $$Q$$ that is in the cell. The resistance $$R_0$$ stands for everything that answers at once, conductors and electrolyte. The pair of $$R_1$$ and $$C_1$$ stands for the slower processes at the electrodes. With the current $$i$$ counted positive on discharge and $$v_1$$ the voltage of the pair:
 
 $$
-v = v_{oc}(s) - i\,R_0 - v_1, \qquad R_1 C_1\,\frac{dv_1}{dt} = i\,R_1 - v_1
+v = v_{oc}(s) - i\,R_0 - v_1
+$$
+
+$$
+R_1 C_1\,\frac{dv_1}{dt} = i\,R_1 - v_1
 $$
 
 The battery of the plant has 128 such cells in series, so the pack has 128 times the voltages and the resistances of one cell. Every parameter is assumed, and the open-circuit voltage is a typical shape with assumed numbers.

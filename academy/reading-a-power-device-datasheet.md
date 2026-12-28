@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/the-ideal-switch-and-real-devices/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: ab64be3fa85b6972e975a54e9bc650538a92523f621508f7e86983704392df7b
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: d86cf09960d2f402c06569ac90b647830686768d045b337f91fa251cb512a32f
 title: Reading a power-device datasheet
 track: devices-and-components
 translation_status: original
@@ -76,7 +76,15 @@ Typical also means that roughly half of the parts are worse. A design uses the m
 A MOSFET has a capacitance between each pair of terminals. Datasheets combine them into three small-signal values measured with the gate at 0 V:
 
 $$
-C_{iss} = C_{GS} + C_{GD}, \qquad C_{oss} = C_{DS} + C_{GD}, \qquad C_{rss} = C_{GD}
+C_{iss} = C_{GS} + C_{GD}
+$$
+
+$$
+C_{oss} = C_{DS} + C_{GD}
+$$
+
+$$
+C_{rss} = C_{GD}
 $$
 
 $$C_{oss}$$ and $$C_{rss}$$ fall steeply as the voltage rises, because the depleted region inside the device widens. A value from the table, stated at one voltage, therefore says little about any other voltage.
@@ -90,7 +98,11 @@ $$C_{oss}$$ and $$C_{rss}$$ fall steeply as the voltage rises, because the deple
 What a circuit needs is the charge to move the voltage and the energy stored at the end. Both are integrals of the curve in Figure 3:
 
 $$
-Q_{oss} = \int_0^{V} C_{oss}\,\mathrm{d}v, \qquad E_{oss} = \int_0^{V} C_{oss}\,v\,\mathrm{d}v
+Q_{oss} = \int_0^{V} C_{oss}\,\mathrm{d}v
+$$
+
+$$
+E_{oss} = \int_0^{V} C_{oss}\,v\,\mathrm{d}v
 $$
 
 Datasheets often state them directly, or as two equivalent capacitances: $$C_{o(tr)} = Q_{oss}/V$$, related to time, and $$C_{o(er)} = 2E_{oss}/V^2$$, related to energy. The two differ, and both are larger than $$C_{oss}$$ at that voltage.

@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: c291527879c1260a98fa7c121d94f06559f69840f734fd7ff3ae338824d029cd
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 8ba6bba136274871732b131a4ee6a7d604129acf2449503150d7c97481bb2914
 title: 'The boost converter: a higher voltage from a lower one'
 track: dc-dc-conversion
 translation_status: original
@@ -72,7 +72,11 @@ While the switch is on, the switch node is at zero and the whole source voltage 
 In steady state the two areas of the inductor voltage cancel over the period $$T$$:
 
 $$
-V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T \quad\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
+V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
 $$
 
 The on-interval alone gives the ripple of the current, peak to peak:

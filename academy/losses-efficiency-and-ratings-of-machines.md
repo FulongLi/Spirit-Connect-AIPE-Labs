@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/thermal-networks-and-heatsink-selection/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/losses-efficiency-and-ratings-of-machines.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 69daf30e82ee0499368449ff901c25d9d80cf81c98e587255166062ce2e3e74f
 title: 'Losses, efficiency and ratings: what a nameplate promises'
 track: machine-fundamentals

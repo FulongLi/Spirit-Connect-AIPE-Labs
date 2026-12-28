@@ -34,8 +34,8 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/magnetics-design/inductor-design-step-by-step.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 9d6017e8a17f535a657137b29bbcb8312676ecd9a98aa381952abef83edf5623
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 8ff5bddc6b33245ea105625e7176b014b63553becab08ee33cf6428bbd571420
 title: Inductor design step by step
 track: magnetics-design
 translation_status: original
@@ -64,7 +64,11 @@ The switching cell asked for an inductance and said nothing about how to make it
 A current $$i$$ in $$N$$ turns drives a magnetic flux $$\Phi = N\,i/\mathcal{R}$$ around the core. The reluctance $$\mathcal{R}$$ is to the flux what a resistance is to a current. Here it has two parts in series, the core and the gap:
 
 $$
-\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}, \qquad L = \frac{N^2}{\mathcal{R}}
+\mathcal{R} = \frac{l_e}{\mu_0\,\mu_r\,A_e} + \frac{l_g}{\mu_0\,A_e}
+$$
+
+$$
+L = \frac{N^2}{\mathcal{R}}
 $$
 
 Here $$A_e$$ is the cross-section of the core, $$l_e$$ the length of the path in it, $$l_g$$ the length of the gap and $$\mu_r$$ the relative permeability of the material. The assumed core has a path of 80 mm and a relative permeability of 2000. It is the core on which [Magnetic circuits, inductance and saturation](/academy/foundations/magnetic-circuits-and-inductance/) sketched this inductor; here it is designed completely.

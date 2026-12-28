@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/input-filter-design-and-loop-interaction-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/low-inertia-systems.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: cd4097bd2e3b574eebf5990135c75523ed68360f5ab2931ef04ac6268a8ff958
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 167e36e5b029f16f697c22999d0e879a09bb6738f8913c67cd1c9c655a2202ac
 title: 变换器主导的电网：惯量更小，短路电流更小
 track: modern-grids
 translation_status: machine-translation
@@ -78,7 +78,11 @@ zh_url: /academy/power-systems/low-inertia-systems-zh/
 只有同步电机储存动能，所以以全部容量为基准的系统惯性常数 $$H_{sys}$$（单位 s）随它们的份额下降。频率那一课给出额定频率 $$f_0$$ 下负载阶跃 $$\Delta P$$（单位 W）之后频率 $$f$$（单位 Hz）的初始变化率：
 
 $$
-H_{sys} = (1-s)\,H, \qquad \frac{df}{dt} = -\frac{\Delta P\,f_0}{2\,(1-s)\,H\,S}
+H_{sys} = (1-s)\,H
+$$
+
+$$
+\frac{df}{dt} = -\frac{\Delta P\,f_0}{2\,(1-s)\,H\,S}
 $$
 
 变化率按 $$1/(1-s)$$ 增大：占比 50 % 时为 −8.33 Hz/s。母线 2 的短路电流 $$I_f$$（单位 A，有效值，周期分量，最初几个周波）由两类电源各按份额提供：

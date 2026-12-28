@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: eff5bee7549811e57625c8b8e34fe70f929163966d110244f2ad9053d979927e
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 4572b606bc1bb46023913672946d7997c592343cc3be4b6ab1d9bcb1b31c7562
 title: 最大功率点跟踪：变换器如何找到并守住最大功率点
 track: solar-photovoltaics
 translation_status: machine-translation
@@ -102,7 +102,15 @@ $$
 在最大功率点，功率曲线的斜率为零。由 $$P = V I$$：
 
 $$
-\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0 \quad\Longrightarrow\quad -\frac{dI}{dV} = \frac{I}{V}
+\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0
+$$
+
+$$
+\Longrightarrow
+$$
+
+$$
+-\frac{dI}{dV} = \frac{I}{V}
 $$
 
 在最大功率点左侧，电导增量 $$-dI/dV$$ 小于电导 $$I/V$$，电压应当升高；右侧则相反。这是同一个条件，用的也是同样的两个采样。步长固定时，两者就是同一种算法：用设计的步长，实验发现两种方法每一步的决定都相同，云经过时走偏的程度也一样。

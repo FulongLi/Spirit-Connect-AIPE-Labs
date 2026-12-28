@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 907270559552785b51f8f82276d1bcdd93bca14d267dcc964553dc815a2bc3f8
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: bffaf8d3887716dafaee478a1b0830b5593aabc56da60d848ca55d1d3db15685
 title: Switching loops and PCB layout
 track: practical-design
 translation_status: original
@@ -90,7 +90,11 @@ Stray inductance in the load path only adds to the load inductor.
 Inductance is flux per ampere, and the flux passes between the forward and the return conductor. Take two conductors of width $$w$$ and length $$l$$, one above the other at a spacing $$h$$, all in m. By Ampère's law a current $$I$$ makes the field $$H = I/w$$ between them and almost none outside, so the flux is $$\mu_0 H h l$$ and
 
 $$
-L \approx \mu_0\,\frac{h\,l}{w}, \qquad \mu_0 = 4\pi \times 10^{-7}\ \mathrm{H/m}
+L \approx \mu_0\,\frac{h\,l}{w}
+$$
+
+$$
+\mu_0 = 4\pi \times 10^{-7}\ \mathrm{H/m}
 $$
 
 Short, wide and close together: that is the rule. The formula holds while the width is large against the spacing. The lab integrates the field energy of two flat sheets with evenly spread current, which also covers conductors side by side.

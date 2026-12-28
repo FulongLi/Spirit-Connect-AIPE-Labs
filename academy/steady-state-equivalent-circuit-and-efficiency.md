@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 5e7d114a946d992423bb6763cefd4c003a58e91ab4785f5997a4c6a6b4634a83
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 28a10dbca1408302c81e4bbac37deff8b7afec42335e983450bf0f82d79fae28
 title: 'The steady-state equivalent circuit: conversion ratio with losses'
 track: dc-dc-conversion
 translation_status: original
@@ -101,7 +101,11 @@ It depends on the load and not on the duty cycle, because both switches have the
 Now the source is at the low-voltage port and a load $$R_h$$ at the other. The current flows the other way, so the drop changes sides: $$V_{low} = (1 - D_{low})\,V_{high} + r\,I$$, with $$D_{low} = 1 - D$$ the duty cycle of the lower switch. Charge balance at the high-voltage port says $$(1 - D_{low})\,I = V_{high}/R_h$$, and together they give
 
 $$
-V_{high} = \frac{V_{low}}{1 - D_{low}} \cdot \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
+V_{high} = \frac{V_{low}}{1 - D_{low}}
+$$
+
+$$
+{} \cdot \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
 $$
 
 The first factor is the ideal ratio. The second is below one, and it shrinks as the duty cycle rises, because the current grows faster than the voltage. The ratio therefore has a largest value,

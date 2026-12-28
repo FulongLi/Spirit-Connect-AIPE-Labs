@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/dead-time-miller-turn-on-and-protection-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/precharge-and-converter-protection.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 6529744cb2a0f40186d124ef7e1a34fe5bcc387c66261c7233190d835a13e64d
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 6f69337d72f87fc28a6da5064663a8c3852ef14bfb096ecbdf861d8434d3777b
 title: 预充电与变换器保护
 track: practical-design
 translation_status: machine-translation
@@ -68,7 +68,15 @@ zh_url: /academy/power-electronics/precharge-and-converter-protection-zh/
 预充电继电器先闭合。它让电源电压 $$V$$（V）经电阻 $$R$$（Ω）给电容 $$C$$（F）充电。电容电压 $$v_C$$ 和电流 $$i$$ 按时间常数 $$\tau$$（s）变化：
 
 $$
-v_C(t) = V\left(1 - e^{-t/\tau}\right), \qquad i(t) = \frac{V}{R}\,e^{-t/\tau}, \qquad \tau = RC
+v_C(t) = V\left(1 - e^{-t/\tau}\right)
+$$
+
+$$
+i(t) = \frac{V}{R}\,e^{-t/\tau}
+$$
+
+$$
+\tau = RC
 $$
 
 母线电压达到 $$V$$ 的设定比例（这里取 95 %）时，主接触器闭合，继电器断开。剩下的 40 V 此时只遇到电缆：最后还有一次 206 A 的冲击。

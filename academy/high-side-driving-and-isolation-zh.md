@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/gate-drive-requirements-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/high-side-driving-and-isolation.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 7e475f3cf151a7937e235d26f9f702f36afed452f735bf2957f0814d965097a5
 title: 上管驱动、自举与隔离
 track: practical-design

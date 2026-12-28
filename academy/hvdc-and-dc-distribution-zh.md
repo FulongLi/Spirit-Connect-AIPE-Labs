@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/power-electronics/multilevel-inverters-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/hvdc-and-dc-distribution.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 91ec1c5494960f111bfcff8027d1868b29cfc3a1d3dcf3a1002824989bc324a8
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 980d832bf1a730fdc212e523ef1c3b2afa57fb4ac6fcc7212fd1768d9fc3ef08
 title: 直流网络：从直流母线到高压直流输电
 track: modern-grids
 translation_status: machine-translation
@@ -73,7 +73,11 @@ zh_url: /academy/power-systems/hvdc-and-dc-distribution-zh/
 设 $$R$$ 为一根导体的电阻（Ω），$$P$$ 为功率（W），$$V$$ 为交流线电压（有效值），$$V_{dc}$$ 为直流两极之间的电压，单位都是 V。功率因数为 1 时每根交流导体的电流为 $$I$$，直流电流为 $$I_{dc}$$，单位都是 A，损耗分别为
 
 $$
-P_{AC} = 3 I^2 R = \frac{P^2 R}{V^2}, \qquad P_{DC} = 2 I_{dc}^2 R = \frac{2 P^2 R}{V_{dc}^2}
+P_{AC} = 3 I^2 R = \frac{P^2 R}{V^2}
+$$
+
+$$
+P_{DC} = 2 I_{dc}^2 R = \frac{2 P^2 R}{V_{dc}^2}
 $$
 
 取 $$R$$ = 0.064 Ω，交流损耗 40 W，800 V 直流损耗 20 W；电压损耗从相电压的 0.40 % 降到两极间电压的 0.20 %。功率因数为 1 时，电缆的电抗在一阶近似下不进入交流的这个数值。
@@ -133,7 +137,11 @@ $$
 没有下垂时只由电缆决定，误差为 33.3 %。1 % 的下垂把它降到 7.69 %，10 % 的下垂降到 0.97 %。母线上的恒功率负载 $$P$$ 决定母线电压，它是下式中较大的根：
 
 $$
-V_b\,(V_0 - V_b)\left(\frac{1}{R_d + R_1} + \frac{1}{R_d + R_2}\right) = P
+V_b\,(V_0 - V_b)
+$$
+
+$$
+{} \times \left(\frac{1}{R_d + R_1} + \frac{1}{R_d + R_2}\right) = P
 $$
 
 下垂为 1 % 时母线电压为 794.8 V，10 % 时为 756.4 V：分担得更均匀，是用电压换来的。[微电网](/academy/power-systems/microgrid-structure-and-droop-control-zh/)一课用频率下垂在交流孤岛上分担负载；频率处处相同，所以在那里电缆不影响分担。
@@ -175,7 +183,7 @@ python labs/power-systems/ps_dc_network.py --source-lengths 200 200 --no-sweep
 1. 损耗与功率的平方成正比：交流 $$4 \times 40$$ = 160 W，直流 $$4 \times 20$$ = 80 W。
 2. $$V_{dc}^2 = 2V^2$$ 时两种损耗相等：$$\sqrt{2} \times 400$$ = 566 V，即交流线电压的峰值。
 3. 设定功率的换流站决定功率。另一个换流站保持直流电压，因而正好把这个功率（减去损耗）传过去。两站之间只有直流，直流没有频率，也没有相位。
-4. $$R_d = 0.02 \times 800 / 12.5$$ = 1.28 Ω。误差为 $$0.128 / (2 \times 1.28 + 0.128 + 0.256)$$ = 4.35 %，母线电压为 790.7 V。
+4. $$R_d = 0.02 \times 800 / 12.5$$ = 1.28 Ω。误差为 $$0.128 / (2 \times 1.28$$ $${} + 0.128 + 0.256)$$ = 4.35 %，母线电压为 790.7 V。
 5. 它没有能让电弧熄灭的过零点。断路器必须自己克服电路的电感把电流降到零，并吸收其中储存的能量。
 
 </details>

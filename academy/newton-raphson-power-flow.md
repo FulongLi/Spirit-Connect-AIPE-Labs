@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/foundations/python-for-engineering-calculations/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/newton-raphson-power-flow.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 1ac05a3fe3c41fe3542d5ba88af0302e476542f83563ed7f5b4d81e664b0c809
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 1902e0b7b2d2447f7a9b16b9cadb8c0afac2ebd8cc0812bbfb90b600825aa657
 title: 'Newton-Raphson power flow: voltages, flows and losses'
 track: network-analysis
 translation_status: original
@@ -73,8 +73,19 @@ Here the load at bus 3 draws 40 kW at a power factor of 0.9 lagging, and the con
 The [previous lesson](/academy/power-systems/power-flow-problem-and-bus-admittance/) built the bus admittance matrix, with elements $$G_{km} + jB_{km}$$ in pu. With it, a guess of the voltages gives the power bus $$k$$ injects. $$V_k$$ is the voltage magnitude in pu, and $$\theta_{km}$$ the angle of bus $$k$$ minus that of bus $$m$$, in rad:
 
 $$
-P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right), \qquad
-Q_k = V_k \sum_m V_m \left( G_{km}\sin\theta_{km} - B_{km}\cos\theta_{km} \right)
+P_k = V_k \sum_m V_m \bigl( G_{km}\cos\theta_{km}
+$$
+
+$$
+{} + B_{km}\sin\theta_{km} \bigr)
+$$
+
+$$
+Q_k = V_k \sum_m V_m \bigl( G_{km}\sin\theta_{km}
+$$
+
+$$
+{} - B_{km}\cos\theta_{km} \bigr)
 $$
 
 The mismatch is the given power minus the computed power: $$\Delta P_k$$ and $$\Delta Q_k$$, in pu. The Jacobian matrix $$J$$ holds the partial derivatives of every $$P_k$$ and $$Q_k$$ by every unknown angle and magnitude: how the powers move when the voltages move a little. One step solves linear equations for the correction $$\Delta x$$ and adds it to the unknowns $$x$$:

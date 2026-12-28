@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-systems/newton-raphson-power-flow-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/microgrid-structure-and-droop-control.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: a4fb6a7a2380b37103e53ccb25559a5ddf356efa3a7f27d0762b1e0a8a4406f4
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 85a4850c3e147670a6b95ee83b00746f607b9dacc1b64509f10570762bf63eca
 title: 微电网：孤岛运行、功率分担与重新并网
 track: modern-grids
 translation_status: machine-translation
@@ -86,7 +86,11 @@ $$
 孤岛只有一个频率，两个电源的功率之和等于负载 $$P_L$$（单位 W）：
 
 $$
-f = f_0 - \frac{P_L}{K_1 + K_2}, \qquad P_i = P_L\,\frac{K_i}{K_1 + K_2}
+f = f_0 - \frac{P_L}{K_1 + K_2}
+$$
+
+$$
+P_i = P_L\,\frac{K_i}{K_1 + K_2}
 $$
 
 下垂相等时，电源按额定功率之比分担，这里是 48 比 10。

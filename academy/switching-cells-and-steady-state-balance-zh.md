@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/switching-cells-and-steady-state-balance.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 02c57398d7d13887138cb2c10540e58a9fa8390f9399c153f7312f6e6b3e6d31
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 6578d269c216f05bd3d6aefb9778c14e2cc9dee11140a12f30ac3f6b13748532
 title: 开关单元：Buck、Boost 与半桥
 track: dc-dc-conversion
 translation_status: machine-translation
@@ -93,7 +93,15 @@ $$
 稳态时电感电流周而复始，所以两个状态的伏秒相互抵消。把输出电压看作恒定：
 
 $$
-(V_{high} - V_{low})\,D\,T = V_{low}\,(1 - D)\,T \quad\Rightarrow\quad V_{low} = D\,V_{high}
+(V_{high} - V_{low})\,D\,T
+$$
+
+$$
+{} = V_{low}\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{low} = D\,V_{high}
 $$
 
 只看第一个状态，就得到电流纹波的峰峰值：

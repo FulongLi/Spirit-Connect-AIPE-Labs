@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-systems/unbalanced-faults-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/overcurrent-protection-and-coordination.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: a1d23bda15668651c1b8a60d727e6a84141ec3be4c48db5c6c74d26ccbe03244
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 3cbe8ee7c8a2c2da1a3d7896cbbc887a4d83e701880e0157e6cbf0ac62854345
 title: 过电流保护：发现故障并按顺序切除
 track: network-analysis
 translation_status: machine-translation
@@ -89,7 +89,11 @@ $$
 电流超过动作电流，并不说明故障在哪里。因此反时限继电器在跳闸前先等待，电流越大等待越短。课程设计为两台继电器假设了同一条规律，它不取自任何标准：
 
 $$
-t = TMS \cdot \frac{A}{M^{B} - 1}, \qquad M = \frac{I}{I_p}
+t = TMS \cdot \frac{A}{M^{B} - 1}
+$$
+
+$$
+M = \frac{I}{I_p}
 $$
 
 其中 $$t$$ 是动作时间（s），$$M$$ 是电流相对动作电流的倍数，$$A$$ = 10 s，$$B$$ = 1。时间整定系数 $$TMS$$ 是一个无单位的数，它按同一比例缩放所有时间。$$M$$ = 1 及以下时继电器永不动作。

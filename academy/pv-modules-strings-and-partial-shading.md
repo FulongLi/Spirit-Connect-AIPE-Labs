@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: db3bcba1294bad14a48e477d80c512d7adf8e2592c7a3b74df7f5a03cba455fd
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: c8a2ffbc8c25999064da3de8c0b41585369f5e7905272aec70e5ad96aa0509d2
 title: Modules, strings and shade
 track: solar-photovoltaics
 translation_status: original
@@ -73,7 +73,15 @@ The bypass diode is a diode as in [Diodes and transistors as switches](/academy/
 With $$N_s$$ equal modules in series and $$N_p$$ equal strings in parallel, the curve of the module is stretched along both axes:
 
 $$
-V_{array} = N_s\,V_{module}, \qquad I_{array} = N_p\,I_{module}, \qquad P_{array} = N_s\,N_p\,P_{module}
+V_{array} = N_s\,V_{module}
+$$
+
+$$
+I_{array} = N_p\,I_{module}
+$$
+
+$$
+P_{array} = N_s\,N_p\,P_{module}
 $$
 
 The shape stays, and so does the fill factor. This holds only while all modules are alike and equally lit; the rest of the lesson is about what happens when they are not.

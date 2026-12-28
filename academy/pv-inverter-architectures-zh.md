@@ -36,7 +36,7 @@ prerequisite_links:
   url: /academy/power-electronics/cascaded-loops-limits-and-anti-windup-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/pv-inverter-architectures.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 68191c58b9990895dae6579717431d95a2967e38f8459f7ace8ea1403f4d9812
 title: 从阵列到电网：系统结构与直流母线
 track: solar-photovoltaics

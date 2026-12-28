@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/power-diodes-and-reverse-recovery/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/mosfet-and-igbt-structure.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 80fed4b0047ef20eeaceede46cff71d5cbd0b2d31f092febb73815790152fceb
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 4cf480b1a286bd2b6b80e6d056372573bfe7f1ff14e17d6843c41e4d9fc37470
 title: Inside a power MOSFET and an IGBT
 track: devices-and-components
 translation_status: original
@@ -101,7 +101,11 @@ The critical field itself falls a little as the doping gets lighter, so real dev
 The emptied part of the drift region, the depletion layer, is the dielectric of a capacitor between drain and source. Its width $$W_d$$ grows with the square root of the voltage $$v$$, so the capacitance per area falls:
 
 $$
-\frac{C}{A} = \frac{\varepsilon}{W_d(v)}, \qquad W_d(v) = W\sqrt{v/V_B}
+\frac{C}{A} = \frac{\varepsilon}{W_d(v)}
+$$
+
+$$
+W_d(v) = W\sqrt{v/V_B}
 $$
 
 This is the falling curve of [the datasheet lesson](/academy/power-electronics/reading-a-power-device-datasheet/). It also explains why the stored charge and the stored energy have to be taken from the whole curve.

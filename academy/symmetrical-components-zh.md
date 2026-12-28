@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/complex-numbers-for-ac-circuits-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/symmetrical-components.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 1f1a0a0da0a84dd45dcd4cd6e683d521c1c05ea8bcbb840fbddd37ed54c9ab9b
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 1c821fb418a0777f3e996847b045b35554f0d0c9a395e2d8d49e5003702ee430
 title: 对称分量法：把一组不对称量分解为三组对称量
 track: network-analysis
 translation_status: machine-translation
@@ -77,13 +77,29 @@ zh_url: /academy/power-systems/symmetrical-components-zh/
 设 $$I_a$$、$$I_b$$、$$I_c$$ 是三个线电流的相量，单位 A。a 相的零序、正序和负序分量 $$I_0$$、$$I_1$$ 和 $$I_2$$（单位 A）为
 
 $$
-I_0 = \frac{I_a + I_b + I_c}{3}, \qquad I_1 = \frac{I_a + a I_b + a^2 I_c}{3}, \qquad I_2 = \frac{I_a + a^2 I_b + a I_c}{3}
+I_0 = \frac{I_a + I_b + I_c}{3}
+$$
+
+$$
+I_1 = \frac{I_a + a I_b + a^2 I_c}{3}
+$$
+
+$$
+I_2 = \frac{I_a + a^2 I_b + a I_c}{3}
 $$
 
 b 相和 c 相的分量就是 a 相的分量转过相应的角度，所以合成的公式是
 
 $$
-I_a = I_0 + I_1 + I_2, \qquad I_b = I_0 + a^2 I_1 + a I_2, \qquad I_c = I_0 + a I_1 + a^2 I_2
+I_a = I_0 + I_1 + I_2
+$$
+
+$$
+I_b = I_0 + a^2 I_1 + a I_2
+$$
+
+$$
+I_c = I_0 + a I_1 + a^2 I_2
 $$
 
 电压的处理方法相同。三个电流之和是 $$3 I_0$$：这就是中性线中的电流。
@@ -97,7 +113,15 @@ $$
 三相的结构完全相同的电网称为对称电网。这时某一序的电流只引起同一序的电压，所以每一序都有自己的单相电路，其中电压 $$V$$ 的单位是 V，阻抗 $$Z$$ 的单位是 Ω：
 
 $$
-V_1 = Z_1 I_1, \qquad V_2 = Z_2 I_2, \qquad V_0 = Z_0 I_0
+V_1 = Z_1 I_1
+$$
+
+$$
+V_2 = Z_2 I_2
+$$
+
+$$
+V_0 = Z_0 I_0
 $$
 
 三个阻抗不一定相等。正序和负序电流相加为零，不需要回路。零序电流则要一起经中性线或大地流回来，回路的阻抗为 $$Z_n$$：
@@ -174,7 +198,7 @@ python labs/power-systems/ps_sequence.py --magnitudes 230 230 207 --unit V --no-
 
 1. $$I_0$$ = 10 A。$$I_1$$ 和 $$I_2$$ 都含有因子 $$1 + a + a^2$$，等于零：这一组量是纯零序。
 2. $$I_1 = (I_a + a I_b)/3$$，其中 $$I_b = a^2 I_a$$，且 $$a^3 = 1$$：是 64.2 A 的三分之二，即 42.8 A。$$I_2 = (1 + a) I_a / 3$$ 和 $$I_0 = (1 + a^2) I_a / 3$$ 的模都是 21.4 A。不平衡度为 50.0 %，比只有一相带负载时小。
-3. $$V_1$$ 是平均值 222.3 V。$$V_2 = (230 + 230 a + 207 a^2)/3 = -23 a^2/3$$，模为 7.7 V。不平衡度为 3.4 %。
+3. $$V_1$$ 是平均值 222.3 V。$$V_2$$ $${} = (230 + 230 a + 207 a^2)/3$$ $${} = -23 a^2/3$$，模为 7.7 V。不平衡度为 3.4 %。
 4. 零序电流需要回路。T1 的三角形绕组在 11 kV 侧只有三个端子，没有回路，所以零序电流进不了电网。从 400 V 侧看，三角形绕组让电流在其中环流，这就把 T1 接到了参考点。
 5. T1 取它的正序值，加上电缆 B 的 4 倍：0.01 + j0.0387 加 0.16 + j0.04，得 0.17 + j0.0787 pu，模为 0.187 pu。
 

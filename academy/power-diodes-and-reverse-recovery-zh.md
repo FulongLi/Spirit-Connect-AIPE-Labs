@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: a294d54290ef1ddd80513ba0e04235490471de63ece3c474792191db535f7ddf
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: a0a340b0daac50da1347a97db25a180183dccf10d171e355ec543594d5a6670e
 title: 功率二极管与反向恢复
 track: devices-and-components
 translation_status: machine-translation
@@ -67,7 +67,11 @@ PiN 二极管导通时，中间那一层里存着一团电荷。这些电荷必�
 在一个桥臂里，二极管让出的电流就是开关接过去的电流，换流速率 $$di/dt$$ 由栅极驱动决定。反向恢复电流以同样的速率在时间 $$t_a$$ 内升到峰值 $$I_{rm}$$，再用 $$t_b$$ 回到零。定义软度 $$S = t_b/t_a$$，这个三角形满足
 
 $$
-Q_{rr} = \tfrac12\,I_{rm}\,(t_a + t_b) \quad\Rightarrow\quad I_{rm} = \sqrt{\frac{2\,Q_{rr}\,di/dt}{1 + S}}
+Q_{rr} = \tfrac12\,I_{rm}\,(t_a + t_b)
+$$
+
+$$
+\Rightarrow\quad I_{rm} = \sqrt{\frac{2\,Q_{rr}\,di/dt}{1 + S}}
 $$
 
 开关要同时承载负载电流和这个峰值。开通越快，峰值越高、持续越短。

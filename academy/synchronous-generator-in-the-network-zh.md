@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/phasors-impedance-and-ac-power-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/machines-and-transformers/synchronous-generator-in-the-network.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 3ad17038a2081098ff6360d0bfcc5d19911386c9a7c3d637d18c2627586d3cf8
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 81a21e0fd1b16bb673d139efc206bc33063c406c16aa275e4d27002fe318b361
 title: 电网中的同步发电机：电抗后的电动势
 track: machines-and-transformers
 translation_status: machine-translation
@@ -89,7 +89,11 @@ $$
 $$E$$ 的末端的高度是 $$E\sin\delta$$，沿参考轴的距离是 $$E\cos\delta$$。这两个量给出端子处的有功功率 $$P$$ 和无功功率 $$Q$$：
 
 $$
-P = \frac{E V}{x_d}\sin\delta, \qquad Q = \frac{E V\cos\delta - V^2}{x_d}
+P = \frac{E V}{x_d}\sin\delta
+$$
+
+$$
+Q = \frac{E V\cos\delta - V^2}{x_d}
 $$
 
 原动机决定 $$P$$：转矩越大，转子越往前，$$\delta$$ 增大到电功率与之平衡为止。励磁决定 $$E$$，从而决定 $$Q$$。

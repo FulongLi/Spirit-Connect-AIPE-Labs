@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/power-electronics/dq-frame-and-current-loop/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 74697b17286fc7586efc09e488a8196fc38d037989ecf9b270ce161ec6c69c8e
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: b263421dd8e6ebc44a058b715ea4c9e8abbfabba0dc86f4bc5944f22a2eac8d4
 title: 'The permanent-magnet machine: magnets, flux linkage and back-EMF'
 track: dc-and-ac-machines
 translation_status: original
@@ -83,7 +83,11 @@ To the field of the stator a magnet is like air. With magnets on the surface tha
 The magnets link phase a with the flux $$\lambda_\mathrm{a} = \psi\cos\theta$$, where $$\psi$$ = 0.25 Wb is its peak and $$\theta$$ the electrical angle of the d axis from the axis of the phase. One turn of the shaft is $$p$$ electrical periods ([Windings and the rotating field](/academy/machines-and-drives/windings-mmf-and-the-rotating-field/)), so $$\theta$$ grows at $$\omega = p\,\omega_\mathrm{m}$$. Its rate of change is the back-EMF, as for the single coil of [Force, torque and back-EMF](/academy/machines-and-drives/force-torque-and-back-emf/):
 
 $$
-e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta, \qquad \omega = p\,\omega_\mathrm{m}
+e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta
+$$
+
+$$
+\omega = p\,\omega_\mathrm{m}
 $$
 
 Its peak is $$E = \omega\,\psi$$: 314 V per phase at 3000 rpm. A back-EMF is quoted in three ways: ask which. The RMS value per phase is the peak over $$\sqrt{2}$$, 222 V, and the line-to-line RMS value is $$\sqrt{3}$$ times that, 385 V.

@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/flyback-converter-fundamentals-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/dual-active-bridge-fundamentals.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 040ea4a4cfc88ffffc1264642f80d4f4b9b0cde6e878876782388b047ab971c3
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: c214baff6d8c4b4ec9fd9f5eb66f1ea5059b6c2af46ff2ce70272f6469b35055
 title: 双有源桥基础
 track: isolated-and-resonant
 translation_status: machine-translation
@@ -107,7 +107,11 @@ $$V_2'$$ 与 $$V_1$$ 不相等时，即使两个全桥的电压符号相同，�
 开关两端的电压已经为零时再开通，就是软开通，即零电压开关，下一课专门讲它。为此电感电流必须先把即将开通的开关的输出电容放电到零。以全桥 1 流向全桥 2 为正：全桥 1 的电压跳到正值时电流必须还是负的，全桥 2 的电压跳到正值时电流必须已经为正，即图 2 中的两个圆点。以零电压开关所需的方向为正，这两个电流是
 
 $$
-I_1 = \frac{\pi V_1 + (2\varphi-\pi)\,V_2'}{4\pi\,f_{sw}\,L}, \qquad I_2 = \frac{\pi V_2' + (2\varphi-\pi)\,V_1}{4\pi\,f_{sw}\,L}
+I_1 = \frac{\pi V_1 + (2\varphi-\pi)\,V_2'}{4\pi\,f_{sw}\,L}
+$$
+
+$$
+I_2 = \frac{\pi V_2' + (2\varphi-\pi)\,V_1}{4\pi\,f_{sw}\,L}
 $$
 
 两者都必须为正。电压匹配时，只要移相角大于零就都满足；电压不相等时，轻载下其中一个会变号。方向只是必要条件：电感储存的能量还必须达到[软开关：零电压开关与零电流开关](/academy/power-electronics/soft-switching-zvs-and-zcs-zh/)所要求的值。

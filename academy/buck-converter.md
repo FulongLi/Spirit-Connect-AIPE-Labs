@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/converters/
 render_with_liquid: false
 source_path: curriculum/03-converters/buck-converter.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 5d30e67000ff970c9e22dcb2ab5681e5cfc9361b420939605cf8d853594edfec
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: f660da3bbd0ffbf702e6f92e944fb78566d7b13961d1d96dcfc2bba87768e34e
 title: 'Buck converter: from principles to design'
 track: dc-dc-conversion
 translation_status: original
@@ -71,7 +71,10 @@ Here Q is normally a high-side MOSFET. The diode cathode faces the switching nod
 A lower voltage does not make the losses disappear. With efficiency defined as output power divided by input power,
 
 $$
-\eta=\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}},\qquad
+\eta=\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}
+$$
+
+$$
 I_{\mathrm{in}}=\frac{V_{\mathrm{out}}I_{\mathrm{out}}}{\eta V_{\mathrm{in}}}.
 \tag{1}
 $$
@@ -91,14 +94,21 @@ Let the switching period be $$T_s=1/f_s$$. Duty ratio $$d$$ is the fraction of e
 **Q on, diode off:** the input is connected to the inductor through the switch, so the switching node sits at $$v_g$$. The voltage across the inductor is $$v_g-v_o$$, which is positive, so its current rises while it delivers energy to the output and capacitor. For ideal components,
 
 $$
-L\frac{di_L}{dt}=v_g-v_o,\qquad C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
+L\frac{di_L}{dt}=v_g-v_o
+$$
+
+$$
+C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
 \tag{2}
 $$
 
 **Q off, diode on:** the inductor current cannot stop instantly, so it pulls the switching node below ground until the diode conducts and provides a return path. The switching node sits near zero, the inductor sees $$-v_o$$, and its current falls. For ideal components,
 
 $$
-L\frac{di_L}{dt}=-v_o,\qquad
+L\frac{di_L}{dt}=-v_o
+$$
+
+$$
 C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
 \tag{3}
 $$
@@ -118,7 +128,10 @@ An inductor obeys $$v_L=L\,di_L/dt$$, so its current cannot change instantaneous
 In periodic steady state, the energy-storage states repeat after each switching period. Integrating the inductor and capacitor laws gives **inductor volt-second balance** and **capacitor charge balance**:
 
 $$
-\int_0^{T_s}v_L(t)\,dt=0,\qquad
+\int_0^{T_s}v_L(t)\,dt=0
+$$
+
+$$
 \int_0^{T_s}i_C(t)\,dt=0.
 \tag{4}
 $$
@@ -126,14 +139,21 @@ $$
 With small ripple in continuous conduction mode, applying the volt-second balance to the two inductor voltages gives
 
 $$
-D(V_g-V)+(1-D)(-V)=0,
+D(V_g-V)
+$$
+
+$$
+{}+(1-D)(-V)=0,
 \tag{5}
 $$
 
 which simplifies to
 
 $$
-\boxed{V=D V_g},\qquad
+\boxed{V=D V_g}
+$$
+
+$$
 \boxed{D=\frac{V}{V_g}}.
 \tag{6}
 $$
@@ -177,7 +197,11 @@ The effective capacitance means the value available in operation, including tole
 During the on interval the inductor sees $$v_g-v_o$$, giving the approximate peak-to-peak ripple
 
 $$
-\Delta i_{L,\mathrm{pp}}=\frac{(V_g-V)D}{Lf_s}=\frac{V(1-D)}{Lf_s}.
+\Delta i_{L,\mathrm{pp}}=\frac{(V_g-V)D}{Lf_s}
+$$
+
+$$
+{}=\frac{V(1-D)}{Lf_s}.
 \tag{8}
 $$
 
@@ -186,19 +210,30 @@ At the nominal operating point, choosing 150 µH gives
 $$
 \Delta i_{L,\mathrm{pp}}=
 \frac{12\times0.5}{150\times10^{-6}\times100\times10^3}
-=0.40\ \mathrm{A}.
+$$
+
+$$
+{}=0.40\ \mathrm{A}.
 \tag{9}
 $$
 
 The average inductor current equals the load current, 2.5 A, so
 
 $$
-I_{L,\mathrm{pk}}\approx I_L+\frac{\Delta i_{L,\mathrm{pp}}}{2}=2.70\ \mathrm{A},
+I_{L,\mathrm{pk}}\approx I_L+\frac{\Delta i_{L,\mathrm{pp}}}{2}
+$$
+
+$$
+{}=2.70\ \mathrm{A},
 \tag{10}
 $$
 
 $$
-I_{L,\mathrm{rms}}\approx\sqrt{I_L^2+\frac{\Delta i_{L,\mathrm{pp}}^2}{12}}\approx2.50\ \mathrm{A}.
+I_{L,\mathrm{rms}}\approx\sqrt{I_L^2+\frac{\Delta i_{L,\mathrm{pp}}^2}{12}}
+$$
+
+$$
+{}\approx2.50\ \mathrm{A}.
 \tag{11}
 $$
 
@@ -209,7 +244,11 @@ Choose saturation and thermal current ratings with allowance for tolerance, temp
 The ideal CCM boundary occurs at $$I_L=\Delta i_{L,\mathrm{pp}}/2$$. At the nominal point,
 
 $$
-I_{o,\mathrm{boundary}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{2}=0.20\ \mathrm{A}.
+I_{o,\mathrm{boundary}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{2}
+$$
+
+$$
+{}=0.20\ \mathrm{A}.
 \tag{12}
 $$
 
@@ -229,14 +268,22 @@ For 100 µF at the nominal point, this is approximately 5 mV. This is the capaci
 The capacitor RMS current is correspondingly small:
 
 $$
-I_{C,\mathrm{rms}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{\sqrt{12}}\approx0.12\ \mathrm{A}.
+I_{C,\mathrm{rms}}\approx\frac{\Delta i_{L,\mathrm{pp}}}{\sqrt{12}}
+$$
+
+$$
+{}\approx0.12\ \mathrm{A}.
 \tag{14}
 $$
 
 Contrast this with a boost, where the output capacitor must carry a pulsed current of over 1 A RMS for the same power. **In a buck the demanding capacitor is on the input side.** The switch draws a chopped current from the input, so the input capacitor must supply the difference between that pulsed draw and the smooth source current. A first estimate of its RMS current is
 
 $$
-I_{C_{\mathrm{in}},\mathrm{rms}}\approx I_o\sqrt{D(1-D)}\approx1.25\ \mathrm{A}
+I_{C_{\mathrm{in}},\mathrm{rms}}\approx I_o\sqrt{D(1-D)}
+$$
+
+$$
+{}\approx1.25\ \mathrm{A}
 \tag{15}
 $$
 
@@ -245,7 +292,11 @@ at the nominal point. Provide adequate input decoupling and check its ripple-cur
 For a sudden increase in load, the output capacitor initially supplies the current deficit until the inductor current can slew:
 
 $$
-\Delta v_o(t)\approx-\frac{1}{C}\int_0^t\Delta i_{\mathrm{deficit}}(\tau)\,d\tau.
+\Delta v_o(t)
+$$
+
+$$
+{}\approx-\frac{1}{C}\int_0^t\Delta i_{\mathrm{deficit}}(\tau)\,d\tau.
 \tag{16}
 $$
 
@@ -258,14 +309,20 @@ In the ideal circuit, the MOSFET off-state voltage and the diode reverse voltage
 Useful first estimates are
 
 $$
-P_{Q,\mathrm{cond}}\approx D\left(I_L^2+\frac{\Delta i_L^2}{12}\right)R_{\mathrm{DS(on)}},
-\qquad P_D\approx (1-D)V_F I_o,
+P_{Q,\mathrm{cond}}\approx D\left(I_L^2+\frac{\Delta i_L^2}{12}\right)R_{\mathrm{DS(on)}}
+$$
+
+$$
+P_D\approx (1-D)V_F I_o,
 \tag{17}
 $$
 
 $$
-P_{Q,\mathrm{sw}}\approx\frac12 V_{\mathrm{in}}I_{\mathrm{sw}}(t_r+t_f)f_s,
-\qquad P_{L,\mathrm{Cu}}=I_{L,\mathrm{rms}}^2r_L.
+P_{Q,\mathrm{sw}}\approx\frac12 V_{\mathrm{in}}I_{\mathrm{sw}}(t_r+t_f)f_s
+$$
+
+$$
+P_{L,\mathrm{Cu}}=I_{L,\mathrm{rms}}^2r_L.
 \tag{18}
 $$
 
@@ -297,8 +354,10 @@ Each model answers a different question.
 For the ideal CCM converter with a resistive load, the averaged equations are
 
 $$
-L\frac{di_L}{dt}=d\,v_g-v_o,
-\qquad
+L\frac{di_L}{dt}=d\,v_g-v_o
+$$
+
+$$
 C\frac{dv_o}{dt}=i_L-\frac{v_o}{R}.
 \tag{19}
 $$
@@ -308,7 +367,11 @@ Here the variables represent cycle averages. The equations are still nonlinear b
 Write each variable as its operating point plus a small perturbation, such as $$d=D+\hat d$$ and $$v_o=V+\hat v_o$$. Removing the equilibrium terms and neglecting products of perturbations yields
 
 $$
-L\frac{d\hat i_L}{dt}=D\hat v_g+V_g\hat d-\hat v_o,
+L\frac{d\hat i_L}{dt}
+$$
+
+$$
+{}=D\hat v_g+V_g\hat d-\hat v_o,
 \tag{20}
 $$
 
@@ -334,7 +397,10 @@ The physical reason is structural. In a buck the inductor feeds the output in *e
 The plant is a clean second-order low-pass filter. Its natural frequency and quality factor are
 
 $$
-\omega_0=\frac{1}{\sqrt{LC}},\qquad
+\omega_0=\frac{1}{\sqrt{LC}}
+$$
+
+$$
 Q=R\sqrt{\frac{C}{L}}.
 \tag{23}
 $$
@@ -352,7 +418,15 @@ The line-to-output response $$G_{vg}=D/(LCs^2+(L/R)s+1)$$ and the output impedan
 Start with voltage-mode control: measure output voltage, compare it with a reference, and use a compensator to adjust duty. The small-signal loop gain is
 
 $$
-T(s)=G_c(s)G_{\mathrm{PWM}}(s)G_{vd}(s)H(s),
+T(s)
+$$
+
+$$
+{}=G_c(s)G_{\mathrm{PWM}}(s)
+$$
+
+$$
+{}\times G_{vd}(s)H(s),
 \tag{24}
 $$
 
@@ -373,8 +447,14 @@ This reference is expressed in the same units as the sensed feedback. Rescaling 
 For a teaching baseline, let the software reconstruct output voltage in volts, so $$H=1$$, and let the controller produce duty directly. Choose a PI controller:
 
 $$
-G_c(s)=K_p+\frac{K_i}{s},\qquad
-K_p=8.0\times10^{-3}\ \mathrm{V}^{-1},\quad
+G_c(s)=K_p+\frac{K_i}{s}
+$$
+
+$$
+K_p=8.0\times10^{-3}\ \mathrm{V}^{-1}
+$$
+
+$$
 K_i=8.0\ \mathrm{V}^{-1}\mathrm{s}^{-1}.
 \tag{26}
 $$
@@ -395,8 +475,11 @@ The [MATLAB analysis script](/assets/academy/migrated/buck/buck_ccm_analysis.m) 
 A generic Type III form is
 
 $$
-G_c(s)=K\frac{(1+s/\omega_{z1})(1+s/\omega_{z2})}
-{s(1+s/\omega_{p1})(1+s/\omega_{p2})}.
+G_c(s)
+$$
+
+$$
+{}=K\frac{(1+s/\omega_{z1})(1+s/\omega_{z2})}{s(1+s/\omega_{p1})(1+s/\omega_{p2})}.
 \tag{27}
 $$
 
@@ -415,7 +498,11 @@ A reference, output divider, error amplifier, compensation network, PWM comparat
 For a divider,
 
 $$
-V_{\mathrm{fb}}=V_o\frac{R_{\mathrm{bottom}}}{R_{\mathrm{top}}+R_{\mathrm{bottom}}}.
+V_{\mathrm{fb}}
+$$
+
+$$
+{}=V_o\frac{R_{\mathrm{bottom}}}{R_{\mathrm{top}}+R_{\mathrm{bottom}}}.
 \tag{28}
 $$
 
@@ -437,8 +524,15 @@ $$
 The unsaturated incremental controller becomes
 
 $$
-u[k]=u[k-1]+\left(K_p+\frac{K_iT_a}{2}\right)e[k]
-+\left(-K_p+\frac{K_iT_a}{2}\right)e[k-1].
+u[k]=u[k-1]
+$$
+
+$$
+{}+\left(K_p+\frac{K_iT_a}{2}\right)e[k]
+$$
+
+$$
+{}+\left(-K_p+\frac{K_iT_a}{2}\right)e[k-1].
 \tag{30}
 $$
 
@@ -447,8 +541,15 @@ Here $$u$$ is the duty correction, and $$e$$ is output-voltage error in volts. A
 Add an operating duty bias or feedforward term and enforce bounds:
 
 $$
-d[k]=\operatorname{clip}\bigl(D_{\mathrm{ff}}[k]+u[k],d_{\min},d_{\max}\bigr),
-\qquad D_{\mathrm{ff}}\approx\frac{V_{\mathrm{target}}}{v_g}.
+d[k]
+$$
+
+$$
+{}=\operatorname{clip}\bigl(D_{\mathrm{ff}}[k]+u[k],d_{\min},d_{\max}\bigr)
+$$
+
+$$
+D_{\mathrm{ff}}\approx\frac{V_{\mathrm{target}}}{v_g}.
 \tag{31}
 $$
 
@@ -457,7 +558,10 @@ Because the buck ratio is linear, this feedforward is exact in the ideal CCM cas
 Account for ADC scaling, quantisation, PWM resolution, sample timing, computation time and when a new duty actually takes effect. An effective delay contributes approximately
 
 $$
-G_{\mathrm{delay}}(s)=e^{-sT_d},\qquad
+G_{\mathrm{delay}}(s)=e^{-sT_d}
+$$
+
+$$
 \phi_{\mathrm{delay}}(\omega)=-\omega T_d.
 \tag{32}
 $$

@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/foundations/complex-numbers-for-ac-circuits-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/phasors-impedance-and-ac-power.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 78755c27df766f291919fe5024c6a195750cea64bb71eadca405eb92f9242d4f
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: cf752488bc455594dae95f03c1b79af9b4ba55e030e400ee1c6a53c75861209e
 title: 相量、阻抗与交流功率
 track: circuits
 translation_status: machine-translation
@@ -68,7 +68,11 @@ zh_url: /academy/foundations/phasors-impedance-and-ac-power-zh/
 让一根长度为 $$\hat{X}$$ 的箭头沿逆时针方向匀速旋转，每个周期转一圈。它顶端的高度，也就是上一课的垂直分量（虚部），画出来就是正弦曲线：
 
 $$
-x(t) = \hat{X}\,\sin(\omega t + \varphi), \qquad \omega = 2\pi f
+x(t) = \hat{X}\,\sin(\omega t + \varphi)
+$$
+
+$$
+\omega = 2\pi f
 $$
 
 电路中所有的箭头一起旋转，所以它们的长度和彼此的夹角保持不变。相量就是定格在某一时刻的箭头：一个长度和一个角度。按惯例，它的长度改用有效值表示，即峰值除以 $$\sqrt 2$$。
@@ -82,7 +86,19 @@ $$
 电阻上的电压和电流同相。对电感，$$v = L\,\mathrm{d}i/\mathrm{d}t$$ 使电压在电流变化最快处最大，比电流的峰值早四分之一个周期。这两句话可以写成同一条定律，其中的复数 $$Z$$ 叫阻抗：
 
 $$
-\underline{V} = Z\,\underline{I}, \qquad Z_R = R, \quad Z_L = j\omega L, \quad Z_C = \frac{1}{j\omega C}
+\underline{V} = Z\,\underline{I}
+$$
+
+$$
+Z_R = R
+$$
+
+$$
+Z_L = j\omega L
+$$
+
+$$
+Z_C = \frac{1}{j\omega C}
 $$
 
 因子 $$j$$ 把箭头向前转四分之一圈，除以 $$j$$ 则向后转四分之一圈：电容上的电压滞后于它的电流。$$\omega L$$ 和 $$1/(\omega C)$$ 这两个量叫电抗（感抗、容抗），单位是欧姆，并且随频率变化。
@@ -118,7 +134,11 @@ $$
 电流中与电压同相的部分传递有功功率。与电压相差四分之一圈的部分只让能量来回交换，平均为零；它的大小乘以电压就是无功功率，单位是 var：
 
 $$
-Q = V\,I\sin\varphi, \qquad S = V\,I = \sqrt{P^2 + Q^2}
+Q = V\,I\sin\varphi
+$$
+
+$$
+S = V\,I = \sqrt{P^2 + Q^2}
 $$
 
 视在功率 $$S$$ 的单位是 VA，导线和电源都要按它来选取。功率因数 $$P/S$$ 说明其中有多少在做功。把 $$\varphi$$ 按滞后计，电感吸收无功功率 $$Q = \omega L\,I^2$$，不吸收有功功率；电容发出无功功率，它的 $$Q$$ 为负。

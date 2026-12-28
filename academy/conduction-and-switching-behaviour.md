@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/reading-a-power-device-datasheet/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 18e7a4197338d98611948c7f127f885126469178bed54a31a5c2e09edead1999
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: c1835a06169fb8b80d4a4e243c5c1e5e71c0ce7d7157077ca04a2757624042b0
 title: Conduction and switching behaviour of MOSFETs and IGBTs
 track: devices-and-components
 translation_status: original
@@ -78,7 +78,11 @@ Turn-on has three steps, numbered in Figure 1. First the gate charges to the thr
 Only when the channel carries the whole load current can the voltage fall. The falling drain voltage pulls charge out of the gate through $$C_{GD}$$, and this takes all the gate current: the gate voltage stays at its plateau, the Miller plateau. The gate current at the plateau therefore sets the voltage fall time:
 
 $$
-I_{G} = \frac{V_{drive} - V_{plateau}}{R_G}, \qquad t_{fv} \approx \frac{Q_{GD}}{I_G}
+I_{G} = \frac{V_{drive} - V_{plateau}}{R_G}
+$$
+
+$$
+t_{fv} \approx \frac{Q_{GD}}{I_G}
 $$
 
 In Figure 3 this is the path far from both axes.

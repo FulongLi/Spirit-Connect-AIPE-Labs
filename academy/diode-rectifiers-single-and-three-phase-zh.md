@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/diode-rectifiers-single-and-three-phase.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 9b6af5713a025b8480ee54d9582ddfbbb21ddd2e96bb49ea5e39978b32cc72aa
 title: 二极管整流：单相与三相
 track: ac-dc-and-dc-ac

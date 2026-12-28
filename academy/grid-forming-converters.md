@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-systems/frequency-control-and-droop/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-forming-converters.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 8b3ea860f3338ce249ddb47c5c1dc416b5897bdf53f26fece66a59149beceb51
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 59faba7657be736c372a74cc6d9c872297168cc5db5115dc346e2acb914e76a7
 title: 'Grid-forming converters: droop and virtual inertia'
 track: modern-grids
 translation_status: original
@@ -96,7 +96,11 @@ $$
 A source that runs fast gains angle and delivers more. Let its frequency fall in proportion to its power, from the nominal $$f_0$$ at the set-point $$P_{set}$$:
 
 $$
-f = f_0 - \frac{P - P_{set}}{K}, \qquad K = \frac{P_r}{R\,f_0}
+f = f_0 - \frac{P - P_{set}}{K}
+$$
+
+$$
+K = \frac{P_r}{R\,f_0}
 $$
 
 A source that delivers too much then slows down, loses angle and delivers less. The loop comes to rest where all sources have one frequency: each carries its set-point plus $$K$$, in W/Hz, times the fall, so they share a change of load in proportion to their gains. $$K$$ holds the droop $$R$$ and the rated power $$P_r$$ of [Frequency control](/academy/power-systems/frequency-control-and-droop/), and the loop needs no PLL.
@@ -112,13 +116,21 @@ The relation needs an inductive path between the source and its terminals, here 
 Droop alone makes the frequency jump with the load. The control can give it the equation of a rotor instead, with an inertia constant $$H$$, in s, on the rating $$S_r$$, in VA:
 
 $$
-\frac{2 H S_r}{f_0}\,\frac{df}{dt} = P_{set} - K\,(f - f_0) - P
+\frac{2 H S_r}{f_0}\,\frac{df}{dt}
+$$
+
+$$
+{} = P_{set} - K\,(f - f_0) - P
 $$
 
 Alone on the island, $$P$$ is the load, and $$P_{set}$$ is the 5 kW it carries before the step: the frequency is 50 Hz there, as in the frequency lesson. After a step $$\Delta P$$, in W, the frequency starts to fall at $$-\Delta P\,f_0/(2 H S_r)$$, with the time constant $$\tau$$, in s:
 
 $$
-\tau = \frac{2 H S_r}{f_0 K}, \qquad f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
+\tau = \frac{2 H S_r}{f_0 K}
+$$
+
+$$
+f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
 $$
 
 The fall is of first order, so the lowest point is the settled value. $$H$$ is varied here from 0 to 5 s; the design has 2 s.

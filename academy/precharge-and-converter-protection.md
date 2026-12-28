@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/dead-time-miller-turn-on-and-protection/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/precharge-and-converter-protection.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: a1a1e16d3929578d800fbd9ba4a797c3d8cfcbdb76b123c3d76c52698703dcd1
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: d43677b6aa8c9bfcab329c25d114c76a04e580762c55173a442a847672cbad3b
 title: Pre-charge and converter protection
 track: practical-design
 translation_status: original
@@ -68,7 +68,15 @@ A resistor removes both. Everything below is a model with **assumed** values des
 The pre-charge relay closes first and charges the capacitance $$C$$, in F, through the resistance $$R$$, in Ω, from the source voltage $$V$$, in V. Voltage $$v_C$$ and current $$i$$ of the capacitor follow the time constant $$\tau$$, in s:
 
 $$
-v_C(t) = V\left(1 - e^{-t/\tau}\right), \qquad i(t) = \frac{V}{R}\,e^{-t/\tau}, \qquad \tau = RC
+v_C(t) = V\left(1 - e^{-t/\tau}\right)
+$$
+
+$$
+i(t) = \frac{V}{R}\,e^{-t/\tau}
+$$
+
+$$
+\tau = RC
 $$
 
 At a set share of $$V$$, here 95 %, the main contactor closes and the relay opens. The remaining 40 V meet only the cable: a last surge of 206 A.

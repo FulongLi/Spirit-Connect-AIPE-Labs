@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/boost-converter-fundamentals.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 0e377ef247128ff5fcc72a80b3b714871efee393efb24344c544e0768b421fe5
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: c3761fd251edc546027a5da10f0aa9efe6ff86b1aad5bf1ba85c7fe893eff945
 title: Boost 变换器：从低电压得到高电压
 track: dc-dc-conversion
 translation_status: machine-translation
@@ -72,7 +72,11 @@ zh_url: /academy/power-electronics/boost-converter-fundamentals-zh/
 稳态时，电感电压的两块面积在一个周期 $$T$$ 内相互抵消：
 
 $$
-V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T \quad\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
+V_{in}\,D\,T = (V_{out} - V_{in})\,(1 - D)\,T
+$$
+
+$$
+\Rightarrow\quad V_{out} = \frac{V_{in}}{1 - D}
 $$
 
 只看导通区间，就得到电流纹波的峰峰值：

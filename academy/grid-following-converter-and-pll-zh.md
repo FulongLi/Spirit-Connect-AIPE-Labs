@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/foundations/feedback-loop-gain-and-stability-margins-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-following-converter-and-pll.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 77e021a89b6f8fc567ba600df0c8db030eb45e4b7fe745dca559d46726c2c7f2
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: dc1fbb4e0546f3c4cbee585c958bfb18de74626c900864e8ddd3087ce0af9c84
 title: 跟网型变换器及其锁相环
 track: modern-grids
 translation_status: machine-translation
@@ -72,7 +72,11 @@ zh_url: /academy/power-systems/grid-following-converter-and-pll-zh/
 锁相环用它自己对相角的估计值 $$\theta$$（单位 rad）把测得的电压变换到 dq 坐标系。设电网电压的相角为 $$\theta_g$$，相电压峰值为 $$V$$（单位 V）。在估计的坐标轴上，它是
 
 $$
-v_d = V\cos(\theta_g - \theta), \qquad v_q = V\sin(\theta_g - \theta)
+v_d = V\cos(\theta_g - \theta)
+$$
+
+$$
+v_q = V\sin(\theta_g - \theta)
 $$
 
 估计正确时，$$v_q$$ 为零，d 轴落在电压上。估计落后时，$$v_q$$ 为正；误差很小时，它等于 $$V$$ 乘以误差。

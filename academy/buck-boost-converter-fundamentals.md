@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/buck-boost-converter-fundamentals.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: a25cf819c304c6c2cbc29868ccfec2ef67e3d52adbe93517b52502c195cb490c
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 313f611aacef8853603e90dc3c67f0b46f9ea3e8d5c8e276efc4363475375324
 title: Buck-boost converter fundamentals
 track: dc-dc-conversion
 translation_status: original
@@ -69,7 +69,11 @@ The inductor is never connected to the input and the output at once. All the ene
 In the steady state, and in continuous conduction, the inductor voltage averages to zero, as [Switching cells and the two balances](/academy/power-electronics/switching-cells-and-steady-state-balance/) showed. Across the inductor lies the input voltage $$V_{in}$$ for the share $$D$$ of the period, the duty cycle, and the output voltage in the opposite direction for the rest; $$V_{out}$$ is its magnitude:
 
 $$
-V_{in}\,D = V_{out}\,(1-D) \quad\Rightarrow\quad V_{out} = V_{in}\,\frac{D}{1-D}
+V_{in}\,D = V_{out}\,(1-D)
+$$
+
+$$
+\Rightarrow\quad V_{out} = V_{in}\,\frac{D}{1-D}
 $$
 
 The capacitor receives the inductor current only while the diode conducts. With the load current $$I_{out}$$, the inductance $$L$$ and the switching frequency $$f_{sw}$$, the charge balance of the capacitor gives the average inductor current $$I_L$$, and the input voltage across the inductor during the on-time gives its ripple $$\Delta I_L$$, peak to peak:

@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/power-electronics/third-harmonic-injection-and-svm/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/volts-per-hertz-control.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: ac467cad1ee1cb84eee9c6fa5db523ae6929a8aa20bc3098a53adf52087f86f5
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: efa9d96f69d7ab3dad924674e9e0a03c91b75b32a8fa561767388bb1311d8d3d
 title: 'Volts-per-hertz control: changing the speed and keeping the flux'
 track: drives-and-control
 translation_status: original
@@ -74,7 +74,15 @@ The load is the fan of the design: the machine's own friction and windage, a sma
 The flux $$\Phi$$ of the air gap induces the voltage $$E$$ across the magnetising branch of the circuit ([The induction machine: slip and the equivalent circuit](/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/)), and $$E$$ is nearly the phase voltage, the terminal voltage $$V$$ over $$\sqrt{3}$$:
 
 $$
-E \propto f\,\Phi \qquad\Rightarrow\qquad \Phi \propto \frac{E}{f}, \qquad E \approx \frac{V}{\sqrt{3}}
+E \propto f\,\Phi
+$$
+
+$$
+\Rightarrow\quad \Phi \propto \frac{E}{f}
+$$
+
+$$
+E \approx \frac{V}{\sqrt{3}}
 $$
 
 Too much flux saturates the iron; too little gives away torque. So the control holds $$V/f$$ at its rated value, 400 V / 50 Hz = 8 V/Hz.
@@ -100,7 +108,11 @@ $$E$$ is the terminal voltage less the drops over $$R_s$$ and $$X_{ls}$$. The dr
 The boost adds the missing voltage. For the rated flux at rated torque, scale the part of the rated phase voltage that follows the frequency and keep the rest, with phasors of the rated point (subscript N; $$I_N$$ is the current in the stator winding):
 
 $$
-V_\varphi(f) = \left\lvert \frac{f}{f_N}\left(V_{\varphi N} - R_s I_N\right) + R_s I_N \right\rvert
+V_\varphi(f)
+$$
+
+$$
+{} = \left\lvert \frac{f}{f_N}\left(V_{\varphi N} - R_s I_N\right) + R_s I_N \right\rvert
 $$
 
 A good estimate of the added phase voltage is $$R_s I_N \cos\varphi\,(1 - f/f_N)$$. At 25 Hz the formula gives 206.2 V line-to-line in place of 200 V.
