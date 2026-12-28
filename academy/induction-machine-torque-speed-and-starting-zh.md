@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/foundations/circuit-analysis-methods-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-torque-speed-and-starting.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 3431112204f485e693cb2d74745ab0530b118c8bca6a282132ab3892a821df3a
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: aa6e9f5768fadc4ce92fed92e48b277ab33687a5b0531cafc671aab6acaa53fd
 title: 机械特性、起动与两项试验
 track: dc-and-ac-machines
 translation_status: machine-translation
@@ -70,7 +70,15 @@ zh_url: /academy/machines-and-drives/induction-machine-torque-speed-and-starting
 转矩等于气隙功率（即 $$R_r'/s$$ 上的功率）除以同步角速度 $$\omega_s$$，所以只需要求转子电流。把转子支路左边的全部电路换成它的戴维南等效电路（[节点法、网孔法与等效电路](/academy/foundations/circuit-analysis-methods-zh/)），其中 $$V_\varphi$$ 是相电压：
 
 $$
-V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}, \qquad R_\text{th} + jX_\text{th} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
+V_\text{th} = V_\varphi\,\frac{jX_m}{R_s + j(X_{ls} + X_m)}
+$$
+
+$$
+R_\text{th} + jX_\text{th}
+$$
+
+$$
+{} = \frac{jX_m\,(R_s + jX_{ls})}{R_s + j(X_{ls} + X_m)}
 $$
 
 课程电机的 $$\lvert V_\text{th} \rvert$$ = 222.7 V，$$R_\text{th}$$ = 0.56 Ω，$$X_\text{th}$$ = 1.22 Ω。剩下的是一个单回路，转矩随之得出：
@@ -88,7 +96,15 @@ $$
 当 $$R_r'/s$$ 等于它前面阻抗的模时，它得到的功率最大。由此得到临界转差率和最大转矩：
 
 $$
-s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}, \qquad T_\text{max} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
+s_\text{max} = \frac{R_r'}{\sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}}
+$$
+
+$$
+T_\text{max}
+$$
+
+$$
+{} = \frac{3\,\lvert V_\text{th} \rvert^2}{2\,\omega_s\left[R_\text{th} + \sqrt{R_\text{th}^2 + (X_\text{th} + X_{lr}')^2}\right]}
 $$
 
 最大转矩与 $$R_r'$$ 无关；临界转差率与 $$R_r'$$ 成正比。课程电机在转差率 19.7 % 处，即 1205 rpm，达到 153 N m。1.00 Ω 时峰值相同，位于 39.4 % 处。
@@ -127,7 +143,15 @@ $$
 由线电压 $$V$$、电流 $$I$$ 和功率 $$P$$（下标 $$k$$ 表示堵转，0 表示空载），以及用直流测得的 $$R_s$$：
 
 $$
-R_r' \approx \frac{P_k}{3 I_k^2} - R_s, \qquad X_{ls} + X_{lr}' \approx \sqrt{\frac{V_k^2}{3 I_k^2} - \left(\frac{P_k}{3 I_k^2}\right)^2}, \qquad X_m \approx \sqrt{\frac{V_0^2}{3 I_0^2} - \left(\frac{P_0}{3 I_0^2}\right)^2} - X_{ls}
+R_r' \approx \frac{P_k}{3 I_k^2} - R_s
+$$
+
+$$
+X_{ls} + X_{lr}' \approx \sqrt{\frac{V_k^2}{3 I_k^2} - \left(\frac{P_k}{3 I_k^2}\right)^2}
+$$
+
+$$
+X_m \approx \sqrt{\frac{V_0^2}{3 I_0^2} - \left(\frac{P_0}{3 I_0^2}\right)^2} - X_{ls}
 $$
 
 把漏电抗在定子和转子之间平分，是一个假设。读数是 400 V、6.57 A、313 W 和 66.6 V、14.29 A、655 W。由此得到励磁电抗 33.8 Ω（设计值 33.9 Ω），每侧漏电抗 1.23 Ω，即测得总值的一半（设计值 1.26 Ω），转子电阻 0.47 Ω（设计值 0.50 Ω）：偏低 6 %，因为堵转电流有一部分流过 $$X_m$$。

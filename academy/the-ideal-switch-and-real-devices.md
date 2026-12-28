@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/the-ideal-switch-and-real-devices.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 5d8f7452da345d3c3a8f8601ffa4c884356cfb44f01cd40f1deebe8ee4025541
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: a31e42161a8db486fb6f83118f4120d2ebee98e75d9c929ea71232faafc96135
 title: The ideal switch and the devices that approximate it
 track: devices-and-components
 translation_status: original
@@ -91,7 +91,11 @@ Each position of an inverter leg carries the phase current in both directions bu
 No real device reaches the current axis of Figure 2. A MOSFET in the on-state is a resistance $$R_{DS(on)}$$, which rises with temperature. An IGBT, like a diode, has a knee voltage $$V_0$$ before any current flows, and a small slope resistance $$r$$ after it:
 
 $$
-v_{MOSFET} = R_{DS(on)}\,i, \qquad v_{IGBT} = V_0 + r\,i
+v_{MOSFET} = R_{DS(on)}\,i
+$$
+
+$$
+v_{IGBT} = V_0 + r\,i
 $$
 
 Below the current where the two lines cross, the MOSFET loses less; above it, the IGBT does:

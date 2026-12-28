@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-loss-estimation-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/loss-breakdown-and-efficiency-curves.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 6615f6c8d5752ab782bfb0d6ccf4ed34ca9af7a73b40527462c8b1919e350777
 title: 损耗预算与效率曲线
 track: losses-and-thermal

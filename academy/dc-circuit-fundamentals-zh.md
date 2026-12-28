@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/foundations/quantities-units-and-estimation-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/dc-circuit-fundamentals.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: bafd3ca74f95a9a185ed8631246f07339b44a87ee83492512ba3a5bfc8086b0c
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 7c36767b84bc2a1c6b6ddb9fe720b94d1a86bca236fa87a97e42624b135d2c31
 title: 直流电路基础：电压、电流、功率与电路定律
 track: circuits
 translation_status: machine-translation
@@ -118,7 +118,11 @@ $$
 串联的电阻流过同一个电流，电阻值相加。并联的电阻两端是同一个电压，电导 $$1/R$$ 相加，有多少只都一样。两只电阻时：
 
 $$
-R_\mathrm{series} = R_1 + R_2, \qquad R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
+R_\mathrm{series} = R_1 + R_2
+$$
+
+$$
+R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
 $$
 
 两只串联的电阻对电压 $$V$$ 分压：

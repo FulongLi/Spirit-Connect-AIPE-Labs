@@ -26,8 +26,8 @@ prerequisite_links:
   url: /academy/power-electronics/systems-applications/
 render_with_liquid: false
 source_path: curriculum/power-electronics/systems-integration/converter-specification-to-design-review.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 0b6286079b814e0fc11907ca691d330af2de5507987b74efa750f6b2efcb4a6a
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 4926712505947c26006a02e6b159c57dd695f6d32f080e2e312cfc352ac5c650
 title: 从规格到设计评审
 track: systems-integration
 translation_status: machine-translation
@@ -74,7 +74,11 @@ zh_url: /academy/power-electronics/converter-specification-to-design-review-zh/
 每一行把设计值 $$x$$ 与限值 $$x_{lim}$$ 相比。裕量就是剩下的部分，既用该物理量的单位表示，也用占限值的份额表示：
 
 $$
-m = x_{lim} - x, \qquad m_r = \frac{x_{lim} - x}{x_{lim} - x_0}
+m = x_{lim} - x
+$$
+
+$$
+m_r = \frac{x_{lim} - x}{x_{lim} - x_0}
 $$
 
 基准 $$x_0$$ 取零；只有温度从环境温度算起。只要 $$m \ge 0$$，这一行就满足；$$m_r$$ 最小的一行，是评审花时间最多的地方。在图 1 中，它是关断电压峰值。

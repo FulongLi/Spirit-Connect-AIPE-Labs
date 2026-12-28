@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/inductor-design-step-by-step/
 render_with_liquid: false
 source_path: curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 5777c27df469b262338e252f853288676e11faf03d7a99b2322a2d7d674c0308
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 9519619594a252d005c430065916456db0a6e8cbe1b1bf12bf51605cb7684edd
 title: Core loss and winding loss
 track: magnetics-design
 translation_status: original
@@ -75,7 +75,11 @@ The assumed material loses 100 kW/m³ at 100 kHz and 100 mT, the reference point
 In a converter the flux is a triangle, not a sine. The improved generalised Steinmetz equation carries the fit over to such waveforms by weighting the rate of change of the flux. For a triangle that rises for the share $$D$$ of the period and swings by $$\Delta B$$ from its lowest to its highest value, it gives
 
 $$
-P_v = k_i\,f^{\alpha}\,(\Delta B)^{\beta}\left[D^{\,1-\alpha} + (1-D)^{\,1-\alpha}\right]
+P_v = k_i\,f^{\alpha}\,(\Delta B)^{\beta}\bigl[D^{\,1-\alpha}
+$$
+
+$$
+{} + (1-D)^{\,1-\alpha}\bigr]
 $$
 
 with a constant $$k_i$$ that follows from $$k$$, $$\alpha$$ and $$\beta$$. A symmetrical triangle loses a little less than the sine, 0.93 of it. A flux that rises in a tenth of the period and falls slowly loses 1.26 of it.

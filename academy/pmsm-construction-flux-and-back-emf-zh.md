@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/power-electronics/dq-frame-and-current-loop-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/pmsm-construction-flux-and-back-emf.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: c386cbdb6720dfd4ea69ff37fb655c419878ea5e136918dee048e1fefd87914f
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 5a13c07e8f1663c87b82481a3933dd4a3f2a52d114637c2bcf009ed1ea610f77
 title: 永磁同步电机：磁体、磁链与反电动势
 track: dc-and-ac-machines
 translation_status: machine-translation
@@ -83,7 +83,11 @@ d 轴穿过一个 N 极的中心，顺着永磁体磁通的方向。q 轴超前�
 永磁体与 a 相交链的磁链为 $$\lambda_\mathrm{a} = \psi\cos\theta$$，其中 $$\psi$$ = 0.25 Wb 是它的峰值，$$\theta$$ 是 d 轴相对该相轴线的电角度。转轴转一周是 $$p$$ 个电周期（见[绕组与旋转磁场](/academy/machines-and-drives/windings-mmf-and-the-rotating-field-zh/)），所以 $$\theta$$ 以 $$\omega = p\,\omega_\mathrm{m}$$ 增长。磁链的变化率就是反电动势，与[力、转矩与反电动势](/academy/machines-and-drives/force-torque-and-back-emf-zh/)一课的单个线圈相同：
 
 $$
-e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta, \qquad \omega = p\,\omega_\mathrm{m}
+e_\mathrm{a} = \frac{d\lambda_\mathrm{a}}{dt} = -\,\omega\,\psi\sin\theta
+$$
+
+$$
+\omega = p\,\omega_\mathrm{m}
 $$
 
 它的峰值是 $$E = \omega\,\psi$$：3000 rpm 时每相 314 V。反电动势有三种给法，要先弄清是哪一种。每相有效值等于峰值除以 $$\sqrt{2}$$，为 222 V；线电压有效值再乘以 $$\sqrt{3}$$，为 385 V。

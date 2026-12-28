@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/practical-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/from-schematic-to-prototype.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 1ddd63cf6e64ef2c87c9f16d99f255e22efaddcb97b524699606d2c71d34eb25
 title: 'From schematic to prototype: a bring-up plan'
 track: practical-design

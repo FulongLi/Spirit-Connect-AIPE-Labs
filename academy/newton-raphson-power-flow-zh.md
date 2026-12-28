@@ -33,8 +33,8 @@ prerequisite_links:
   url: /academy/foundations/python-for-engineering-calculations-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/newton-raphson-power-flow.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: e10a62b4211665bab7c3ebf1af030a9a969dac55c7d6e068339c4b454eb07d64
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: fd7ad55b411810b83db1bc7d99f7ba4daa2e0cc95490c02f592a2a23c65bce45
 title: 牛顿-拉夫逊潮流：电压、潮流与损耗
 track: network-analysis
 translation_status: machine-translation
@@ -73,8 +73,19 @@ zh_url: /academy/power-systems/newton-raphson-power-flow-zh/
 [上一课](/academy/power-systems/power-flow-problem-and-bus-admittance-zh/)建立了节点导纳矩阵，它的元素是 $$G_{km} + jB_{km}$$（单位 pu）。有了它，由一组猜测的电压就能算出母线 $$k$$ 注入的功率。$$V_k$$ 是电压幅值（单位 pu），$$\theta_{km}$$ 是母线 $$k$$ 的相角减去母线 $$m$$ 的相角（单位 rad）：
 
 $$
-P_k = V_k \sum_m V_m \left( G_{km}\cos\theta_{km} + B_{km}\sin\theta_{km} \right), \qquad
-Q_k = V_k \sum_m V_m \left( G_{km}\sin\theta_{km} - B_{km}\cos\theta_{km} \right)
+P_k = V_k \sum_m V_m \bigl( G_{km}\cos\theta_{km}
+$$
+
+$$
+{} + B_{km}\sin\theta_{km} \bigr)
+$$
+
+$$
+Q_k = V_k \sum_m V_m \bigl( G_{km}\sin\theta_{km}
+$$
+
+$$
+{} - B_{km}\cos\theta_{km} \bigr)
 $$
 
 不平衡量等于给定功率减去这样算出的功率：$$\Delta P_k$$ 和 $$\Delta Q_k$$（单位 pu）。雅可比矩阵 $$J$$ 由每个 $$P_k$$、$$Q_k$$ 对每个未知相角和幅值的偏导数组成，它说明电压稍有变化时功率怎样变化。每一步解一组线性方程，求出修正量 $$\Delta x$$，再把它加到未知量 $$x$$ 上：

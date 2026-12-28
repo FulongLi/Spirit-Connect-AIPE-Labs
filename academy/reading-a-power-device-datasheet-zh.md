@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/the-ideal-switch-and-real-devices-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/reading-a-power-device-datasheet.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 8f743e86a5ca1f78ab7924508479dda5c1fe6eb02ea55d2b5e9c12b0688277d2
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: aaa8a5ef71f7b0a7e96e07dd7e08bc57361ae731f5f7c51626ed05ae8480eec2
 title: 读懂功率器件的数据手册
 track: devices-and-components
 translation_status: machine-translation
@@ -76,7 +76,15 @@ zh_url: /academy/power-electronics/reading-a-power-device-datasheet-zh/
 MOSFET 的每两个端子之间都有电容。数据手册把它们组合成三个小信号值，测量时栅极为 0 V：
 
 $$
-C_{iss} = C_{GS} + C_{GD}, \qquad C_{oss} = C_{DS} + C_{GD}, \qquad C_{rss} = C_{GD}
+C_{iss} = C_{GS} + C_{GD}
+$$
+
+$$
+C_{oss} = C_{DS} + C_{GD}
+$$
+
+$$
+C_{rss} = C_{GD}
 $$
 
 电压升高时，器件内部的耗尽区变宽，$$C_{oss}$$ 和 $$C_{rss}$$ 随之急剧下降。因此，表格里在某一个电压下给出的数值，对其他电压几乎没有参考意义。
@@ -90,7 +98,11 @@ $$
 电路真正需要的，是使电压变化到该值所需转移的电荷，以及最后储存的能量。两者都是图 3 中曲线的积分：
 
 $$
-Q_{oss} = \int_0^{V} C_{oss}\,\mathrm{d}v, \qquad E_{oss} = \int_0^{V} C_{oss}\,v\,\mathrm{d}v
+Q_{oss} = \int_0^{V} C_{oss}\,\mathrm{d}v
+$$
+
+$$
+E_{oss} = \int_0^{V} C_{oss}\,v\,\mathrm{d}v
 $$
 
 数据手册常常直接给出这两个量，或者给出两个等效电容：与时间相关的 $$C_{o(tr)} = Q_{oss}/V$$，和与能量相关的 $$C_{o(er)} = 2E_{oss}/V^2$$。两者并不相等，而且都大于该电压下的 $$C_{oss}$$。

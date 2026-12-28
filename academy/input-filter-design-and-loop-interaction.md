@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/conducted-emi-and-filter-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/input-filter-design-and-loop-interaction.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 13d08771ce646a70e912a3ae5b2da190e01d1ef9bee7dabf36751d3d1626ed8c
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 0adb75ea1a92a8c94c624bef0784af1224a6e771f808b9567e72c71e082c50d7
 title: Input filter design and its interaction with the control loop
 track: modelling-and-control
 translation_status: original
@@ -85,7 +85,11 @@ With the load resistance $$R$$ (Ω) and the duty cycle $$D$$ of this converter t
 With the duty cycle held constant the converter is a passive circuit, the inductor and the load seen through the switch: $$Z_D(s)$$ (Ω). With the output held perfectly it is the negative resistance $$Z_N = -R/D^2$$. The loop gain $$T(s)$$ decides how much of each the source sees:
 
 $$
-\frac{1}{Z_{in}(s)} = \frac{1}{Z_N}\,\frac{T(s)}{1+T(s)} + \frac{1}{Z_D(s)}\,\frac{1}{1+T(s)}
+\frac{1}{Z_{in}(s)} = \frac{1}{Z_N}\,\frac{T(s)}{1+T(s)}
+$$
+
+$$
+{} + \frac{1}{Z_D(s)}\,\frac{1}{1+T(s)}
 $$
 
 At 500 Hz, where the loop gain is large, the switched circuit shows 19.2 Ω at −173.7°. At the crossover the formula gives 36.9 Ω at −101.2°: the negative resistance fades as the loop lets go. At 20 kHz the switched circuit gives 75.4 Ω against the formula's 63.7 Ω: the averaged model holds only well below the switching frequency.

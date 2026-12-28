@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/foundations/periodic-waveforms-average-rms-and-harmonics-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/complex-numbers-for-ac-circuits.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 5f68c356845b608af0a9ecb6fee051e036ab9826b246aa000816948444c03b93
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: a24a20eacacec4857f70cc90f0167afdfbd5d110b0021de0fde719cb672ec95e
 title: 交流电路用到的复数
 track: circuits
 translation_status: machine-translation
@@ -68,7 +68,15 @@ zh_url: /academy/foundations/complex-numbers-for-ac-circuits-zh/
 极坐标形式用长度 $$\lvert z \rvert$$（称为模）和角度 $$\theta$$（也叫辐角）来表示同一根箭头，角度从横轴起逆时针计量：
 
 $$
-\lvert z \rvert = \sqrt{a^2 + b^2}, \qquad a = \lvert z \rvert\cos\theta, \qquad b = \lvert z \rvert\sin\theta
+\lvert z \rvert = \sqrt{a^2 + b^2}
+$$
+
+$$
+a = \lvert z \rvert\cos\theta
+$$
+
+$$
+b = \lvert z \rvert\sin\theta
 $$
 
 只有 $$a$$ 为正时，角度才等于 $$b/a$$ 的反正切。对 −3 + j4，这个比值给出 −53.1°，那是反向箭头的角度；真正的角度与它相差 180°，是 126.9°，是加还是减，以结果落在 −180° 到 180° 之间为准。函数 `atan2(b, a)` 会同时看两个分量的符号，自动做到这一点。
@@ -84,7 +92,11 @@ $$
 两根箭头相加，就是把第二根的尾接到第一根的头上。用数来算，就是水平分量相加，垂直分量相加：
 
 $$
-(a + jb) + (c + jd) = (a + c) + j(b + d)
+(a + jb) + (c + jd)
+$$
+
+$$
+{} = (a + c) + j(b + d)
 $$
 
 所以加法用直角坐标形式来做。这里的和长 294 V，小于两个长度直接相加的 330.9 V。
@@ -98,7 +110,11 @@ $$
 在极坐标形式里，相乘就是模相乘、角度相加；相除就是模相除、角度相减。用 $$\angle z$$ 表示 $$z$$ 的角度：
 
 $$
-\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert, \qquad \angle(z\,w) = \angle z + \angle w
+\lvert z\,w \rvert = \lvert z \rvert\,\lvert w \rvert
+$$
+
+$$
+\angle(z\,w) = \angle z + \angle w
 $$
 
 $$j$$ 这个数是长度为 1、角度 90° 的箭头，所以乘以它，任何箭头都逆时针转过 90°，长度不变：100 V、60° 变成 100 V、150°。这样转两次，箭头正好反向，也就是乘以 −1，所以 $$j \cdot j = -1$$。除以 $$j$$ 则把箭头顺时针转 90°，所以 $$1/j = -j$$。

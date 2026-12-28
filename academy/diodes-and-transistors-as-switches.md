@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/electronics/diodes-and-transistors-as-switches.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 98167bd0c0aa2283f43f9a3d536fd3a92fbec62aa831169859f1471300a4d917
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: aee7685386bc140ecec96efe107b9d8c49cea2affaf2a0c024ec116cbb2421db
 title: Diodes and transistors as switches
 track: electronics
 translation_status: original
@@ -140,7 +140,11 @@ Each current is a rectangle, with the average $$I_{avg}$$ and the RMS value $$I_
 A knee voltage costs power in proportion to the average current, a resistance in proportion to the square of the RMS current:
 
 $$
-P_D = V_0\,I_{avg} + r_D\,I_{rms}^2 \qquad P_T = R_{on}\,I_{rms}^2
+P_D = V_0\,I_{avg} + r_D\,I_{rms}^2
+$$
+
+$$
+P_T = R_{on}\,I_{rms}^2
 $$
 
 At a duty cycle of 0.5 each device carries 1.25 A average and 1.77 A RMS. The diode loses 0.94 W and the transistor 0.16 W: the knee voltage makes the diode expensive.

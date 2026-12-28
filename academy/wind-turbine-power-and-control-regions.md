@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/renewable-energy/energy-power-and-conversion-efficiency/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/wind-energy/wind-turbine-power-and-control-regions.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 64df50536a13a7fdae8a6989b5aa66c5fadb57b4ec807bdad8ac9ed9095f3ea4
 title: 'Wind turbines: the power in the wind and the power curve'
 track: wind-energy

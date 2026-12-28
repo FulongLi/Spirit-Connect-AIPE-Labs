@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/current-mode-control/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/cascaded-loops-limits-and-anti-windup.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 90721b182e2c86dd11119a4b82bf7f853425848a218938dc642faaa53d2f71a8
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 9e5ed3313ee7ba7c7810a38e6a44dd79f09398e7aa9f89c7770383ad274d4124
 title: Cascaded loops, limits and anti-windup
 track: modelling-and-control
 translation_status: original
@@ -116,7 +116,11 @@ During the overload the voltage error $$e$$ (V) stays large and a plain integrat
 Clamping (conditional integration) stops integrating while the output is limited and the error pushes further into the limit: overshoot 0.15 V, back after 0.73 ms. Back-calculation feeds the difference between the limited output $$i_{ref}$$ and the unlimited one $$u$$ (A) into the integrator, with a tracking time $$T_t$$ (s):
 
 $$
-\frac{dx}{dt} = K_{iv}\,e + \frac{i_{ref} - u}{T_t}, \qquad u = K_{pv}\,e + x
+\frac{dx}{dt} = K_{iv}\,e + \frac{i_{ref} - u}{T_t}
+$$
+
+$$
+u = K_{pv}\,e + x
 $$
 
 $$K_{pv}$$ (A/V) and $$K_{iv}$$ (A/(V s)) are the gains of the voltage PI. With $$T_t$$ = 0.1 ms (assumed), below the PI's integral time of 0.40 ms, there is no overshoot and the output is back after 0.88 ms. With 4 ms the integrator is hardly held: 5.41 V of overshoot.

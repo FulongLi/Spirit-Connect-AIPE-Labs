@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/power-electronics/boost-converter-fundamentals/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/maximum-power-point-tracking.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 8ab01073e8f8c75c7fde3746020894c01688776bb21fd2a306ee7348710da39c
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: b62d72b6158b575f7a2961ca898826f9c63f949953d9bf5785af068a7454d616
 title: 'Maximum power point tracking: how the converter finds the point and stays
   on it'
 track: solar-photovoltaics
@@ -103,7 +103,15 @@ so the power given away grows roughly with the square of the step. A step half a
 At the maximum the slope of the power curve is zero. With $$P = V I$$:
 
 $$
-\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0 \quad\Longrightarrow\quad -\frac{dI}{dV} = \frac{I}{V}
+\frac{dP}{dV} = I + V\,\frac{dI}{dV} = 0
+$$
+
+$$
+\Longrightarrow
+$$
+
+$$
+-\frac{dI}{dV} = \frac{I}{V}
 $$
 
 Left of the maximum the incremental conductance $$-dI/dV$$ is smaller than the conductance $$I/V$$, and the voltage must rise; right of it the reverse. This is the same condition, read from the same two samples. With a fixed step the two are one algorithm: at the step of the design the lab finds them taking the same decisions, sample for sample, and straying as far under a passing cloud.

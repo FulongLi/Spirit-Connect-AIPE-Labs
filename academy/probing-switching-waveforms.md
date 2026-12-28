@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/dead-time-miller-turn-on-and-protection/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/probing-switching-waveforms.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: c8f97b7b47766587691082e3e5017a87c80898dd118361acc2a0b91ad91348d1
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 4915d7036176da63eed6f23902dfb6ab988fa0f98c2dc640eb6ed87c168aea78
 title: Probing switching waveforms
 track: practical-design
 translation_status: original
@@ -74,7 +74,11 @@ $$
 So an edge of rise time $$t_r$$, in s, has content up to about $$0.35/t_r$$. Rise times of stages in a row add roughly as squares:
 
 $$
-t_{r,shown} \approx \sqrt{t_{r,true}^2 + t_{r,probe}^2 + t_{r,inst}^2}
+t_{r,shown}
+$$
+
+$$
+{} \approx \sqrt{t_{r,true}^2 + t_{r,probe}^2 + t_{r,inst}^2}
 $$
 
 The edge here takes 32.0 ns and needs only 10.9 MHz, but it rings at 109 MHz. In the model a chain of 50 MHz shows the rise as 32.5 ns, a little less than the rule, but only 42 % of the ringing.

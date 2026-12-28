@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations/
 render_with_liquid: false
 source_path: curriculum/foundations/computation/numerical-integration-of-circuit-equations.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: f1996aacd4d0efaf667601307e328e991636fedde3d1d33bcb9f8bd87949fd3d
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: de968cb4d5cfd7a93ec7128f05c1bff3f1bea44cfd7063c177681ad2c1cbf8b7
 title: Numerical integration of circuit equations
 track: computation
 translation_status: original
@@ -89,7 +89,11 @@ One step errs by about $$\Delta t^2$$ and a given time needs $$1/\Delta t$$ step
 The midpoint rule goes half a step along the slope now, takes the slope it finds there, and uses that slope for the whole step:
 
 $$
-v_{n+1} = v_n + \Delta t\,\frac{V - v_{n+1/2}}{\tau}, \qquad v_{n+1/2} = v_n + \frac{\Delta t}{2}\,\frac{V - v_n}{\tau}
+v_{n+1} = v_n + \Delta t\,\frac{V - v_{n+1/2}}{\tau}
+$$
+
+$$
+v_{n+1/2} = v_n + \frac{\Delta t}{2}\,\frac{V - v_n}{\tau}
 $$
 
 On the logarithmic axes of Figure 3 the error of forward Euler follows a line of slope 1.02, and that of the midpoint rule a line of slope 2.04. They are close to 1 and 2; the excess comes from the coarsest steps.

@@ -35,8 +35,8 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/symmetrical-fault-currents.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: f91b8dff6db3994cbe4051043da03639d3a97d3fcf441f24903515ca625fa1d6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: feff15b43f4abc40aaa622b85ce8965729df3025737d2ca0c5e284099c76f096
 title: Three-phase faults and the short-circuit level
 track: network-analysis
 translation_status: original
@@ -109,7 +109,15 @@ A converter is no voltage behind an impedance: its control limits the current to
 The path is a resistance and an inductance in series, and the current in an inductance cannot jump: the R-L transient of [Capacitors, inductors and RC/RL transients](/academy/foundations/capacitors-inductors-and-rc-rl-transients/). It starts from its value before the fault, here zero, whatever the sinusoid asks for at that instant. A decaying offset makes up the difference:
 
 $$
-i(t) = \sqrt{2}\,I_{sc}\left[\sin(\omega t + \theta) - \sin\theta\,e^{-t/\tau}\right], \qquad \tau = \frac{x}{\omega r}
+i(t) = \sqrt{2}\,I_{sc}\bigl[\sin(\omega t + \theta)
+$$
+
+$$
+{} - \sin\theta\,e^{-t/\tau}\bigr]
+$$
+
+$$
+\tau = \frac{x}{\omega r}
 $$
 
 $$\omega$$ is $$2\pi$$ times 50 Hz, and $$\theta$$ is the phase at the instant of the fault of the symmetrical current $$\sqrt{2}\,I_{sc}\sin(\omega t + \theta)$$. The time constant $$\tau$$, in s, is the inductance over the resistance of the path. The offset is largest in magnitude for $$\theta = \pm 90°$$ and absent for $$\theta = 0$$, and each phase has its own.

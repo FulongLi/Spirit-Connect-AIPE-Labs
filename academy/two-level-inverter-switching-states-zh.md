@@ -28,8 +28,8 @@ permalink: /academy/power-electronics/two-level-inverter-switching-states-zh/
 prerequisite_links: []
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/two-level-inverter-switching-states.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 83333dbd6dc7fe81dc89b0438d8a5a460896aa48074e4db2fcf2ba94a551dd18
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 5cec48fe971b3116aa2db8c4a0dbbfaaf91ec576cc1b5f54488aaa48cdc65d78
 title: 从直流到三相交流：两电平逆变桥
 track: ac-dc-and-dc-ac
 translation_status: machine-translation
@@ -108,7 +108,11 @@ $$
 如果每个开关管每周期只导通一次、每次 180°，相电压就是六拍阶梯波。在输出三相对称的前提下，它的基波是该母线电压下任何调制方式所能达到的上限：
 
 $$
-\hat V_{an,1} = \frac{2}{\pi}\,V_{dc}, \qquad V_{ll,1} = \frac{\sqrt 6}{\pi}\,V_{dc} \;\;\text{（有效值）}
+\hat V_{an,1} = \frac{2}{\pi}\,V_{dc}
+$$
+
+$$
+V_{ll,1} = \frac{\sqrt 6}{\pi}\,V_{dc} \;\;\text{（有效值）}
 $$
 
 注意两个量不同类：前者是相电压峰值，后者是线电压有效值。代价是低次谐波：所有 6k ± 1 次（5、7、11、13……）谐波都存在，幅值分别为基波的 1/5、1/7、1/11、1/13……。下一课的脉宽调制以牺牲一部分输出电压为代价，把谐波移到远离基波的高频段。

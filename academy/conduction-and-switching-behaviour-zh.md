@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/reading-a-power-device-datasheet-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/conduction-and-switching-behaviour.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 1a3d45ac191da81b01beed26b9c8a4d91a28aa570ffb52c4d5e1f0207e78e60f
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: eb66de2a9ca9377cc963184b1ff2ab0da695cfd571c2fc2a34c9cdbd7d23c8db
 title: MOSFET 与 IGBT 的导通和开关行为
 track: devices-and-components
 translation_status: machine-translation
@@ -78,7 +78,11 @@ zh_url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 只有当沟道承担了全部负载电流，电压才能下降。下降的漏极电压通过 $$C_{GD}$$ 从栅极抽走电荷，全部栅极电流都耗在这里：栅压停在平台上，这就是米勒平台。因此平台处的栅极电流决定电压下降时间：
 
 $$
-I_{G} = \frac{V_{drive} - V_{plateau}}{R_G}, \qquad t_{fv} \approx \frac{Q_{GD}}{I_G}
+I_{G} = \frac{V_{drive} - V_{plateau}}{R_G}
+$$
+
+$$
+t_{fv} \approx \frac{Q_{GD}}{I_G}
 $$
 
 在图 3 中，这就是远离两条坐标轴的那条轨迹。

@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 95676a0568a6b81063343d7fc13d2a741227373d101f05d36fed4906250d94b6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 787a9e5398bd685f35d5057acae71d1bef0a256a83ab5603566f7eaa30bb9f5f
 title: 功率变换器中的电容
 track: devices-and-components
 translation_status: machine-translation
@@ -99,7 +99,11 @@ $$
 纹波电流通过串联电阻使电容发热，芯包比环境高出的温度等于损耗乘以热阻 $$R_{th}$$：
 
 $$
-P = I_{C,rms}^2\,ESR, \qquad T_{core} = T_{amb} + P\,R_{th}
+P = I_{C,rms}^2\,ESR
+$$
+
+$$
+T_{core} = T_{amb} + P\,R_{th}
 $$
 
 铝电解电容的电解液会慢慢干涸，温度越高干得越快。有一条经验法则，由额定温度 $$T_0$$ 下的额定寿命 $$L_0$$ 估算寿命 $$L$$；这里把额定温度当作芯包温度，结果偏于保守：

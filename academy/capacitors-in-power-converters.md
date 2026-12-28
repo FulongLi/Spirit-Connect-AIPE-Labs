@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/capacitors-in-power-converters.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 599e775648c0d712743bfd36e7909484124cc08cd0e7a442ec6d5b677bd69581
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 4814677fedae251e13ee3aa20eeb2d1a34bfb200d15ccff20673dc4ab8c31767
 title: Capacitors in power converters
 track: devices-and-components
 translation_status: original
@@ -99,7 +99,11 @@ The capacitor next to the switches carries up to half the inductor current. The 
 The ripple current heats the capacitor through its series resistance, and the core is warmer than the ambient by the loss times a thermal resistance $$R_{th}$$:
 
 $$
-P = I_{C,rms}^2\,ESR, \qquad T_{core} = T_{amb} + P\,R_{th}
+P = I_{C,rms}^2\,ESR
+$$
+
+$$
+T_{core} = T_{amb} + P\,R_{th}
 $$
 
 In an aluminium electrolytic capacitor the electrolyte slowly dries out, and faster when it is hot. A rule of thumb gives the lifetime $$L$$ from the rated life $$L_0$$ at the rated temperature $$T_0$$, taken here as a temperature of the core, which errs on the safe side:

@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour/
 render_with_liquid: false
 source_path: curriculum/power-electronics/devices-and-components/power-diodes-and-reverse-recovery.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 9368780b58747a599fc2103db54e72534411ce2264e1cce48a5cf877c65ab709
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: ad542c56d50dce2da7b7041ebb02cd667f437d8fbde051f497e17b1ce1c60e59
 title: Power diodes and reverse recovery
 track: devices-and-components
 translation_status: original
@@ -67,7 +67,11 @@ A PiN diode conducts with a cloud of stored charge in its middle layer. That cha
 In a leg, the current the diode gives up is the current the switch takes over, at a rate $$di/dt$$ that the gate drive sets. The recovery current rises at that same rate for the time $$t_a$$ to its peak $$I_{rm}$$, and returns to zero in $$t_b$$. With the softness $$S = t_b/t_a$$, the triangle holds
 
 $$
-Q_{rr} = \tfrac12\,I_{rm}\,(t_a + t_b) \quad\Rightarrow\quad I_{rm} = \sqrt{\frac{2\,Q_{rr}\,di/dt}{1 + S}}
+Q_{rr} = \tfrac12\,I_{rm}\,(t_a + t_b)
+$$
+
+$$
+\Rightarrow\quad I_{rm} = \sqrt{\frac{2\,Q_{rr}\,di/dt}{1 + S}}
 $$
 
 The switch carries the load current and this peak together. A faster turn-on makes the peak higher and shorter.

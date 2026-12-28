@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 83f2e1faaa6a01e5144925e121527c296599be3c23164a092290bad6ed92c059
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: e1202744216441b4fc5232eef84e8505676820f85d2986f179dcd3710a1500b2
 title: 力、转矩与反电动势：磁场中的一个线圈
 track: machine-fundamentals
 translation_status: machine-translation
@@ -71,7 +71,11 @@ zh_url: /academy/machines-and-drives/force-torque-and-back-emf-zh/
 线圈绕在半径为 $$r$$（m）的转子上，线圈平面与磁场方向的夹角为 $$\theta$$ 时，转矩 $$T$$（N m）为
 
 $$
-T = 2\,N B\,l\,r\,\cos\theta \cdot i = K\cos\theta \cdot i
+T = 2\,N B\,l\,r\,\cos\theta \cdot i
+$$
+
+$$
+{} = K\cos\theta \cdot i
 $$
 
 $$K = 2NBlr$$ 是线圈磁链的最大值，单位 Wb：匝数乘以磁通密度，再乘以线圈的面积 $$2rl$$。

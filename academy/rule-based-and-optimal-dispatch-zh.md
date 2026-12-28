@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/python-for-engineering-calculations-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/rule-based-and-optimal-dispatch.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: de354f5ecd4121a68b3900201301cb83de44580d94839c1b043bd139f2614601
 title: 能量管理：规则调度与优化调度
 track: grid-integration-and-systems

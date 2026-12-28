@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 9e88eee9b2059cf20d180b30b1c07b749b03e422854679bf89b29de4c1c8edfd
 title: 'Energy, power and efficiency: counting what a source delivers'
 track: energy-conversion

@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/space-vectors-and-machine-dq-equations.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: e648cd8cdb15d46ec71f4db88ae4da59f3c1ad14fe0006b903c9cf01831074cf
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 7ebc50ec3bb8300eb7aff02b9b41c117335123eaa14c053def9e3aa781f39d73
 title: 交流电机的 dq 模型：把电机看成两个直流回路
 track: drives-and-control
 translation_status: machine-translation
@@ -70,8 +70,27 @@ zh_url: /academy/machines-and-drives/space-vectors-and-machine-dq-equations-zh/
 [dq 坐标系与电流环](/academy/power-electronics/dq-frame-and-current-loop-zh/)一课用一个角度 $$\theta$$ 把三相的三个量 $$x_a$$、$$x_b$$、$$x_c$$ 变成了两个量。本课原样沿用那个变换；它是等幅值变换，所以 dq 各量都是峰值：
 
 $$
-x_d = \tfrac23\Bigl[x_a\cos\theta + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr], \qquad
-x_q = -\tfrac23\Bigl[x_a\sin\theta + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr) + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
+x_d = \tfrac23\Bigl[x_a\cos\theta
+$$
+
+$$
+{} + x_b\cos\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+$$
+
+$$
+{} + x_c\cos\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
+$$
+
+$$
+x_q = -\tfrac23\Bigl[x_a\sin\theta
+$$
+
+$$
+{} + x_b\sin\bigl(\theta - \tfrac{2\pi}{3}\bigr)
+$$
+
+$$
+{} + x_c\sin\bigl(\theta + \tfrac{2\pi}{3}\bigr)\Bigr]
 $$
 
 新的只有角度：用转子的电角度代替电源电压的角度。于是 d 轴落在永磁体的磁链方向上，q 轴按电角度超前它四分之一周。极对数为 $$p$$ 时，电角度和电角速度是机械量的 $$p$$ 倍：
@@ -101,7 +120,10 @@ $$
 每一相都有 $$v = R\,i + d\lambda/dt$$，其中 $$\lambda$$ 是磁链。在转子的两个轴上，d 轴的磁链是 $$L_d i_d + \psi$$（$$\psi$$ 是永磁体的磁链），q 轴的磁链是 $$L_q i_q$$。因为坐标轴在旋转，求导时每个方程里都会多出另一个轴的磁链乘以 $$\omega$$：
 
 $$
-v_d = R\,i_d + L_d\frac{di_d}{dt} - \omega L_q i_q, \qquad
+v_d = R\,i_d + L_d\frac{di_d}{dt} - \omega L_q i_q
+$$
+
+$$
 v_q = R\,i_q + L_q\frac{di_q}{dt} + \omega\,(L_d i_d + \psi)
 $$
 
@@ -132,7 +154,15 @@ $$
 [感应电机：转差率与等效电路](/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/)里的那台电机没有永磁体。把 d 轴放在它的转子磁链 $$\psi_r$$ 上；记转子电感为 $$L_r = L_m + L_{lr}'$$，那么 d 轴电流建立磁链，q 轴电流产生转矩：
 
 $$
-\psi_r = L_m\,i_d, \qquad T = \tfrac32\,p\,\frac{L_m}{L_r}\,\psi_r\,i_q, \qquad \tau_r = \frac{L_r}{R_r'}
+\psi_r = L_m\,i_d
+$$
+
+$$
+T = \tfrac32\,p\,\frac{L_m}{L_r}\,\psi_r\,i_q
+$$
+
+$$
+\tau_r = \frac{L_r}{R_r'}
 $$
 
 第一个式子在稳态成立。$$i_d$$ 变化时，磁链按一阶惯性跟随它，时间常数是转子时间常数 $$\tau_r$$：0.224 s 后达到 63.2 %，0.672 s 后达到 95.0 %。此外，坐标系并不固定在转子上：它以定子频率旋转，也就是转子转速对应的频率加上转差频率，额定点为 48.58 Hz + 1.42 Hz = 50 Hz。

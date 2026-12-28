@@ -36,8 +36,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 3605fbb557c563ea2b35f9700c1d230dc8197b2a7e341909cf59555c5a148d9b
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 9b493cdd27358dc75915c981c86ea06a9bd02a8a330b84ebd0410c5a22323c64
 title: Wind generators and their converters
 track: wind-energy
 translation_status: original
@@ -92,7 +92,11 @@ The doubly-fed generator follows the wind inside a band, here 30 % either side o
 The slip $$s$$ is the distance of the speed $$n$$ below the synchronous speed $$n_s$$, as a share of it: $$s = 1 - n/n_s$$, positive below and negative above. In an induction machine the power crossing the air gap divides by the slip, as in [The induction machine: slip and the equivalent circuit](/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit/): with the stator power $$P_s$$, the rotor circuit carries
 
 $$
-P_r = -s\,P_s, \qquad P = P_s + P_r = (1 - s)\,P_s
+P_r = -s\,P_s
+$$
+
+$$
+P = P_s + P_r = (1 - s)\,P_s
 $$
 
 Losses in the machine are left out here, and $$P$$ is the electrical power of the course turbine at that wind. Above synchronous speed the slip is negative and the rotor circuit delivers power to the network beside the stator. Below it the rotor circuit takes power from the network, and the stator carries more than the turbine gives.

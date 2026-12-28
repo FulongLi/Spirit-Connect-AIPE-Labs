@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/foundations/quantities-units-and-estimation/
 render_with_liquid: false
 source_path: curriculum/foundations/circuits/dc-circuit-fundamentals.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 69cf2e6effdb8687b365fd8015bc0f539eafce47958c59b6dd58335988f15c8b
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 5914378c5106e8ddf989b54a696dcb80cb2bffc03f8755a63294939be8d9d922
 title: 'DC circuit fundamentals: voltage, current, power and the circuit laws'
 track: circuits
 translation_status: original
@@ -118,7 +118,11 @@ Round any closed loop, add the voltages: from minus to plus is a rise, counted p
 Resistors in series carry the same current, and their resistances add. Resistors in parallel share the same voltage, and their conductances $$1/R$$ add, for any number of them. For two resistors:
 
 $$
-R_\mathrm{series} = R_1 + R_2, \qquad R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
+R_\mathrm{series} = R_1 + R_2
+$$
+
+$$
+R_\mathrm{parallel} = \frac{R_1 R_2}{R_1 + R_2}
 $$
 
 Two resistors in series divide a voltage $$V$$:

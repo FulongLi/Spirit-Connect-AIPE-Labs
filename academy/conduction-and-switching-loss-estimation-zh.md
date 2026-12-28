@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-electronics/inverter-device-and-dc-link-currents-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/conduction-and-switching-loss-estimation.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 5c4193f1c7be007d93b5cc30a1559214f2cc042018927a4aa0247ef73e43c8a6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 808ad521f9e639471d61652ee1d1666d98a9c1c0461509b57ed2de19f34555dd
 title: 导通损耗与开关损耗的估算
 track: losses-and-thermal
 translation_status: machine-translation
@@ -127,7 +127,7 @@ $$
 1. 导通损耗：$$R_{DS(on)}\,\hat{I}^2/4$$ = 56.0 mΩ × 128.6 A² = 7.20 W。
 2. 开关能量，由电路模型在正弦电流的若干电流值上拟合：$$e_0$$ = 106.3 μJ，$$e_1$$ = 24.09 μJ/A，$$e_2$$ = 0.438 μJ/A²。
 3. 开关损耗：$$f_{sw}\,(e_0/2 + e_1\hat{I}/\pi + e_2\hat{I}^2/4)$$ = 2.85 W。拟合是为求这个平均值而做的；电流很小时它偏离电路模型。
-4. 死区期间由体二极管代替沟道导通。它的门槛电压 $$V_{F0}$$ 为 3 V，斜率电阻 $$r_F$$ 与器件几课中 IGBT 的斜率电阻相同；两者都在 `labs/power-electronics/device_core.py` 中给定。由此增加 $$t_d f_{sw}\,(V_{F0}\,2\hat{I}/\pi + (r_F - R_{DS(on)})\,\hat{I}^2/2)$$ = 0.06 W。按未舍入的各项相加，合计 10.105 W。
+4. 死区期间由体二极管代替沟道导通。它的门槛电压 $$V_{F0}$$ 为 3 V，斜率电阻 $$r_F$$ 与器件几课中 IGBT 的斜率电阻相同；两者都在 `labs/power-electronics/device_core.py` 中给定。由此增加 $$t_d f_{sw}\,(V_{F0}\,2\hat{I}/\pi$$ $${} + (r_F - R_{DS(on)})\,\hat{I}^2/2)$$ = 0.06 W。按未舍入的各项相加，合计 10.105 W。
 5. 25 °C 时按同样的步骤得到 8.06 W。
 6. 开关频率每提高 1 kHz，损耗增加 0.29 W（含死区损耗）。
 

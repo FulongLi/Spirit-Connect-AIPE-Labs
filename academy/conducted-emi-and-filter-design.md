@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-loops-and-pcb-layout/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 202c1feeab1e2dd4073670917e64b714fcca6744ee043b1fb2f411a8a93060c2
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 95395f27293c666f03803f7e2264ad469500b98b2fe6b42e7341ebd6d12b9808
 title: Conducted EMI and filter design
 track: practical-design
 translation_status: original
@@ -70,7 +70,15 @@ The running design is the [switching cell](/academy/power-electronics/switching-
 Take a pulse of largest value $$I$$, in A, that lasts $$t_{on}$$ of the period $$T$$ with edges of duration $$t_e$$, all in s. The amplitude $$\hat{I}$$ of its harmonic at the frequency $$f$$, in Hz, stays below
 
 $$
-\hat{I}(f) \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
+\hat{I}(f)
+$$
+
+$$
+{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)
+$$
+
+$$
+{} \times \min\!\left(1, \frac{1}{\pi f t_e}\right)
 $$
 
 With an assumed edge of 40 ns this envelope is flat, falls by 20 dB per decade above 63.7 kHz and by 40 dB per decade above 7.96 MHz.
@@ -120,7 +128,11 @@ The margin $$M$$ is 6 dB here, because two equal contributions in phase add up t
 An inductor $$L_f$$ in series and a capacitor $$C_f$$ across the lines divide the noise voltage. Above their corner frequency $$f_c$$ the attenuation rises by 40 dB per decade:
 
 $$
-f_c = \frac{1}{2\pi\sqrt{L_f C_f}}, \qquad A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
+f_c = \frac{1}{2\pi\sqrt{L_f C_f}}
+$$
+
+$$
+A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
 $$
 
 A harmonic at $$f_h$$ that needs $$A$$ asks for $$f_c \le f_h / 10^{A/40}$$. Noise falls with frequency while attenuation rises, so the lowest harmonic inside the range decides.

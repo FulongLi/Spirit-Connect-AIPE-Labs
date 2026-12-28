@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/power-electronics/inverter-device-and-dc-link-currents/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/dq-frame-and-current-loop.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: e02bec4296d5b2805ba9a7ae9952dd4ad149eda35063e465a095b47ab4793592
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 09f080ff2887818f9e54469e2c54784dbf7107e9988601781708caa058cd75af
 title: The dq frame and the current loop
 track: modelling-and-control
 translation_status: original
@@ -68,13 +68,21 @@ In the inverter module the bridge voltage was set by hand. A real inverter regul
 The first lesson on the inverter placed three quantities that add up to zero in a plane, with $$x_\alpha = (2x_a - x_b - x_c)/3$$ and $$x_\beta = (x_b - x_c)/\sqrt 3$$. A balanced set of peak value $$X$$ is then a vector of length $$X$$ rotating at $$\omega$$. Now look at it from axes that rotate with it, at the angle $$\theta = \omega t$$:
 
 $$
-x_d = x_\alpha\cos\theta + x_\beta\sin\theta, \qquad x_q = -x_\alpha\sin\theta + x_\beta\cos\theta
+x_d = x_\alpha\cos\theta + x_\beta\sin\theta
+$$
+
+$$
+x_q = -x_\alpha\sin\theta + x_\beta\cos\theta
 $$
 
 With d on the source voltage vector, $$v_d = E$$ (the peak phase voltage) and $$v_q = 0$$. A current lagging by $$\varphi$$ becomes $$i_d = \hat I\cos\varphi$$ and $$i_q = -\hat I\sin\varphi$$. Power follows as
 
 $$
-P = \tfrac32\,(v_d i_d + v_q i_q), \qquad Q = \tfrac32\,(v_q i_d - v_d i_q)
+P = \tfrac32\,(v_d i_d + v_q i_q)
+$$
+
+$$
+Q = \tfrac32\,(v_q i_d - v_d i_q)
 $$
 
 With the current counted out of the bridge, these are the powers delivered to the source; $$Q$$ is positive when the current lags. So $$i_d$$ sets the active and $$i_q$$ the reactive power.
@@ -90,7 +98,10 @@ The factor 3/2 belongs to this amplitude-invariant scaling. The power-invariant 
 Per phase the inductor obeys $$L\,di/dt = u - R\,i - v$$, with $$u$$ the bridge and $$v$$ the source voltage. Because the dq axes rotate, differentiating adds a term from the other axis:
 
 $$
-L\frac{di_d}{dt} = u_d - R\,i_d - v_d + \omega L\,i_q, \qquad
+L\frac{di_d}{dt} = u_d - R\,i_d - v_d + \omega L\,i_q
+$$
+
+$$
 L\frac{di_q}{dt} = u_q - R\,i_q - v_q - \omega L\,i_d
 $$
 

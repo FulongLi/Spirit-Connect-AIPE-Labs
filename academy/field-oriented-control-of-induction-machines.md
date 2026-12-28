@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/machines-and-drives/volts-per-hertz-control/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-induction-machines.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: cf328140c82625303bed6fe33cec544b9335e2a3215791e2c79754a5b08eb443
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 9ec361a7a56210e46f82a45d1ebfd70aae9262e0df70c246d3fe12e23926c040
 title: Field-oriented control of the induction machine
 track: drives-and-control
 translation_status: original
@@ -98,7 +98,11 @@ $$
 The speed loop and the two current loops are those of the permanent-magnet drive; the current loops see the transient inductance of the stator. Three things differ. The flux reference sets $$i_d^*$$, a slip calculator turns the two current references into a slip frequency, and its integral is added to the measured rotor angle $$\theta_r$$:
 
 $$
-\theta = \theta_r + \int \omega_\text{sl}^*\,dt, \qquad \omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
+\theta = \theta_r + \int \omega_\text{sl}^*\,dt
+$$
+
+$$
+\omega_\text{sl}^* = \frac{i_q^*}{\tau_r^*\,i_d^*}
 $$
 
 The sum $$\theta$$ is the angle of the transform ([The dq frame and the current loop](/academy/power-electronics/dq-frame-and-current-loop/)). This is indirect orientation: it needs a position sensor and $$\tau_r^*$$, the rotor time constant the controller believes, and works at standstill.

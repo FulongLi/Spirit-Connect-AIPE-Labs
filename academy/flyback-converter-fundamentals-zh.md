@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/transformer-design-for-converters-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/flyback-converter-fundamentals.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 1351ca126db25820b8ecee0602412ab9b86dada39e22944d652b4c1f1b8cda85
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 246daaec833b0cb9b840085ad1d49c2db9b98c33bf3a24524009d2f6e2025514
 title: 反激变换器基础
 track: isolated-and-resonant
 translation_status: machine-translation
@@ -85,7 +85,11 @@ $$
 条件是电流始终不降到零，即连续导通。匝比可以自由选择，设计者用它把占空比放在想要的位置。从原边绕组看，负载电流为 $$I_{out}$$、开关频率为 $$f_{sw}$$ 时，励磁电流的平均值和纹波为
 
 $$
-I_m = \frac{I_{out}}{n\,(1-D)}, \qquad \Delta I_m = \frac{V_{in}\,D}{L_m\,f_{sw}}
+I_m = \frac{I_{out}}{n\,(1-D)}
+$$
+
+$$
+\Delta I_m = \frac{V_{in}\,D}{L_m\,f_{sw}}
 $$
 
 轻载时电流在周期结束之前降到零，即断续导通。这时输出电压还与负载有关，控制必须缩短导通时间。
@@ -99,7 +103,11 @@ $$
 二极管导通时，原边绕组上是反射电压，它与输入电压相加后落在开关上。开关导通时，副边绕组上是 $$V_{in}/n$$，它与输出电压相加后落在二极管上：
 
 $$
-V_{sw} = V_{in} + n\,V_{out}, \qquad V_D = V_{out} + \frac{V_{in}}{n}
+V_{sw} = V_{in} + n\,V_{out}
+$$
+
+$$
+V_D = V_{out} + \frac{V_{in}}{n}
 $$
 
 匝比增大，电压应力就从二极管转移到开关上。

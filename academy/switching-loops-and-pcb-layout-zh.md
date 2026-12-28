@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/conduction-and-switching-behaviour-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/switching-loops-and-pcb-layout.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 93e7faff988c4114832f68e57a22eaef13bfdfbc6dbec5f173cba21cb719546b
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 2aa022cad31ae7dceebc737b02fda8857628476c5bb6d1c150b065592e832c34
 title: 换流回路与 PCB 布局
 track: practical-design
 translation_status: machine-translation
@@ -90,7 +90,11 @@ $$
 电感是每安培电流产生的磁通，而磁通从去程导体与回程导体之间穿过。取两条宽 $$w$$、长 $$l$$ 的导体，上下叠放，间距 $$h$$，单位都是 m。按安培定律，电流 $$I$$ 在两者之间产生磁场 $$H = I/w$$，外面几乎没有，于是磁通为 $$\mu_0 H h l$$，
 
 $$
-L \approx \mu_0\,\frac{h\,l}{w}, \qquad \mu_0 = 4\pi \times 10^{-7}\ \mathrm{H/m}
+L \approx \mu_0\,\frac{h\,l}{w}
+$$
+
+$$
+\mu_0 = 4\pi \times 10^{-7}\ \mathrm{H/m}
 $$
 
 短、宽、靠近：这就是规则。这个公式在宽度远大于间距时成立。实验脚本对两片电流均匀分布的薄导体的磁场能量积分，这样也能计算并排的导体。

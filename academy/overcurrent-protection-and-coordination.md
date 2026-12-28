@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-systems/unbalanced-faults/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/overcurrent-protection-and-coordination.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: abcebafe85300d69ec5e0aef219c346921a3dbcefc881b0f8f16d6e8054a1e0d
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: f230b9d3e205c7d9a1861cd61f4504f01ab183c4093ea999aa3b5ba8833a3bf4
 title: 'Overcurrent protection: seeing a fault and clearing it in order'
 track: network-analysis
 translation_status: original
@@ -89,7 +89,11 @@ The smallest fault current is not the three-phase one. At bus 3, [Unbalanced fau
 A current above the pick-up current does not say where the fault is. An inverse-time relay therefore waits before it trips, and waits less the larger the current. The design assumes one law for both relays, taken from no standard:
 
 $$
-t = TMS \cdot \frac{A}{M^{B} - 1}, \qquad M = \frac{I}{I_p}
+t = TMS \cdot \frac{A}{M^{B} - 1}
+$$
+
+$$
+M = \frac{I}{I_p}
 $$
 
 Here $$t$$ is the operating time in s, $$M$$ the current as a multiple of the pick-up current, $$A$$ = 10 s and $$B$$ = 1. The time setting $$TMS$$, a number without unit, scales every time alike. At or below $$M$$ = 1 the relay never operates.

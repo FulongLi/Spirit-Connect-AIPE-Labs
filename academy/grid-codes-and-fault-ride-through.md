@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-systems/symmetrical-fault-currents/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-codes-and-fault-ride-through.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 73cf783eab5d2cc00236b185ce038d965bf3b7e7a4f2e7c6d221679e3ab6864a
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 78fea85229c52d5be11d4a5089081b51b010b0dc34b7008a6c8783f113d40f17
 title: Grid codes, reactive support and fault ride-through
 track: modern-grids
 translation_status: original
@@ -105,7 +105,11 @@ $$
 Below an assumed threshold of 0.9 pu the characteristic asks for reactive current in proportion to the missing voltage. The active current takes what the limit leaves, and never more than its value $$i_{a0}$$ before the fault:
 
 $$
-i_r = \min\left(i_{max},\; 2\,(1 - v)\right), \qquad i_a = \min\left(i_{a0},\; \sqrt{i_{max}^2 - i_r^2}\right)
+i_r = \min\left(i_{max},\; 2\,(1 - v)\right)
+$$
+
+$$
+i_a = \min\left(i_{a0},\; \sqrt{i_{max}^2 - i_r^2}\right)
 $$
 
 Reactive current comes first by a rule from mostly inductive networks, where it is what raises the voltage; in this resistive low-voltage network the active current lifts more: the first term of $$\Delta v$$ is the larger. Riding through a fault is then four things: stay connected, limit the current, support the voltage, and return to the power from before once the fault is cleared.
@@ -164,7 +168,7 @@ Predict first: the second command moves the fault to the middle of cable A, a va
 
 1. Ranges of voltage and frequency in which to stay connected: plants that leave in a disturbance make it worse. Reactive capability: voltage is held locally, by reactive power. Behaviour in a dip: generation must not be lost through a fault that the protection clears, and reactive current supports the voltage meanwhile. Power quality: all customers share one voltage.
 2. $$i_r = 2 \times (1 - 0.6)$$ = 0.80 pu, 12.8 A. The limit leaves $$\sqrt{1.2^2 - 0.8^2}$$ = 0.894 pu, 14.3 A, a little less than the 0.9 pu from before the fault: the current is at its limit.
-3. $$(0.0588 \times 0.9 + 0.0378 \times 0.504) \times 11.11/100$$ = 0.0080 pu, from 0.748 pu to 0.756 pu. The active current does most of it, through the resistance of the cables: 0.053 against 0.019 in the bracket.
+3. $$(0.0588 \times 0.9$$ $${} + 0.0378 \times 0.504)$$ $${} \times 11.11/100$$ = 0.0080 pu, from 0.748 pu to 0.756 pu. The active current does most of it, through the resistance of the cables: 0.053 against 0.019 in the bracket.
 4. Bus 4: $$0.0537 \times 0.1111$$ = 0.60 %. Weak connection: $$0.2 \times 1$$ = 20.0 %. A fifth of the voltage is no small change: behind a source of 1 pu the exact value there is 17.1 %.
 5. On the line of the network $$v = 0.95 + 0.0872 \times s$$, and on the characteristic the share is $$s = (0.98 - v)/0.03$$. Together: $$v$$ = 0.9723 pu and $$s$$ = 0.26. A quarter of the reactive power lifts the bus by 2.2 %, and the rated current allows it.
 

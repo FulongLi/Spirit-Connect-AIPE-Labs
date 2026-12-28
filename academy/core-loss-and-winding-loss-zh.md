@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/inductor-design-step-by-step-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/magnetics-design/core-loss-and-winding-loss.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 8e42b6e625260a92900631a6a690072ed36e5341e8e2b8735d70445e071113a0
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: a326d7d7532f17d168cfa87f7271b48413687826cf44ac0957bfba5fc5a42e48
 title: 磁芯损耗与绕组损耗
 track: magnetics-design
 translation_status: machine-translation
@@ -75,7 +75,11 @@ $$P_v$$ 是单位体积的损耗，$$f$$ 是频率，$$\hat{B}$$ 是正弦磁通
 变换器里的磁通是三角波，不是正弦波。改进的广义 Steinmetz 方程按磁通变化率加权，把拟合结果推广到这类波形。若三角波在周期的 $$D$$ 部分上升，从最低值到最高值的摆幅为 $$\Delta B$$，则
 
 $$
-P_v = k_i\,f^{\alpha}\,(\Delta B)^{\beta}\left[D^{\,1-\alpha} + (1-D)^{\,1-\alpha}\right]
+P_v = k_i\,f^{\alpha}\,(\Delta B)^{\beta}\bigl[D^{\,1-\alpha}
+$$
+
+$$
+{} + (1-D)^{\,1-\alpha}\bigr]
 $$
 
 其中常数 $$k_i$$ 由 $$k$$、$$\alpha$$ 和 $$\beta$$ 得出。对称三角波的损耗比正弦略小，是它的 0.93 倍。磁通用十分之一个周期上升、再缓慢下降时，损耗是正弦的 1.26 倍。

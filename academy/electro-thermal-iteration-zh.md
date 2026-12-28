@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/transient-thermal-design-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 93796b9c0a929a944a906c5f17242f63e119542acd3dc8c5f1513a07558cc526
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: a88759283ef0ea06ae14da3f48a9016a39a9cdc5461895f037c27e5168cbec66
 title: 电热迭代
 track: losses-and-thermal
 translation_status: machine-translation
@@ -65,7 +65,11 @@ zh_url: /academy/power-electronics/electro-thermal-iteration-zh/
 损耗模型需要结温，热网络需要损耗：
 
 $$
-P = P_{loss}(T_j), \qquad T_j = T_a + R_{th}\,P
+P = P_{loss}(T_j)
+$$
+
+$$
+T_j = T_a + R_{th}\,P
 $$
 
 这里的 $$R_{th}$$ 是器件自身每瓦损耗引起的结温升，共用的散热器要按它上面的全部器件来计。两个方程谁也不能先算。工作点是同时满足两者的那一对数值，也就是图 1 中的交点。

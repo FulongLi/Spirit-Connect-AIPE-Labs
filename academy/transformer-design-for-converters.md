@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/core-loss-and-winding-loss/
 render_with_liquid: false
 source_path: curriculum/power-electronics/isolated-and-resonant/transformer-design-for-converters.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 6bbcc5862d1b09beb59d1401e2d9feb248659324e3b5d6935a794013cfd36c79
 title: 'The transformer in a converter: model and design'
 track: isolated-and-resonant

@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/power-systems/symmetrical-fault-currents/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/unbalanced-faults.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: a339b3b3c9fead9a023383141d3421730f76c68466a5f95a9441b31f73c36d20
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 7366e64f34271cc948dabf84b17962ff93adef8b5b376d8d3a94393e53012379
 title: 'Unbalanced faults: one phase to earth, two phases, two phases to earth'
 track: network-analysis
 translation_status: original
@@ -63,7 +63,11 @@ The lesson [Symmetrical components](/academy/power-systems/symmetrical-component
 A fault is a condition on the phases. Phase a to earth means no voltage on phase a and no current in phases b and c. In sequence components, of phase a, the three currents $$I_0$$, $$I_1$$, $$I_2$$ are then equal and the three voltages add up to zero: the networks are in series.
 
 $$
-I_0 = I_1 = I_2 = \frac{E}{Z_1 + Z_2 + Z_0}, \qquad I_a = 3\,I_0
+I_0 = I_1 = I_2 = \frac{E}{Z_1 + Z_2 + Z_0}
+$$
+
+$$
+I_a = 3\,I_0
 $$
 
 Here the fault current $$I_a$$ is 0.76 kA, against 1.31 kA for the [three-phase fault](/academy/power-systems/symmetrical-fault-currents/); both are RMS values. All parameters are representative and assumed.
@@ -83,7 +87,11 @@ $$
 With $$Z_2 = Z_1$$ that is always 87 % of the three-phase current. When the two phases also touch earth, the zero network lies in parallel with the negative one:
 
 $$
-I_1 = \frac{E}{Z_1 + \dfrac{Z_2 Z_0}{Z_2 + Z_0}}, \qquad I_0 = -I_1\,\frac{Z_2}{Z_2 + Z_0}
+I_1 = \frac{E}{Z_1 + \dfrac{Z_2 Z_0}{Z_2 + Z_0}}
+$$
+
+$$
+I_0 = -I_1\,\frac{Z_2}{Z_2 + Z_0}
 $$
 
 Three times $$I_0$$ flows to earth.
@@ -97,13 +105,25 @@ Three times $$I_0$$ flows to earth.
 Each network gives its voltage at the fault: the source less the drop.
 
 $$
-V_1 = E - Z_1 I_1, \qquad V_2 = -Z_2 I_2, \qquad V_0 = -Z_0 I_0
+V_1 = E - Z_1 I_1
+$$
+
+$$
+V_2 = -Z_2 I_2
+$$
+
+$$
+V_0 = -Z_0 I_0
 $$
 
 The operator $$a$$, a third of a turn, puts them together:
 
 $$
-V_b = V_0 + a^2 V_1 + a V_2, \qquad V_c = V_0 + a V_1 + a^2 V_2
+V_b = V_0 + a^2 V_1 + a V_2
+$$
+
+$$
+V_c = V_0 + a V_1 + a^2 V_2
 $$
 
 For the earth fault, with $$I_0$$ = 1.59 − j0.77 pu, phase b stands at 1.20 pu and phase c at 1.33 pu of the phase voltage before the fault. Whatever is connected between such a phase and earth must bear that until the fault is cleared.

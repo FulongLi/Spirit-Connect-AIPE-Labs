@@ -28,7 +28,7 @@ prerequisite_links:
   url: /academy/power-electronics/loss-breakdown-and-efficiency-curves/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/measuring-efficiency-and-loss.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 7aef63128ab587377ddc074f1682469389c91988ae0398fb8dedfdf35c103590
 title: Measuring efficiency and loss
 track: practical-design

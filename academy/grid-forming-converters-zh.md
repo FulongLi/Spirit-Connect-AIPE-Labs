@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-systems/frequency-control-and-droop-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/grid-forming-converters.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 436ea4b246dc2d9b087cafca98cba5c4d183c5e0e87d0dfc78c6da0368e78969
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 36ceb9cb8eac275d5f85aef7fc7eeb5a2edc3638d59d60e85f1360b6744f6acb
 title: 构网型变换器：下垂与虚拟惯量
 track: modern-grids
 translation_status: machine-translation
@@ -96,7 +96,11 @@ $$
 转得快的电源，相角增大，送出的功率也增大。现在让它的频率随功率成比例下降，功率等于给定值 $$P_{set}$$ 时为额定频率 $$f_0$$：
 
 $$
-f = f_0 - \frac{P - P_{set}}{K}, \qquad K = \frac{P_r}{R\,f_0}
+f = f_0 - \frac{P - P_{set}}{K}
+$$
+
+$$
+K = \frac{P_r}{R\,f_0}
 $$
 
 于是送得太多的电源会慢下来，相角减小，送出的功率也减小。环路最后停在所有电源频率相同的地方：每个电源承担自己的给定值加上 $$K$$（单位 W/Hz）乘以频率的下降量，所以它们按各自的增益分担负载的变化量。$$K$$ 中是[频率控制](/academy/power-systems/frequency-control-and-droop-zh/)一课中的下垂 $$R$$ 和额定功率 $$P_r$$，而且这个环路不需要锁相环。
@@ -112,13 +116,21 @@ $$
 只有下垂时，频率随负载一起跳变。控制可以改用转子的方程来决定频率，惯性常数为 $$H$$（单位 s），以额定容量 $$S_r$$（单位 VA）为基准：
 
 $$
-\frac{2 H S_r}{f_0}\,\frac{df}{dt} = P_{set} - K\,(f - f_0) - P
+\frac{2 H S_r}{f_0}\,\frac{df}{dt}
+$$
+
+$$
+{} = P_{set} - K\,(f - f_0) - P
 $$
 
 单独带孤岛时，$$P$$ 就是负载，$$P_{set}$$ 是阶跃前孤岛所带的 5 kW：此时频率为 50 Hz，与频率控制一课相同。阶跃 $$\Delta P$$（单位 W）之后，频率以 $$-\Delta P\,f_0/(2 H S_r)$$ 的速率开始下降，时间常数为 $$\tau$$（单位 s）：
 
 $$
-\tau = \frac{2 H S_r}{f_0 K}, \qquad f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
+\tau = \frac{2 H S_r}{f_0 K}
+$$
+
+$$
+f(t) = f_0 - \frac{\Delta P}{K}\left(1 - e^{-t/\tau}\right)
 $$
 
 这是一阶的下降，所以最低点就是稳态值。这里让 $$H$$ 从 0 变到 5 s；课程设计取 2 s。

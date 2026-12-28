@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/transient-thermal-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/electro-thermal-iteration.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: abb1c3c5e7f2b354617d5069fcb5da43939dfeac1d25ca92bbd4a168cae85f45
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 2db762b3d9ead840ad59add04d43b5db0ddada5d0f4e03e91516bc3074996fef
 title: Electro-thermal iteration
 track: losses-and-thermal
 translation_status: original
@@ -65,7 +65,11 @@ Loss heats the junction, and a hotter junction loses more. The loss calculation 
 The loss model needs the junction temperature, and the thermal network needs the loss:
 
 $$
-P = P_{loss}(T_j), \qquad T_j = T_a + R_{th}\,P
+P = P_{loss}(T_j)
+$$
+
+$$
+T_j = T_a + R_{th}\,P
 $$
 
 Here $$R_{th}$$ is the rise of the junction per watt in the device, with a shared heat sink counted for all devices on it. Neither equation can be evaluated first. The operating point is the pair that satisfies both, the crossing in Figure 1.

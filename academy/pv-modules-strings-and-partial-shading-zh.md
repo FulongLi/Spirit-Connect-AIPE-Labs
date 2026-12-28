@@ -32,8 +32,8 @@ prerequisite_links:
   url: /academy/foundations/diodes-and-transistors-as-switches-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/solar-photovoltaics/pv-modules-strings-and-partial-shading.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 62dbe8da4836736b39729563291b3564e756f62d03c6adde18f2f7d318b99240
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 7653de6cd5fb0e847be37d4840cf476bede1d8c6ff5791d00db3540ee1820a3b
 title: 组件、组串与遮挡
 track: solar-photovoltaics
 translation_status: machine-translation
@@ -72,7 +72,15 @@ zh_url: /academy/renewable-energy/pv-modules-strings-and-partial-shading-zh/
 $$N_s$$ 块相同的组件串联、$$N_p$$ 个相同的组串并联时，组件的曲线沿两个坐标轴被拉伸：
 
 $$
-V_{array} = N_s\,V_{module}, \qquad I_{array} = N_p\,I_{module}, \qquad P_{array} = N_s\,N_p\,P_{module}
+V_{array} = N_s\,V_{module}
+$$
+
+$$
+I_{array} = N_p\,I_{module}
+$$
+
+$$
+P_{array} = N_s\,N_p\,P_{module}
 $$
 
 形状不变，填充因子也不变。这只在所有组件都相同、受光也相同时成立；本课余下的部分讲的就是不满足这一条件时会怎样。

@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/machines-and-drives/transformer-tests-losses-and-regulation-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/induction-machine-slip-and-equivalent-circuit.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 6df164929f45994deeb90ffb11f1bfcf19efddbf56a73861e62d9745f2e5d3c4
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 04d41a89142a73e152cee37a41d936c2d925ec490c46b01b6919d51d811232e7
 title: 感应电机：转差率与等效电路
 track: dc-and-ac-machines
 translation_status: machine-translation
@@ -88,7 +88,11 @@ $$
 转子静止时，它就是变压器短接的二次绕组。转差率为 $$s$$ 时，磁场扫过转子的速度是静止时的 $$s$$ 倍，所以感应电压和转子漏电抗都按系数 $$s$$ 缩小。设静止时的电压为 $$E$$，电阻为 $$R_r'$$，漏电抗为 $$X_{lr}'$$，都折算到定子，则转子电流为
 
 $$
-I_r' = \frac{s\,E}{R_r' + j\,s\,X_{lr}'} = \frac{E}{R_r'/s + j\,X_{lr}'}
+I_r' = \frac{s\,E}{R_r' + j\,s\,X_{lr}'}
+$$
+
+$$
+{} = \frac{E}{R_r'/s + j\,X_{lr}'}
 $$
 
 第二种写法是一个工作在定子频率下的电路，其中只有电阻随转差率变化。
@@ -104,7 +108,15 @@ $$
 铁耗和定子铜耗留在定子里。其余的功率穿过气隙，$$P_\text{ag} = 3\,I_r'^2\,R_r'/s$$，电阻的拆分把它分开：
 
 $$
-P_\text{Cu,r} = s\,P_\text{ag}, \qquad P_\text{mech} = (1 - s)\,P_\text{ag}, \qquad T = \frac{P_\text{ag}}{\omega_s}
+P_\text{Cu,r} = s\,P_\text{ag}
+$$
+
+$$
+P_\text{mech} = (1 - s)\,P_\text{ag}
+$$
+
+$$
+T = \frac{P_\text{ag}}{\omega_s}
 $$
 
 转差率就是气隙功率中使转子发热的份额，所以电机都设计成在小转差率下运行。摩擦与通风损耗再从 $$P_\text{mech}$$ 中取走一部分。气隙转矩 $$T$$ 等于气隙功率除以同步角速度 $$\omega_s = 2\pi n_s/60$$。

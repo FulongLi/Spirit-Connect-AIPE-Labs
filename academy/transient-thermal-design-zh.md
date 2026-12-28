@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/thermal-networks-and-heatsink-selection-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/losses-and-thermal/transient-thermal-design.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: e18411b76530b13115fd5ad40e830b8a9d02ba926fb57e49654951d0f72c6ad5
 title: 瞬态热设计
 track: losses-and-thermal

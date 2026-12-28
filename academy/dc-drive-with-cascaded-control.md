@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-electronics/single-phase-inverter-and-pwm/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/dc-drive-with-cascaded-control.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 9e054ee12c2c8466f7bba171f5d3915ad4132530fc4efa5e521d81b4d1a5c9c1
 title: 'The DC drive: a current loop inside a speed loop'
 track: drives-and-control

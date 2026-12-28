@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-systems/three-phase-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 73da9ae505c705cbba3ca20855dddb2b59bb066705e4717402e8733071d0dd15
 title: 标幺制下的电网：从单线图到阻抗图
 track: ac-power-networks

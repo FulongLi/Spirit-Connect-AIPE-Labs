@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-loops-and-pcb-layout-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/practical-design/conducted-emi-and-filter-design.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: fbd4f411af71cd4b31b4b49a7f4c0ed8e62bc50e10fb8b9d8088b3a9f640f900
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 371ab7cf776ebe862cc95a219a0f0de873a64df964a1b4616ed10823e82762d2
 title: 传导 EMI 与滤波器设计
 track: practical-design
 translation_status: machine-translation
@@ -70,7 +70,15 @@ zh_url: /academy/power-electronics/conducted-emi-and-filter-design-zh/
 设脉冲的最大值为 $$I$$（A），在周期 $$T$$ 中持续 $$t_{on}$$，开关沿历时 $$t_e$$（均为 s）。它在频率 $$f$$（Hz）处的谐波幅值 $$\hat{I}$$ 不超过
 
 $$
-\hat{I}(f) \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)\min\!\left(1, \frac{1}{\pi f t_e}\right)
+\hat{I}(f)
+$$
+
+$$
+{} \le 2 I\,\frac{t_{on}}{T}\,\min\!\left(1, \frac{1}{\pi f t_{on}}\right)
+$$
+
+$$
+{} \times \min\!\left(1, \frac{1}{\pi f t_e}\right)
 $$
 
 开关沿假设为 40 ns 时，这条包络先是平的，63.7 kHz 以上每十倍频程下降 20 dB，7.96 MHz 以上每十倍频程下降 40 dB。
@@ -120,7 +128,11 @@ $$
 串联的电感 $$L_f$$ 和跨接在两条线之间的电容 $$C_f$$ 对噪声电压分压。在它们的转折频率 $$f_c$$ 以上，衰减每十倍频程上升 40 dB：
 
 $$
-f_c = \frac{1}{2\pi\sqrt{L_f C_f}}, \qquad A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
+f_c = \frac{1}{2\pi\sqrt{L_f C_f}}
+$$
+
+$$
+A(f) \approx 40\log_{10}\frac{f}{f_c}\ \mathrm{dB}
 $$
 
 频率为 $$f_h$$、需要衰减 $$A$$ 的谐波要求 $$f_c \le f_h / 10^{A/40}$$。噪声随频率下降，衰减随频率上升，所以起决定作用的是范围内最低的那次谐波。

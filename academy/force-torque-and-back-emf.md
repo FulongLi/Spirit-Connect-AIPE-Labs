@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/magnetic-circuits-and-inductance/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/machine-fundamentals/force-torque-and-back-emf.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: fd9c4b09723411a6112ab55a442512a55be85a3475666fc66250e6145518d456
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 7e4b0192315d74d3ac38fe92ea7f982475037bbb941de863138e7891c42fd25f
 title: 'Force, torque and back-EMF: one coil in a field'
 track: machine-fundamentals
 translation_status: original
@@ -71,7 +71,11 @@ A conductor of length $$l$$ (m) that carries a current $$i$$ (A) across a field 
 With the coil on a rotor of radius $$r$$ (m), and the plane of the coil at the angle $$\theta$$ from the field, the torque $$T$$ (N m) is
 
 $$
-T = 2\,N B\,l\,r\,\cos\theta \cdot i = K\cos\theta \cdot i
+T = 2\,N B\,l\,r\,\cos\theta \cdot i
+$$
+
+$$
+{} = K\cos\theta \cdot i
 $$
 
 $$K = 2NBlr$$ is the largest flux linkage of the coil, in Wb: turns times flux density times the area $$2rl$$ of the coil.

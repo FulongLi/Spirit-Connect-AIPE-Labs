@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-systems/synchronous-generator-in-the-network-zh/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/dc-and-ac-machines/synchronous-machine-field-and-reluctance-torque.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: b3929a4530132cffe49a7032b48984f80850cce44d8fd4bab3af25486df2fb15
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 458cdee33ef138e9ade6e3d5efbd1c96be389dbcf30a7072ecdb005e903864b4
 title: 同步电机：与旋转磁场同步的转子
 track: dc-and-ac-machines
 translation_status: machine-translation
@@ -108,7 +108,11 @@ d 轴沿转子磁场的方向，q 轴超前它四分之一周。隐极转子在�
 设极对数为 $$p$$，电压大小不变，不计绕组电阻，转矩为
 
 $$
-T = \frac{3p}{2\omega}\left[\frac{E V}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\right]
+T = \frac{3p}{2\omega}\Bigl[\frac{E V}{X_d}\sin\delta
+$$
+
+$$
+{} + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta\Bigr]
 $$
 
 第一项是励磁转矩，也就是电网模型的功角特性。第二项不需要转子磁场：它就是[力、转矩与反电动势：磁场中的一个线圈](/academy/machines-and-drives/force-torque-and-back-emf-zh/)中的磁阻转矩。

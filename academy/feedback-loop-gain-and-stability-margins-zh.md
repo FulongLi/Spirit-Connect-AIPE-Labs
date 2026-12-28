@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/foundations/transfer-functions-and-bode-plots-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/signals/feedback-loop-gain-and-stability-margins.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 2cb19e159e632bba42333f7edbae9b40bc8f06e4d80b70cd09335c73bfc8b9f5
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 4977e565a847b3f01b4b21c99c24b68b2f431129e101b2be8175dba7ede2824d
 title: 反馈、环路增益与稳定裕度
 track: signals-and-control
 translation_status: machine-translation
@@ -65,7 +65,11 @@ zh_url: /academy/foundations/feedback-loop-gain-and-stability-margins-zh/
 参考值 $$r$$ 是想要的量，输出 $$y$$ 是测得的量。增益为 $$A$$ 的前向通道作用在两者之差上，输出的一部分 $$\beta$$ 被反馈回来：$$y = A\,(r - \beta y)$$。绕环路一圈的乘积 $$T = A\beta$$ 就是环路增益；比较点的负号不计入其中。
 
 $$
-\frac{y}{r} = \frac{A}{1 + T} = \frac{1}{\beta}\cdot\frac{T}{1 + T}, \qquad \frac{e}{r} = \frac{1}{1 + T}
+\frac{y}{r} = \frac{A}{1 + T} = \frac{1}{\beta}\cdot\frac{T}{1 + T}
+$$
+
+$$
+\frac{e}{r} = \frac{1}{1 + T}
 $$
 
 第一个比值是闭环增益，它不是环路增益；$$e = r - \beta y$$ 是误差。本课的环路把输出直接反馈回来，即 $$\beta = 1$$，前向通道由一个积分控制器、一个纯延迟和一个只有一个极点的被控对象组成：
@@ -119,7 +123,11 @@ $$
 其中没有延迟；它的相位（以度为单位）是
 
 $$
-\angle T(j\omega) = -90^\circ - \arctan\frac{\omega}{\omega_p} - \omega T_d\cdot\frac{180^\circ}{\pi}
+\angle T(j\omega) = -90^\circ - \arctan\frac{\omega}{\omega_p}
+$$
+
+$$
+{} - \omega T_d\cdot\frac{180^\circ}{\pi}
 $$
 
 增益裕度在相位为 −180° 的频率处读：它是该处的环路增益低于 0 dB 的分贝数。对本课这样的环路，稳定时两个裕度都是正的。注意单位：$$\omega = 2\pi f$$ 的单位是 rad/s，$$f$$ 的单位是 Hz；分贝值是电压之比取 $$20\log_{10}$$。

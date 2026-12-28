@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/power-electronics/single-phase-inverter-and-pwm/
 render_with_liquid: false
 source_path: curriculum/power-electronics/ac-dc-and-dc-ac/output-filters-l-lc-lcl.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 7be0a90cff2b11c66d0438c7884b7e0a6fb1d0e448132655ffb09a658b270375
 title: 'Output filters: L, LC and LCL'
 track: ac-dc-and-dc-ac

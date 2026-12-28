@@ -31,7 +31,7 @@ prerequisite_links:
   url: /academy/foundations/rlc-circuits-and-resonance/
 render_with_liquid: false
 source_path: curriculum/foundations/signals/transfer-functions-and-bode-plots.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 204729714b297771a870c452ff5cd8d2658a1a9bf0d1f9a3125876159d17facd
 title: Transfer functions and Bode plots
 track: signals-and-control

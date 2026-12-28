@@ -29,7 +29,7 @@ prerequisite_links:
   url: /academy/power-electronics/voltage-mode-control-and-compensator-design/
 render_with_liquid: false
 source_path: curriculum/power-electronics/modelling-and-control/current-mode-control.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 421e6b6e66d70cb5ba456906a89edb5ff5f4e554ddb65f5d63fbfe00e428dc1d
 title: Current-mode control
 track: modelling-and-control

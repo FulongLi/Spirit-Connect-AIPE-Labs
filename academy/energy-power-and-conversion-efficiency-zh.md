@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/energy-conversion/energy-power-and-conversion-efficiency.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 1f17400cef437a6f6ef37c7ece40804bfbb91b1ead967696b2a774c3720c72c7
 title: 能量、功率与效率：衡量一个电源能提供多少
 track: energy-conversion

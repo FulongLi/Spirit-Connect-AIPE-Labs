@@ -30,7 +30,7 @@ prerequisite_links:
   url: /academy/power-systems/three-phase-fundamentals/
 render_with_liquid: false
 source_path: curriculum/power-systems/ac-power-networks/per-unit-network-and-single-line-diagram.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: d8ca8a120c7a916f290b226e330b642067c1ebb027a5dc8efd85f6d682c43c19
 title: 'The network in per unit: from single-line diagram to impedance diagram'
 track: ac-power-networks

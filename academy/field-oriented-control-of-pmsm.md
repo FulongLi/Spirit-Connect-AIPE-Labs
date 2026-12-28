@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/machines-and-drives/dc-drive-with-cascaded-control/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/field-oriented-control-of-pmsm.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 5c63c20ef82e1fdaec7cf6432e0b68eb0e94f7ec7f79a9ff70a48dd69bb4fba7
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: b2a5085ce578e0a25deece9321d2fc36b3bc5ffa5b9da2b3249f8348e169d961
 title: Field-oriented control of the permanent-magnet machine
 track: drives-and-control
 translation_status: original
@@ -88,14 +88,25 @@ The reference of $$i_d$$ is zero here; which $$i_d$$ serves the machine best is 
 With the resistance $$R$$ (Ω), the inductances $$L_d$$ and $$L_q$$ (H) and the electrical angular frequency $$\omega = p\,\omega_\mathrm{m}$$ (rad/s), with $$\omega_\mathrm{m}$$ that of the shaft, the voltages (V) are
 
 $$
-v_d = R\,i_d + L_d\,\frac{di_d}{dt} - \omega L_q\,i_q, \qquad
+v_d = R\,i_d + L_d\,\frac{di_d}{dt} - \omega L_q\,i_q
+$$
+
+$$
 v_q = R\,i_q + L_q\,\frac{di_q}{dt} + \omega\,(L_d\,i_d + \psi)
 $$
 
 Without the terms in $$\omega$$ each axis is the plant $$1/(R + sL)$$ of the dq lesson, whose rule gives the gains for a crossover $$f_{ci}$$ (Hz):
 
 $$
-K_{p,d} = 2\pi f_{ci}\,L_d, \qquad K_{p,q} = 2\pi f_{ci}\,L_q, \qquad K_i = 2\pi f_{ci}\,R
+K_{p,d} = 2\pi f_{ci}\,L_d
+$$
+
+$$
+K_{p,q} = 2\pi f_{ci}\,L_q
+$$
+
+$$
+K_i = 2\pi f_{ci}\,R
 $$
 
 For 502.5 Hz they are 18.9 Ω, 31.6 Ω and 1579 Ω/s. Of the 90° of an integrator the delay of sampling and PWM leaves 62.8° on both axes.

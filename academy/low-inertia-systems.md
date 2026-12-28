@@ -30,8 +30,8 @@ prerequisite_links:
   url: /academy/power-electronics/input-filter-design-and-loop-interaction/
 render_with_liquid: false
 source_path: curriculum/power-systems/modern-grids/low-inertia-systems.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 3679fb2be13ec13cdd3181b3721aee4362365aba56c4b8b60c8170399166c6fc
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 9bfcf5eba48d2a021859938c14f4528b4f788d6021d4dafb77dda28cefba59ae
 title: 'Converter-dominated grids: less inertia, less fault current'
 track: modern-grids
 translation_status: original
@@ -78,7 +78,11 @@ The machines keep the generator set's data on their own rating: an inertia const
 Only the machines store kinetic energy, so the system's inertia constant on the whole rating, $$H_{sys}$$ in s, falls with their share. The frequency lesson gives the first rate of change of the frequency $$f$$, in Hz, after a step $$\Delta P$$, in W, at the nominal frequency $$f_0$$:
 
 $$
-H_{sys} = (1-s)\,H, \qquad \frac{df}{dt} = -\frac{\Delta P\,f_0}{2\,(1-s)\,H\,S}
+H_{sys} = (1-s)\,H
+$$
+
+$$
+\frac{df}{dt} = -\frac{\Delta P\,f_0}{2\,(1-s)\,H\,S}
 $$
 
 The rate grows as $$1/(1-s)$$: at 50 % it is −8.33 Hz/s. The fault current at bus 2, $$I_f$$ in A (RMS, symmetrical, first cycles), is what each kind gives for its share:

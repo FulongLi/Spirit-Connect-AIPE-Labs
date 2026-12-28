@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients/
 render_with_liquid: false
 source_path: curriculum/foundations/electromagnetism/magnetic-circuits-and-inductance.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: e01c685f79db96e15c021e4136b73a06de74148ec3f55ce1ef50fa883f3020a2
 title: Magnetic circuits, inductance and saturation
 track: magnetism-and-measurement

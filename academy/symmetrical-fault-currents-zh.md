@@ -35,8 +35,8 @@ prerequisite_links:
   url: /academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/
 render_with_liquid: false
 source_path: curriculum/power-systems/network-analysis/symmetrical-fault-currents.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: c3d56293f17a5781381ef1f816211db36762bb95d4d5358811505c45c0204fcc
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 26203870f65a2e20c932b424ec9ba4bd2dcc8c170bd91a512d743cb195c729e3
 title: 三相短路与短路容量
 track: network-analysis
 translation_status: machine-translation
@@ -109,7 +109,15 @@ $$
 这条路径是串联的电阻和电感，而电感中的电流不能突变：这就是[电容、电感与 RC/RL 暂态](/academy/foundations/capacitors-inductors-and-rc-rl-transients-zh/)中的 R-L 暂态。不管正弦量在那一瞬间要求什么值，电流都从故障前的值（这里是零）开始。两者之差由一个衰减的非周期分量（直流分量）补上：
 
 $$
-i(t) = \sqrt{2}\,I_{sc}\left[\sin(\omega t + \theta) - \sin\theta\,e^{-t/\tau}\right], \qquad \tau = \frac{x}{\omega r}
+i(t) = \sqrt{2}\,I_{sc}\bigl[\sin(\omega t + \theta)
+$$
+
+$$
+{} - \sin\theta\,e^{-t/\tau}\bigr]
+$$
+
+$$
+\tau = \frac{x}{\omega r}
 $$
 
 $$\omega$$ 等于 $$2\pi$$ 乘以 50 Hz，$$\theta$$ 是短路瞬间周期分量 $$\sqrt{2}\,I_{sc}\sin(\omega t + \theta)$$ 的相位。时间常数 $$\tau$$（单位 s）等于路径的电感除以电阻。$$\theta = \pm 90°$$ 时非周期分量的绝对值最大，$$\theta = 0$$ 时没有非周期分量，而且三相各不相同。

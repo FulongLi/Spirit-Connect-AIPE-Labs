@@ -32,7 +32,7 @@ prerequisite_links:
   url: /academy/power-systems/lines-and-cables-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/grid-integration-and-systems/hosting-capacity-and-voltage-rise.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
 source_sha256: 089ec929b2e1551ff5907462e1f6672bd36b42e45b2d109923ea9f7ee410a106
 title: 电压抬升与承载力：一条馈线能接纳多少
 track: grid-integration-and-systems

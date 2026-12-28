@@ -31,8 +31,8 @@ prerequisite_links:
   url: /academy/foundations/rates-areas-and-first-order-equations-zh/
 render_with_liquid: false
 source_path: curriculum/foundations/computation/numerical-integration-of-circuit-equations.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: ab66664b1b1e01a404010beb363801458d411112d2e26257a9eca63d3021340b
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: ad6713b1bccb98df3bd76ba8a639b5dc8213a084b8dbf49b1fc03c2ed88201ac
 title: 电路方程的数值积分
 track: computation
 translation_status: machine-translation
@@ -89,7 +89,11 @@ $$
 中点法沿当前斜率走半步，取那里的斜率，再用这个斜率走完整步：
 
 $$
-v_{n+1} = v_n + \Delta t\,\frac{V - v_{n+1/2}}{\tau}, \qquad v_{n+1/2} = v_n + \frac{\Delta t}{2}\,\frac{V - v_n}{\tau}
+v_{n+1} = v_n + \Delta t\,\frac{V - v_{n+1/2}}{\tau}
+$$
+
+$$
+v_{n+1/2} = v_n + \frac{\Delta t}{2}\,\frac{V - v_n}{\tau}
 $$
 
 在图 3 的对数坐标上，前向欧拉法的误差沿斜率为 1.02 的直线变化，中点法的误差沿斜率为 2.04 的直线变化。它们接近 1 和 2；多出的部分来自最粗的几个步长。

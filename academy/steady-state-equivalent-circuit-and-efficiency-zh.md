@@ -29,8 +29,8 @@ prerequisite_links:
   url: /academy/power-electronics/switching-cells-and-steady-state-balance-zh/
 render_with_liquid: false
 source_path: curriculum/power-electronics/dc-dc-conversion/steady-state-equivalent-circuit-and-efficiency.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 12c14b34ead01197dae8d2234146deb1a99631e5eded51afc0e67c7a875799ba
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: c44d3f1d0c70f49979aa8e3c900475d6a88e2f4e6ca85917c9fa80fe96509f43
 title: 稳态等效电路：计入损耗的变比
 track: dc-dc-conversion
 translation_status: machine-translation
@@ -101,7 +101,11 @@ $$
 现在电源在低压端口，负载 $$R_h$$ 在另一端。电流方向反了过来，压降也换到另一边：$$V_{low} = (1 - D_{low})\,V_{high} + r\,I$$，其中 $$D_{low} = 1 - D$$ 是下管的占空比。高压端口的电荷平衡给出 $$(1 - D_{low})\,I = V_{high}/R_h$$，两式合起来得到
 
 $$
-V_{high} = \frac{V_{low}}{1 - D_{low}} \cdot \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
+V_{high} = \frac{V_{low}}{1 - D_{low}}
+$$
+
+$$
+{} \cdot \frac{1}{1 + \dfrac{r}{(1 - D_{low})^2 R_h}}
 $$
 
 第一个因子是理想变比。第二个因子小于一，而且占空比越大它越小，因为电流比电压涨得更快。所以变比有一个最大值，

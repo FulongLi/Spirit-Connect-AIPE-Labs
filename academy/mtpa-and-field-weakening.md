@@ -28,8 +28,8 @@ prerequisite_links:
   url: /academy/machines-and-drives/field-oriented-control-of-pmsm/
 render_with_liquid: false
 source_path: curriculum/machines-and-drives/drives-and-control/mtpa-and-field-weakening.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 3868cad780c16f11e29da2bf77b9e92149e5798c4916d2cb32e0102ad6271546
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: e774312a27c3f67aaf2d5ff71a90c370cc1aa89255206f5c9f676966c00e232e
 title: 'More torque per ampere, more speed per volt: MTPA and field weakening'
 track: drives-and-control
 translation_status: original
@@ -62,7 +62,11 @@ The current of the inverter allows 22.68 A: a circle round the origin.
 Its DC link of 800 V allows 461.9 V per phase, the end of the linear range ([More from the same DC bus: third-harmonic injection and space-vector modulation](/academy/power-electronics/third-harmonic-injection-and-svm/)). In steady state and without resistance, the dq model turns that into
 
 $$
-(L_d\,i_d + \psi)^2 + (L_q\,i_q)^2 \le \left(\frac{V_\text{max}}{\omega}\right)^2
+(L_d\,i_d + \psi)^2 + (L_q\,i_q)^2
+$$
+
+$$
+{} \le \left(\frac{V_\text{max}}{\omega}\right)^2
 $$
 
 That is an ellipse round $$i_d = -\psi/L_d$$ = −41.7 A. Its half-axes, 36.8 A and 22.1 A at 5000 rpm, shrink in inverse proportion to the electrical frequency $$\omega$$. The lab adds the resistance, which shifts the curve slightly.
@@ -82,7 +86,11 @@ $$
 Because $$L_q > L_d$$, a negative $$i_d$$ adds torque. Put a current $$I$$ at an angle $$\beta$$ ahead of the q axis, $$i_d = -I\sin\beta$$ and $$i_q = I\cos\beta$$. Setting $$dT/d\beta = 0$$ gives the MTPA angle:
 
 $$
-\sin\beta = \frac{-\psi + \sqrt{\psi^2 + 8\,(L_q - L_d)^2 I^2}}{4\,(L_q - L_d)\,I}
+\sin\beta
+$$
+
+$$
+{} = \frac{-\psi + \sqrt{\psi^2 + 8\,(L_q - L_d)^2 I^2}}{4\,(L_q - L_d)\,I}
 $$
 
 At the limit current the angle is 17.4°. The pair −6.77 A, 21.65 A gives 36.0 N m, against 34.0 N m on the q axis alone: 32.5 N m from the magnets and 3.5 N m of reluctance torque.

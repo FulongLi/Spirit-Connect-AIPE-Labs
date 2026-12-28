@@ -36,8 +36,8 @@ prerequisite_links:
   url: /academy/power-electronics/two-level-inverter-switching-states-zh/
 render_with_liquid: false
 source_path: curriculum/renewable-energy/wind-energy/wind-generator-and-converter-concepts.zh-CN.md
-source_revision: 722444960635c33e489f3824bd6e8e583f67ecc6
-source_sha256: 8f8b07095fc389ae7e9f565ba0c5ca6fb341324c7217aff8537cb610d9b32ee9
+source_revision: 1138cef2107fec11c1fd70a790a4bed8ea9b878a
+source_sha256: 0f758a6ecf69c508789df9d2aa78e150a4005d6c6c3feecae6ddf06085004cb9
 title: 风力发电机及其变换器
 track: wind-energy
 translation_status: machine-translation
@@ -92,7 +92,11 @@ zh_url: /academy/renewable-energy/wind-generator-and-converter-concepts-zh/
 转差率 $$s$$ 是转速 $$n$$ 低于同步转速 $$n_s$$ 的差距，用同步转速的份额表示：$$s = 1 - n/n_s$$，低于同步转速时为正，高于时为负。在感应电机里，穿过气隙的功率按转差率分配，见[感应电机：转差率与等效电路](/academy/machines-and-drives/induction-machine-slip-and-equivalent-circuit-zh/)：设定子功率为 $$P_s$$，转子回路通过的功率为
 
 $$
-P_r = -s\,P_s, \qquad P = P_s + P_r = (1 - s)\,P_s
+P_r = -s\,P_s
+$$
+
+$$
+P = P_s + P_r = (1 - s)\,P_s
 $$
 
 这里不计损耗，指的是电机内部的损耗，$$P$$ 取课程风力机在该风速下的电功率。高于同步转速时转差率为负，转子回路和定子一起向电网送出功率。低于同步转速时，转子回路从电网吸收功率，定子通过的功率比风力机给出的还多。
