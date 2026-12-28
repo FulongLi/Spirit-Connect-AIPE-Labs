@@ -44,8 +44,8 @@ categories:
     url: /hub/tools/
     title: {en: "Tools & Agents", zh: "工具与智能体"}
     summary:
-      en: "Tools and AI agents for circuit, magnetics and thermal design, simulation, CAD, PCB layout, schematics and research writing."
-      zh: "用于电路、磁性元件与热设计、仿真、CAD、PCB、原理图和科研写作的工具与 AI 智能体。"
+      en: "Tools and AI agents for circuit, magnetics and thermal design, simulation, CAD, PCB layout, electrical drawings and research writing."
+      zh: "用于电路、磁性元件与热设计、仿真、CAD、PCB、电气绘图和科研写作的工具与 AI 智能体。"
   - key: workflows
     url: /hub/workflows/
     title: {en: "Workflows", zh: "工作流"}
@@ -259,7 +259,7 @@ artifacts:
 
   # ── Tools & Agents ──
   - registry: aipe.sketch
-    zh_summary: "把显式的电路中间表示（Circuit IR）渲染为经过连接性检查、带来源记录的 SVG 原理图。"
+    zh_summary: "面向电力电子与电力工程的绘图工具：把明确的描述画成 SVG 电路原理图、单线图、控制框图和相量图；每张图都从图面读回并与描述核对，附验证报告和来源记录；可作为 Codex 和 Claude Code 插件安装。"
     category: tools
     domains: [converters]
     featured: 3
@@ -267,11 +267,11 @@ artifacts:
       thumb: pthumb-sketcher.html
       thumb_note: {en: "A buck converter schematic it drew.", zh: "它画出的 Buck 变换器原理图。"}
       line:
-        en: "Turns a circuit description into a clean SVG schematic and checks that the drawing matches it."
-        zh: "把电路描述画成整洁的 SVG 原理图，并检查图与描述一致。"
+        en: "Draws schematics, single-line, control block and phasor diagrams from a description, and checks each drawing against it."
+        zh: "根据描述画出电路原理图、单线图、控制框图和相量图，并逐张检查图与描述一致。"
       summary:
-        en: "Generate clear and structured electrical schematics automatically."
-        zh: "自动生成清晰、结构化的电路原理图。"
+        en: "Draw circuit schematics, single-line diagrams, control block diagrams and phasor diagrams from a description."
+        zh: "根据描述绘制电路原理图、单线图、控制框图和相量图。"
     links:
       - url: /resources/ai-agent-team/aipe-sketch/
         localised: true

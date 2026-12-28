@@ -666,98 +666,101 @@ pfig-semidb-sample:
   kind: computed
   script: tools/figures/semiconductor_database.py
   command: aipe-devices devices --query C3M0040120K
+pfig-sketcher-block-cascaded-speed-current:
+  capability: aipe.sketch
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples block_cascaded_speed_current --ir-only -o ir; aipe-sketcher render ir/block_cascaded_speed_current.json -o out --style light; aipe-sketcher render ir/block_cascaded_speed_current.json -o narrow --style light --width-px 284
+  file: assets/project-figures/sketcher/block_cascaded_speed_current.svg
+  sha256: 1ec8ecdcc59ac9d8534e0a609c7dc0042e95e5a32582cc04166350b56e7d10d8
+  narrow_file: assets/project-figures/sketcher/block_cascaded_speed_current.narrow.svg
+  narrow_sha256: 19f4e76e9181df7a440e969f1ee7f02830da5c46d22d9f54dc898b676637d71c
+  origin:
+    en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
+    zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
 pfig-sketcher-buck:
   capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
   kind: computed
   script: tools/figures/sketcher.py
-  command: aipe-sketcher examples buck --ir-only -o ir; aipe-sketcher render ir/buck.json -o out
+  command: aipe-sketcher examples buck --ir-only -o ir; aipe-sketcher render ir/buck.json -o out --style light
   file: assets/project-figures/sketcher/buck.svg
-  sha256: 8422be07a3f1a7c70a633e0e184166944ee32bdd41db9d3e29b34accae096f28
+  sha256: 6e2afad568ddcb19dec20d6a5c76ef1aa4c99f6cea02b4998efdeb26b4a8972f
   origin:
-    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
-    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
-pfig-sketcher-dab:
-  capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
-  kind: computed
-  script: tools/figures/sketcher.py
-  command: aipe-sketcher examples dab --ir-only -o ir; aipe-sketcher render ir/dab.json -o out
-  file: assets/project-figures/sketcher/dab.svg
-  sha256: e3da9cc61263096bbb43a9d5c187023a7100fef3289fb7d8706f909dd7b3c452
-  origin:
-    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
-    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
+    en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
+    zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
 pfig-sketcher-llc-resonant:
   capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
   kind: computed
   script: tools/figures/sketcher.py
-  command: aipe-sketcher examples llc_resonant --ir-only -o ir; aipe-sketcher render ir/llc_resonant.json -o out
+  command: aipe-sketcher examples llc_resonant --ir-only -o ir; aipe-sketcher render ir/llc_resonant.json -o out --style light; aipe-sketcher render ir/llc_resonant.json -o narrow --style light --width-px 284
   file: assets/project-figures/sketcher/llc_resonant.svg
-  sha256: a1d779b788c10b828d47a8bb59bf8bc06a79a497fdb18f4c22d88b0659069114
+  sha256: 2216ddbb9a3966a2d95064ec840333ea28b91ece7901dcc6f3bbc37d7e27be58
+  narrow_file: assets/project-figures/sketcher/llc_resonant.narrow.svg
+  narrow_sha256: c1cd7cdf0b79360f979a7098c963e6638efdd99e43aa8e014bbf93646b331b7a
   origin:
-    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
-    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
+    en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
+    zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
+pfig-sketcher-phasor-line-voltage-drop:
+  capability: aipe.sketch
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples phasor_line_voltage_drop --ir-only -o ir; aipe-sketcher render ir/phasor_line_voltage_drop.json -o out --style light; aipe-sketcher render ir/phasor_line_voltage_drop.json -o narrow --style light --width-px 284
+  file: assets/project-figures/sketcher/phasor_line_voltage_drop.svg
+  sha256: d0d1dfe84d268f73ca062868cd5d0dcaff6f1dcced9e8262c52694522d9aadd6
+  narrow_file: assets/project-figures/sketcher/phasor_line_voltage_drop.narrow.svg
+  narrow_sha256: c8ce90129ebe8aced3be1aa8026f4786bf6501e8ccd5f7c9a92fd357be47782c
+  origin:
+    en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
+    zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
+pfig-sketcher-readback:
+  capability: aipe.sketch
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
+  kind: computed
+  script: tools/figures/sketcher.py
+  command: aipe-sketcher examples --all --ir-only -o ir; aipe-sketcher render ir/<name>.json -o out --style light
+  values:
+    kinds_of_drawing: 4
+    examples: 38
+    examples_read_back: 38
+    examples_by_kind:
+      converter: 24
+      single_line: 4
+      block: 5
+      phasor: 5
 pfig-sketcher-sample:
   capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
   kind: computed
   script: tools/figures/sketcher.py
-  command: aipe-sketcher render ir/dab.json -o out
-pfig-sketcher-scores:
+  command: aipe-sketcher render ir/single_line_feeder_protection.json -o out --style light
+pfig-sketcher-single-line-feeder-protection:
   capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
   kind: computed
   script: tools/figures/sketcher.py
-  command: aipe-sketcher examples --all --ir-only -o ir; aipe-sketcher render ir/<name>.json -o out
-  values:
-    reference_circuits: 14
-    all_pass_connectivity: true
-    lowest_score: 96
-    highest_score: 100
-    dab_components: 23
-    dab_nets: 16
-    dab_score: 97
-    dab_candidates_evaluated: 12
-    scores:
-    - circuit: Twin Shunt Branches
-      score: 100
-    - circuit: Transformer Between Networks
-      score: 100
-    - circuit: Inductive branch
-      score: 100
-    - circuit: Boost Converter
-      score: 99
-    - circuit: Half Bridge
-      score: 99
-    - circuit: Full Bridge
-      score: 99
-    - circuit: Series R-L-C Chain
-      score: 99
-    - circuit: Buck Converter
-      score: 98
-    - circuit: Three-Phase Two-Level Inverter
-      score: 98
-    - circuit: Three Repeated Legs
-      score: 98
-    - circuit: Parallel R-C Block
-      score: 98
-    - circuit: Isolated passive network
-      score: 98
-    - circuit: Dual Active Bridge
-      score: 97
-    - circuit: LLC Resonant Converter
-      score: 96
+  command: aipe-sketcher examples single_line_feeder_protection --ir-only -o ir; aipe-sketcher render ir/single_line_feeder_protection.json -o out --style light; aipe-sketcher render ir/single_line_feeder_protection.json -o narrow --style light --width-px 284
+  file: assets/project-figures/sketcher/single_line_feeder_protection.svg
+  sha256: 977a2af0e4c7034a86cc592224c71f4acb7dc0bfdd1e08baf733186b323e0f46
+  narrow_file: assets/project-figures/sketcher/single_line_feeder_protection.narrow.svg
+  narrow_sha256: c885ef456e94fbd949cf50619be4e1c3af144486678d9fca994419b147bedb23
+  origin:
+    en: Drawn here by AIPE-Sketcher v0.4.0 from its own example. Click for full size.
+    zh: 由 AIPE-Sketcher v0.4.0 根据它自带的例子在本站绘制。点击看原图。
 pfig-sketcher-start:
   capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
   kind: released_output
   script: tools/figures/sketcher.py
   source: README.md
@@ -771,18 +774,6 @@ pfig-sketcher-start:
       commands:
       - codex plugin marketplace add FulongLi/AIPE-Sketcher
       - codex plugin add aipe-sketcher@aipe-sketcher
-pfig-sketcher-three-phase-inverter:
-  capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
-  kind: computed
-  script: tools/figures/sketcher.py
-  command: aipe-sketcher examples three_phase_inverter --ir-only -o ir; aipe-sketcher render ir/three_phase_inverter.json -o out
-  file: assets/project-figures/sketcher/three_phase_inverter.svg
-  sha256: 4dc15671efa141aa6cb72e12ecd0ed7a74a7f475a471360447411e739a211f4d
-  origin:
-    en: Drawn here by AIPE-Sketcher at commit 7e0539d from its own reference circuit. The check shows that the drawing matches the circuit description, not that the circuit is correct or safe. Click for full size.
-    zh: 由 AIPE-Sketcher at commit 7e0539d 根据它自带的参考电路在本站绘制。检查只说明图与电路描述一致，不说明电路正确或安全。点击看原图。
 pfig-skills-access:
   capability: aipe.simulation-skills
   release: v0.3.1
@@ -943,11 +934,11 @@ pthumb-simulation-skills:
   command: python scripts/list_skills.py
 pthumb-sketcher:
   capability: aipe.sketch
-  release: null
-  commit: 7e0539d68bff134b6f731efede46652e0966c9c9
+  release: v0.4.0
+  commit: 21b393ed5216a3c366598681efb5471d06997a68
   kind: computed
   script: tools/figures/sketcher.py
-  command: aipe-sketcher render ir/buck.json -o out
+  command: aipe-sketcher render ir/buck.json -o out --style light
 pthumb-thermal-design:
   capability: aipe.thermal-design
   release: v0.3.2

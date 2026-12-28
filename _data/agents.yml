@@ -40,12 +40,12 @@
   video: /videos/AIPE-Sketcher-Quick-Start-v0.2.0.mp4
   video_poster: /images/general/aipe-sketcher-quick-start-v0.2.0-poster.jpg
   summary:
-    en: "Turn circuit descriptions into clear, electrically checked SVG schematics, with a JSON validation report."
-    zh: "把电路描述转换为清晰、经过电气检查的 SVG 原理图，并附带 JSON 验证报告。"
+    en: "Turn a description into a schematic, single-line, control block or phasor diagram as SVG, each read back and checked, with a JSON report."
+    zh: "把描述画成 SVG 电路原理图、单线图、控制框图或相量图，每张图都经过回读核对，并附带 JSON 报告。"
   prompt:
     en: "Using AIPE Sketcher, generate a Dual Active Bridge converter schematic, validate the electrical connections, and export the result as SVG."
     zh: "使用 AIPE Sketcher 生成双有源桥（DAB）变换器原理图，验证电气连接，并将结果导出为 SVG。"
-  # docs/plugins.md documents the Codex and Claude Code plugin installs (v0.2.0).
+  # docs/plugins.md documents the Codex and Claude Code plugin installs.
   install:
     url: https://github.com/FulongLi/AIPE-Sketcher/blob/main/docs/plugins.md
     label:
@@ -54,7 +54,7 @@
     plugin:
       marketplace: FulongLi/AIPE-Sketcher
       id: aipe-sketcher@aipe-sketcher
-  # MIT since AIPE-Sketcher main 7e0539d (2026-12-12); the tag v0.2.0 predates it.
+  # MIT since AIPE-Sketcher main 7e0539d (2026-12-12), so in v0.4.0; the tag v0.2.0 predates it.
   # The bundled CC0 symbol sheet is separate.
   licence:
     url: https://github.com/FulongLi/AIPE-Sketcher/blob/main/LICENSE

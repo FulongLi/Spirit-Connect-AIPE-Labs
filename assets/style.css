@@ -2321,6 +2321,10 @@ img { max-width: 100%; height: auto; }
 .pj-board-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .pj-shot a { display: grid; place-items: center; height: 340px; }
 .pj-shot img { display: block; width: auto; max-width: 100%; max-height: 340px; color-scheme: light; }
+.pj-shot picture { display: contents; }
+.pj-shot.is-wide { grid-column: 1 / -1; } .pj-shot.is-wide a { height: auto; } .pj-shot.is-wide img { width: 100%; max-width: 900px; max-height: none; }
+@media (min-width: 761px) { .pj-shot.is-tall a { height: 480px; } .pj-shot.is-tall img { width: 100%; height: 480px; max-height: none; object-fit: contain; } }
+.pj-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 8px; margin-top: 12px; }
 .pj-flow-frame { position: relative; }
 .pj-flow-frame img { display: block; width: 100%; height: auto; color-scheme: light; }
 .pj-flow-mark { position: absolute; border: 2px solid var(--af-accent); border-radius: 10px; background: rgba(245,213,74,.16); pointer-events: none; top: 15.9%; height: 19.2%; width: 14.5%; }

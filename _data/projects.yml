@@ -366,44 +366,47 @@ sketcher:
   video_alt:
     en: "AIPE Sketcher Quick Start tutorial (99 seconds, captions, no sound): install the plugin, describe a circuit, get a schematic."
     zh: "AIPE Sketcher 快速入门教程（99 秒，带字幕，无声音）：安装插件、描述电路、获得原理图。"
+  video_note:
+    en: "It shows version 0.2.0, which drew circuit schematics only."
+    zh: "视频演示的是 0.2.0 版，当时只能画电路原理图。"
   what:
-    en: "Turns a circuit description into a clean SVG schematic and checks that the drawing is wired exactly as the description says."
-    zh: "把电路描述画成整洁的 SVG 原理图，并检查图上的连线与描述完全一致。"
+    en: "Draws circuit schematics, single-line diagrams, control block diagrams and phasor diagrams from a description that says what is connected, never where it goes. It reads each drawing back and does not write one that differs from the description."
+    zh: "根据只说明“什么相连”、从不说明“放在哪里”的描述，画出电路原理图、单线图、控制框图和相量图。每张图画完都会回读；与描述不一致的图不会写出。"
   numbers:
-    - {figure: pfig-sketcher-scores, key: reference_circuits, label: {en: "reference circuits built in", zh: "个内置参考电路"}}
-    - {figure: pfig-sketcher-scores, key: dab_components, label: {en: "components in its dual-active-bridge drawing", zh: "个元件在它画的双有源桥图中"}}
-    - {figure: pfig-sketcher-scores, key: dab_candidates_evaluated, label: {en: "layouts tried for that drawing", zh: "种版面方案被比较"}}
+    - {figure: pfig-sketcher-readback, key: kinds_of_drawing, label: {en: "kinds of drawing", zh: "类图"}}
+    - {figure: pfig-sketcher-readback, key: examples, label: {en: "examples built in", zh: "个自带例子"}}
+    - {figure: pfig-sketcher-readback, key: examples_read_back, label: {en: "of them drawn here and passed by the read-back", zh: "个已在本站画出并通过回读"}}
   io:
-    core: {en: "layout, routing, read-back check", zh: "布局、走线、回读检查"}
+    core: {en: "placement, routing, read-back", zh: "布局、走线、回读"}
     inputs:
       - {title: {en: "A request", zh: "一句请求"}, line: {en: "plain language, to your agent", zh: "用自然语言告诉智能体"}}
-      - {title: {en: "Or a named circuit", zh: "或一个电路名称"}, line: {en: "buck, LLC, dual active bridge", zh: "Buck、LLC、双有源桥"}}
-      - {title: {en: "Or Circuit IR", zh: "或 Circuit IR"}, line: {en: "explicit JSON", zh: "明确的 JSON 描述"}}
+      - {title: {en: "Or a named example", zh: "或一个例子的名称"}, line: {en: "LLC, feeder, speed control", zh: "LLC、馈线、速度控制"}}
+      - {title: {en: "Or a JSON description", zh: "或一份 JSON 描述"}, line: {en: "what is connected, no positions", zh: "说明连接，不含位置"}}
     outputs:
-      - {title: {en: "SVG schematic", zh: "SVG 原理图"}, line: {en: "standard symbols", zh: "使用标准符号"}}
-      - {title: {en: "JSON report", zh: "JSON 报告"}, line: {en: "checks, score, assumptions", zh: "检查结果、评分、假设"}}
+      - {title: {en: "SVG drawing", zh: "SVG 图"}, line: {en: "also an edition for a phone", zh: "另有适合手机的版本"}}
+      - {title: {en: "JSON report", zh: "JSON 报告"}, line: {en: "checks, read-back, limitations", zh: "检查、回读结果、局限"}}
     sample: pfig-sketcher-sample.html
-    sample_note: {en: "Part of the real report for its dual-active-bridge drawing, produced here.", zh: "在本站生成的双有源桥原理图的真实报告的一部分。"}
+    sample_note: {en: "Part of the real report for the feeder diagram below, produced here.", zh: "在本站生成的下方馈线单线图的真实报告的一部分。"}
   can:
-    - {title: {en: "Draws the schematic", zh: "绘制原理图"}, text: {en: "Places and routes the circuit with conventional layout rules.", zh: "按常规制图规则布局和走线。"}}
-    - {title: {en: "Reads it back", zh: "回读核对"}, text: {en: "Recovers the connectivity from the drawn wires and compares it with the description.", zh: "从画出的连线反推连接关系，与电路描述比较。"}}
-    - {title: {en: "Rates the layout", zh: "版面评分"}, text: {en: "Scores alignment, crossings, spacing and symmetry, and keeps the best candidate.", zh: "对对齐、交叉、间距和对称性打分，保留最好的方案。"}}
+    - {title: {en: "Draws four kinds", zh: "绘制四类图"}, text: {en: "Schematics, single-line diagrams, control block diagrams and phasor diagrams.", zh: "电路原理图、单线图、控制框图和相量图。"}}
+    - {title: {en: "Places everything itself", zh: "自己安排版面"}, text: {en: "A description has no field for a position, a route or a colour.", zh: "描述中没有位置、走线或颜色的字段。"}}
+    - {title: {en: "Refuses what it cannot draw", zh: "画不了就拒绝"}, text: {en: "It names the part and the rule, and writes nothing.", zh: "说明是哪个部分、违反哪条规则，并且不写出文件。"}}
     - {title: {en: "Works as a plugin", zh: "作为插件使用"}, text: {en: "Codex and Claude Code plugins; standard-library Python, no API key.", zh: "Codex 和 Claude Code 插件；只用 Python 标准库，不需要 API 密钥。"}}
   case:
-    title: {en: "Run here on its own reference circuits", zh: "在本站用它自带的参考电路运行"}
-    figures: [pfig-sketcher-scores.html]
+    title: {en: "What the read-back proves", zh: "回读证明了什么"}
+    figures: [pfig-sketcher-readback.html]
   gallery:
-    title: {en: "Four schematics it drew here", zh: "它在本站画出的四张原理图"}
+    title: {en: "One drawing of each kind", zh: "每类图各一张"}
     items:
-      - {figure: pfig-sketcher-dab, title: {en: "Dual active bridge", zh: "双有源桥"}, text: {en: "Two full bridges and a transformer.", zh: "两个全桥和一个变压器。"}, alt: {en: "Schematic of a dual active bridge: a DC source and capacitor, a full bridge of four switches, a series inductor and transformer, a second full bridge, an output capacitor and a load.", zh: "双有源桥原理图：直流电源和电容、四个开关组成的全桥、串联电感和变压器、第二个全桥、输出电容和负载。"}}
-      - {figure: pfig-sketcher-llc-resonant, title: {en: "LLC resonant converter", zh: "LLC 谐振变换器"}, text: {en: "Half bridge, resonant tank, rectifier.", zh: "半桥、谐振腔、整流器。"}, alt: {en: "Schematic of an LLC resonant converter: a half bridge, a resonant capacitor and inductor, a transformer, a rectifier and an output capacitor with load.", zh: "LLC 谐振变换器原理图：半桥、谐振电容和电感、变压器、整流器，以及带负载的输出电容。"}}
-      - {figure: pfig-sketcher-three-phase-inverter, title: {en: "Three-phase inverter", zh: "三相逆变器"}, text: {en: "Three legs of two switches.", zh: "三个桥臂，每个两只开关。"}, alt: {en: "Schematic of a three-phase two-level inverter: a DC link and three legs of two switches each, with three phase outputs.", zh: "三相两电平逆变器原理图：直流母线和三个桥臂，每个桥臂两只开关，三相输出。"}}
-      - {figure: pfig-sketcher-buck, title: {en: "Buck converter", zh: "Buck 变换器"}, text: {en: "The smallest reference circuit.", zh: "最小的参考电路。"}, alt: {en: "Schematic of a buck converter: a source, a switch, a diode, an inductor, an output capacitor and a load.", zh: "Buck 变换器原理图：电源、开关、二极管、电感、输出电容和负载。"}}
+      - {figure: pfig-sketcher-llc-resonant, wide: true, title: {en: "Circuit schematic", zh: "电路原理图"}, text: {en: "An LLC resonant converter.", zh: "LLC 谐振变换器。"}, alt: {en: "Schematic of an LLC resonant converter: a half bridge, a resonant capacitor and inductor, a transformer, a rectifier and an output capacitor with load.", zh: "LLC 谐振变换器原理图：半桥、谐振电容和电感、变压器、整流器，以及带负载的输出电容。"}}
+      - {figure: pfig-sketcher-block-cascaded-speed-current, wide: true, title: {en: "Control block diagram", zh: "控制框图"}, text: {en: "Speed control with an inner current loop.", zh: "带电流内环的速度控制。"}, alt: {en: "Control block diagram: the speed error drives a PI controller that sets the current reference; the current error drives a second PI controller, then the electrical and mechanical plant; current and speed are fed back with a minus sign.", zh: "控制框图：速度误差经 PI 控制器给出电流参考值，电流误差经第二个 PI 控制器作用于电气和机械对象；电流和速度以负号反馈。"}}
+      - {figure: pfig-sketcher-single-line-feeder-protection, tall: true, title: {en: "Single-line diagram", zh: "单线图"}, text: {en: "A feeder with protection. Breaker Q4 is open.", zh: "带保护的馈线。断路器 Q4 处于断开状态。"}, alt: {en: "Single-line diagram: a 110 kV network feeds a 20 kV busbar through breaker Q1, a 40 MVA transformer and breaker Q2; from the busbar hang feeder 1 with a disconnector, breaker Q3 and a relay, feeder 2 with the open breaker Q4, and a motor behind breaker Q5.", zh: "单线图：110 kV 电网经断路器 Q1、40 MVA 变压器和断路器 Q2 向 20 kV 母线供电；母线下接馈线 1（隔离开关、断路器 Q3 和继电器）、馈线 2（断开的断路器 Q4），以及断路器 Q5 后的电动机。"}}
+      - {figure: pfig-sketcher-phasor-line-voltage-drop, tall: true, title: {en: "Phasor diagram", zh: "相量图"}, text: {en: "Voltage drop along a line.", zh: "线路上的电压降。"}, alt: {en: "Phasor diagram: the receiving-end voltage along the real axis, the drops R I and jX I added tip to tail to give the sending-end voltage, and the current lagging by the angle phi.", zh: "相量图：受端电压沿实轴，首尾相接加上 R I 和 jX I 两段压降得到送端电压；电流滞后角度 φ。"}}
   limits:
-    - {en: "The check shows that the drawing matches the description. It does not show that the circuit is correct, safe or fit for purpose.", zh: "检查只说明图与电路描述一致，不说明电路正确、安全或适用。"}
-    - {en: "No component ratings, losses, thermal behaviour or control stability are evaluated.", zh: "不评估元件额定值、损耗、热行为或控制稳定性。"}
-    - {en: "Not every symbol or layout is supported; unsupported cases are reported, not drawn.", zh: "并非所有符号和版面都支持；不支持的情况会报告出来，而不是硬画。"}
-    - {en: "The Registry pins no release of this tool yet, only a commit.", zh: "Registry 还没有为这个工具固定发布版本，只记录了一个提交。"}
+    - {en: "The read-back shows that a drawing matches its description. It does not show that the design is correct, rated or safe.", zh: "回读只说明图与描述一致，不说明设计正确、额定值合适或安全。"}
+    - {en: "Not drawn yet: three-winding transformers, double busbars, instrument transformers, earthing switches and fuses in single-line diagrams; blocks with two outputs; loci and circle diagrams.", zh: "尚不能画：单线图中的三绕组变压器、双母线、互感器、接地开关和熔断器；有两个输出的框；轨迹图和圆图。"}
+    - {en: "Multilevel legs, delta loads and snubbers across a switch are beyond the schematic layout rules: such drawings are reported as not acceptable.", zh: "多电平桥臂、三角形负载和开关两端的缓冲电路超出原理图的版面规则：这类图会被报告为不合格。"}
+    - {en: "The skill of 0.4.0 has not been tested with a real AI agent. Version 0.2.0 was run once in Codex, never in Claude Code.", zh: "0.4.0 的技能尚未用真实的 AI 智能体测试过。0.2.0 曾在 Codex 中运行过，从未在 Claude Code 中运行。"}
 ieee-paper-agent:
   registry: aipe.ieee-paper-agent
   page: /resources/ai-agent-team/aipe-ieee-paper-agent/

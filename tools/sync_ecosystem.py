@@ -166,11 +166,14 @@ def parse_llms(text, names):
     start = []
     for cap, install, self_test, first, status in table_rows(lines[at:], "| Capability | Install | Self-test | First command | Status |"):
         ident, release = capability(cap)
-        # "verified <date>", optionally followed by a note the Registry appends ("; data rights: see card").
-        verified = re.fullmatch(r"verified (\d{4}-\d{2}-\d{2})(?:; \S.*)?", status)
+        # The shape docs/development.md of the Registry writes down for this cell.
+        verified = re.fullmatch(r"(?:verified (\d{4}-\d{2}-\d{2})|not verified|missing: [a-z_]+(?:, [a-z_]+)*)(?:; [^\s|;][^|;]*)?", status)
+        if not verified:
+            raise ValueError(f"llms.txt: {ident}: unknown Status {status!r}; expected \"verified YYYY-MM-DD\", \"not verified\" "
+                             "or \"missing: <field>[, <field>]\", optionally followed by one \"; <note>\"")
         start.append({"capability": ident, "name": names[ident], "release": release, "install": code(install),
                       "self_test": code(self_test), "first_command": code(first), "status": status,
-                      "verified": verified[1] if verified else None})
+                      "verified": verified[1]})
     dates = sorted({row["verified"] for row in start if row["verified"]})
     return {"summary": summary[1] if summary else "", "legend": " ".join(lines[:at]), "tasks": tasks, "start": start,
             "verified_dates": dates}

@@ -36,7 +36,7 @@ layout: default
       <video controls playsinline preload="none" poster="{{ pj_agent.video_poster | relative_url }}" aria-label="{{ pj.video_alt[lang] }}">
         <source src="{{ pj_agent.video | relative_url }}" type="video/mp4">
       </video>
-      <figcaption>{{ pj.video_alt[lang] }}</figcaption>
+      <figcaption>{{ pj.video_alt[lang] }}{% if pj.video_note %} <strong>{{ pj.video_note[lang] }}</strong>{% endif %}</figcaption>
     </figure>
   </div>
 </section>
